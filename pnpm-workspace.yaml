@@ -11,6 +11,21 @@ overrides:
   'postcss-nested>postcss-selector-parser': ^7.1.6
   # Security pins for transitive build-time deps flagged by `pnpm audit --prod`.
   devalue: ^5.8.1 # GHSA-77vg-94rm-hx3p — DoS via sparse-array deserialization
+  # The five pins below (cross-spawn through ip-address) each reach the tree
+  # through exactly one edge: the @cyclonedx/cyclonedx-npm devDependency (the
+  # `sbom` script) pulls in libxmljs2's node-gyp, whose make-fetch-happen/
+  # cacache chain brought these in below their patched floors. `pnpm why
+  # <pkg>` confirms a single resolved version of each before and after, so
+  # each pin only moves that one edge.
+  cross-spawn: ^7.1.2 # GHSA-ghv9-86vm-4v8m — command injection on Windows (critical)
+  brace-expansion: ^2.1.7 # GHSA-q2hr-2g5m-vwhr and earlier brace-expansion DoS advisories
+  minimatch: ^11.0.1 # GHSA-g3hv-75wg-m249 — DoS via globparts amplification
+  glob: ^14.0.6 # GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass) and GHSA-qxr8-q827-836c (ignore-pattern braceExpandMax)
+  ip-address: ^10.7.4 # GHSA-j6r3-76f7-8jcv, GHSA-h3mg-xc3c-68pw, GHSA-rxp7-6hxx-x8q5
+  # esbuild is unrelated to the chain above: it's the build-time bundler used
+  # directly by vite (peerDependency accepts ^0.27.0 || ^0.28.0) and by tsup
+  # (declares ^0.27.0, but builds and all tests pass against 0.28.x here too).
+  esbuild: ^0.28.1 # GHSA-g7r4-m6w7-qqqr — arbitrary file read via dev server on Windows
   # NOTE: `vite: ^6.4.3` was pinned here for GHSA-fx2h-pf6j-xcff and has been
   # REMOVED. astro 7 depends on vite ^8.0.13, and an override pinning vite 6
   # wins store-wide — astro then builds against a vite it was not written for
