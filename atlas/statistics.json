@@ -267,8 +267,8 @@
         "path": ".github/scripts/check-site-dist.mjs"
       },
       {
-        "commits": 24,
-        "lines": 312,
+        "commits": 25,
+        "lines": 314,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -662,8 +662,8 @@
         "path": "apps/rpg-storyboard/vitest.config.ts"
       },
       {
-        "commits": 5,
-        "lines": 278,
+        "commits": 6,
+        "lines": 286,
         "path": "atlas/README.md"
       },
       {
@@ -672,18 +672,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 5,
-        "lines": 1636,
+        "commits": 6,
+        "lines": 1656,
         "path": "atlas/page.json"
       },
       {
-        "commits": 5,
-        "lines": 4956,
+        "commits": 6,
+        "lines": 5043,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 5,
-        "lines": 8948,
+        "commits": 6,
+        "lines": 15567,
         "path": "atlas/structure.json"
       },
       {
@@ -1637,9 +1637,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:23:04.900Z",
+  "generatedAt": "2026-12-05T22:34:53.800Z",
   "generatedFrom": {
-    "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1"
+    "commit": "1bd0bcee95cee47dba7e42caefc7e35cbd45b782"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1653,16 +1653,16 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": ".github/workflows/pages.yml",
-      "either": 16,
+      "either": 17,
       "shared": 9,
-      "strength": 0.5625
+      "strength": 0.529412
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": ".github/workflows/publish.yml",
-      "either": 15,
+      "either": 16,
       "shared": 8,
-      "strength": 0.533333
+      "strength": 0.5
     },
     {
       "a": ".github/workflows/pages.yml",
@@ -1761,6 +1761,48 @@
       "either": 8,
       "shared": 4,
       "strength": 0.5
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/page.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/README.md",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/statistics.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/page.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
+    },
+    {
+      "a": "atlas/statistics.json",
+      "b": "atlas/structure.json",
+      "either": 5,
+      "shared": 5,
+      "strength": 1
     },
     {
       "a": "packages/cinematic-storyboard-domain/package.json",
@@ -1878,16 +1920,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-05T12:47:56-05:00",
+    "headDate": "2026-12-05T14:06:08-05:00",
     "inScopeFiles": 336,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 34,
+    "qualifyingCommits": 35,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T17:47:56.000Z",
+    "since": "2026-06-08T19:06:08.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -1,18 +1,19 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-05 from commit 2efa0b7 by Atlas 1.28.0.
+Mapped at 2026-12-05 from commit 1bd0bce by Atlas 1.28.0.
 
 ## What this is
 
 14 parts, mostly TypeScript (175 files), Astro (19), JavaScript (6) and CSS (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm. It deploys a site to GitHub Pages. People import @storyboard-os/canvas, @storyboard-os/cinematic-domain, @storyboard-os/core, @storyboard-os/marketing-domain, @storyboard-os/routing and @storyboard-os/rpg-domain.
 
-## What changed since 2026-11-12 (fa04c7b)
+## What changed since 2026-12-05 (2efa0b7)
 
-Nothing structural changed since 2026-11-12; 6 files changed content.
+- CI now also starts by hand.
+- 3 files changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 103 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 103 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
 2. **Publish to npm.** When a release is published; or by hand. Runs .github/scripts/check-pack-contents.mjs, apps/cinematic-storyboard/astro.config.mjs, apps/cinematic-storyboard/src/ and 90 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 3 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
 4. **@storyboard-os/cinematic-domain** (the package people import). Loads packages/cinematic-storyboard-domain/src/index.ts and packages/cinematic-storyboard-domain/schema/production-brief.json.
