@@ -268,12 +268,12 @@
       },
       {
         "commits": 24,
-        "lines": 304,
+        "lines": 312,
         "path": ".github/workflows/ci.yml"
       },
       {
         "commits": 16,
-        "lines": 74,
+        "lines": 70,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -322,8 +322,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 7,
-        "lines": 78,
+        "commits": 6,
+        "lines": 76,
         "path": "README.md"
       },
       {
@@ -497,8 +497,8 @@
         "path": "apps/marketing-storyboard/vitest.config.ts"
       },
       {
-        "commits": 8,
-        "lines": 33,
+        "commits": 9,
+        "lines": 39,
         "path": "apps/rpg-storyboard/package.json"
       },
       {
@@ -663,7 +663,7 @@
       },
       {
         "commits": 5,
-        "lines": 288,
+        "lines": 278,
         "path": "atlas/README.md"
       },
       {
@@ -673,12 +673,12 @@
       },
       {
         "commits": 5,
-        "lines": 1718,
+        "lines": 1636,
         "path": "atlas/page.json"
       },
       {
         "commits": 5,
-        "lines": 4881,
+        "lines": 4956,
         "path": "atlas/statistics.json"
       },
       {
@@ -1497,13 +1497,13 @@
         "path": "packages/storyboard-routing/vitest.config.ts"
       },
       {
-        "commits": 17,
-        "lines": 11545,
+        "commits": 21,
+        "lines": 13725,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 8,
-        "lines": 99,
+        "commits": 10,
+        "lines": 122,
         "path": "pnpm-workspace.yaml"
       },
       {
@@ -1637,9 +1637,17 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-11-12T00:58:31.359Z",
+  "generatedAt": "2026-12-05T18:23:04.900Z",
   "generatedFrom": {
-    "commit": "fa04c7bd3ba45ab96eb0a1be5e542b71d7ee8806"
+    "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
   },
   "pairs": [
     {
@@ -1673,9 +1681,9 @@
     {
       "a": "apps/cinematic-storyboard/package.json",
       "b": "apps/rpg-storyboard/package.json",
-      "either": 6,
+      "either": 7,
       "shared": 6,
-      "strength": 1
+      "strength": 0.857143
     },
     {
       "a": "apps/cinematic-storyboard/package.json",
@@ -1715,9 +1723,9 @@
     {
       "a": "apps/marketing-storyboard/package.json",
       "b": "apps/rpg-storyboard/package.json",
-      "either": 6,
+      "either": 7,
       "shared": 6,
-      "strength": 1
+      "strength": 0.857143
     },
     {
       "a": "apps/marketing-storyboard/package.json",
@@ -1749,41 +1757,6 @@
     },
     {
       "a": "apps/marketing-storyboard/package.json",
-      "b": "packages/storyboard-core/package.json",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "apps/rpg-storyboard/package.json",
-      "b": "packages/cinematic-storyboard-domain/package.json",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "apps/rpg-storyboard/package.json",
-      "b": "packages/marketing-storyboard-domain/package.json",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "apps/rpg-storyboard/package.json",
-      "b": "packages/rpg-storyboard-domain/package.json",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "apps/rpg-storyboard/package.json",
-      "b": "packages/storyboard-canvas/package.json",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "apps/rpg-storyboard/package.json",
       "b": "packages/storyboard-core/package.json",
       "either": 8,
       "shared": 4,
@@ -1905,16 +1878,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-11-11T17:46:22-05:00",
+    "headDate": "2026-12-05T12:47:56-05:00",
     "inScopeFiles": 336,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 32,
+    "qualifyingCommits": 34,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-05-15T22:46:22.000Z",
+    "since": "2026-06-08T17:47:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

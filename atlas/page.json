@@ -97,21 +97,23 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 1,
+      "assigned": 0,
+      "changed": 6,
       "moved": 0,
-      "parts": 1,
-      "removed": 0
+      "parts": 3,
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 1 file changed content.",
+        "sentence": "Nothing structural changed since 2026-11-12; 6 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5be9b1302fd9cad6b7e9851288eeb83ce73b23c0",
-      "generatedAt": "2026-11-11T22:46:17.092Z"
+      "commit": "fa04c7bd3ba45ab96eb0a1be5e542b71d7ee8806",
+      "generatedAt": "2026-11-12T00:58:31.359Z"
     },
     "unchanged": true
   },
@@ -120,7 +122,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fa04c7bd3ba45ab96eb0a1be5e542b71d7ee8806",
+  "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1",
   "defaultBranch": "main",
   "derived": "14 parts, mostly TypeScript (175 files), Astro (19), JavaScript (6) and CSS (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm. It deploys a site to GitHub Pages. People import @storyboard-os/canvas, @storyboard-os/cinematic-domain, @storyboard-os/core, @storyboard-os/marketing-domain, @storyboard-os/routing and @storyboard-os/rpg-domain.",
   "doors": [
@@ -738,9 +740,9 @@
       "to": "storyboard-core"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-12T00:58:31.359Z",
+  "generatedAt": "2026-12-05T18:23:04.900Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "15 reads go to a path their caller passes, not to this repository.",
