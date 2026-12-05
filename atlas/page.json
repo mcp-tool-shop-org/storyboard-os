@@ -98,31 +98,38 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 6,
+      "changed": 3,
       "moved": 0,
-      "parts": 3,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also starts by hand.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 6 files changed content.",
+        "sentence": "3 files changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fa04c7bd3ba45ab96eb0a1be5e542b71d7ee8806",
-      "generatedAt": "2026-11-12T00:58:31.359Z"
+      "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1",
+      "generatedAt": "2026-12-05T18:23:04.900Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1",
+  "commit": "1bd0bcee95cee47dba7e42caefc7e35cbd45b782",
   "defaultBranch": "main",
   "derived": "14 parts, mostly TypeScript (175 files), Astro (19), JavaScript (6) and CSS (2). Work enters through 9 doors; the busiest is CI, which reaches 11 parts. It publishes @storyboard-os/cinematic-domain (packages/cinematic-storyboard-domain), @storyboard-os/marketing-domain (packages/marketing-storyboard-domain), @storyboard-os/rpg-domain (packages/rpg-storyboard-domain), @storyboard-os/canvas (packages/storyboard-canvas), @storyboard-os/core (packages/storyboard-core) and @storyboard-os/routing (packages/storyboard-routing) to npm. It deploys a site to GitHub Pages. People import @storyboard-os/canvas, @storyboard-os/cinematic-domain, @storyboard-os/core, @storyboard-os/marketing-domain, @storyboard-os/routing and @storyboard-os/rpg-domain.",
   "doors": [
@@ -268,7 +275,8 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 12 paths"
+        "on a push to main touching 12 paths",
+        "or by hand"
       ]
     },
     {
@@ -742,7 +750,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:23:04.900Z",
+  "generatedAt": "2026-12-05T22:34:53.800Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "15 reads go to a path their caller passes, not to this repository.",

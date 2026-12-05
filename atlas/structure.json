@@ -55,7 +55,7 @@
           "sequences": []
         },
         {
-          "hash": "ad74a51815c56ff56cfd2dfc0cc93ae51da578d72fbe60dd75da02880d5d6004",
+          "hash": "2932190e30ec58bd225ceb5644ffe22ff2c815570a1017a10527796d6561cc54",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -4196,11 +4196,11 @@
           "path": "package.json"
         },
         {
-          "hash": "d3eb4e747726bba72dc119148cfda570db3935b93fa1785989f2f78bd61f5a0c",
+          "hash": "d14c4a679bd613da83c0cde82eae5e71ca60a34243f0c811656622bf4c29b2e6",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "7ab7756b36c1da4e0d262b92f7b2f43f8647055d79246a5f3afbb603061f6230",
+          "hash": "a217151bf9170d00ad8f52cbac7a16c059030a91e8a1dde74c4e53cf26f7b0f3",
           "path": "pnpm-workspace.yaml"
         }
       ],
@@ -10136,6 +10136,9 @@
             "site/**",
             "tsconfig*.json"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "uses": [
@@ -11553,7 +11556,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2efa0b7c262ab95b7f22a3c862b010ffb38a89c1",
+    "commit": "1bd0bcee95cee47dba7e42caefc7e35cbd45b782",
     "tracked": 331
   },
   "landings": [
