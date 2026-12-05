@@ -15,7 +15,7 @@
     "@storyboard-os/core": "workspace:*",
     "@storyboard-os/routing": "workspace:*",
     "@storyboard-os/rpg-domain": "workspace:*",
-    "astro": "^7.3.8",
+    "astro": "^7.4.5",
     "konva": "^9.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -25,9 +25,9 @@
     "@astrojs/check": "^0.9.9",
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "4.1.12",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "private": true
 }
