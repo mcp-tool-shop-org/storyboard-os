@@ -533,8 +533,13 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
     );
 
     // ── Stage click (deselect on background click) ─────────────────────────
+    // Shared by onClick (mouse) and onTap (touch). konva 10 / react-konva 19
+    // made KonvaEventObject generic over the DOM event, so onTap now demands a
+    // TouchEvent-typed handler; this uses the MouseEvent | TouchEvent union
+    // (same pattern as FrameCard.handleFanToggle) since the body only reads
+    // e.target and never touches mouse-only fields.
     const handleStageClick = useCallback(
-      (e: Konva.KonvaEventObject<MouseEvent>) => {
+      (e: Konva.KonvaEventObject<MouseEvent | TouchEvent>) => {
         // F-CV-003: proper Konva event type + Stage-identity comparison,
         // consistent with handleStageMouseDown above (replaces the old ad-hoc
         // structural `getType?()` shape). Deselect only when the click landed
