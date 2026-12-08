@@ -23,7 +23,7 @@ import {
 
 const anyNumArb = fc.oneof(
   fc.double({ min: -1e6, max: 1e6 }),
-  fc.constantFrom(0, -0, NaN, Infinity, -Infinity),
+  fc.constantFrom(0, -0, 5e-324, 1e308, -1e308, NaN, Infinity, -Infinity),
 );
 
 const rectArb = fc.record({

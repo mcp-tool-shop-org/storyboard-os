@@ -127,7 +127,14 @@ export function fitViewToFrames(
 
   const contentW = maxX - minX;
   const contentH = maxY - minY;
-  if (contentW <= 0 || contentH <= 0) return empty;
+  if (
+    !Number.isFinite(contentW) ||
+    !Number.isFinite(contentH) ||
+    contentW <= 0 ||
+    contentH <= 0
+  ) {
+    return empty;
+  }
 
   const availW = Math.max(1, containerWidth - padding * 2);
   const availH = Math.max(1, containerHeight - padding * 2);
@@ -141,8 +148,9 @@ export function fitViewToFrames(
   // Center the content bounding box in the container
   const x = (containerWidth - contentW * scale) / 2 - minX * scale;
   const y = (containerHeight - contentH * scale) / 2 - minY * scale;
+  const view = { scale, x, y };
 
-  return { view: { scale, x, y }, overflow };
+  return isFiniteView(view) ? { view, overflow } : empty;
 }
 
 /**
@@ -172,12 +180,13 @@ export function centerOnFrame(
 
   const cx = frame.position.x + frame.size.width / 2;
   const cy = frame.position.y + frame.size.height / 2;
-
-  return {
+  const view: ViewState = {
     scale,
     x: containerWidth / 2 - cx * scale,
     y: containerHeight / 2 - cy * scale,
   };
+
+  return isFiniteView(view) ? view : DEFAULT_VIEW_STATE;
 }
 
 /**
@@ -200,7 +209,7 @@ export function zoomAtPoint(
   // produced (finite, >= MIN_SCALE > 0), but this is exported API — a
   // non-finite or zero incoming state would emit non-finite x/y and blank the
   // Stage. A broken state has no usable anchor: recover to the default view.
-  if (!isFiniteView(current) || current.scale === 0) {
+  if (!isFiniteView(current) || current.scale <= 0) {
     return DEFAULT_VIEW_STATE;
   }
   // F-CV-001: a non-finite gesture (pointer or factor) cannot be applied to a
@@ -215,16 +224,21 @@ export function zoomAtPoint(
 
   const newScale = clampScale(current.scale * factor);
 
-  // Content coordinate that was under the pointer before zoom
+  // Content coordinate that was under the pointer before zoom. Subnormal scales
+  // can overflow `(pointer - offset) / scale` to ±Infinity; fall back cleanly.
   const contentX = (pointerX - current.x) / current.scale;
   const contentY = (pointerY - current.y) / current.scale;
+  if (!Number.isFinite(contentX) || !Number.isFinite(contentY)) {
+    return DEFAULT_VIEW_STATE;
+  }
 
   // Reposition so that same content coordinate stays under the pointer
-  return {
+  const next: ViewState = {
     scale: newScale,
     x: pointerX - contentX * newScale,
     y: pointerY - contentY * newScale,
   };
+  return isFiniteView(next) ? next : DEFAULT_VIEW_STATE;
 }
 
 /**
