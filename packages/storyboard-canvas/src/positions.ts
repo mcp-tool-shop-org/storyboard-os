@@ -99,6 +99,23 @@ function samePoint(
  * Consumers replacing an entire board with overlapping ids but identical
  * coordinates should remount (`key={storyboard.id}`) or bump `positionEpoch`.
  */
+function setPositionEntry(
+  map: PositionMap,
+  id: string,
+  pos: { x: number; y: number },
+): void {
+  if (id === '__proto__') {
+    Object.defineProperty(map, id, {
+      value: pos,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
+  } else {
+    map[id] = pos;
+  }
+}
+
 export function reconcilePositions(
   prev: PositionMap,
   frames: ReadonlyArray<Pick<CanvasFrame, 'id' | 'position'>>,
@@ -116,13 +133,13 @@ export function reconcilePositions(
   for (const f of frames) {
     // Sanitize at the seawall: non-finite prop coords must not enter PositionMap.
     const propPos = ensureFinitePosition(f.position, f.id);
-    nextBaselines[f.id] = propPos;
+    setPositionEntry(nextBaselines, f.id, propPos);
 
-    const prevPos = prev[f.id];
-    const baseline = propBaselines[f.id];
+    const prevPos = Object.hasOwn(prev, f.id) ? prev[f.id] : undefined;
+    const baseline = Object.hasOwn(propBaselines, f.id) ? propBaselines[f.id] : undefined;
 
     if (!prevPos || forceResync) {
-      next[f.id] = propPos;
+      setPositionEntry(next, f.id, propPos);
       if (!prevPos || !samePoint(prevPos, propPos)) changed = true;
       continue;
     }
@@ -130,18 +147,18 @@ export function reconcilePositions(
     // Missing baseline (first observe) or parent changed frames[].position →
     // adopt the authoritative prop value.
     if (!baseline || !samePoint(baseline, propPos)) {
-      next[f.id] = propPos;
+      setPositionEntry(next, f.id, propPos);
       if (!samePoint(prevPos, propPos)) changed = true;
       continue;
     }
 
     // Baseline unchanged: keep local/drag state, but never keep a poisoned entry.
-    next[f.id] = ensureFinitePosition(prevPos, f.id);
+    setPositionEntry(next, f.id, ensureFinitePosition(prevPos, f.id));
   }
 
   if (!changed) {
     for (const id of Object.keys(prev)) {
-      if (next[id] === undefined) {
+      if (!Object.hasOwn(next, id)) {
         changed = true;
         break;
       }

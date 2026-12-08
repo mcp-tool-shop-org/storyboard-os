@@ -33,6 +33,14 @@ const PLANNER_DRIFT_TERMS = [
     'upload schedule',
 ] as const;
 
+function hasText(value: unknown): boolean {
+    return typeof value === 'string' && value.trim().length > 0;
+}
+
+function hasItems(value: unknown): boolean {
+    return Array.isArray(value) && value.length > 0;
+}
+
 // ─── Marketing domain validator ───────────────────────────────────────────────
 
 export function validateMarketingStoryboard(
@@ -70,7 +78,7 @@ export function validateMarketingStoryboard(
 
         // conversion frames must carry a conversionGoal.
         if (frame.type === 'conversion') {
-            if (!content.conversionGoal?.trim()) {
+            if (!hasText(content.conversionGoal)) {
                 errors.push({
                     code: 'MARKETING_MISSING_CONVERSION_GOAL',
                     message: `Frame "${frame.id}" (type: conversion) must have a conversionGoal.`,
@@ -81,7 +89,7 @@ export function validateMarketingStoryboard(
 
         // asset frames must have requiredAssets.
         if (frame.type === 'asset') {
-            if (!content.requiredAssets || content.requiredAssets.length === 0) {
+            if (!hasItems(content.requiredAssets)) {
                 errors.push({
                     code: 'MARKETING_MISSING_REQUIRED_ASSETS',
                     message: `Frame "${frame.id}" (type: asset) must have at least one requiredAssets entry.`,
@@ -92,7 +100,7 @@ export function validateMarketingStoryboard(
 
         // approval frames must have approvalRequirements.
         if (frame.type === 'approval') {
-            if (!content.approvalRequirements || content.approvalRequirements.length === 0) {
+            if (!hasItems(content.approvalRequirements)) {
                 errors.push({
                     code: 'MARKETING_MISSING_APPROVAL_REQUIREMENTS',
                     message: `Frame "${frame.id}" (type: approval) must have at least one approvalRequirements entry.`,
@@ -103,7 +111,7 @@ export function validateMarketingStoryboard(
 
         // measurement frames must have metrics.
         if (frame.type === 'measurement') {
-            if (!content.metrics || content.metrics.length === 0) {
+            if (!hasItems(content.metrics)) {
                 errors.push({
                     code: 'MARKETING_MISSING_METRICS',
                     message: `Frame "${frame.id}" (type: measurement) must have at least one metrics entry.`,
@@ -114,7 +122,7 @@ export function validateMarketingStoryboard(
 
         // touchpoint frames must have a channel.
         if (frame.type === 'touchpoint') {
-            if (!content.channel?.trim()) {
+            if (!hasText(content.channel)) {
                 errors.push({
                     code: 'MARKETING_MISSING_CHANNEL',
                     message: `Frame "${frame.id}" (type: touchpoint) must specify a channel.`,
@@ -125,7 +133,7 @@ export function validateMarketingStoryboard(
 
         // message frames must have a messageClaim.
         if (frame.type === 'message') {
-            if (!content.messageClaim?.trim()) {
+            if (!hasText(content.messageClaim)) {
                 errors.push({
                     code: 'MARKETING_MISSING_MESSAGE_CLAIM',
                     message: `Frame "${frame.id}" (type: message) must have a messageClaim.`,

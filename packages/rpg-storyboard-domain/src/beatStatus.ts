@@ -109,12 +109,20 @@ const DOMAIN_REQUIREMENT_TYPES: ReadonlySet<string> = new Set([
 
 // ─── Internal scoring ─────────────────────────────────────────────────────────
 
+function hasItems(value: unknown): boolean {
+  return Array.isArray(value) && value.length > 0;
+}
+
+function arrayLen(value: unknown): number {
+  return Array.isArray(value) ? value.length : 0;
+}
+
 function specScore(content: FrameContent): number {
   return [
-    !!content.designerNotes,
-    (content.requiredAssets?.length ?? 0) > 0,
-    (content.testCriteria?.length ?? 0) > 0,
-    (content.implementationChecklist?.length ?? 0) > 0,
+    typeof content.designerNotes === 'string' && content.designerNotes.length > 0,
+    hasItems(content.requiredAssets),
+    hasItems(content.testCriteria),
+    hasItems(content.implementationChecklist),
   ].filter(Boolean).length;
 }
 
@@ -140,20 +148,25 @@ function specScore(content: FrameContent): number {
 export function getBeatStatus(frame: StoryboardFrame): BeatStatus {
   // Untrusted load paths can hand us a frame with null/missing content —
   // normalize to an empty spec instead of throwing (DM-002).
-  const content = (frame.content ?? {}) as FrameContent;
+  const rawContent = frame?.content;
+  const content = (
+    rawContent != null && typeof rawContent === 'object' && !Array.isArray(rawContent)
+      ? rawContent
+      : {}
+  ) as FrameContent;
   const missing: MissingSpecReason[] = [];
 
   // ── Domain rule checks ────────────────────────────────────────────────────
 
-  if (STATE_REQUIRED_TYPES.has(frame.type)) {
-    if ((content.stateChanges?.length ?? 0) === 0) {
+  if (STATE_REQUIRED_TYPES.has(frame?.type)) {
+    if (!hasItems(content.stateChanges)) {
       missing.push('no_state_changes');
     }
   }
 
-  if (frame.type === REVEAL_TYPE) {
-    const hasEntry = (content.entryConditions?.length ?? 0) > 0;
-    const hasState = (content.stateChanges?.length ?? 0) > 0;
+  if (frame?.type === REVEAL_TYPE) {
+    const hasEntry = hasItems(content.entryConditions);
+    const hasState = hasItems(content.stateChanges);
     if (!hasEntry && !hasState) {
       missing.push('no_entry_or_state_change');
     }
@@ -161,15 +174,15 @@ export function getBeatStatus(frame: StoryboardFrame): BeatStatus {
 
   // ── Spec completeness checks ──────────────────────────────────────────────
 
-  if (!content.designerNotes)                         missing.push('no_designer_notes');
-  if ((content.requiredAssets?.length ?? 0) === 0)   missing.push('no_required_assets');
-  if ((content.testCriteria?.length ?? 0) === 0)     missing.push('no_test_criteria');
-  if ((content.implementationChecklist?.length ?? 0) === 0) missing.push('no_implementation_checklist');
+  if (typeof content.designerNotes !== 'string' || !content.designerNotes) missing.push('no_designer_notes');
+  if (!hasItems(content.requiredAssets))             missing.push('no_required_assets');
+  if (!hasItems(content.testCriteria))               missing.push('no_test_criteria');
+  if (!hasItems(content.implementationChecklist))    missing.push('no_implementation_checklist');
 
   // ── Advisory checks ───────────────────────────────────────────────────────
 
-  if (!content.stakes)                               missing.push('no_stakes');
-  if ((content.possibleOutcomes?.length ?? 0) === 0) missing.push('no_possible_outcomes');
+  if (typeof content.stakes !== 'string' || !content.stakes) missing.push('no_stakes');
+  if (!hasItems(content.possibleOutcomes))           missing.push('no_possible_outcomes');
 
   // ── Level derivation ──────────────────────────────────────────────────────
 
@@ -195,10 +208,10 @@ export function getBeatStatus(frame: StoryboardFrame): BeatStatus {
   return {
     level,
     missing,
-    assetCount:       content.requiredAssets?.length ?? 0,
-    testCriteriaCount: content.testCriteria?.length ?? 0,
-    checklistCount:   content.implementationChecklist?.length ?? 0,
-    hasDomainRequirements: DOMAIN_REQUIREMENT_TYPES.has(frame.type),
+    assetCount:       arrayLen(content.requiredAssets),
+    testCriteriaCount: arrayLen(content.testCriteria),
+    checklistCount:   arrayLen(content.implementationChecklist),
+    hasDomainRequirements: DOMAIN_REQUIREMENT_TYPES.has(frame?.type),
   };
 }
 

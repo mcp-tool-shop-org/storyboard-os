@@ -71,7 +71,11 @@ function explicitSequenceParent(frame: StoryboardFrame): string | undefined {
 export function indexCinematicNest(storyboard: Storyboard): CinematicNestIndex {
   const frames = Array.isArray(storyboard?.frames) ? storyboard.frames : [];
   const connections = Array.isArray(storyboard?.connections) ? storyboard.connections : [];
-  const frameIds = new Set(frames.map(f => f.id));
+  const frameIds = new Set(
+    frames
+      .filter((f): f is StoryboardFrame => f != null && typeof f === 'object' && typeof f.id === 'string')
+      .map(f => f.id),
+  );
   const parentByChild = new Map<string, string>();
   const kindByParent = new Map<string, CinematicNestKind>();
 
@@ -97,6 +101,7 @@ export function indexCinematicNest(storyboard: Storyboard): CinematicNestIndex {
 
   const childrenByParent = new Map<string, string[]>();
   for (const frame of frames) {
+    if (frame == null || typeof frame !== 'object' || typeof frame.id !== 'string') continue;
     const parentId = parentByChild.get(frame.id);
     if (!parentId) continue;
     const list = childrenByParent.get(parentId);

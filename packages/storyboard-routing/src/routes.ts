@@ -37,7 +37,7 @@ function encodeSegment(id: string): string {
 export function createStoryboardRoutes(
   config: StoryboardRouteConfig,
 ): StoryboardRoutes {
-  const base = config.storyboardBasePath.replace(/\/$/, '');
+  const base = config.storyboardBasePath.replace(/\/+$/, '');
 
   return {
     boardRoute(storyboardId: string): string {
