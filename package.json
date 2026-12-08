@@ -29,6 +29,7 @@
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "7.0.1",
     "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
     "tsup": "^9.0.0"
   }
 }

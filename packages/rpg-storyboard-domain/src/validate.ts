@@ -69,7 +69,7 @@ export function validateRpgStoryboard(
 
     // choice / consequence frames must carry stateChanges.
     if (frame.type === 'choice' || frame.type === 'consequence') {
-      if (!content.stateChanges || content.stateChanges.length === 0) {
+      if (!Array.isArray(content.stateChanges) || content.stateChanges.length === 0) {
         errors.push({
           code: 'RPG_MISSING_STATE_CHANGES',
           message: `Frame "${frame.id}" (type: ${frame.type}) must have at least one stateChanges entry.`,
@@ -80,8 +80,8 @@ export function validateRpgStoryboard(
 
     // reveal frames must have at least one entry condition or state change.
     if (frame.type === 'reveal') {
-      const hasEntry = (content.entryConditions?.length ?? 0) > 0;
-      const hasState = (content.stateChanges?.length ?? 0) > 0;
+      const hasEntry = Array.isArray(content.entryConditions) && content.entryConditions.length > 0;
+      const hasState = Array.isArray(content.stateChanges) && content.stateChanges.length > 0;
       if (!hasEntry && !hasState) {
         errors.push({
           code: 'RPG_REVEAL_MISSING_CONDITIONS',

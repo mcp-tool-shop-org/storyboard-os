@@ -94,7 +94,18 @@ export function applyCanvasVisibility(input: CanvasVisibilityInput): CanvasVisib
     if (!isUsableId(frame?.id) || hiddenFrames.has(frame.id)) continue;
     const parentId = frame.parentFrameId;
     if (isUsableId(parentId)) {
-      childCountById[parentId] = (childCountById[parentId] ?? 0) + 1;
+      const prev = Object.hasOwn(childCountById, parentId) ? childCountById[parentId] : 0;
+      const next = prev + 1;
+      if (parentId === '__proto__') {
+        Object.defineProperty(childCountById, parentId, {
+          value: next,
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
+      } else {
+        childCountById[parentId] = next;
+      }
     }
   }
 

@@ -4,7 +4,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       # Patch/minor stay mergeable even if a major bump conflicts the lockfile.
       storyboard-os-patch-minor:
@@ -23,7 +23,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     groups:
       # Patch/minor stay mergeable even if a major action bump conflicts.
       github-actions-patch-minor:

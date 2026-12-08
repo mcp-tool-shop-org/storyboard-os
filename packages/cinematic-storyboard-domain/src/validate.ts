@@ -86,7 +86,10 @@ export function validateCinematicStoryboard(
       continue;
     }
 
-    const required = TYPE_REQUIRED_FIELDS[frame.type];
+    const required =
+      typeof frame.type === 'string' && Object.hasOwn(TYPE_REQUIRED_FIELDS, frame.type)
+        ? TYPE_REQUIRED_FIELDS[frame.type]
+        : undefined;
     if (!required) continue;
     for (const { field, code } of required) {
       if (!isNonEmpty(frame.content[field])) {

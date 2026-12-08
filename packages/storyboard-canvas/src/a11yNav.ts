@@ -67,7 +67,7 @@ export function nextFrameIndex(
   current: number,
   count: number,
 ): number {
-  if (!Number.isFinite(count) || count <= 0) return -1;
+  if (!Number.isInteger(count) || count <= 0) return -1;
   const last = count - 1;
 
   // Normalize a possibly-unset / poisoned current index.

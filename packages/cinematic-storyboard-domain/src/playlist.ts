@@ -97,7 +97,10 @@ export function getSequencePlaylist(id: string): SequencePlaylist | undefined {
 }
 
 export function getPublishedSequence(sequenceId: string): Storyboard | undefined {
-  const factory = SEQUENCE_FACTORIES[sequenceId as AuthoredSequenceId];
+  const factory =
+    typeof sequenceId === 'string' && Object.hasOwn(SEQUENCE_FACTORIES, sequenceId)
+      ? SEQUENCE_FACTORIES[sequenceId as AuthoredSequenceId]
+      : undefined;
   return factory ? factory() : undefined;
 }
 

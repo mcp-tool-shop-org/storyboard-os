@@ -14,8 +14,7 @@ concurrency:
   # Serialize publish runs; never cancel mid-publish (partial npm set risk).
   cancel-in-progress: false
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   publish:
@@ -52,6 +51,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.RESOLVED_TAG }}
+          persist-credentials: false
 
       # Must match package.json packageManager (pnpm@11.4.0). A bare
       # `version: 11` is rejected as a mismatch; omitting version lets
@@ -63,7 +63,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: "24"
           cache: pnpm
           registry-url: https://registry.npmjs.org
 

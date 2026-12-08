@@ -74,43 +74,63 @@ export interface CampaignReadinessSummary {
 
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
+function hasText(value: unknown): boolean {
+    return typeof value === 'string' && value.trim().length > 0;
+}
+
+function hasItems(value: unknown): boolean {
+    return Array.isArray(value) && value.length > 0;
+}
+
+function arrayLen(value: unknown): number {
+    return Array.isArray(value) ? value.length : 0;
+}
+
+function normalizeContent(rawContent: unknown): MarketingFrameContent {
+    return (
+        rawContent != null && typeof rawContent === 'object' && !Array.isArray(rawContent)
+            ? rawContent
+            : {}
+    ) as MarketingFrameContent;
+}
+
 function getMissing(frame: StoryboardFrame): MissingSpecReason[] {
     // Untrusted load paths can hand us a frame with null/missing content —
     // normalize to an empty spec instead of throwing (DM-002).
-    const content = (frame.content ?? {}) as MarketingFrameContent;
+    const content = normalizeContent(frame?.content);
     const missing: MissingSpecReason[] = [];
 
     // Blocking rules — type-specific
-    if (frame.type === 'conversion' && !content.conversionGoal?.trim()) {
+    if (frame?.type === 'conversion' && !hasText(content.conversionGoal)) {
         missing.push('no_conversion_goal');
     }
-    if (frame.type === 'asset' && (!content.requiredAssets || content.requiredAssets.length === 0)) {
+    if (frame?.type === 'asset' && !hasItems(content.requiredAssets)) {
         missing.push('no_required_assets');
     }
-    if (frame.type === 'approval' && (!content.approvalRequirements || content.approvalRequirements.length === 0)) {
+    if (frame?.type === 'approval' && !hasItems(content.approvalRequirements)) {
         missing.push('no_approval_requirements');
     }
-    if (frame.type === 'measurement' && (!content.metrics || content.metrics.length === 0)) {
+    if (frame?.type === 'measurement' && !hasItems(content.metrics)) {
         missing.push('no_metrics');
     }
-    if (frame.type === 'touchpoint' && !content.channel?.trim()) {
+    if (frame?.type === 'touchpoint' && !hasText(content.channel)) {
         missing.push('no_channel');
     }
-    if (frame.type === 'message' && !content.messageClaim?.trim()) {
+    if (frame?.type === 'message' && !hasText(content.messageClaim)) {
         missing.push('no_message_claim');
     }
 
     // Spec gaps — universal
-    if (!content.objective?.trim()) missing.push('no_objective');
-    if (!content.audienceSegment?.trim()) missing.push('no_audience_segment');
-    if (!content.customerStateBefore || content.customerStateBefore.length === 0) missing.push('no_customer_state_before');
-    if (!content.customerStateAfter || content.customerStateAfter.length === 0) missing.push('no_customer_state_after');
-    if (!content.testCriteria || content.testCriteria.length === 0) missing.push('no_test_criteria');
-    if (!content.implementationChecklist || content.implementationChecklist.length === 0) missing.push('no_implementation_checklist');
+    if (!hasText(content.objective)) missing.push('no_objective');
+    if (!hasText(content.audienceSegment)) missing.push('no_audience_segment');
+    if (!hasItems(content.customerStateBefore)) missing.push('no_customer_state_before');
+    if (!hasItems(content.customerStateAfter)) missing.push('no_customer_state_after');
+    if (!hasItems(content.testCriteria)) missing.push('no_test_criteria');
+    if (!hasItems(content.implementationChecklist)) missing.push('no_implementation_checklist');
 
     // Advisory
-    if (!content.proofPoints || content.proofPoints.length === 0) missing.push('no_proof_points');
-    if (!content.launchDependencies || content.launchDependencies.length === 0) missing.push('no_launch_dependencies');
+    if (!hasItems(content.proofPoints)) missing.push('no_proof_points');
+    if (!hasItems(content.launchDependencies)) missing.push('no_launch_dependencies');
 
     return missing;
 }
@@ -134,19 +154,19 @@ function computeLevel(missing: MissingSpecReason[]): CampaignBeatStatusLevel {
 
 export function getCampaignBeatStatus(frame: StoryboardFrame): CampaignBeatStatus {
     // Normalize null/missing content to an empty spec (DM-002).
-    const content = (frame.content ?? {}) as MarketingFrameContent;
+    const content = normalizeContent(frame?.content);
     const missing = getMissing(frame);
     const level = computeLevel(missing);
 
     return {
         level,
         missing,
-        assetCount: content.requiredAssets?.length ?? 0,
-        metricsCount: content.metrics?.length ?? 0,
-        checklistCount: content.implementationChecklist?.length ?? 0,
-        testCriteriaCount: content.testCriteria?.length ?? 0,
-        hasApprovalRequirements: (content.approvalRequirements?.length ?? 0) > 0,
-        hasConversionGoal: !!content.conversionGoal?.trim(),
+        assetCount: arrayLen(content.requiredAssets),
+        metricsCount: arrayLen(content.metrics),
+        checklistCount: arrayLen(content.implementationChecklist),
+        testCriteriaCount: arrayLen(content.testCriteria),
+        hasApprovalRequirements: hasItems(content.approvalRequirements),
+        hasConversionGoal: hasText(content.conversionGoal),
     };
 }
 

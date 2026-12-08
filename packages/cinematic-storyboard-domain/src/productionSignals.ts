@@ -95,7 +95,7 @@ export interface ProductionSignals {
  * Returns null when empty or unparsable.
  */
 export function parseDurationRange(est: string | undefined): [number, number] | null {
-  if (!est) return null;
+  if (typeof est !== 'string') return null;
   const raw = est.trim();
   if (!raw) return null;
 

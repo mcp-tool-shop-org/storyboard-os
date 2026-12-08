@@ -25,14 +25,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   verify:
     name: Test + Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     env:
       # 'true' on a pull request or a push to the default branch, the runs
       # whose coverage and test results go to Codecov.
@@ -40,6 +41,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Must match package.json packageManager (pnpm@11.4.0). A bare
       # `version: 11` is rejected as a mismatch; omitting version lets

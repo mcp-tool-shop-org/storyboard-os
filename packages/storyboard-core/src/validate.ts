@@ -306,7 +306,7 @@ export function validateStoryboard(
   }
 
   const seenConnectionIds = new Set<string>();
-  const seenEdges = new Map<string, string>();
+  const seenEdges = new Map<string, Map<string, string>>();
 
   for (const [connIndex, conn] of storyboard.connections.entries()) {
     // Per-element shape guard — same contract as the frames loop above.
@@ -368,15 +368,20 @@ export function validateStoryboard(
         });
       }
 
-      const edgeKey = `${fromRef}|${toRef}`;
-      if (seenEdges.has(edgeKey)) {
+      let targets = seenEdges.get(fromRef);
+      const existingConn = targets?.get(toRef);
+      if (existingConn !== undefined) {
         errors.push({
           code: 'DUPLICATE_CONNECTION_EDGE',
-          message: `Connection "${connLabel}" duplicates edge from "${fromRef}" to "${toRef}" (already covered by "${seenEdges.get(edgeKey)}").`,
+          message: `Connection "${connLabel}" duplicates edge from "${fromRef}" to "${toRef}" (already covered by "${existingConn}").`,
           connectionId,
         });
       } else {
-        seenEdges.set(edgeKey, connLabel);
+        if (!targets) {
+          targets = new Map<string, string>();
+          seenEdges.set(fromRef, targets);
+        }
+        targets.set(toRef, connLabel);
       }
     }
 

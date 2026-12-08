@@ -111,13 +111,21 @@ function isNonEmpty(value: unknown): boolean {
 export function getCinematicBeatStatus(frame: StoryboardFrame): CinematicBeatStatus {
   // Untrusted load paths can hand us a frame with null/missing content —
   // normalize to an empty spec instead of throwing (DM-002).
-  const content = (frame.content ?? {}) as StoryboardFrame['content'];
+  const rawContent = frame?.content;
+  const content = (
+    rawContent != null && typeof rawContent === 'object' && !Array.isArray(rawContent)
+      ? rawContent
+      : {}
+  ) as StoryboardFrame['content'];
   const missingReasons: string[] = [];
 
-  // Check type-specific blocking fields. Defensive fallback to [] keeps
-  // unknown frame types from triggering a TypeError on the lookup —
-  // mirrors the structural-shape guard in validate.ts.
-  const blocking = BLOCKING_FIELDS[frame.type] ?? [];
+  // Check type-specific blocking fields. Own-property guard + fallback to []
+  // keeps unknown or Object.prototype frame types (e.g. "toString") from
+  // triggering a TypeError on the lookup — mirrors validate.ts.
+  const blocking =
+    typeof frame?.type === 'string' && Object.hasOwn(BLOCKING_FIELDS, frame.type)
+      ? BLOCKING_FIELDS[frame.type]
+      : [];
   let hasBlocker = false;
   for (const field of blocking) {
     if (!isNonEmpty(content[field])) {
@@ -130,9 +138,9 @@ export function getCinematicBeatStatus(frame: StoryboardFrame): CinematicBeatSta
   const specScore = SPEC_FIELDS.filter(f => isNonEmpty(content[f])).length;
 
   // Side counts for parity with RPG/Marketing BeatStatus shape
-  const assetCount        = content.requiredAssets?.length ?? 0;
-  const checklistCount    = content.implementationChecklist?.length ?? 0;
-  const testCriteriaCount = content.testCriteria?.length ?? 0;
+  const assetCount        = Array.isArray(content.requiredAssets) ? content.requiredAssets.length : 0;
+  const checklistCount    = Array.isArray(content.implementationChecklist) ? content.implementationChecklist.length : 0;
+  const testCriteriaCount = Array.isArray(content.testCriteria) ? content.testCriteria.length : 0;
   const shotCount         = SHOT_HINT_FIELDS.filter(f => isNonEmpty(content[f])).length;
   const hasDomainRequirements = blocking.length > 0;
 

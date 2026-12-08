@@ -8,7 +8,9 @@
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+**Preferred:** Open a private [GitHub Security Advisory](https://github.com/mcp-tool-shop-org/storyboard-os/security/advisories/new).
+
+**Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability
@@ -23,6 +25,7 @@ Include:
 | Acknowledge report | 48 hours |
 | Assess severity | 7 days |
 | Release fix | 30 days |
+| Coordinated disclosure window | Up to 90 days from initial report |
 
 ## Trust Model
 
