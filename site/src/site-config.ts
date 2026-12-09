@@ -19,7 +19,7 @@ export const config: SiteConfig = {
     description: 'A visual authoring platform where every frame is an implementation spec. Three verticals — RPG quest authoring, marketing campaign implementation, and cinematic production storyboarding — share one canvas, zero cross-domain imports.',
     primaryCta: { href: '#platform', label: 'See the platform' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
-    // AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages, 3 apps) below are
+    // AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages, 3 apps) below are
     // manually updated. To verify, run:
     //   pnpm test            # total tests
     //   pnpm -r build        # builds all apps + counts pages
@@ -28,7 +28,7 @@ export const config: SiteConfig = {
     // See docs/snapshot-checklist.md for every doc location that holds these snapshots.
     previews: [
       { label: 'Install', code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\npnpm install && pnpm dev' },
-      { label: 'Verify', code: 'pnpm verify  # 1413 tests · 63 pages · 3 apps' },
+      { label: 'Verify', code: 'pnpm verify  # 1432 tests · 63 pages · 3 apps' },
       { label: 'Packages', code: '@storyboard-os/core\n@storyboard-os/rpg-domain\n@storyboard-os/marketing-domain\n@storyboard-os/cinematic-domain\n@storyboard-os/canvas\n@storyboard-os/routing' },
     ],
   },
@@ -64,10 +64,10 @@ export const config: SiteConfig = {
           title: '@storyboard-os/routing',
           desc: 'URL construction helpers with zero dependencies. One factory, three route builders. Each vertical passes its own base path — the canvas and domain work without modification.',
         },
-        // AUTOGEN-NOTE: "1413 tests" below is a manually updated snapshot.
+        // AUTOGEN-NOTE: "1432 tests" below is a manually updated snapshot.
         // Verify with: pnpm test  (see docs/snapshot-checklist.md)
         {
-          title: '1413 tests, three verticals, zero cross-domain imports',
+          title: '1432 tests, three verticals, zero cross-domain imports',
           desc: 'The cinematic vertical proved multi-vertical architecture for the third time: zero changes to canvas, core, or routing. Core Hardening 1A extracted generic connection types — domains own their vocabulary without casts.',
         },
       ],
@@ -127,19 +127,19 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Clone and run',
-          code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\ncd storyboard-os\npnpm install\npnpm dev  # opens at localhost:4321',
+          code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\ncd storyboard-os\npnpm install\npnpm dev  # opens at 127.0.0.1:4321',
         },
         {
           title: 'Use a package',
           code: 'npm install @storyboard-os/rpg-domain\n\n// Generate a quest board\nimport { createStoryboardFromTemplate } from \'@storyboard-os/rpg-domain\';\nconst board = createStoryboardFromTemplate(\'quest_flow\');',
         },
-        // AUTOGEN-NOTE: "1413 tests", "6 packages", "3 apps", "63 pages" below
+        // AUTOGEN-NOTE: "1432 tests", "6 packages", "3 apps", "63 pages" below
         // are manually updated snapshots. Verify with:
         //   pnpm test; pnpm -r build; ls packages/ | wc -l; ls apps/ | wc -l
         // See docs/snapshot-checklist.md for every doc location that holds these.
         {
           title: 'Verify before ship',
-          code: '# All 1413 tests + full build in one command\npnpm verify  # 6 packages · 3 apps · 63 pages',
+          code: '# All 1432 tests + full build in one command\npnpm verify  # 6 packages · 3 apps · 63 pages',
         },
       ],
     },

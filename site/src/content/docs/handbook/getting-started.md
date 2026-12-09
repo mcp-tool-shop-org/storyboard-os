@@ -22,7 +22,7 @@ pnpm install
 
 | Vertical | Command | Default URL |
 |---|---|---|
-| **RPG** (durable projects) | `pnpm dev` | [http://localhost:4321](http://localhost:4321) |
+| **RPG** (durable projects) | `pnpm dev` | [http://127.0.0.1:4321](http://127.0.0.1:4321) |
 | **Marketing** (static campaign boards) | `pnpm dev:marketing` | Astro prints the local URL on start |
 | **Cinematic** (static sequence boards) | `pnpm dev:cinematic` | Astro prints the local URL on start |
 
@@ -34,11 +34,11 @@ Only one `pnpm dev*` process is needed for the vertical you are trying. Marketin
 pnpm verify
 ```
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every doc location that holds these snapshots. -->
 
-Runs all 1413 tests + builds all 63 pages across all three apps. This is the gate before any commit.
+Runs all 1432 tests + builds all 63 pages across all three apps. This is the gate before any commit.
 
 ---
 

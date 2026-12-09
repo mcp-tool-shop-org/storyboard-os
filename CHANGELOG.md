@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-09
+
+### Security & Hardening
+
+- **pnpm 11+ workspace config compliance** — migrated `shamefullyHoist: false`, `engineStrict: true`, and `strictPeerDependencies: true` from `.npmrc` into `pnpm-workspace.yaml`, removed redundant `onlyBuiltDependencies`, and left `.npmrc` strictly for registry/auth settings (eliminating `npm warn Unknown project config` warnings). Added `pnpm peers check` to CI and publish workflows.
+- **Strict loopback dev/preview binding** — bound `astro dev` and `astro preview` explicitly to `127.0.0.1` across all three vertical apps and `site/`.
+- **Tightened browser Content Security Policy** — hardened `<meta http-equiv="Content-Security-Policy">` on all 18 Astro pages across `rpg-storyboard`, `marketing-storyboard`, and `cinematic-storyboard` with `connect-src 'none'`, `object-src 'none'`, `base-uri 'self'`, and `form-action 'self'` to enforce the zero-egress trust model in the browser engine.
+
+### CI & Release Hygiene
+
+- **Node 22 / 24 / 26 LTS CI coverage** — moved primary `Test + Build` (Codecov) and GitHub Pages builds to Node 24 LTS and added a `Node LTS` compatibility matrix covering Node 22 (declared minimum) and Node 26 Active LTS ahead of Node 22 EoL (April 30, 2027).
+- **Automated `@mcptoolshop/shipcheck` gates in CI & publish** — wired pinned `@mcptoolshop/shipcheck@1.0.10` (`audit`, `manifest`, `pack`, `secrets`, `security-docs`, `ci`) plus `@mcptoolshop/site-theme` `front-door verify` into `.github/workflows/ci.yml` and `.github/workflows/publish.yml` (with strict `--expect` tag verification on release).
+- **Synchronized snapshots & translations** — aligned workspace manifests, landing page, handbook, `README.md`, and all 7 translated `README.*.md` files to **`v1.3.3`** and **1,432 passing tests** across 67 test files (63 pages, 6 packages, 3 apps).
+
 ## [1.3.2] - 2026-12-09
 
 ### Fixed

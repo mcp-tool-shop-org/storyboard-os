@@ -51,6 +51,6 @@ Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 ### Still open
 
 - npm Trusted Publisher bind on npmjs.com (operator-side; `NODE_AUTH_TOKEN` stays until then).
-- Codecov upload (Phase 4 coverage badge) — not wired; `pnpm test` remains the floor.
-- App-shell (C6), polyglot README locale refresh runs as part of this treatment.
+- Coverage thresholds (≥80% branch coverage for OpenSSF Gold) — Codecov OIDC upload is wired in CI (informational); threshold enforcement scheduled for Phase 4.
+- Browser CRUD authoring parity for Marketing and Cinematic verticals (Phase 3).
 - CLI/MCP/desktop/vscode rows remain `SKIP` (browser-static product).

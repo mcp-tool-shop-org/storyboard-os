@@ -11,6 +11,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://mcp-tool-shop-org.github.io/storyboard-os/"><img src="https://img.shields.io/badge/landing-Pages-0ea5e9.svg" alt="Landing page" /></a>
   <a href="https://www.npmjs.com/package/@storyboard-os/core"><img src="https://img.shields.io/npm/v/@storyboard-os/core.svg" alt="npm @storyboard-os/core" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/storyboard-os"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/storyboard-os/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/en/projects/17826"><img src="https://www.bestpractices.dev/projects/17826/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 
@@ -146,14 +148,14 @@ Voir [`docs/architecture.md`](docs/architecture.md) pour plus de détails.
 
 ## Démarrage rapide
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at localhost:4321
-pnpm test       # runs all package + app tests (1413 tests)
+pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
+pnpm test       # runs all package + app tests (1432 tests)
 pnpm build      # builds all 3 apps (63 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -179,7 +181,7 @@ Consultez [`SECURITY.md`](SECURITY.md) pour obtenir le modèle de confiance comp
 
 ## État
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1413 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -188,8 +190,8 @@ Consultez [`SECURITY.md`](SECURITY.md) pour obtenir le modèle de confiance comp
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
-1413/1413 tests passing
+v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
+1432/1432 tests passing
 63/63 pages built
 6 packages · 3 apps
 ```
@@ -221,7 +223,9 @@ v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
 | C-0D | Clôture cinématographique — documentation, journal des modifications, preuve de l’architecture | ✅ |
 | H-1A | Renforcement du cœur — types de connexion génériques, les domaines gèrent leur propre vocabulaire | ✅ |
 | v1.2.0 | Renforcement de la santé — validateur sans exception, résilience du stockage + versionnement du schéma localStorage, couche de jetons de conception, accès au canevas par le clavier/lecteur d’écran, Astro 5 + étape de vérification des dépendances CI | ✅ |
-| v1.3.0 | Passage des fonctionnalités — neuf modèles d’or + catalogues SSG ; séquence cinématographique `/reels/demo-launch-reel` ; imbrication (`parentFrameId` + `collapsedIds`) ; adaptateurs de moteur unidirectionnels ; transferts JSON Schema | ✅ |
+| v1.3.0 | Passage des fonctionnalités — neuf modèles d’or + catalogues SSG ; séquence cinématographique `/reels/demo-launch-reel` ; imbrication (`parentFrameId` + `collapsedIds`) ; adaptateurs de moteur unidirectionnels ; transferts JSON Schema | ✅ |
+| v1.3.1–1.3.2 | Sécurité et renforcement contre les vulnérabilités — OpenSSF Scorecard + Obtention du badge « Meilleures pratiques » (`#17826`) ; `fast-check` suites de tests de fuzz sur les 6 paquets ; correction des dépendances ; fiabilité de la publication des versions immuables | ✅ |
+| v1.3.3 | Chaîne d’outils et bonnes pratiques de publication — Migration vers l’espace de travail pnpm 11+ (`strictPeerDependencies: true`) ; liaison de développement loopback `127.0.0.1` ; `connect-src 'none'` CSP ; matrice CI Node 22/24/26 ; passerelles CI/publication automatisées `shipcheck` + `front-door` | ✅ |
 
 ---
 

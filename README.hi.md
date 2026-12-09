@@ -11,6 +11,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://mcp-tool-shop-org.github.io/storyboard-os/"><img src="https://img.shields.io/badge/landing-Pages-0ea5e9.svg" alt="Landing page" /></a>
   <a href="https://www.npmjs.com/package/@storyboard-os/core"><img src="https://img.shields.io/npm/v/@storyboard-os/core.svg" alt="npm @storyboard-os/core" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/storyboard-os"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/storyboard-os/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/en/projects/17826"><img src="https://www.bestpractices.dev/projects/17826/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 
@@ -146,14 +148,14 @@ apps/cinematic-storyboard
 
 ## त्वरित शुरुआत
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at localhost:4321
-pnpm test       # runs all package + app tests (1413 tests)
+pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
+pnpm test       # runs all package + app tests (1432 tests)
 pnpm build      # builds all 3 apps (63 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -179,7 +181,7 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
 
 ## स्थिति
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1413 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -188,8 +190,8 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
-1413/1413 tests passing
+v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
+1432/1432 tests passing
 63/63 pages built
 6 packages · 3 apps
 ```
@@ -222,6 +224,8 @@ v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
 | H-1A | कोर हार्डनिंग — सामान्य कनेक्शन प्रकार, डोमेन अपनी शब्दावली के मालिक हैं | ✅ |
 | v1.2.0 | स्वास्थ्य हार्डनिंग — वैलिडेटर नो-थ्रो, स्टोर लचीलापन + localStorage स्कीमा संस्करण, डिज़ाइन-टोकन लेयर, कीबोर्ड/स्क्रीन-रीडर कैनवस एक्सेस, एस्ट्रो 5 + CI निर्भरता-ऑडिट गेट | ✅ |
 | v1.3.0 | फ़ीचर पास — नौ स्वर्ण टेम्पलेट + SSG कैटलॉग; सिनेमैटिक सीक्वेंसप्लेलिस्ट `/reels/demo-launch-reel`; नेस्ट (`parentFrameId` + `collapsedIds`); वन-वे इंजन एडेप्टर; JSON स्कीमा हैंडऑफ़ | ✅ |
+| v1.3.1–1.3.2 | सुरक्षा और फ़ज़ परीक्षण को मजबूत बनाना — OpenSSF स्कोरकार्ड + सर्वोत्तम प्रथाओं को पास करने वाला बैज (`#17826`); सभी 6 पैकेजों में `fast-check` फ़ज़ परीक्षण सूट; निर्भरता सुधार; अपरिवर्तनीय-रिलीज़ प्रकाशन विश्वसनीयता | ✅ |
+| v1.3.3 | टूलचेन और रिलीज़ स्वच्छता — pnpm 11+ वर्कस्पेस माइग्रेशन (`strictPeerDependencies: true`); लूपबैक `127.0.0.1` देव बाइंडिंग; `connect-src 'none'` सीएस़पी; नोड 22/24/26 सीआई मैट्रिक्स; स्वचालित `shipcheck` + `front-door` सीआई/रिलीज़ गेट | ✅ |
 
 ---
 

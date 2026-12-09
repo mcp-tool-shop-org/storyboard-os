@@ -148,14 +148,14 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at localhost:4321
-pnpm test       # runs all package + app tests (1413 tests)
+pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
+pnpm test       # runs all package + app tests (1432 tests)
 pnpm build      # builds all 3 apps (63 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -181,7 +181,7 @@ See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability repo
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1413 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,8 +190,8 @@ See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability repo
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
-1413/1413 tests passing
+v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
+1432/1432 tests passing
 63/63 pages built
 6 packages · 3 apps
 ```
@@ -224,6 +224,8 @@ v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
 | H-1A | Core Hardening — generic connection types, domains own their vocabulary | ✅ |
 | v1.2.0 | Health hardening — validator no-throw, store resilience + localStorage schema versioning, design-token layer, keyboard/screen-reader canvas access, astro 5 + CI dependency-audit gate | ✅ |
 | v1.3.0 | Feature Pass — nine gold templates + SSG catalogs; cinematic SequencePlaylist `/reels/demo-launch-reel`; nest (`parentFrameId` + `collapsedIds`); one-way engine adapters; JSON Schema handoffs | ✅ |
+| v1.3.1–1.3.2 | Security & fuzz hardening — OpenSSF Scorecard + Best Practices Passing badge (`#17826`); `fast-check` fuzz suites across all 6 packages; dependency remediation; immutable-release publish reliability | ✅ |
+| v1.3.3 | Toolchain & release hygiene — pnpm 11+ workspace migration (`strictPeerDependencies: true`); loopback `127.0.0.1` dev binding; `connect-src 'none'` CSP; Node 22/24/26 CI matrix; automated `shipcheck` + `front-door` CI/release gates | ✅ |
 
 ---
 
