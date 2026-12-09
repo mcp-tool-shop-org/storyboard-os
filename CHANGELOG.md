@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-08
+
+### Security & Hardening
+
+- **OpenSSF Scorecard & Best Practices readiness** — added `.github/workflows/scorecard.yml`, OpenSSF Best Practices Passing badge (`#17826`), expanded `CONTRIBUTING.md` and `SECURITY.md`, and hardened workflow permissions/SHA pins.
+- **Supply-chain & dependency remediation** — resolved pnpm audit advisories and Dependabot alerts via `pnpm-workspace.yaml` overrides (`tar ^8.0.0`, `minimatch ^11.0.10`, `fast-uri ^3.1.9`, `devalue ^5.9.3`, `source-map-js ^1.2.2`, `cross-spawn ^7.1.2`, `brace-expansion ^2.1.7`, `glob ^14.0.6`, `ip-address ^10.7.4`, `esbuild ^0.28.1`) and updated `astro`/`vitest` floors.
+- **Fuzzing & defensive input validation** — added `fast-check` fuzz suites across all six `@storyboard-os/*` packages, eliminated polynomial regex in `@storyboard-os/routing`, and guarded subnormal viewport division overflow and non-finite inputs across core, canvas, and domain packages.
+- **CI & tooling** — added Codecov OIDC coverage/JUnit uploads, Atlas `1.28.0` repository map checks, and `workflow_dispatch` on CI.
+
 ## [1.3.0] — 2026-09-15
 
 ### Feature Pass (dogfood swarm `swarm-1789422023-bba8`)
