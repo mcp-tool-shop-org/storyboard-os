@@ -102,6 +102,7 @@ jobs:
             apps/marketing-storyboard/coverage/lcov.info
             apps/rpg-storyboard/coverage/lcov.info
             packages/storyboard-routing/coverage/lcov.info
+            packages/storyboard-storage/coverage/lcov.info
             packages/storyboard-core/coverage/lcov.info
             packages/storyboard-canvas/coverage/lcov.info
             packages/cinematic-storyboard-domain/coverage/lcov.info
@@ -121,6 +122,7 @@ jobs:
             apps/marketing-storyboard/junit.xml
             apps/rpg-storyboard/junit.xml
             packages/storyboard-routing/junit.xml
+            packages/storyboard-storage/junit.xml
             packages/storyboard-core/junit.xml
             packages/storyboard-canvas/junit.xml
             packages/cinematic-storyboard-domain/junit.xml
@@ -234,17 +236,17 @@ jobs:
       # Codecov refuses the report, and run the Codecov CLI at a fixed version
       # rather than whichever is newest.
       - name: Upload coverage to Codecov
-        if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/coverage/lcov.info', 'apps/marketing-storyboard/coverage/lcov.info', 'apps/rpg-storyboard/coverage/lcov.info', 'packages/storyboard-routing/coverage/lcov.info', 'packages/storyboard-core/coverage/lcov.info', 'packages/storyboard-canvas/coverage/lcov.info', 'packages/cinematic-storyboard-domain/coverage/lcov.info', 'packages/marketing-storyboard-domain/coverage/lcov.info', 'packages/rpg-storyboard-domain/coverage/lcov.info') != '' }}
+        if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/coverage/lcov.info', 'apps/marketing-storyboard/coverage/lcov.info', 'apps/rpg-storyboard/coverage/lcov.info', 'packages/storyboard-routing/coverage/lcov.info', 'packages/storyboard-storage/coverage/lcov.info', 'packages/storyboard-core/coverage/lcov.info', 'packages/storyboard-canvas/coverage/lcov.info', 'packages/cinematic-storyboard-domain/coverage/lcov.info', 'packages/marketing-storyboard-domain/coverage/lcov.info', 'packages/rpg-storyboard-domain/coverage/lcov.info') != '' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           version: v11.3.1
           use_oidc: true
           fail_ci_if_error: true
           disable_search: true
-          files: ./apps/cinematic-storyboard/coverage/lcov.info,./apps/marketing-storyboard/coverage/lcov.info,./apps/rpg-storyboard/coverage/lcov.info,./packages/storyboard-routing/coverage/lcov.info,./packages/storyboard-core/coverage/lcov.info,./packages/storyboard-canvas/coverage/lcov.info,./packages/cinematic-storyboard-domain/coverage/lcov.info,./packages/marketing-storyboard-domain/coverage/lcov.info,./packages/rpg-storyboard-domain/coverage/lcov.info
+          files: ./apps/cinematic-storyboard/coverage/lcov.info,./apps/marketing-storyboard/coverage/lcov.info,./apps/rpg-storyboard/coverage/lcov.info,./packages/storyboard-routing/coverage/lcov.info,./packages/storyboard-storage/coverage/lcov.info,./packages/storyboard-core/coverage/lcov.info,./packages/storyboard-canvas/coverage/lcov.info,./packages/cinematic-storyboard-domain/coverage/lcov.info,./packages/marketing-storyboard-domain/coverage/lcov.info,./packages/rpg-storyboard-domain/coverage/lcov.info
 
       - name: Upload test results to Codecov
-        if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/junit.xml', 'apps/marketing-storyboard/junit.xml', 'apps/rpg-storyboard/junit.xml', 'packages/storyboard-routing/junit.xml', 'packages/storyboard-core/junit.xml', 'packages/storyboard-canvas/junit.xml', 'packages/cinematic-storyboard-domain/junit.xml', 'packages/marketing-storyboard-domain/junit.xml', 'packages/rpg-storyboard-domain/junit.xml') != '' }}
+        if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/junit.xml', 'apps/marketing-storyboard/junit.xml', 'apps/rpg-storyboard/junit.xml', 'packages/storyboard-routing/junit.xml', 'packages/storyboard-storage/junit.xml', 'packages/storyboard-core/junit.xml', 'packages/storyboard-canvas/junit.xml', 'packages/cinematic-storyboard-domain/junit.xml', 'packages/marketing-storyboard-domain/junit.xml', 'packages/rpg-storyboard-domain/junit.xml') != '' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           version: v11.3.1
@@ -252,4 +254,4 @@ jobs:
           fail_ci_if_error: true
           report_type: test_results
           disable_search: true
-          files: ./apps/cinematic-storyboard/junit.xml,./apps/marketing-storyboard/junit.xml,./apps/rpg-storyboard/junit.xml,./packages/storyboard-routing/junit.xml,./packages/storyboard-core/junit.xml,./packages/storyboard-canvas/junit.xml,./packages/cinematic-storyboard-domain/junit.xml,./packages/marketing-storyboard-domain/junit.xml,./packages/rpg-storyboard-domain/junit.xml
+          files: ./apps/cinematic-storyboard/junit.xml,./apps/marketing-storyboard/junit.xml,./apps/rpg-storyboard/junit.xml,./packages/storyboard-routing/junit.xml,./packages/storyboard-storage/junit.xml,./packages/storyboard-core/junit.xml,./packages/storyboard-canvas/junit.xml,./packages/cinematic-storyboard-domain/junit.xml,./packages/marketing-storyboard-domain/junit.xml,./packages/rpg-storyboard-domain/junit.xml

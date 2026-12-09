@@ -17,6 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PACKAGES = [
   'packages/storyboard-core',
   'packages/storyboard-routing',
+  'packages/storyboard-storage',
   'packages/storyboard-canvas',
   'packages/rpg-storyboard-domain',
   'packages/marketing-storyboard-domain',

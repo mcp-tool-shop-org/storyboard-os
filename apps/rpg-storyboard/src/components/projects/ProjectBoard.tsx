@@ -6,7 +6,12 @@
 // read-only and never call onFramePositionChange.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { getProject, saveProject, getLastReadWarning } from '../../lib/storyboard/projectStorage';
+import {
+  hydrateProjectStore,
+  getProject,
+  saveProjectAsync,
+  getLastReadWarning,
+} from '../../lib/storyboard/projectStorage';
 import {
   updateFramePosition,
   updateFrameBasics,
@@ -44,9 +49,12 @@ function ProjectBoardInner() {
 
   // Timer ref for clearing the "Saved" chip after 2 seconds
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Monotonic sequence counter so older async IndexedDB saves never overwrite newer chip states
+  const saveSeqRef = useRef(0);
 
-  // ── Load project from localStorage on mount ────────────────────────────────
+  // ── Load project from IndexedDB (or localStorage fallback) on mount ────────
   useEffect(() => {
+    let cancelled = false;
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
     if (!id) {
@@ -54,21 +62,27 @@ function ProjectBoardInner() {
       setLoading(false);
       return;
     }
-    const p = getProject(id);
-    if (!p) {
-      // A corrupt root looks like a miss (readAll → []). Do not call that
-      // "project not found" — recovery lives on /projects.
-      if (getLastReadWarning()?.code === 'STORE_UNREADABLE') {
-        setStoreUnreadable(true);
-      } else {
-        setNotFound(true);
+    void hydrateProjectStore().then(() => {
+      if (cancelled) return;
+      const p = getProject(id);
+      if (!p) {
+        // A corrupt root looks like a miss (readAll → []). Do not call that
+        // "project not found" — recovery lives on /projects.
+        if (getLastReadWarning()?.code === 'STORE_UNREADABLE') {
+          setStoreUnreadable(true);
+        } else {
+          setNotFound(true);
+        }
+        setLoading(false);
+        return;
       }
+      projectRef.current = p;
+      setProject(p);
       setLoading(false);
-      return;
-    }
-    projectRef.current = p;
-    setProject(p);
-    setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Cleanup saved timer on unmount
@@ -80,36 +94,34 @@ function ProjectBoardInner() {
 
   // ── Shared save helper ─────────────────────────────────────────────────────
   //
-  // F-AP-201: saveProject returns a WriteResult. If localStorage throws
-  // (quota exceeded, Safari private-mode, serialization error), we must surface
-  // a visible failure state instead of the green "Saved" chip — otherwise the
-  // user thinks their edits landed when they didn't. We still update the
-  // in-memory project so the canvas keeps reflecting what the user did; the
-  // chip tells them the persistence step failed.
+  // F-AP-201 + Phase 3A: update projectRef.current and React state
+  // synchronously (zero stale closures), immediately show 'saving', and await
+  // the serialized IndexedDB transaction before transitioning to 'saved' (or a
+  // sticky failure chip if quota/storage errors occur).
   const persistAndNotify = useCallback((updated: RpgStoryboardProject) => {
     projectRef.current = updated;
     setProject(updated);
-    const result = saveProject(updated);
-    if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-    if (result.ok) {
-      setSaveStatus('saved');
-      savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
-    } else {
-      // Failed writes stick until the next attempt — the chip must not auto-clear
-      // back to null while data is unsaved. Pre-pending the code keeps the
-      // tooltip distinct (QUOTA vs WRITE_FAILED) without leaking enum vocabulary
-      // into the visible label.
-      const prefix = result.code === 'QUOTA_EXCEEDED'
-        ? 'Storage full — '
-        : result.code === 'STORE_CORRUPT'
-          ? 'Storage corrupt — '
-          : 'Save error — ';
-      setSaveStatus({
-        kind: 'failed',
-        message: `${prefix}${result.message}`,
-        code: result.code,
-      });
-    }
+    setSaveStatus('saving');
+    const seq = ++saveSeqRef.current;
+    void saveProjectAsync(updated).then((result) => {
+      if (seq !== saveSeqRef.current) return;
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+      if (result.ok) {
+        setSaveStatus('saved');
+        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
+      } else {
+        const prefix = result.code === 'QUOTA_EXCEEDED'
+          ? 'Storage full — '
+          : result.code === 'STORE_CORRUPT'
+            ? 'Storage corrupt — '
+            : 'Save error — ';
+        setSaveStatus({
+          kind: 'failed',
+          message: `${prefix}${result.message}`,
+          code: result.code,
+        });
+      }
+    });
   }, []);
 
   // ── Frame position change → update project → save to localStorage ──────────

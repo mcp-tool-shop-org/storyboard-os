@@ -101,6 +101,7 @@ jobs:
           PKG_JSONS=(
             packages/storyboard-core/package.json
             packages/storyboard-routing/package.json
+            packages/storyboard-storage/package.json
             packages/storyboard-canvas/package.json
             packages/rpg-storyboard-domain/package.json
             packages/marketing-storyboard-domain/package.json
@@ -180,6 +181,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Publish @storyboard-os/storage
+        id: publish_storage
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/storage" "packages/storyboard-storage"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Publish @storyboard-os/rpg-domain
         id: publish_rpg_domain
         run: bash .github/scripts/publish-package.sh "@storyboard-os/rpg-domain" "packages/rpg-storyboard-domain"
@@ -210,6 +217,7 @@ jobs:
           echo "=== Publish summary ==="
           echo "core:               ${{ steps.publish_core.outputs.status }}"
           echo "routing:            ${{ steps.publish_routing.outputs.status }}"
+          echo "storage:            ${{ steps.publish_storage.outputs.status }}"
           echo "rpg-domain:         ${{ steps.publish_rpg_domain.outputs.status }}"
           echo "canvas:             ${{ steps.publish_canvas.outputs.status }}"
           echo "marketing-domain:   ${{ steps.publish_marketing_domain.outputs.status }}"
@@ -220,6 +228,7 @@ jobs:
           declare -A PKG_DIRS=(
             ["core"]="packages/storyboard-core"
             ["routing"]="packages/storyboard-routing"
+            ["storage"]="packages/storyboard-storage"
             ["canvas"]="packages/storyboard-canvas"
             ["rpg-domain"]="packages/rpg-storyboard-domain"
             ["marketing-domain"]="packages/marketing-storyboard-domain"
@@ -227,7 +236,7 @@ jobs:
           )
           MISSING=0
           MISMATCH=0
-          for PKG in core routing canvas rpg-domain marketing-domain cinematic-domain; do
+          for PKG in core routing storage canvas rpg-domain marketing-domain cinematic-domain; do
             PKG_DIR="${PKG_DIRS[$PKG]}"
             if [ -f "${PKG_DIR}/package.json" ]; then
               EXPECTED=$(jq -r .version "${PKG_DIR}/package.json")
