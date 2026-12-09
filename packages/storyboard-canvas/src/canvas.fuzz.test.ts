@@ -12,6 +12,7 @@ import {
   reconcilePositions,
   nextFrameIndex,
   cardBeatLine,
+  type CanvasBadge,
   type CanvasFrame,
   type PositionMap,
 } from './index';
@@ -157,19 +158,31 @@ describe('storyboard-canvas property-based fuzz tests', () => {
         expect(typeof frameDisplayTitle(title)).toBe('string');
         expect(typeof cardBeatLine(summary)).toBe('string');
         expect(
-          typeof accessibleFrameName({
-            title: title as string,
-            type: String(title ?? ''),
-          }),
+          typeof accessibleFrameName(
+            {
+              title: title as string,
+              type: title as string,
+              badges: summary as CanvasBadge[],
+            },
+            type => {
+              const map: Record<string, string> = { scene: 'SCENE' };
+              return map[type] ?? '';
+            },
+          ),
         ).toBe('string');
         expect(
           typeof accessibleConnectionName(
-            { fromFrameId: 'a', toFrameId: 'b', label: summary as string },
+            {
+              fromFrameId: title as string,
+              toFrameId: summary as string,
+              label: summary as string,
+              type: title as string,
+            },
             [],
           ),
         ).toBe('string');
       }),
-      { numRuns: 100 },
+      { numRuns: 500 },
     );
   });
 });

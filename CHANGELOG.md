@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-09
+
+### Fixed
+
+- **`@storyboard-os/canvas` display-text & fuzz hardening** — guarded non-string / non-coercible inputs (`{"toString": 0}`, null-prototype objects, symbols, malformed badge arrays) in `frameText` helpers (`frameTypeLabel`, `badgesWithText`, `accessibleFrameName`, `connectionVisibleLabel`, `accessibleConnectionName`) and removed unsafe `String(title ?? '')` coercion in `canvas.fuzz.test.ts`.
+- **Publish workflow reliability (`.github/workflows/publish.yml`)** — added `.github/scripts/publish-package.sh` to handle transient npm `E409 Conflict` / CDN propagation lag by sleeping 15s and verifying `pnpm view` (with a clean single retry) without aborting remaining workspace packages, and made GitHub Release SBOM attachment draft-first & immutable-release safe (`Stage SBOM on GitHub release` before publish + `Seal GitHub release` after `Post-publish smoke verify`).
+
 ## [1.3.1] - 2026-12-08
 
 ### Security & Hardening
