@@ -1,6 +1,9 @@
 name: Publish to npm
 
 on:
+  push:
+    tags:
+      - 'v*'
   release:
     types: [published]
   workflow_dispatch:
@@ -35,8 +38,15 @@ jobs:
     steps:
       - name: Validate tag input
         env:
-          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
+          TAG="${RELEASE_TAG:-${INPUT_TAG:-}}"
+          if [ -z "$TAG" ] && [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          fi
           if [ -z "$TAG" ]; then
             echo "ERROR: tag input required (got empty value)"
             exit 1
@@ -114,21 +124,12 @@ jobs:
           jq -e '.bomFormat == "CycloneDX"' storyboard-os.cdx.json >/dev/null
           echo "Wrote $(wc -c < storyboard-os.cdx.json) bytes to storyboard-os.cdx.json"
 
-      - name: Attach SBOM to GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HAS_RELEASE_EVENT: ${{ github.event_name == 'release' }}
-        run: |
-          set -euo pipefail
-          if [ "$HAS_RELEASE_EVENT" = "true" ]; then
-            gh release upload "$RESOLVED_TAG" storyboard-os.cdx.json --clobber
-            echo "Attached storyboard-os.cdx.json to $RESOLVED_TAG (release event)"
-          elif gh release view "$RESOLVED_TAG" >/dev/null 2>&1; then
-            gh release upload "$RESOLVED_TAG" storyboard-os.cdx.json --clobber
-            echo "Attached storyboard-os.cdx.json to existing release $RESOLVED_TAG"
-          else
-            echo "No GitHub release for $RESOLVED_TAG (workflow_dispatch without a release) — skipping SBOM upload"
-          fi
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storyboard-os-sbom
+          path: storyboard-os.cdx.json
+          retention-days: 30
 
       - name: Publish @storyboard-os/core
         id: publish_core
@@ -243,7 +244,14 @@ jobs:
             PKG_DIR="${PKG_DIRS[$PKG]}"
             if [ -f "${PKG_DIR}/package.json" ]; then
               EXPECTED=$(jq -r .version "${PKG_DIR}/package.json")
-              ACTUAL=$(pnpm view "@storyboard-os/${PKG}@${EXPECTED}" version 2>/dev/null || echo "MISSING")
+              ACTUAL="MISSING"
+              for ATTEMPT in 1 2 3 4 5 6; do
+                ACTUAL=$(pnpm view "@storyboard-os/${PKG}@${EXPECTED}" version 2>/dev/null || echo "MISSING")
+                if [ "$ACTUAL" = "$EXPECTED" ]; then
+                  break
+                fi
+                sleep 5
+              done
               echo "@storyboard-os/${PKG}: expected=${EXPECTED} live=${ACTUAL}"
               if [ "$ACTUAL" = "MISSING" ]; then
                 MISSING=$((MISSING + 1))
@@ -260,3 +268,27 @@ jobs:
             exit 1
           fi
           echo "All expected @storyboard-os/* versions are live on npm."
+
+      - name: Attach SBOM to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RESOLVED_TAG" >/dev/null 2>&1; then
+            IS_IMMUTABLE=$(gh release view "$RESOLVED_TAG" --json isImmutable -q .isImmutable || echo "false")
+            IS_DRAFT=$(gh release view "$RESOLVED_TAG" --json isDraft -q .isDraft || echo "false")
+            if [ "$IS_IMMUTABLE" = "true" ] && [ "$IS_DRAFT" = "false" ]; then
+              echo "Release $RESOLVED_TAG is already published and immutable — SBOM preserved as workflow artifact (skipping upload)"
+            else
+              gh release upload "$RESOLVED_TAG" storyboard-os.cdx.json --clobber
+              echo "Attached storyboard-os.cdx.json to existing release $RESOLVED_TAG"
+            fi
+          elif [ "$EVENT_NAME" = "push" ]; then
+            gh release create "$RESOLVED_TAG" storyboard-os.cdx.json \
+              --title "$RESOLVED_TAG" \
+              --generate-notes
+            echo "Created release $RESOLVED_TAG with storyboard-os.cdx.json attached"
+          else
+            echo "No GitHub release for $RESOLVED_TAG ($EVENT_NAME without a release) — skipping SBOM upload"
+          fi
