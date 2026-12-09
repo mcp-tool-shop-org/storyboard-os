@@ -61,6 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.RESOLVED_TAG }}
+          fetch-depth: 0
           persist-credentials: false
 
       # Must match package.json packageManager (pnpm@11.4.0). A bare
@@ -79,6 +80,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify peer dependencies
+        run: pnpm peers check
 
       - name: Verify build before publish (trust-but-verify)
         run: |
@@ -112,6 +116,16 @@ jobs:
             echo "OK: ${PKG_NAME}@${PKG_VERSION} matches ${RESOLVED_TAG}"
           done
           echo "All six publish targets match tag: ${RESOLVED_TAG}"
+
+      - name: Shipcheck release gates
+        run: |
+          npx --yes @mcptoolshop/shipcheck@1.0.10 audit
+          npx --yes @mcptoolshop/shipcheck@1.0.10 manifest --expect "${RESOLVED_TAG#v}"
+          npx --yes @mcptoolshop/shipcheck@1.0.10 pack
+          npx --yes @mcptoolshop/shipcheck@1.0.10 secrets
+          npx --yes @mcptoolshop/shipcheck@1.0.10 security-docs
+          npx --yes @mcptoolshop/shipcheck@1.0.10 ci
+          pnpm --filter site exec site-theme front-door verify --out ..
 
       - name: Generate CycloneDX SBOM
         run: |

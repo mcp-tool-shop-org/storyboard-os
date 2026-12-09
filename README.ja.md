@@ -11,6 +11,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://mcp-tool-shop-org.github.io/storyboard-os/"><img src="https://img.shields.io/badge/landing-Pages-0ea5e9.svg" alt="Landing page" /></a>
   <a href="https://www.npmjs.com/package/@storyboard-os/core"><img src="https://img.shields.io/npm/v/@storyboard-os/core.svg" alt="npm @storyboard-os/core" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/storyboard-os"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/storyboard-os/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/en/projects/17826"><img src="https://www.bestpractices.dev/projects/17826/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 
@@ -146,14 +148,14 @@ apps/cinematic-storyboard
 
 ## クイックスタート
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at localhost:4321
-pnpm test       # runs all package + app tests (1413 tests)
+pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
+pnpm test       # runs all package + app tests (1432 tests)
 pnpm build      # builds all 3 apps (63 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -179,7 +181,7 @@ Storyboard OSは、**ローカルのみのブラウザアプリケーション**
 
 ## ステータス
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1413 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -188,8 +190,8 @@ Storyboard OSは、**ローカルのみのブラウザアプリケーション**
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
-1413/1413 tests passing
+v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
+1432/1432 tests passing
 63/63 pages built
 6 packages · 3 apps
 ```
@@ -222,6 +224,8 @@ v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
 | H-1A | コアの強化 — ジェネリックな接続タイプ、ドメインは独自の語彙を持つ | ✅ |
 | v1.2.0 | 健全性の強化 — バリデーターは例外をスローしない、ストアの回復力 + localStorageのスキーマバージョン管理、デザイン トークンレイヤー、キーボード/スクリーンリーダーによるキャンバスへのアクセス、Astro 5 + CI依存関係監査ゲート | ✅ |
 | v1.3.0 | 機能パス — 9つのゴールドテンプレート + SSGカタログ、シネマティックシーケンスプレイリスト `/reels/demo-launch-reel`、ネスト（`parentFrameId` + `collapsedIds`）、一方通行のエンジンアダプター、JSONスキーマのハンドオフ | ✅ |
+| v1.3.1–1.3.2 | セキュリティとファジングによる強化 — OpenSSF スコアカード + ベストプラクティス合格バッジ（`#17826`）；6つのパッケージすべてに対して `fast-check` ファジングスイート；依存関係の修正；不変リリースによる公開の信頼性向上 | ✅ |
+| v1.3.3 | ツールチェーンとリリースの衛生管理 — pnpm 11+ ワークスペースへの移行（`strictPeerDependencies: true`）；loopback `127.0.0.1` の開発用バインディング；`connect-src 'none'` CSP；Node 22/24/26 CIマトリックス；自動化された `shipcheck` + `front-door` CI/リリースゲート | ✅ |
 
 ---
 

@@ -11,6 +11,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://mcp-tool-shop-org.github.io/storyboard-os/"><img src="https://img.shields.io/badge/landing-Pages-0ea5e9.svg" alt="Landing page" /></a>
   <a href="https://www.npmjs.com/package/@storyboard-os/core"><img src="https://img.shields.io/npm/v/@storyboard-os/core.svg" alt="npm @storyboard-os/core" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/storyboard-os"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/storyboard-os/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/en/projects/17826"><img src="https://www.bestpractices.dev/projects/17826/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 
@@ -147,14 +149,14 @@ apps/cinematic-storyboard
 
 ## 快速入门
 
-<!-- AUTOGEN-NOTE: Snapshot values (1413 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at localhost:4321
-pnpm test       # runs all package + app tests (1413 tests)
+pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
+pnpm test       # runs all package + app tests (1432 tests)
 pnpm build      # builds all 3 apps (63 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -180,7 +182,7 @@ Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（具有�
 
 ## 状态
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1413 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -189,8 +191,8 @@ Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（具有�
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
-1413/1413 tests passing
+v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
+1432/1432 tests passing
 63/63 pages built
 6 packages · 3 apps
 ```
@@ -223,6 +225,8 @@ v1.3.0 Feature Pass — gold templates, playlist, nest, engine adapters
 | H-1A | 核心强化——通用连接类型，领域拥有自己的词汇 | ✅ |
 | v1.2.0 | 健康强化——验证器无异常抛出、存储弹性 + localStorage 模式版本控制、设计令牌层、键盘/屏幕阅读器画布访问、astro 5 + CI 依赖项审核关卡 | ✅ |
 | v1.3.0 | 功能通过——九个黄金模板 + SSG 目录；电影序列播放列表 `/reels/demo-launch-reel`；嵌套（`parentFrameId` + `collapsedIds`）；单向引擎适配器；JSON Schema 交付 | ✅ |
+| v1.3.1–1.3.2 | 安全性和模糊测试强化——OpenSSF Scorecard + 最佳实践通过徽章（`#17826`）；所有 6 个软件包的 `fast-check` 模糊测试套件；依赖项修复；不可变发布，提高发布可靠性 | ✅ |
+| v1.3.3 | 工具链和发布规范——pnpm 11+ 工作区迁移（`strictPeerDependencies: true`）；loopback `127.0.0.1` 开发绑定；`connect-src 'none'` CSP；Node 22/24/26 CI 矩阵；自动化的 `shipcheck` + `front-door` CI/发布流程 | ✅ |
 
 ---
 

@@ -17,6 +17,9 @@ on:
       - 'atlas/**'
       # Codecov reads its status and comment settings from this file.
       - 'codecov.yml'
+      - 'README.md'
+      - 'SECURITY.md'
+      - 'SHIP_GATE.md'
   pull_request:
     branches: [main]
   workflow_dispatch: {}
@@ -42,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       # Must match package.json packageManager (pnpm@11.4.0). A bare
@@ -54,7 +58,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: "24"
           cache: pnpm
 
       - name: Atlas check
@@ -62,6 +66,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify peer dependencies
+        run: pnpm peers check
 
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
@@ -125,6 +132,59 @@ jobs:
 
       - name: Build app
         run: pnpm build
+
+      - name: Build site
+        run: pnpm --filter site build
+
+      - name: Assert site dist artifacts
+        run: pnpm run check:site-dist
+
+      - name: Shipcheck gates
+        run: |
+          npx --yes @mcptoolshop/shipcheck@1.0.10 audit
+          npx --yes @mcptoolshop/shipcheck@1.0.10 manifest
+          npx --yes @mcptoolshop/shipcheck@1.0.10 pack
+          npx --yes @mcptoolshop/shipcheck@1.0.10 secrets
+          npx --yes @mcptoolshop/shipcheck@1.0.10 security-docs
+          npx --yes @mcptoolshop/shipcheck@1.0.10 ci
+          pnpm --filter site exec site-theme front-door verify --out ..
+
+  node-compat:
+    # Primary `verify` (`Test + Build`) runs Node 24 LTS with coverage; this
+    # matrix keeps the declared Node 22 floor and Node 26 Active LTS green
+    # without renaming the required status check or colliding Codecov artifacts.
+    name: Node ${{ matrix.node-version }} LTS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22", "26"]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.4.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify peer dependencies
+        run: pnpm peers check
+
+      - name: Verify workspace
+        run: pnpm verify
 
       - name: Build site
         run: pnpm --filter site build
