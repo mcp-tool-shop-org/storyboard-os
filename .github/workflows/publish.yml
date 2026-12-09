@@ -131,17 +131,30 @@ jobs:
           path: storyboard-os.cdx.json
           retention-days: 30
 
+      - name: Stage SBOM on GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if IS_DRAFT=$(gh release view "$RESOLVED_TAG" --json isDraft -q .isDraft 2>/dev/null); then
+            if [ "$IS_DRAFT" = "true" ]; then
+              gh release upload "$RESOLVED_TAG" storyboard-os.cdx.json --clobber
+              echo "Attached storyboard-os.cdx.json to draft release $RESOLVED_TAG"
+            else
+              echo "::notice::Release $RESOLVED_TAG is already published (immutable) — skipping asset mutation; SBOM preserved as workflow artifact 'storyboard-os-sbom'"
+            fi
+          else
+            gh release create "$RESOLVED_TAG" storyboard-os.cdx.json \
+              --draft \
+              --verify-tag \
+              --title "storyboard-os $RESOLVED_TAG" \
+              --generate-notes
+            echo "Created draft release $RESOLVED_TAG with storyboard-os.cdx.json attached"
+          fi
+
       - name: Publish @storyboard-os/core
         id: publish_core
-        run: |
-          PKG_VERSION=$(jq -r .version packages/storyboard-core/package.json)
-          if pnpm view @storyboard-os/core@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/core@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/core --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/core" "packages/storyboard-core"
         env:
           # Remaining: NODE_AUTH_TOKEN stays until npm Trusted Publisher is
           # bound operator-side (workflow publish.yml + environment npm-publish).
@@ -149,76 +162,36 @@ jobs:
 
       - name: Publish @storyboard-os/routing
         id: publish_routing
-        run: |
-          PKG_VERSION=$(jq -r .version packages/storyboard-routing/package.json)
-          if pnpm view @storyboard-os/routing@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/routing@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/routing --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/routing" "packages/storyboard-routing"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish @storyboard-os/rpg-domain
         id: publish_rpg_domain
-        run: |
-          PKG_VERSION=$(jq -r .version packages/rpg-storyboard-domain/package.json)
-          if pnpm view @storyboard-os/rpg-domain@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/rpg-domain@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/rpg-domain --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/rpg-domain" "packages/rpg-storyboard-domain"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish @storyboard-os/canvas
         id: publish_canvas
-        run: |
-          PKG_VERSION=$(jq -r .version packages/storyboard-canvas/package.json)
-          if pnpm view @storyboard-os/canvas@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/canvas@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/canvas --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/canvas" "packages/storyboard-canvas"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish @storyboard-os/marketing-domain
         id: publish_marketing_domain
-        run: |
-          PKG_VERSION=$(jq -r .version packages/marketing-storyboard-domain/package.json)
-          if pnpm view @storyboard-os/marketing-domain@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/marketing-domain@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/marketing-domain --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/marketing-domain" "packages/marketing-storyboard-domain"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Publish @storyboard-os/cinematic-domain
         id: publish_cinematic_domain
-        run: |
-          PKG_VERSION=$(jq -r .version packages/cinematic-storyboard-domain/package.json)
-          if pnpm view @storyboard-os/cinematic-domain@$PKG_VERSION version 2>/dev/null; then
-            echo "@storyboard-os/cinematic-domain@$PKG_VERSION already published — skipping"
-            echo "status=skipped" >> "$GITHUB_OUTPUT"
-          else
-            pnpm publish --filter @storyboard-os/cinematic-domain --no-git-checks --access public --provenance
-            echo "status=published" >> "$GITHUB_OUTPUT"
-          fi
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/cinematic-domain" "packages/cinematic-storyboard-domain"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Post-publish smoke verify
-        if: always()
+        if: success()
         run: |
           echo "=== Publish summary ==="
           echo "core:               ${{ steps.publish_core.outputs.status }}"
@@ -269,26 +242,16 @@ jobs:
           fi
           echo "All expected @storyboard-os/* versions are live on npm."
 
-      - name: Attach SBOM to GitHub release
+      - name: Seal GitHub release
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if gh release view "$RESOLVED_TAG" >/dev/null 2>&1; then
-            IS_IMMUTABLE=$(gh release view "$RESOLVED_TAG" --json isImmutable -q .isImmutable || echo "false")
-            IS_DRAFT=$(gh release view "$RESOLVED_TAG" --json isDraft -q .isDraft || echo "false")
-            if [ "$IS_IMMUTABLE" = "true" ] && [ "$IS_DRAFT" = "false" ]; then
-              echo "Release $RESOLVED_TAG is already published and immutable — SBOM preserved as workflow artifact (skipping upload)"
-            else
-              gh release upload "$RESOLVED_TAG" storyboard-os.cdx.json --clobber
-              echo "Attached storyboard-os.cdx.json to existing release $RESOLVED_TAG"
-            fi
-          elif [ "$EVENT_NAME" = "push" ]; then
-            gh release create "$RESOLVED_TAG" storyboard-os.cdx.json \
-              --title "$RESOLVED_TAG" \
-              --generate-notes
-            echo "Created release $RESOLVED_TAG with storyboard-os.cdx.json attached"
+          IS_DRAFT=$(gh release view "$RESOLVED_TAG" --json isDraft -q .isDraft 2>/dev/null || echo "false")
+          if [ "$IS_DRAFT" = "true" ]; then
+            gh release edit "$RESOLVED_TAG" --draft=false
+            echo "Sealed GitHub release $RESOLVED_TAG (--draft=false)"
           else
-            echo "No GitHub release for $RESOLVED_TAG ($EVENT_NAME without a release) — skipping SBOM upload"
+            echo "::notice::Release $RESOLVED_TAG is not a draft (isDraft=${IS_DRAFT}) — skipping seal"
           fi

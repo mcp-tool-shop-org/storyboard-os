@@ -217,4 +217,37 @@ describe('accessibleConnectionName', () => {
       ),
     ).toBe('SEQUENCE — Hook to Reveal');
   });
+
+  it('never throws on non-coercible objects, null-prototype objects, or symbols', () => {
+    const poisonedToString = { toString: 0 } as unknown as string;
+    const nullProto = Object.create(null) as string;
+    const throwingToPrimitive = {
+      [Symbol.toPrimitive]() {
+        throw new Error('toPrimitive should not be called');
+      },
+    } as unknown as string;
+    const sym = Symbol('x') as unknown as string;
+
+    for (const bad of [poisonedToString, nullProto, throwingToPrimitive, sym]) {
+      expect(frameDisplayTitle(bad)).toBe(UNTITLED_FRAME);
+      expect(frameDisplaySummary(bad)).toBe('');
+      expect(cardBeatLine(bad)).toBe('');
+      expect(
+        frameTypeLabel(bad, type => ({ scene: 'SCENE' }[type] ?? '')),
+      ).toBe(DEFAULT_FRAME_STYLE.label);
+      expect(
+        accessibleFrameName({
+          title: bad,
+          type: bad,
+          badges: [null as unknown as { text: string; color: string }, { text: bad, color: '#fff' }],
+        }),
+      ).toBe(`${UNTITLED_FRAME} — ${DEFAULT_FRAME_STYLE.label}`);
+      expect(
+        accessibleConnectionName(
+          { fromFrameId: bad, toFrameId: bad, label: bad, type: bad },
+          frames,
+        ),
+      ).toBe(' to ');
+    }
+  });
 });

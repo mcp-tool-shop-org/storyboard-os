@@ -40,9 +40,13 @@ export function cardBeatLine(summary: unknown): string {
 export function badgesWithText(
   badges: CanvasBadge[] | undefined,
 ): CanvasBadge[] {
-  if (!badges || badges.length === 0) return [];
+  if (!Array.isArray(badges) || badges.length === 0) return [];
   return badges.filter(
-    b => typeof b.text === 'string' && b.text.length > 0,
+    b =>
+      b != null &&
+      typeof b === 'object' &&
+      typeof b.text === 'string' &&
+      b.text.length > 0,
   );
 }
 
@@ -55,7 +59,8 @@ export function frameTypeLabel(
   type: string,
   typeLabelFor?: (type: string) => string,
 ): string {
-  const resolved = typeLabelFor?.(type);
+  const safeType = typeof type === 'string' ? type : '';
+  const resolved = typeLabelFor?.(safeType);
   if (typeof resolved === 'string' && resolved.trim()) return resolved.trim();
   return DEFAULT_FRAME_STYLE.label;
 }
@@ -65,6 +70,9 @@ export function accessibleFrameName(
   frame: Pick<CanvasFrame, 'title' | 'type' | 'badges'>,
   typeLabelFor?: (type: string) => string,
 ): string {
+  if (!frame || typeof frame !== 'object') {
+    return `${UNTITLED_FRAME} — ${DEFAULT_FRAME_STYLE.label}`;
+  }
   const parts: string[] = [frameDisplayTitle(frame.title)];
   const type = frameTypeLabel(frame.type, typeLabelFor);
   if (type) parts.push(type);
@@ -95,6 +103,7 @@ export function connectionVisibleLabel(
   conn: Partial<Pick<CanvasConnection, 'label' | 'type'>>,
   typeLabelFor?: (type: string) => string,
 ): string {
+  if (!conn || typeof conn !== 'object') return 'Connection';
   if (typeof conn.label === 'string' && conn.label.trim()) return conn.label.trim();
   const resolved = typeLabelFor?.(typeof conn.type === 'string' ? conn.type : '');
   if (typeof resolved === 'string' && resolved.trim()) return resolved.trim();
@@ -110,16 +119,27 @@ export function accessibleConnectionName(
   frames: ReadonlyArray<Pick<CanvasFrame, 'id' | 'title'>>,
   typeLabelFor?: (type: string) => string,
 ): string {
-  const from = frames.find(f => f.id === conn.fromFrameId);
-  const to = frames.find(f => f.id === conn.toFrameId);
-  const fromTitle = from ? frameDisplayTitle(from.title) : conn.fromFrameId;
-  const toTitle = to ? frameDisplayTitle(to.title) : conn.toFrameId;
+  const safeConn =
+    conn && typeof conn === 'object' ? conn : ({} as Partial<CanvasConnection>);
+  const frameList = Array.isArray(frames) ? frames : [];
+  const from = frameList.find(
+    f => f != null && typeof f === 'object' && f.id === safeConn.fromFrameId,
+  );
+  const to = frameList.find(
+    f => f != null && typeof f === 'object' && f.id === safeConn.toFrameId,
+  );
+  const fromId = typeof safeConn.fromFrameId === 'string' ? safeConn.fromFrameId : '';
+  const toId = typeof safeConn.toFrameId === 'string' ? safeConn.toFrameId : '';
+  const fromTitle = from ? frameDisplayTitle(from.title) : fromId;
+  const toTitle = to ? frameDisplayTitle(to.title) : toId;
   const route = `${fromTitle} to ${toTitle}`;
   const explicit =
-    typeof conn.label === 'string' && conn.label.trim() ? conn.label.trim() : '';
+    typeof safeConn.label === 'string' && safeConn.label.trim()
+      ? safeConn.label.trim()
+      : '';
   if (explicit) return `${explicit} — ${route}`;
-  if (typeof conn.type === 'string' && conn.type.trim()) {
-    return `${connectionVisibleLabel(conn, typeLabelFor)} — ${route}`;
+  if (typeof safeConn.type === 'string' && safeConn.type.trim()) {
+    return `${connectionVisibleLabel(safeConn, typeLabelFor)} — ${route}`;
   }
   return route;
 }
