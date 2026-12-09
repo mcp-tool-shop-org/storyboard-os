@@ -218,12 +218,17 @@ jobs:
             if [ -f "${PKG_DIR}/package.json" ]; then
               EXPECTED=$(jq -r .version "${PKG_DIR}/package.json")
               ACTUAL="MISSING"
-              for ATTEMPT in 1 2 3 4 5 6; do
-                ACTUAL=$(pnpm view "@storyboard-os/${PKG}@${EXPECTED}" version 2>/dev/null || echo "MISSING")
+              for ATTEMPT in $(seq 1 18); do
+                RAW_VER=$(npm view "@storyboard-os/${PKG}@${EXPECTED}" version --registry=https://registry.npmjs.org 2>/dev/null || true)
+                if [ -n "$RAW_VER" ]; then
+                  ACTUAL="$RAW_VER"
+                else
+                  ACTUAL="MISSING"
+                fi
                 if [ "$ACTUAL" = "$EXPECTED" ]; then
                   break
                 fi
-                sleep 5
+                sleep 10
               done
               echo "@storyboard-os/${PKG}: expected=${EXPECTED} live=${ACTUAL}"
               if [ "$ACTUAL" = "MISSING" ]; then
