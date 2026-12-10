@@ -13,7 +13,7 @@
     "test": "pnpm -r test",
     "test:watch": "pnpm --filter rpg-storyboard test:watch",
     "build:all": "pnpm -r build",
-    "build:packages": "pnpm --filter @storyboard-os/core build && pnpm --filter @storyboard-os/routing build && pnpm --filter @storyboard-os/storage build && pnpm --filter @storyboard-os/rpg-domain build && pnpm --filter @storyboard-os/canvas build && pnpm --filter @storyboard-os/app-shell build && pnpm --filter @storyboard-os/marketing-domain build && pnpm --filter @storyboard-os/cinematic-domain build && pnpm --filter @storyboard-os/screenplay-domain build",
+    "build:packages": "pnpm --filter @storyboard-os/core build && pnpm --filter @storyboard-os/routing build && pnpm --filter @storyboard-os/storage build && pnpm --filter @storyboard-os/rpg-domain build && pnpm --filter @storyboard-os/canvas build && pnpm --filter @storyboard-os/app-shell build && pnpm --filter @storyboard-os/marketing-domain build && pnpm --filter @storyboard-os/cinematic-domain build && pnpm --filter @storyboard-os/screenplay-domain build && pnpm --filter @storyboard-os/sidecar build",
     "check:packages": "pnpm --filter \"@storyboard-os/*\" exec tsc --noEmit",
     "check:apps": "pnpm --filter rpg-storyboard exec astro check && pnpm --filter marketing-storyboard exec astro check && pnpm --filter cinematic-storyboard exec astro check && pnpm --filter screenplay-storyboard exec astro check",
     "check": "pnpm run check:packages && pnpm run check:apps",

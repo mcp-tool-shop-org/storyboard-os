@@ -1,0 +1,69 @@
+{
+  "name": "@storyboard-os/sidecar",
+  "version": "1.5.0",
+  "description": "Zero-dependency local filesystem CLI sidecar for Storyboard OS — sandboxed inspect, validate, signals, diff, handoff, Post-C4 compile, init, and C3 contrastive patch proposals across all 4 verticals.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "storyboard-os": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os.git",
+    "directory": "packages/storyboard-sidecar"
+  },
+  "homepage": "https://mcp-tool-shop-org.github.io/storyboard-os/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --platform node --external @storyboard-os/core --external @storyboard-os/storage --external @storyboard-os/rpg-domain --external @storyboard-os/marketing-domain --external @storyboard-os/cinematic-domain --external @storyboard-os/screenplay-domain && tsup src/cli.ts --format esm --platform node --external @storyboard-os/core --external @storyboard-os/storage --external @storyboard-os/rpg-domain --external @storyboard-os/marketing-domain --external @storyboard-os/cinematic-domain --external @storyboard-os/screenplay-domain",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@storyboard-os/cinematic-domain": "workspace:*",
+    "@storyboard-os/core": "workspace:*",
+    "@storyboard-os/marketing-domain": "workspace:*",
+    "@storyboard-os/rpg-domain": "workspace:*",
+    "@storyboard-os/screenplay-domain": "workspace:*",
+    "@storyboard-os/storage": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.0.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "storyboard",
+    "cli",
+    "sidecar",
+    "rpg",
+    "marketing",
+    "cinematic",
+    "screenplay",
+    "fountain",
+    "fdx"
+  ],
+  "author": "mcp-tool-shop"
+}
