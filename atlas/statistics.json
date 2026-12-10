@@ -183,7 +183,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
@@ -333,8 +333,18 @@
       },
       {
         "commits": 1,
-        "lines": 59,
+        "lines": 73,
+        "path": "CODE_OF_CONDUCT.md"
+      },
+      {
+        "commits": 2,
+        "lines": 130,
         "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "GOVERNANCE.md"
       },
       {
         "commits": 5,
@@ -377,13 +387,18 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 6,
-        "lines": 141,
+        "commits": 1,
+        "lines": 52,
+        "path": "ROADMAP.md"
+      },
+      {
+        "commits": 7,
+        "lines": 160,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 5,
-        "lines": 85,
+        "commits": 6,
+        "lines": 172,
         "path": "SECURITY.md"
       },
       {
@@ -852,8 +867,8 @@
         "path": "apps/rpg-storyboard/vitest.config.ts"
       },
       {
-        "commits": 11,
-        "lines": 432,
+        "commits": 12,
+        "lines": 443,
         "path": "atlas/README.md"
       },
       {
@@ -862,18 +877,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 11,
-        "lines": 2351,
+        "commits": 12,
+        "lines": 2409,
         "path": "atlas/page.json"
       },
       {
-        "commits": 11,
-        "lines": 6569,
+        "commits": 12,
+        "lines": 7538,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 11,
-        "lines": 22103,
+        "commits": 12,
+        "lines": 22137,
         "path": "atlas/structure.json"
       },
       {
@@ -1897,8 +1912,8 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 5,
-        "lines": 76,
+        "commits": 6,
+        "lines": 122,
         "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
@@ -1912,18 +1927,18 @@
         "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
       },
       {
-        "commits": 9,
-        "lines": 160,
+        "commits": 10,
+        "lines": 162,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 1,
-        "lines": 83,
+        "commits": 2,
+        "lines": 93,
         "path": "site/src/content/docs/handbook/handoff-json.md"
       },
       {
-        "commits": 5,
-        "lines": 41,
+        "commits": 6,
+        "lines": 100,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -1937,8 +1952,8 @@
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 2,
-        "lines": 22,
+        "commits": 3,
+        "lines": 24,
         "path": "site/src/content/docs/handbook/usage.md"
       },
       {
@@ -1947,8 +1962,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 9,
-        "lines": 106,
+        "commits": 10,
+        "lines": 110,
         "path": "site/src/site-config.ts"
       },
       {
@@ -1967,9 +1982,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T01:28:08.504Z",
+  "generatedAt": "2026-12-10T02:47:04.326Z",
   "generatedFrom": {
-    "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a"
+    "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2046,30 +2061,30 @@
     {
       "a": "CHANGELOG.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "CHANGELOG.md",
       "b": "site/src/site-config.ts",
-      "either": 8,
+      "either": 9,
       "shared": 5,
-      "strength": 0.625
+      "strength": 0.555556
     },
     {
       "a": "README.md",
       "b": "site/src/content/docs/handbook/getting-started.md",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "README.md",
       "b": "site/src/site-config.ts",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "apps/cinematic-storyboard/package.json",
@@ -2095,43 +2110,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 9,
-      "shared": 9,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
@@ -2284,8 +2299,8 @@
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
       "b": "site/src/site-config.ts",
-      "either": 5,
-      "shared": 5,
+      "either": 6,
+      "shared": 6,
       "strength": 1
     }
   ],
@@ -2299,16 +2314,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-09T19:59:27-05:00",
-    "inScopeFiles": 382,
+    "headDate": "2026-12-09T20:32:44-05:00",
+    "inScopeFiles": 384,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 48,
+    "qualifyingCommits": 49,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T00:59:27.000Z",
+    "since": "2026-06-13T01:32:44.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

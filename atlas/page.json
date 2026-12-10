@@ -100,9 +100,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 2,
       "assigned": 0,
-      "changed": 9,
+      "changed": 5,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -110,25 +110,77 @@
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `AGENTS.md`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "apps/ is now also read by .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          "apps/",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "docs/ is now read by .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          "docs/",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "docs/schemas/campaign-handoff.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          "docs/schemas/campaign-handoff.schema.json",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 19 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 3 files added and 9 changed content.",
+        "sentence": "2 files added and 5 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e5fce01239309082563b9618acc7640feac5607d",
-      "generatedAt": "2026-12-10T00:54:58.916Z"
+      "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
+      "generatedAt": "2026-12-10T01:28:08.504Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
+  "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (7), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
+  "derived": "15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (8), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -152,7 +204,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "cinematic-storyboard",
@@ -211,6 +263,7 @@
         }
       ],
       "runs": [
+        ".github/scripts/check-docs-commands.mjs",
         ".github/scripts/check-pack-contents.mjs",
         ".github/scripts/check-site-dist.mjs",
         ".github/scripts/check-spdx.mjs",
@@ -280,15 +333,15 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 68,
-      "runsMore": 125,
+      "runsCount": 69,
+      "runsMore": 126,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 15 paths",
+        "on a push to main touching 16 paths",
         "or by hand"
       ]
     },
@@ -314,7 +367,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "cinematic-storyboard",
@@ -368,6 +421,7 @@
         }
       ],
       "runs": [
+        ".github/scripts/check-docs-commands.mjs",
         ".github/scripts/check-pack-contents.mjs",
         ".github/scripts/check-spdx.mjs",
         ".github/scripts/publish-package.sh",
@@ -435,8 +489,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 66,
-      "runsMore": 122,
+      "runsCount": 67,
+      "runsMore": 123,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -613,9 +667,9 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T01:28:08.504Z",
+  "generatedAt": "2026-12-10T02:47:04.326Z",
   "limits": [
-    "1 write and 2 reads use paths built at run time and are not named here.",
+    "1 write and 7 reads use paths built at run time and are not named here.",
     "15 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],

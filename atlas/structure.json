@@ -1,7 +1,7 @@
 {
   "boundaries": [
     {
-      "dynamicReads": 2,
+      "dynamicReads": 7,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
@@ -11,6 +11,16 @@
         {
           "hash": "65be28162e70076a9cf17b6d98536f9381193ad1ff17822c10fe35e5af28ac23",
           "path": ".github/dependabot.yml"
+        },
+        {
+          "entry": "loadWorkspaceManifests",
+          "entryRule": 1,
+          "exports": [
+            "scanMarkdownContent"
+          ],
+          "hash": "da91441eb35d9c45ab169a88b605e372fce896e29b01e4397f0fd75b0fb68524",
+          "path": ".github/scripts/check-docs-commands.mjs",
+          "sequences": []
         },
         {
           "entry": "packedPathsFromListing",
@@ -66,7 +76,7 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "f88f5c898e886cb8df2b23947e8959806ca310b650c2846e07ff746e45ed3237",
+          "hash": "61ad39ddd91db1b091045c2b2a77bab21ad27c632447a0e573f307bfda782766",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -74,7 +84,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "d8021f74ce2b3d773c1d69609cfd05e76b4509066a667bd09c2cdb413a62520d",
+          "hash": "8af817aa6e2014a2557c4fabbbfc3c0a6280d1d842dec18a508d6b1da3bca858",
           "path": ".github/workflows/publish.yml"
         },
         {
@@ -5627,6 +5637,10 @@
           "path": ".npmrc"
         },
         {
+          "hash": "8c64f055317ba70f06d07b5e50842644f97f975c9de9e0019434aa56c19abc12",
+          "path": "AGENTS.md"
+        },
+        {
           "hash": "8803a309b20f0547655939465a1fbe83364f922cb1a38813d68af2c500b50ede",
           "path": "CHANGELOG.md"
         },
@@ -5699,15 +5713,15 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "6065d95b53a7573ba32435763d1d28b32e46aafd9792160685d6f29f660c42a6",
+          "hash": "4b5a43347427af333de87404489a1f67abfe56c8fa1c763a5d47eb4e1cb6c860",
           "path": "package.json"
         },
         {
-          "hash": "d6c3496dd3ebb367be067a01dae5178cdfe9c1eecaeb5bd518d768ae62a4760d",
+          "hash": "ddfe4615f47c456ffe5c07f53544992ea14affbe9ff450537a1e601ca08be7b9",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "9df8a2eb7b2285ea50848268012a624a9c148024add75fcecee46bcc04872cb8",
+          "hash": "de9909539b0fb8ac1c5af315ab4e3bc66eda585dba257bd6b0977e70c7ba87fd",
           "path": "pnpm-workspace.yaml"
         }
       ],
@@ -11554,7 +11568,7 @@
           "programs": [
             "pnpm"
           ],
-          "step": "Audit production dependencies"
+          "step": "Audit dependencies (moderate+)"
         },
         {
           "dir": "",
@@ -11563,6 +11577,15 @@
             "pnpm"
           ],
           "step": "Verify SPDX license headers"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "node",
+            "pnpm"
+          ],
+          "step": "Verify documented commands & schema parity"
         },
         {
           "dir": "",
@@ -11764,7 +11787,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "cinematic-storyboard",
@@ -11826,6 +11849,16 @@
       "runs": [
         {
           "job": "node-compat",
+          "path": ".github/scripts/check-docs-commands.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": ".github/scripts/check-docs-commands.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
           "path": ".github/scripts/check-pack-contents.mjs",
           "runKind": "executes"
         },
@@ -12857,7 +12890,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 75,
+      "runsCount": 76,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13138,6 +13171,7 @@
             ".github/scripts/**",
             ".github/workflows/ci.yml",
             ".npmrc",
+            "AGENTS.md",
             "README.md",
             "SECURITY.md",
             "SHIP_GATE.md",
@@ -13569,7 +13603,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "cinematic-storyboard",
@@ -13624,6 +13658,11 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "job": "publish",
+          "path": ".github/scripts/check-docs-commands.mjs",
+          "runKind": "executes"
+        },
         {
           "job": "publish",
           "path": ".github/scripts/check-pack-contents.mjs",
@@ -14126,7 +14165,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 73,
+      "runsCount": 74,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -14445,8 +14484,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
-    "tracked": 377
+    "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91",
+    "tracked": 379
   },
   "landings": [
     {
@@ -14473,6 +14512,21 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
         {
           "by": ".github/scripts/check-spdx.mjs",
           "call": "readdirSync",
@@ -14502,6 +14556,87 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/campaign-handoff.schema.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/production-brief.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/project-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/quest-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/storyboard.schema.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
           "by": "site/src/site-config.ts",
           "call": "import",
           "confidence": "ast"
@@ -14512,6 +14647,21 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
         {
           "by": ".github/scripts/check-spdx.mjs",
           "call": "readdirSync",
@@ -14560,6 +14710,11 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
           "by": "packages/cinematic-storyboard-domain/src/validateProductionBrief.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -14603,6 +14758,11 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
           "by": "packages/marketing-storyboard-domain/src/handoff.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -14641,6 +14801,28 @@
         }
       ],
       "target": "packages/rpg-storyboard-domain/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/rpg-storyboard-domain/schema/project-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/rpg-storyboard-domain/schema/quest-handoff.json",
       "writers": []
     },
     {
@@ -14713,6 +14895,11 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
         {
           "by": "packages/storyboard-core/src/schema.lockstep.test.ts",
           "call": "readFileSync",
@@ -14809,12 +14996,88 @@
           "confidence": "ast"
         },
         {
+          "by": "AGENTS.md",
+          "call": "--filter",
+          "confidence": "text"
+        },
+        {
           "by": "CONTRIBUTING.md",
           "call": "--filter",
           "confidence": "text"
         }
       ],
       "target": "site",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/campaign-handoff.schema.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/production-brief.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/project-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/quest-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/storyboard.schema.json",
       "writers": []
     },
     {
@@ -14840,6 +15103,21 @@
     },
     {
       "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        },
         {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
