@@ -40,10 +40,14 @@ import {
 } from '@storyboard-os/cinematic-domain';
 import { measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
+import { projectPackFilename } from '@storyboard-os/storage';
 import {
   CorruptStoreRecovery,
   ErrorBoundary,
+  PatchReviewDrawer,
+  saveLocalJsonFile,
   useProjectHistory,
+  type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
 import {
@@ -52,6 +56,7 @@ import {
   getCinematicProject,
   saveCinematicProjectAsync,
   getLastCinematicReadWarning,
+  serializeCinematicProjectPack,
 } from '../../lib/projectStorage';
 import CinematicStoryboardCanvas, { type CinematicSaveStatus } from '../CinematicStoryboardCanvas';
 
@@ -75,6 +80,8 @@ function CinematicProjectBoardInner() {
   const [renameDraft, setRenameDraft] = useState('');
   const [reelBanner, setReelBanner] = useState<string | null>(null);
   const [topoBanner, setTopoBanner] = useState<TopologyBannerMessage | null>(null);
+  const [showPatchDrawer, setShowPatchDrawer] = useState(false);
+  const fileHandleRef = useRef<FileSystemFileHandleLike | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [storeUnreadable, setStoreUnreadable] = useState(false);
@@ -262,6 +269,23 @@ function CinematicProjectBoardInner() {
     return applyShotTopology(removeCinematicConnection(current, activeSequence.id, connectionId));
   }, [activeSequence, applyShotTopology, projectRef]);
 
+  const handleSavePackToDisk = useCallback(() => {
+    const current = projectRef.current;
+    if (!current) return;
+    const json = serializeCinematicProjectPack(current);
+    void saveLocalJsonFile(projectPackFilename(current.title, `cinematic-${current.id}`), json, {
+      existingHandle: fileHandleRef.current,
+    }).then(res => {
+      if (res.handle) fileHandleRef.current = res.handle;
+      if (res.ok) {
+        setTopoBanner({
+          text: res.mode === 'fsa-handle' ? 'Saved reel pack to linked local file.' : 'Exported .storyboard.json reel pack.',
+          tone: 'info',
+        });
+      }
+    });
+  }, [projectRef]);
+
   // ── Undoable Reel sequence CRUD ────────────────────────────────────────────
 
   const handleAddSequence = useCallback(() => {
@@ -363,6 +387,8 @@ function CinematicProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
+      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onSavePackToDisk: handleSavePackToDisk,
     };
   }, [
     density,
@@ -379,6 +405,7 @@ function CinematicProjectBoardInner() {
     handleAddConnection,
     handleUpdateConnection,
     handleRemoveConnection,
+    handleSavePackToDisk,
   ]);
 
   if (loading) return <StateScreen text="Loading sequence…" />;
@@ -417,6 +444,26 @@ function CinematicProjectBoardInner() {
           onToggle: () => setShowReelDrawer((v) => !v),
         }}
       />
+
+      {showPatchDrawer && (
+        <PatchReviewDrawer
+          domain="cinematic"
+          currentBoard={activeSequence}
+          expectedStoryboardId={activeSequence.id}
+          onAcceptVariant={(nextBoard, variantId) => {
+            const current = projectRef.current;
+            if (!current) return;
+            const updated: CinematicStoryboardProject = {
+              ...current,
+              updatedAt: new Date().toISOString(),
+              storyboards: current.storyboards.map(s => (s.id === activeSequence.id ? nextBoard : s)),
+            };
+            commit(updated, undefined, { activeSequenceId: activeSequence.id });
+            setTopoBanner({ text: `Committed contrastive variant "${variantId}" (Ctrl+Z to undo).`, tone: 'info' });
+          }}
+          onClose={() => setShowPatchDrawer(false)}
+        />
+      )}
 
       {showReelDrawer && (
         <aside

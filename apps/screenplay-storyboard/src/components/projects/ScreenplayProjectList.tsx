@@ -81,7 +81,9 @@ function ScreenplayProjectListInner() {
           text:
             result.warning.code === 'HANDOFF_NOT_PROJECT_PACK'
               ? 'That file is a one-way Screenplay Handoff export, not an editable .storyboard.json Project Pack.'
-              : result.warning.message,
+              : result.warning.code === 'PATCH_PROPOSAL_REQUIRES_REVIEW'
+                ? 'That file is a .storyboard-patch.json Contrastive Patch Proposal — open your script board and click "Review Patch".'
+                : result.warning.message,
           tone: 'error',
         });
         return;

@@ -119,108 +119,40 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 13,
+      "added": 4,
       "assigned": 0,
-      "changed": 7,
+      "changed": 18,
       "moved": 0,
-      "parts": 6,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "storyboard-mcp now imports storyboard-core.",
-        "subjects": [
-          "storyboard-mcp",
-          "storyboard-core"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "storyboard-mcp now imports storyboard-sidecar.",
-        "subjects": [
-          "storyboard-mcp",
-          "storyboard-sidecar"
-        ]
-      },
-      {
         "kind": "door",
-        "sentence": "CI now also runs .github/scripts/check-version-sync.mjs and packages/storyboard-mcp/src/server.test.ts.",
+        "sentence": "CI now also runs packages/storyboard-app-shell/src/patchReview.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          ".github/scripts/check-version-sync.mjs",
-          "packages/storyboard-mcp/src/server.test.ts"
+          "packages/storyboard-app-shell/src/patchReview.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "CI now also builds packages/storyboard-mcp/src/cli.ts and packages/storyboard-mcp/src/index.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-mcp/src/cli.ts",
-          "packages/storyboard-mcp/src/index.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs .github/scripts/check-version-sync.mjs and packages/storyboard-mcp/src/server.test.ts.",
+        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/patchReview.test.ts.",
         "subjects": [
           ".github/workflows/publish.yml",
-          ".github/scripts/check-version-sync.mjs",
-          "packages/storyboard-mcp/src/server.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 2 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/cinematic-storyboard-domain/src/index.ts is now also read by packages/storyboard-mcp/vitest.config.ts.",
-        "subjects": [
-          "packages/cinematic-storyboard-domain/src/index.ts",
-          "packages/storyboard-mcp/vitest.config.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/marketing-storyboard-domain/src/index.ts is now also read by packages/storyboard-mcp/vitest.config.ts.",
-        "subjects": [
-          "packages/marketing-storyboard-domain/src/index.ts",
-          "packages/storyboard-mcp/vitest.config.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/rpg-storyboard-domain/src/index.ts is now also read by packages/storyboard-mcp/vitest.config.ts.",
-        "subjects": [
-          "packages/rpg-storyboard-domain/src/index.ts",
-          "packages/storyboard-mcp/vitest.config.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 7 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "storyboard-mcp is a new part, drawn from `packages/storyboard-mcp/**`.",
-        "subjects": [
-          "storyboard-mcp"
+          "packages/storyboard-app-shell/src/patchReview.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "13 files added and 7 changed content, across 6 parts.",
+        "sentence": "4 files added and 18 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3b3d519cc150bdfbfed8aff78ef931931fcc6da7",
-      "generatedAt": "2026-12-10T12:00:38.305Z"
+      "commit": "8abb53ecd4f9fbdbe0c6ab4a8f705a3efd875ae1",
+      "generatedAt": "2026-12-10T12:13:16.867Z"
     },
     "unchanged": false
   },
@@ -229,9 +161,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8abb53ecd4f9fbdbe0c6ab4a8f705a3efd875ae1",
+  "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (294 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (298 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -311,7 +243,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 15
+          "files": 19
         },
         {
           "boundary": "storyboard-canvas",
@@ -407,6 +339,7 @@
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
+        "packages/storyboard-app-shell/src/patchReview.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -436,8 +369,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 90,
-      "runsMore": 159,
+      "runsCount": 91,
+      "runsMore": 160,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -521,7 +454,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 15
+          "files": 19
         },
         {
           "boundary": "storyboard-canvas",
@@ -617,6 +550,7 @@
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
+        "packages/storyboard-app-shell/src/patchReview.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -644,8 +578,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 88,
-      "runsMore": 156,
+      "runsCount": 89,
+      "runsMore": 157,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -959,7 +893,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T12:13:16.867Z",
+  "generatedAt": "2026-12-10T12:23:57.473Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "24 reads go to a path their caller passes, not to this repository.",
@@ -1002,15 +936,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 94,
+  "testFiles": 95,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 11,
+    "storyboard-app-shell": 12,
     "storyboard-canvas": 14,
-    "storyboard-core": 54,
+    "storyboard-core": 55,
     "storyboard-mcp": 1,
     "storyboard-routing": 3,
     "storyboard-sidecar": 3,
