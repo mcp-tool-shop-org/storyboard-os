@@ -31,6 +31,7 @@ const SCHEMA_TRIPLETS = [
   ['packages/rpg-storyboard-domain/schema/project-handoff.json', 'docs/schemas/project-handoff.json', 'site/public/schemas/project-handoff.json'],
   ['packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json', 'docs/schemas/campaign-handoff.schema.json', 'site/public/schemas/campaign-handoff.schema.json'],
   ['packages/cinematic-storyboard-domain/schema/production-brief.json', 'docs/schemas/production-brief.json', 'site/public/schemas/production-brief.json'],
+  ['packages/screenplay-storyboard-domain/schema/screenplay-handoff.json', 'docs/schemas/screenplay-handoff.json', 'site/public/schemas/screenplay-handoff.json'],
 ];
 
 function loadWorkspaceManifests(repoRoot) {

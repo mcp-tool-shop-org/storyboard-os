@@ -121,6 +121,7 @@ jobs:
             packages/cinematic-storyboard-domain/coverage/lcov.info
             packages/marketing-storyboard-domain/coverage/lcov.info
             packages/rpg-storyboard-domain/coverage/lcov.info
+            packages/screenplay-storyboard-domain/coverage/lcov.info
           if-no-files-found: error
           retention-days: 3
           overwrite: true
@@ -142,6 +143,7 @@ jobs:
             packages/cinematic-storyboard-domain/junit.xml
             packages/marketing-storyboard-domain/junit.xml
             packages/rpg-storyboard-domain/junit.xml
+            packages/screenplay-storyboard-domain/junit.xml
           if-no-files-found: error
           retention-days: 3
           overwrite: true
