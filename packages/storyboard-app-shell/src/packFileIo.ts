@@ -36,12 +36,20 @@ export function triggerJsonDownload(filename: string, jsonText: string): boolean
   }
 }
 
+function trimDashes(s: string): string {
+  let start = 0;
+  let end = s.length;
+  while (start < end && s.charCodeAt(start) === 45) start++;
+  while (end > start && s.charCodeAt(end - 1) === 45) end--;
+  return s.slice(start, end);
+}
+
 /**
  * Format a deterministic date-stamped backup filename for raw store dumps,
  * e.g. `rpg-sb-backup-2026-12-10.json`.
  */
 export function formatRawStoreBackupFilename(prefix: string, now: Date = new Date()): string {
-  const safePrefix = prefix.replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'store';
+  const safePrefix = trimDashes(prefix.replace(/[^a-zA-Z0-9_-]+/g, '-')) || 'store';
   const day = Number.isNaN(now.getTime()) ? 'backup' : now.toISOString().slice(0, 10);
   return `${safePrefix}-backup-${day}.json`;
 }
