@@ -15,15 +15,26 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import {
+  parseBoardRoute as parseBoardRouteStandalone,
+  parseProjectRoute as parseProjectRouteStandalone,
+  type ParsedBoardRoute,
+  type ParsedProjectRoute,
+} from './parseBoardRoute';
+
 export interface StoryboardRouteConfig {
   /** Base path for storyboard and frame URLs, e.g. '/storyboards'. */
   storyboardBasePath: string;
+  /** Optional deployment site base prefix stripped when parsing routes, e.g. '/storyboard-os'. */
+  siteBasePath?: string;
 }
 
 export interface StoryboardRoutes {
   boardRoute(storyboardId: string): string;
   frameRoute(storyboardId: string, frameId: string): string;
   projectRoute(projectId: string): string;
+  parseBoardRoute(input: unknown): ParsedBoardRoute | null;
+  parseProjectRoute(input: unknown): ParsedProjectRoute | null;
 }
 
 // Shared encode path for every id segment. encodeURIComponent leaves `.`
@@ -57,6 +68,19 @@ export function createStoryboardRoutes(
 
     projectRoute(projectId: string): string {
       return `/projects/${encodeSegment(projectId)}`;
+    },
+
+    parseBoardRoute(input: unknown): ParsedBoardRoute | null {
+      return parseBoardRouteStandalone(input, {
+        storyboardBasePath: base,
+        siteBasePath: config.siteBasePath,
+      });
+    },
+
+    parseProjectRoute(input: unknown): ParsedProjectRoute | null {
+      return parseProjectRouteStandalone(input, {
+        siteBasePath: config.siteBasePath,
+      });
     },
   };
 }

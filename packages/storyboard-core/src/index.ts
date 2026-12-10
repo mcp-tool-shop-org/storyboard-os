@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
+export { VERSION } from './version';
+
 export type {
   FrameAnnotation,
   StoryboardConnectionType,

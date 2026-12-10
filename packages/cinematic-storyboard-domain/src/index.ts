@@ -3,6 +3,8 @@
 
 // ─── Cinematic Storyboard Domain — Barrel Export ─────────────────────────────
 
+export { VERSION } from './version';
+
 export type {
   CinematicFrameType,
   CinematicFrameContent,

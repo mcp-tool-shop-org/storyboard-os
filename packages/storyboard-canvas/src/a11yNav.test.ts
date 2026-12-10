@@ -128,11 +128,14 @@ describe('FrameCard fan chip', () => {
 });
 
 describe('FrameCard seawall', () => {
-  it('uses shared title, badge, and size guards', () => {
+  it('uses shared title, badge, size, and F-CI-205 node-position guards', () => {
     const src = readSrc('FrameCard.tsx');
     expect(src).toContain('ensureFiniteSize(frame.size, frame.id)');
     expect(src).toContain('frameDisplayTitle(frame.title)');
-    expect(src).toContain('badgesWithText(frame.badges)');
+    expect(src).toContain('resolveFrameBadges(frame.badges, style.defaultBadges)');
+    expect(src).toContain('clampBadgeText(');
+    expect(src).not.toContain('useStrictMode(');
+    expect(src).toContain('node.position({ x: position.x, y: position.y })');
   });
 
   it('caps title height so wrap+ellipsis truncates, and sizes badges at xs', () => {

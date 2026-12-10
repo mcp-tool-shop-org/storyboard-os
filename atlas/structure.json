@@ -72,11 +72,15 @@
           "sequences": []
         },
         {
+          "hash": "b97e7c205930447950f500a183d6df83da2c6bc6b51577b0876cee594441148c",
+          "path": ".github/scripts/check-versions.mjs"
+        },
+        {
           "hash": "e7db3b441a5f36176f900b552b19f31d7fb975520430d82e79f50eb00159fdee",
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "61ad39ddd91db1b091045c2b2a77bab21ad27c632447a0e573f307bfda782766",
+          "hash": "239d31e1b9967e61b3c4df3307f52432bb2ba25138a15c50ab68cba809f89677",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -84,7 +88,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "8af817aa6e2014a2557c4fabbbfc3c0a6280d1d842dec18a508d6b1da3bca858",
+          "hash": "a5bf04126d7b17ab3d9e7ca4888a62f08b051423a94e84b3b52ccae84a884fb2",
           "path": ".github/workflows/publish.yml"
         },
         {
@@ -2141,8 +2145,9 @@
           "path": "packages/cinematic-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "c7784679a33fc652dbe1e8fad4012fb3a3f27f5cb4e2c99aee91a053c766d333",
+          "hash": "ff29ee5d3882ff265d468c4158cf844666fda30327e0722359ff22af7631bc51",
           "importOrder": [
+            "packages/cinematic-storyboard-domain/src/version.ts",
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts",
             "packages/cinematic-storyboard-domain/src/validate.ts",
@@ -2172,7 +2177,8 @@
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/templates.ts",
             "packages/cinematic-storyboard-domain/src/validate.ts",
-            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
+            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts",
+            "packages/cinematic-storyboard-domain/src/version.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/index.ts",
           "reexportsOnly": true
@@ -2844,6 +2850,11 @@
             "packages/cinematic-storyboard-domain/src/jsonSchema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/cinematic-storyboard-domain/src/version.ts"
         },
         {
           "hash": "afe86ed324a9c8b044852a3638c61cf001e33b135465bd4e5df26f299d684e56",
@@ -5035,8 +5046,9 @@
           "path": "packages/marketing-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "19919b0e7f44110f69d9175b19ecbad80964d048d0bcae50fdac28d7c60d78f0",
+          "hash": "8222dded503f14ebc3841e03714e2c73eaa1f4f27109ad8bada240e747478a8a",
           "importOrder": [
+            "packages/marketing-storyboard-domain/src/version.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts",
             "packages/marketing-storyboard-domain/src/validate.ts",
@@ -5060,7 +5072,8 @@
             "packages/marketing-storyboard-domain/src/project.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts",
-            "packages/marketing-storyboard-domain/src/validate.ts"
+            "packages/marketing-storyboard-domain/src/validate.ts",
+            "packages/marketing-storyboard-domain/src/version.ts"
           ],
           "path": "packages/marketing-storyboard-domain/src/index.ts",
           "reexportsOnly": true
@@ -5569,6 +5582,11 @@
           "path": "packages/marketing-storyboard-domain/src/validate.ts"
         },
         {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/marketing-storyboard-domain/src/version.ts"
+        },
+        {
           "hash": "612823cd1c934f9f5bbd8e8917bbac54f0d83b32bdbddd137a241d0a8c638c1f",
           "path": "packages/marketing-storyboard-domain/tsconfig.json"
         },
@@ -5713,7 +5731,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "4b5a43347427af333de87404489a1f67abfe56c8fa1c763a5d47eb4e1cb6c860",
+          "hash": "59ea3c04f88bb9413b144c9227098d46c3945201c8c8a7129dfb63c084cbf88a",
           "path": "package.json"
         },
         {
@@ -8804,8 +8822,9 @@
           "path": "packages/rpg-storyboard-domain/src/handoffValidate.ts"
         },
         {
-          "hash": "14100c45203862e275f9cb6e595b0e02a134ede5023079ebc8f422069a82c28a",
+          "hash": "45861f820bb1a3d8410c8b167f88132a127d19e327efb3ba87420ef0dc3fe01a",
           "importOrder": [
+            "packages/rpg-storyboard-domain/src/version.ts",
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/combatSpec.ts",
             "packages/rpg-storyboard-domain/src/choiceFans.ts",
@@ -8833,6 +8852,7 @@
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/templates.ts",
             "packages/rpg-storyboard-domain/src/validate.ts",
+            "packages/rpg-storyboard-domain/src/version.ts",
             "packages/rpg-storyboard-domain/src/worldForge.ts"
           ],
           "path": "packages/rpg-storyboard-domain/src/index.ts",
@@ -9204,6 +9224,11 @@
             }
           ],
           "path": "packages/rpg-storyboard-domain/src/validate.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/rpg-storyboard-domain/src/version.ts"
         },
         {
           "hash": "7eaf6608ec530bb23c086083e6365a98b1e77aef11d2bb59730bbc2a9902ff77",
@@ -9854,14 +9879,29 @@
             {
               "in": "measureBadgeTextWidth",
               "kind": "catch",
-              "line": 61
+              "line": 63
             }
           ],
-          "hash": "d585da59cb3b58274ca07d5e50907b2572b570c5be32e7ecf731f76f78c1b8af",
+          "hash": "7f32fe63559f67cedcb371c25627e9fe3bd8ff5fef910f2ef88b04b25976e1b8",
           "importNames": [
             {
               "form": "import",
               "line": 13,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
               "names": [
                 {
                   "name": "Group"
@@ -9879,7 +9919,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 15,
               "names": [
                 {
                   "name": "default"
@@ -9891,7 +9931,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 16,
               "names": [
                 {
                   "name": "KonvaEventObject",
@@ -9924,13 +9964,17 @@
             },
             {
               "manifest": "packages/storyboard-canvas/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "packages/storyboard-canvas/package.json",
               "purl": "pkg:npm/react-konva"
             }
           ],
           "path": "packages/storyboard-canvas/src/FrameCard.tsx"
         },
         {
-          "hash": "234d26faa6ddc7bd7de6dd0ac85ae09e700af530a69a69dfcd6b55b1514159dd",
+          "hash": "3ebf658f3e172f07b2f9c360fe0bf6ededb2586365e5f76312e24fca66629164",
           "importNames": [
             {
               "form": "import",
@@ -10032,7 +10076,7 @@
           "path": "packages/storyboard-canvas/src/StoryboardCanvas.tsx"
         },
         {
-          "hash": "8c126626e90b70640dce8c7cf825f13dd0d76cd693aa5f77ceded143f82b57fb",
+          "hash": "899062ff3269c5577bba14e0b31f1457a25d91c012953f27119c12101ee90468",
           "importNames": [
             {
               "form": "import",
@@ -10183,7 +10227,7 @@
           "path": "packages/storyboard-canvas/src/densityChip.ts"
         },
         {
-          "hash": "368e3a0be38e815ff86a33957014dad1b27ad7c18f0b4f6866411442995d9d68",
+          "hash": "ee9a556e8e1b14a84d62ee6b056613962970a6cbd8f0a3afd02f918d799debbd",
           "importNames": [
             {
               "form": "import",
@@ -10223,13 +10267,15 @@
             "accessibleFrameName",
             "badgesWithText",
             "cardBeatLine",
+            "clampBadgeText",
             "connectionVisibleLabel",
             "frameDisplaySummary",
             "frameDisplayTitle",
             "frameTypeLabel",
-            "headerLabel"
+            "headerLabel",
+            "resolveFrameBadges"
           ],
-          "hash": "262f7f17103972ae002626382ce845060946edc39cce0ef8b3c1955bac35980a",
+          "hash": "9d302c0cdcddd3bbef3fd0b20d2b0dcc150c2f004ced76ede65b3e6188a7af9d",
           "importOrder": [
             "packages/storyboard-canvas/src/types.ts",
             "packages/storyboard-canvas/src/defaults.ts",
@@ -10284,8 +10330,9 @@
           "path": "packages/storyboard-canvas/src/humanizeType.ts"
         },
         {
-          "hash": "505cb4342cacc81d72f37c3a6e5a2ebc979e7c640fe77c718026798169f840ea",
+          "hash": "16fbf5489412fa98a979f91c724bf2d03cf546a610ef3d56288ed760f7ac3cd1",
           "importOrder": [
+            "packages/storyboard-canvas/src/version.ts",
             "packages/storyboard-canvas/src/StoryboardCanvas.tsx",
             "packages/storyboard-canvas/src/FrameCard.tsx",
             "packages/storyboard-canvas/src/ConnectionLayer.tsx",
@@ -10308,6 +10355,7 @@
             "packages/storyboard-canvas/src/frameText.ts",
             "packages/storyboard-canvas/src/positions.ts",
             "packages/storyboard-canvas/src/types.ts",
+            "packages/storyboard-canvas/src/version.ts",
             "packages/storyboard-canvas/src/viewport.ts",
             "packages/storyboard-canvas/src/visibility.ts"
           ],
@@ -10315,7 +10363,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "3537a760daadd5931b0c49faecb32448494cc541baa2b1cb6e804ee52ced0360",
+          "hash": "d4b1fa62747401993fc00228c99b86cc56ef4132510344798603bd5fcb5423e7",
           "importNames": [
             {
               "form": "import",
@@ -10336,9 +10384,15 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "packages/storyboard-canvas/src/positions.ts",
+            "packages/storyboard-canvas/src/version.ts",
+            "packages/storyboard-canvas/src/types.ts"
+          ],
           "importsFiles": [
             "packages/storyboard-canvas/src/positions.ts",
-            "packages/storyboard-canvas/src/types.ts"
+            "packages/storyboard-canvas/src/types.ts",
+            "packages/storyboard-canvas/src/version.ts"
           ],
           "packages": [
             {
@@ -10351,12 +10405,13 @@
         },
         {
           "exports": [
+            "didBoardSwap",
             "ensureFinitePosition",
             "ensureFiniteSize",
             "reconcilePositions",
             "shouldAutoFit"
           ],
-          "hash": "e4e5bba30065e05fb79e7d9e8b66db0af20a2b55d1e5caa55d04e6a53413ae37",
+          "hash": "4b4cd4cf85638a796274f24c5f942b3493d7dd1326b1efe22a186a0805541740",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
@@ -10404,8 +10459,13 @@
           "path": "packages/storyboard-canvas/src/typeBarFill.ts"
         },
         {
-          "hash": "03e3946e9179dc3d91fe7f210ae0c1234c2fad0e3147a087301e787b14b3e6df",
+          "hash": "a102ac100e821a6d801832fc421cbd93b9faa0784be567e91e6069a9092f3774",
           "path": "packages/storyboard-canvas/src/types.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/storyboard-canvas/src/version.ts"
         },
         {
           "hash": "cce199a0d22b5f240fc898cc73445d2fbfa06e142d57138ecef277ce01b215d5",
@@ -10709,8 +10769,9 @@
           "path": "packages/storyboard-core/src/density.ts"
         },
         {
-          "hash": "dc56bf0064c6f6225b16882538b461ae2605bb5f5b096df0e8d5383782fa4f23",
+          "hash": "86065308236592bd33745ee7426650731175f0ed0a467c750b756d7a76f8ba34",
           "importOrder": [
+            "packages/storyboard-core/src/version.ts",
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/validate.ts",
             "packages/storyboard-core/src/density.ts",
@@ -10722,7 +10783,8 @@
             "packages/storyboard-core/src/nest.ts",
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/tokens.ts",
-            "packages/storyboard-core/src/validate.ts"
+            "packages/storyboard-core/src/validate.ts",
+            "packages/storyboard-core/src/version.ts"
           ],
           "path": "packages/storyboard-core/src/index.ts",
           "reexportsOnly": true
@@ -10906,6 +10968,11 @@
           "path": "packages/storyboard-core/src/validate.ts"
         },
         {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/storyboard-core/src/version.ts"
+        },
+        {
           "hash": "d5c5877426d19aa2a1f2021f0b7eddc5d054bf05cf095320c4b11e415d6265f5",
           "path": "packages/storyboard-core/tsconfig.json"
         },
@@ -11008,15 +11075,42 @@
           "path": "packages/storyboard-routing/package.json"
         },
         {
-          "hash": "270ebcd827d52b954b3cfee2d776ed1d01ab835eb62105e4f47a8d6b6b47d503",
+          "hash": "efaa035c37d2facceda8dca7726b9ee2f471d91295dcf632c677ce1aa25042bc",
+          "importOrder": [
+            "packages/storyboard-routing/src/version.ts",
+            "packages/storyboard-routing/src/routes.ts",
+            "packages/storyboard-routing/src/parseBoardRoute.ts"
+          ],
           "importsFiles": [
-            "packages/storyboard-routing/src/routes.ts"
+            "packages/storyboard-routing/src/parseBoardRoute.ts",
+            "packages/storyboard-routing/src/routes.ts",
+            "packages/storyboard-routing/src/version.ts"
           ],
           "path": "packages/storyboard-routing/src/index.ts",
           "reexportsOnly": true
         },
         {
-          "hash": "013a3dc035ffbd70d6040a20b243141c23fe8447597086d931b9e0b29e42dfb0",
+          "exports": [
+            "parseBoardRoute",
+            "parseProjectRoute"
+          ],
+          "failurePaths": [
+            {
+              "in": "extractNormalizedPath",
+              "kind": "catch",
+              "line": 68
+            },
+            {
+              "in": "decodeSegmentStrict",
+              "kind": "catch",
+              "line": 110
+            }
+          ],
+          "hash": "a740bbe9a4c9b2b3171e244e78158de06e41e019fc180d6c1bccb9fdb6f3c4ff",
+          "path": "packages/storyboard-routing/src/parseBoardRoute.ts"
+        },
+        {
+          "hash": "81a2bff2b6378e975b1e5fd6afb71845af742ffa1dbd16c445c4a9a710d5dc79",
           "importNames": [
             {
               "form": "import",
@@ -11049,7 +11143,12 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "packages/storyboard-routing/src/routes.ts",
+            "packages/storyboard-routing/src/parseBoardRoute.ts"
+          ],
           "importsFiles": [
+            "packages/storyboard-routing/src/parseBoardRoute.ts",
             "packages/storyboard-routing/src/routes.ts"
           ],
           "packages": [
@@ -11066,7 +11165,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4a7def7c715f68ebc42df35f3d5dc68454d5b558da288b3b9eb8a5233a3e9af4",
+          "hash": "269ece585ab3ea0f917a21f07214307a0ed725c9ac9ed4059692d97c6f4c3cf1",
           "importNames": [
             {
               "form": "import",
@@ -11087,8 +11186,15 @@
               "typeOnly": false
             }
           ],
+          "importOrder": [
+            "packages/storyboard-routing/src/routes.ts",
+            "packages/storyboard-routing/src/parseBoardRoute.ts",
+            "packages/storyboard-routing/src/version.ts"
+          ],
           "importsFiles": [
-            "packages/storyboard-routing/src/routes.ts"
+            "packages/storyboard-routing/src/parseBoardRoute.ts",
+            "packages/storyboard-routing/src/routes.ts",
+            "packages/storyboard-routing/src/version.ts"
           ],
           "packages": [
             {
@@ -11103,8 +11209,16 @@
           "exports": [
             "createStoryboardRoutes"
           ],
-          "hash": "3cf2304a707235eacae0f8c903510d2d4958077733b4ce2739c4c5086a655529",
+          "hash": "eaf5af3a55785496f28780dbdb4c866a139c14faa2245f2b00831fe3b5f97e3d",
+          "importsFiles": [
+            "packages/storyboard-routing/src/parseBoardRoute.ts"
+          ],
           "path": "packages/storyboard-routing/src/routes.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/storyboard-routing/src/version.ts"
         },
         {
           "hash": "d5c5877426d19aa2a1f2021f0b7eddc5d054bf05cf095320c4b11e415d6265f5",
@@ -11202,8 +11316,9 @@
           "path": "packages/storyboard-storage/src/idb.ts"
         },
         {
-          "hash": "dd7425a24b8a0fa5a47a17d9894c5f3c5200565efcfc29383bceafc79afda4a6",
+          "hash": "b5919c1426d8caec7df209465cf8273f88c70afafe90ae6e97604ba0d0af75e7",
           "importOrder": [
+            "packages/storyboard-storage/src/version.ts",
             "packages/storyboard-storage/src/store.ts",
             "packages/storyboard-storage/src/pack.ts",
             "packages/storyboard-storage/src/validate.ts",
@@ -11215,7 +11330,8 @@
             "packages/storyboard-storage/src/pack.ts",
             "packages/storyboard-storage/src/store.ts",
             "packages/storyboard-storage/src/types.ts",
-            "packages/storyboard-storage/src/validate.ts"
+            "packages/storyboard-storage/src/validate.ts",
+            "packages/storyboard-storage/src/version.ts"
           ],
           "path": "packages/storyboard-storage/src/index.ts",
           "reexportsOnly": true
@@ -11492,6 +11608,11 @@
           "path": "packages/storyboard-storage/src/validate.ts"
         },
         {
+          "constantOnly": true,
+          "hash": "1d09f19af46f39b485f13e40ef138c98fce5ceaab052c7203972d7244ca81abb",
+          "path": "packages/storyboard-storage/src/version.ts"
+        },
+        {
           "hash": "d5c5877426d19aa2a1f2021f0b7eddc5d054bf05cf095320c4b11e415d6265f5",
           "path": "packages/storyboard-storage/tsconfig.json"
         },
@@ -11594,6 +11715,14 @@
             "pnpm"
           ],
           "step": "Build packages"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Verify runtime VERSION exports"
         },
         {
           "dir": "",
@@ -11787,7 +11916,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "cinematic-storyboard",
@@ -11797,7 +11926,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "marketing-storyboard",
@@ -11807,7 +11936,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "rpg-storyboard",
@@ -11817,7 +11946,7 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "site",
@@ -11827,22 +11956,22 @@
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 12
+          "files": 13
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -11889,6 +12018,16 @@
         },
         {
           "job": "node-compat",
+          "path": ".github/scripts/check-versions.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": ".github/scripts/check-versions.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
           "matched": true,
           "path": "apps/cinematic-storyboard/astro.config.mjs",
           "runKind": "executes",
@@ -12890,7 +13029,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 76,
+      "runsCount": 77,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13603,7 +13742,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "cinematic-storyboard",
@@ -13613,7 +13752,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "marketing-storyboard",
@@ -13623,7 +13762,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "rpg-storyboard",
@@ -13633,27 +13772,27 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 12
+          "files": 13
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -13671,6 +13810,11 @@
         {
           "job": "publish",
           "path": ".github/scripts/check-spdx.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": ".github/scripts/check-versions.mjs",
           "runKind": "executes"
         },
         {
@@ -14165,7 +14309,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 74,
+      "runsCount": 75,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -14484,8 +14628,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91",
-    "tracked": 379
+    "commit": "25c8d210473732bd78215f3cb0e211868400af99",
+    "tracked": 388
   },
   "landings": [
     {
@@ -14671,9 +14815,35 @@
           "by": ".github/scripts/check-spdx.mjs",
           "call": "statSync",
           "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-versions.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-versions.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-versions.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
         }
       ],
       "target": "packages",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-versions.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/*",
       "writers": []
     },
     {

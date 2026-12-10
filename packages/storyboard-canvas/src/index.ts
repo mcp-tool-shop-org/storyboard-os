@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
+export { VERSION } from './version';
+
 export { default as StoryboardCanvas } from './StoryboardCanvas';
 export type { ViewportHandle } from './StoryboardCanvas';
 
@@ -15,6 +17,9 @@ export type {
   CanvasFrame,
   CanvasConnection,
   CanvasBadge,
+  KnownCanvasBadgeCategory,
+  CanvasBadgeCategory,
+  CanvasBadgeVariant,
   PositionMap,
 } from './types';
 
@@ -53,9 +58,13 @@ export { nextFrameIndex, isNavKey } from './a11yNav';
 export type { NavKey } from './a11yNav';
 
 // Position reconcile + autoFit guards (pure; safe to unit-test without Konva).
-export { reconcilePositions, shouldAutoFit } from './positions';
-export type { PropPositionMap, ReconcilePositionsResult } from './positions';
+export { didBoardSwap, reconcilePositions, shouldAutoFit } from './positions';
+export type { AutoFitSwapState, PropPositionMap, ReconcilePositionsResult } from './positions';
 
-// C2 card contract: one-line beat. Wrappers (*StoryboardCanvas) should pass
-// summaries through this; FrameCard also applies it as a seawall.
-export { cardBeatLine } from './frameText';
+// C2 card contract: one-line beat & badge text clamping/resolution.
+export {
+  cardBeatLine,
+  clampBadgeText,
+  MAX_BADGE_TEXT_LENGTH,
+  resolveFrameBadges,
+} from './frameText';

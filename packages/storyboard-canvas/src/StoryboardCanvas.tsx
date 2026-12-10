@@ -57,9 +57,11 @@ import AccessibleFrameList from './AccessibleFrameList';
 import { DEFAULT_FRAME_STYLE } from './defaults';
 import { humanizeType } from './humanizeType';
 import {
+  didBoardSwap,
   ensureFinitePosition,
   reconcilePositions,
   shouldAutoFit,
+  type AutoFitSwapState,
   type PropPositionMap,
 } from './positions';
 import {
@@ -119,9 +121,16 @@ interface Props {
    */
   onFramePositionChange?: (frameId: string, position: { x: number; y: number }) => void;
   /**
+   * Optional stable identifier for the active board/sequence (F-CI-206).
+   * When `boardKey` changes, internal dragged positions force-resync from
+   * `frames[].position` and `autoFit` re-arms once without unmounting the Stage.
+   */
+  boardKey?: string;
+  /**
    * Bump to force the internal position map to re-seed from `frames[].position`
    * (undo/redo batches, reset-layout, replacing board data without remounting).
-   * Prefer remounting with `key={storyboard.id}` when swapping boards entirely.
+   * Prefer remounting with `key={storyboard.id}` or passing `boardKey` when
+   * swapping boards entirely.
    */
   positionEpoch?: number | string;
   /**
@@ -183,6 +192,7 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
       onViewStateChange,
       autoFit = false,
       onFramePositionChange,
+      boardKey,
       positionEpoch,
       collapsedIds,
       onToggleCollapse,
@@ -222,25 +232,44 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
       );
     }
     const lastPositionEpochRef = useRef(positionEpoch);
+    const lastBoardSwapRef = useRef<AutoFitSwapState | null>(null);
+    const frameIdsSignature = useMemo(() => frames.map(f => f.id).join('\u0000'), [frames]);
+    const [boardSwapSeq, setBoardSwapSeq] = useState(0);
 
-    // ── Reconcile positions with frames prop ───────────────────────────────
+    // ── Reconcile positions with frames prop & detect in-place board swaps ──
     // Prune orphans, seed new ids, and adopt frames[].position when it differs
     // from the last prop baseline. Local drag is preserved when the baseline
-    // is unchanged. Bumping positionEpoch forces a full re-seed.
+    // is unchanged. Bumping positionEpoch or swapping boards (F-CI-206) forces
+    // a full re-seed and re-arms one-shot autoFit.
     useEffect(() => {
-      const forceResync = lastPositionEpochRef.current !== positionEpoch;
+      const nextSwapState: AutoFitSwapState = {
+        boardKey,
+        frameIds: frames.map(f => f.id),
+      };
+      const swapped = didBoardSwap(lastBoardSwapRef.current, nextSwapState);
+      if (swapped || lastBoardSwapRef.current === null || frames.length > 0 || boardKey !== undefined) {
+        lastBoardSwapRef.current = nextSwapState;
+      }
+
+      const forceResync = lastPositionEpochRef.current !== positionEpoch || swapped;
       lastPositionEpochRef.current = positionEpoch;
+
+      if (swapped) {
+        hasFitted.current = false;
+        setBoardSwapSeq(n => n + 1);
+      }
+
       setPositions(prev => {
         const result = reconcilePositions(
           prev,
           frames,
-          propBaselinesRef.current ?? {},
+          swapped ? {} : (propBaselinesRef.current ?? {}),
           forceResync,
         );
         propBaselinesRef.current = result.propBaselines;
         return result.positions;
       });
-    }, [frames, positionEpoch]);
+    }, [frames, positionEpoch, boardKey, frameIdsSignature]);
 
     // Visible set: nest (collapsedIds) then filter (hiddenFrameIds /
     // hiddenConnectionTypes). Default is show-all; nothing auto-collapses.
@@ -359,9 +388,9 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
         size: f.size,
       }));
       applyView(fitViewToFrames(rects, containerSize.width, containerSize.height).view);
-      // frames.length is the empty→non-empty trigger; positions read at fit time
+      // frames.length is the empty→non-empty trigger; boardSwapSeq re-arms on F-CI-206 swap
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [containerSize.width, containerSize.height, autoFit, frames.length]);
+    }, [containerSize.width, containerSize.height, autoFit, frames.length, boardSwapSeq]);
 
     // ── Center-on-frame (shared by ref handle + keyboard activation) ─────────
     // HU-001: extracted so the accessible frame list can center the canvas on a

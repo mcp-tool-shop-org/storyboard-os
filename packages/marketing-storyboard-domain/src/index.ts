@@ -8,6 +8,8 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+export { VERSION } from './version';
+
 export type {
     MarketingFrameType,
     MarketingAnnotationType,

@@ -4,11 +4,13 @@
 import { describe, it, expect } from 'vitest';
 import {
   DEFAULT_FRAME_SIZE,
+  didBoardSwap,
   ensureFinitePosition,
   ensureFiniteSize,
   reconcilePositions,
   shouldAutoFit,
 } from './positions';
+import { VERSION } from './version';
 import type { PositionMap } from './types';
 
 describe('reconcilePositions', () => {
@@ -237,5 +239,46 @@ describe('shouldAutoFit', () => {
         frameCount: 2,
       }),
     ).toBe(true);
+  });
+});
+
+describe('didBoardSwap (F-CI-206)', () => {
+  it('returns false on initial mount', () => {
+    expect(didBoardSwap(null, { boardKey: 'seq-1', frameIds: ['f1'] })).toBe(false);
+    expect(didBoardSwap(null, { frameIds: ['f1'] })).toBe(false);
+  });
+
+  it('returns true when explicit boardKey changes and false when unchanged', () => {
+    expect(
+      didBoardSwap(
+        { boardKey: 'seq-1', frameIds: ['shot-1'] },
+        { boardKey: 'seq-2', frameIds: ['shot-1'] },
+      ),
+    ).toBe(true);
+    expect(
+      didBoardSwap(
+        { boardKey: 'seq-1', frameIds: ['shot-1'] },
+        { boardKey: 'seq-1', frameIds: ['shot-2'] },
+      ),
+    ).toBe(false);
+    expect(
+      didBoardSwap(
+        { boardKey: undefined, frameIds: ['shot-1'] },
+        { boardKey: 'seq-1', frameIds: ['shot-1'] },
+      ),
+    ).toBe(true);
+  });
+
+  it('without boardKey, returns true only on 100% disjoint non-empty frame ID sets', () => {
+    expect(didBoardSwap({ frameIds: ['a', 'b'] }, { frameIds: ['c', 'd'] })).toBe(true);
+    expect(didBoardSwap({ frameIds: ['a', 'b'] }, { frameIds: ['b', 'c'] })).toBe(false);
+    expect(didBoardSwap({ frameIds: [] }, { frameIds: ['a'] })).toBe(false);
+    expect(didBoardSwap({ frameIds: ['a'] }, { frameIds: [] })).toBe(false);
+  });
+});
+
+describe('VERSION export (F-CI-207)', () => {
+  it('exports a non-empty semver string', () => {
+    expect(VERSION).toMatch(/^\d+\.\d+\.\d+/);
   });
 });

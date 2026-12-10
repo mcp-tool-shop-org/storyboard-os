@@ -10,6 +10,13 @@
 
 // ─── Style contracts ──────────────────────────────────────────────────────────
 
+/** Open-union semantic category for frame card badges (F-CI-209). */
+export type KnownCanvasBadgeCategory = 'status' | 'signal' | 'state' | 'gate' | 'custom';
+export type CanvasBadgeCategory = KnownCanvasBadgeCategory | (string & {});
+
+/** Visual presentation style for a frame card badge chip (F-CI-209). */
+export type CanvasBadgeVariant = 'outline' | 'solid' | 'subtle';
+
 /** Visual style for a frame card in a specific frame type slot. */
 export interface CanvasFrameStyle {
   /** Card background color. */
@@ -18,6 +25,12 @@ export interface CanvasFrameStyle {
   accent: string;
   /** Short uppercase label displayed in the type bar (e.g. "SCENE"). */
   label: string;
+  /** Optional override text color for badges painted on cards of this type (F-CI-209). */
+  badgeTextColor?: string;
+  /** Optional Konva dash pattern for the card outline border (F-CI-209). */
+  borderDash?: readonly number[];
+  /** Optional default badges applied to frames of this type before frame-level badges (F-CI-209). */
+  defaultBadges?: readonly CanvasBadge[];
 }
 
 /** Visual style for a specific connection type. */
@@ -35,10 +48,20 @@ export interface CanvasConnectionStyle {
  * Domains generate these from their own signals; the canvas renders them.
  */
 export interface CanvasBadge {
-  /** Short uppercase label, e.g. "STATE", "SPEC". */
+  /** Short uppercase label, e.g. "STATE", "SPEC". Clamped to <=12 chars on Konva cards (C2). */
   text: string;
   /** Hex color for the badge border and label text. */
   color: string;
+  /** Optional explicit badge fill background color (F-CI-209). */
+  bg?: string;
+  /** Optional visual chip variant. Default: 'subtle' (F-CI-209). */
+  variant?: CanvasBadgeVariant;
+  /** Optional open-union semantic category for styling or filtering (F-CI-209). */
+  category?: CanvasBadgeCategory;
+  /** Optional stable badge identifier used for deduplicating default vs frame badges (F-CI-209). */
+  id?: string;
+  /** Optional full screen-reader label announced by AccessibleFrameList (defaults to text). */
+  ariaLabel?: string;
 }
 
 // ─── Domain config ────────────────────────────────────────────────────────────
@@ -62,6 +85,9 @@ export interface StoryboardCanvasConfig {
 
   /** Fallback style when a connection type has no configured entry. */
   defaultConnectionStyle?: CanvasConnectionStyle;
+
+  /** Optional reusable badge preset map keyed by domain-defined preset id (F-CI-209). */
+  badgePresets?: Record<string, Omit<CanvasBadge, 'id'>>;
 }
 
 // ─── Minimal frame / connection shapes ───────────────────────────────────────
