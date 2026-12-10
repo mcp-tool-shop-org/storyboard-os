@@ -31,16 +31,27 @@ const HANDOFF_SCHEMA_MARKERS = [
 
 /**
  * Build a safe `.storyboard.json` filename from a project title.
+ * Uses a bounded linear character pass (no backtracking regexes) so hostile
+ * inputs with repeated punctuation cannot trigger polynomial ReDoS.
  */
 export function projectPackFilename(title: string, fallback = 'storyboard-project'): string {
-  const safe = typeof title === 'string'
-    ? title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 64)
-    : '';
-  return `${safe || fallback}.storyboard.json`;
+  if (typeof title !== 'string') return `${fallback}.storyboard.json`;
+  const lower = title.toLowerCase();
+  let out = '';
+  let lastDash = true; // suppresses leading dashes
+  for (let i = 0; i < lower.length && out.length < 64; i++) {
+    const code = lower.charCodeAt(i);
+    const isAlphaNum = (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+    if (isAlphaNum) {
+      out += lower[i];
+      lastDash = false;
+    } else if (!lastDash) {
+      out += '-';
+      lastDash = true;
+    }
+  }
+  while (out.endsWith('-')) out = out.slice(0, -1);
+  return `${out || fallback}.storyboard.json`;
 }
 
 /**
