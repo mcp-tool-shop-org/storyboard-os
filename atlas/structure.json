@@ -3426,7 +3426,7 @@
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "8d9f714887b4d92562dcbef84ba29f6939a25d571d5d13eba411f27914130df0",
+          "hash": "73cc0d353bdc5bf5eb5c90eaca2f2911d9fe30cb22482dd4a3c165cf07718d5b",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -10819,6 +10819,72 @@
         },
         {
           "exports": [
+            "TopologyToolbar"
+          ],
+          "hash": "f7717b9c5e433534dffeeaaa5a57dec44e3837bcb6320837f663a43fdb1b67e1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "default",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "statusColors"
+                },
+                {
+                  "name": "textColors"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
+        },
+        {
+          "exports": [
             "ViewControls"
           ],
           "hash": "36b60c2aeb47bef7ab8e0ee1127289f00a5623553a24326bdf473ec37ef87781",
@@ -11043,7 +11109,70 @@
           "path": "packages/storyboard-app-shell/src/colorParity.ts"
         },
         {
-          "hash": "0a731ad408b5c091c447d45013da19f13fa26be97300222cf4785a590e34f73b",
+          "hash": "3f65898c9cd1ceddb1baef8b5ae9a9b0bddc8054b69ee4918016c28adc60ebc6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/history.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/history.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "createHistoryState",
+            "isEditableKeyboardTarget",
+            "matchHistoryShortcut",
+            "pushHistory",
+            "redoHistory",
+            "resetHistory",
+            "undoHistory"
+          ],
+          "hash": "c45a908a979a0520c8c7d79095d694e020a62703797b0c5ae1744ae52cde235d",
+          "path": "packages/storyboard-app-shell/src/history.ts"
+        },
+        {
+          "hash": "333f1d8f93c1ccebe85e9f6bc4601cd8ca33a947d8dc2aab3ee72d353060b6f1",
           "importOrder": [
             "packages/storyboard-app-shell/src/boardViewStorage.ts",
             "packages/storyboard-app-shell/src/packFileIo.ts",
@@ -11052,17 +11181,23 @@
             "packages/storyboard-app-shell/src/ErrorBoundary.tsx",
             "packages/storyboard-app-shell/src/ViewControls.tsx",
             "packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx",
-            "packages/storyboard-app-shell/src/BrandMark.tsx"
+            "packages/storyboard-app-shell/src/BrandMark.tsx",
+            "packages/storyboard-app-shell/src/history.ts",
+            "packages/storyboard-app-shell/src/useProjectHistory.tsx",
+            "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
           ],
           "importsFiles": [
             "packages/storyboard-app-shell/src/BrandMark.tsx",
             "packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx",
             "packages/storyboard-app-shell/src/ErrorBoundary.tsx",
+            "packages/storyboard-app-shell/src/TopologyToolbar.tsx",
             "packages/storyboard-app-shell/src/ViewControls.tsx",
             "packages/storyboard-app-shell/src/boardViewStorage.ts",
             "packages/storyboard-app-shell/src/colorParity.ts",
+            "packages/storyboard-app-shell/src/history.ts",
             "packages/storyboard-app-shell/src/packFileIo.ts",
-            "packages/storyboard-app-shell/src/responsiveLayout.ts"
+            "packages/storyboard-app-shell/src/responsiveLayout.ts",
+            "packages/storyboard-app-shell/src/useProjectHistory.tsx"
           ],
           "path": "packages/storyboard-app-shell/src/index.ts",
           "reexportsOnly": true
@@ -11082,6 +11217,45 @@
           ],
           "hash": "5b4d7df247940a108ed3c8ea3d8aa659e776a5ebb0b47c07c364f0d6defcc3a1",
           "path": "packages/storyboard-app-shell/src/responsiveLayout.ts"
+        },
+        {
+          "exports": [
+            "useProjectHistory"
+          ],
+          "hash": "86c9168082d51ef36531dc04ee6740a0fd7ed8dbea2a977d28f1e7ac22581833",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/history.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/useProjectHistory.tsx"
         },
         {
           "hash": "e75df5e0b3ee47935adac84c25009d756704ecffce771d2a44b861af06cc4bc9",
@@ -11122,7 +11296,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -11773,7 +11947,7 @@
           "path": "packages/storyboard-canvas/src/humanizeType.ts"
         },
         {
-          "hash": "16fbf5489412fa98a979f91c724bf2d03cf546a610ef3d56288ed760f7ac3cd1",
+          "hash": "0f5a97b968f538d113e5290e55ab974ffac987289025ab6dc703da28f5469a2b",
           "importOrder": [
             "packages/storyboard-canvas/src/version.ts",
             "packages/storyboard-canvas/src/StoryboardCanvas.tsx",
@@ -11806,7 +11980,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "d4b1fa62747401993fc00228c99b86cc56ef4132510344798603bd5fcb5423e7",
+          "hash": "ffcd7eb0a8365d4e60318332394c4809550cb308cd44a1064ae1546f4f09826e",
           "importNames": [
             {
               "form": "import",
@@ -11851,10 +12025,11 @@
             "didBoardSwap",
             "ensureFinitePosition",
             "ensureFiniteSize",
+            "findSpawnPosition",
             "reconcilePositions",
             "shouldAutoFit"
           ],
-          "hash": "4b4cd4cf85638a796274f24c5f942b3493d7dd1326b1efe22a186a0805541740",
+          "hash": "0d60d9813bc3020915b9ac88b4e2eae8196ace197af44f6556a03bc9bb179998",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
@@ -13647,7 +13822,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 11
+          "files": 15
         },
         {
           "boundary": "storyboard-canvas",
@@ -14451,6 +14626,20 @@
           "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/history.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/history.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
           "built": true,
           "job": "node-compat",
           "path": "packages/storyboard-app-shell/src/index.ts",
@@ -14863,7 +15052,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 87,
+      "runsCount": 88,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -14952,7 +15141,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 2,
+          "files": 3,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -15090,7 +15279,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 2,
+          "files": 3,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -15636,7 +15825,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 11
+          "files": 15
         },
         {
           "boundary": "storyboard-canvas",
@@ -16051,6 +16240,13 @@
           "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
         },
         {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/history.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
           "built": true,
           "job": "publish",
           "path": "packages/storyboard-app-shell/src/index.ts",
@@ -16242,7 +16438,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 85,
+      "runsCount": 86,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -16336,7 +16532,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 2,
+          "files": 3,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -16598,8 +16794,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
-    "tracked": 420
+    "commit": "a0fabc9639682efdab89aa8b70d7b922e1a1e085",
+    "tracked": 424
   },
   "landings": [
     {
@@ -18603,7 +18799,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 83,
+  "testFiles": 84,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

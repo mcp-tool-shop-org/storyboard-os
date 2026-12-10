@@ -106,73 +106,40 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 9,
+      "added": 4,
       "assigned": 0,
-      "changed": 3,
+      "changed": 5,
       "moved": 0,
-      "parts": 5,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.",
+        "sentence": "CI now also runs packages/storyboard-app-shell/src/history.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/storyboard-core/src/graph.fuzz.test.ts",
-          "packages/storyboard-core/src/graph.test.ts",
-          "packages/storyboard-core/src/patchProposal.test.ts"
+          "packages/storyboard-app-shell/src/history.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.",
+        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/history.test.ts.",
         "subjects": [
           ".github/workflows/publish.yml",
-          "packages/storyboard-core/src/graph.fuzz.test.ts",
-          "packages/storyboard-core/src/graph.test.ts",
-          "packages/storyboard-core/src/patchProposal.test.ts"
+          "packages/storyboard-app-shell/src/history.test.ts"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "docs/schemas/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
-        "subjects": [
-          "docs/schemas/storyboard-patch.schema.json",
-          ".github/scripts/check-docs-commands.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/storyboard-core/schema/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
-        "subjects": [
-          "packages/storyboard-core/schema/storyboard-patch.schema.json",
-          ".github/scripts/check-docs-commands.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/ is now also read by docs/v1.6-execution-plan.md.",
-        "subjects": [
-          "site/",
-          "docs/v1.6-execution-plan.md"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "9 files added and 3 changed content, across 5 parts.",
+        "sentence": "4 files added and 5 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "18228142793a5cee8626a43dd779f7bfe587609c",
-      "generatedAt": "2026-12-10T03:43:23.268Z"
+      "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
+      "generatedAt": "2026-12-10T10:13:59.142Z"
     },
     "unchanged": false
   },
@@ -181,9 +148,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
+  "commit": "a0fabc9639682efdab89aa8b70d7b922e1a1e085",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly TypeScript (238 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.",
+  "derived": "16 parts, mostly TypeScript (242 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -248,7 +215,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 11
+          "files": 15
         },
         {
           "boundary": "storyboard-canvas",
@@ -326,6 +293,7 @@
         "packages/rpg-storyboard-domain/src/worldForge.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
+        "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -352,8 +320,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 79,
-      "runsMore": 136,
+      "runsCount": 80,
+      "runsMore": 137,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -422,7 +390,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 11
+          "files": 15
         },
         {
           "boundary": "storyboard-canvas",
@@ -500,6 +468,7 @@
         "packages/rpg-storyboard-domain/src/worldForge.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
+        "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -524,8 +493,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 77,
-      "runsMore": 133,
+      "runsCount": 78,
+      "runsMore": 134,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -616,6 +585,21 @@
     },
     {
       "files": [
+        "apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx",
+        "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
+      ],
+      "name": "TopologyToolbar",
+      "partLabels": [
+        "rpg-storyboard",
+        "storyboard-app-shell"
+      ],
+      "parts": [
+        "rpg-storyboard",
+        "storyboard-app-shell"
+      ]
+    },
+    {
+      "files": [
         "packages/marketing-storyboard-domain/src/project.ts",
         "packages/rpg-storyboard-domain/src/project.ts"
       ],
@@ -662,26 +646,11 @@
         "marketing-storyboard",
         "rpg-storyboard"
       ]
-    },
-    {
-      "files": [
-        "packages/cinematic-storyboard-domain/src/labels.ts",
-        "packages/marketing-storyboard-domain/src/labels.ts"
-      ],
-      "name": "humanizeConnectionType",
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "marketing-storyboard-domain"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "marketing-storyboard-domain"
-      ]
     }
   ],
   "duplicatesLead": "These are candidates from names and call order, not a judgement.",
   "duplicatesNote": [
-    "And 8 more pairs."
+    "And 9 more pairs."
   ],
   "edges": [
     {
@@ -712,7 +681,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T10:13:59.142Z",
+  "generatedAt": "2026-12-10T10:20:53.805Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "18 reads go to a path their caller passes, not to this repository.",
@@ -751,12 +720,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 83,
+  "testFiles": 84,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 17,
     "rpg-storyboard-domain": 16,
-    "storyboard-app-shell": 8,
+    "storyboard-app-shell": 9,
     "storyboard-canvas": 13,
     "storyboard-core": 46,
     "storyboard-routing": 2,
