@@ -138,6 +138,15 @@ export {
     setTestCriterionComplete,
     getFrameProgress,
     getProjectProgress,
+    MARKETING_FRAME_TYPES,
+    MARKETING_CONNECTION_TYPES,
+    defaultMarketingFrameContent,
+    addMarketingFrame,
+    duplicateMarketingFrame,
+    removeMarketingFrame,
+    addMarketingConnection,
+    updateMarketingConnection,
+    removeMarketingConnection,
 } from './project';
 
 export type {
@@ -149,9 +158,18 @@ export type {
     FrameProgress,
     ProjectProgress,
     ProjectProgressSummary,
+    MarketingTopologyFailReason,
+    MarketingTopologyOk,
+    MarketingTopologyFail,
+    MarketingTopologyResult,
+    AddMarketingFrameInput,
+    AddMarketingConnectionInput,
+    MarketingConnectionPatch,
 } from './project';
 
 export {
+    isPreLaunchFrame,
+    isForwardCampaignEdge,
     getCampaignLaunchReadiness,
     getCampaignCriticalPath,
     getApprovalGateSignals,

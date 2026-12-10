@@ -1,16 +1,16 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit a0fabc9 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 3435bef by Atlas 1.28.0.
 
 ## What this is
 
 16 parts, mostly TypeScript (242 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (afb5bd4)
+## What changed since 2026-12-10 (a0fabc9)
 
-- CI now also runs packages/storyboard-app-shell/src/history.test.ts.
-- Publish to npm now also runs packages/storyboard-app-shell/src/history.test.ts.
-- 4 files added and 5 changed content, across 3 parts.
+- CI now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.
+- Publish to npm now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.
+- 1 file added, 1 removed and 16 changed content, across 5 parts.
 
 ## What comes in
 
@@ -21,7 +21,7 @@ Mapped at 2026-12-10 from commit a0fabc9 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 12 files in marketing-storyboard-domain, and 72 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
+1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 13 files in marketing-storyboard-domain, and 71 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -66,12 +66,12 @@ No place this map can see is written, so none goes unread.
 These are candidates from names and call order, not a judgement.
 
 - **CorruptStoreRecovery** is exported by apps/rpg-storyboard/src/components/projects/CorruptStoreRecovery.tsx (rpg-storyboard) and packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx (storyboard-app-shell); the two look alike.
-- **TopologyToolbar** is exported by apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx (rpg-storyboard) and packages/storyboard-app-shell/src/TopologyToolbar.tsx (storyboard-app-shell); the two look alike.
 - **getFrameProgress** is exported by packages/marketing-storyboard-domain/src/project.ts (marketing-storyboard-domain) and packages/rpg-storyboard-domain/src/project.ts (rpg-storyboard-domain); the two look alike.
 - **getProjectProgress** is exported by packages/marketing-storyboard-domain/src/project.ts (marketing-storyboard-domain) and packages/rpg-storyboard-domain/src/project.ts (rpg-storyboard-domain); the two look alike.
 - **getStaticPaths** is exported by 3 parts (cinematic-storyboard, marketing-storyboard and rpg-storyboard); with the same name in this many parts it is most likely a shared contract, not a copy.
+- **humanizeConnectionType** is exported by packages/cinematic-storyboard-domain/src/labels.ts (cinematic-storyboard-domain) and packages/marketing-storyboard-domain/src/labels.ts (marketing-storyboard-domain); the two look alike.
 
-And 9 more pairs.
+And 8 more pairs.
 
 ## Generated, never hand-edited
 
@@ -90,7 +90,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 1 write and 7 reads use paths built at run time and are not named here.
-- 18 reads go to a path their caller passes, not to this repository.
+- 17 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

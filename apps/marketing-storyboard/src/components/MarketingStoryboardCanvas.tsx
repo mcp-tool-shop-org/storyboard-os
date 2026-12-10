@@ -24,10 +24,17 @@ import {
 } from '@storyboard-os/canvas';
 import {
     ErrorBoundary,
+    TopologyToolbar,
     ViewControls,
     createBoardViewStorage,
+    type TopologyBannerMessage,
+    type TopologyOption,
+    type TopologyUndoControls,
 } from '@storyboard-os/app-shell';
 import {
+    FRAME_TYPE_LABELS,
+    MARKETING_CONNECTION_TYPES,
+    MARKETING_FRAME_TYPES,
     getMarketingFrameBadges,
     getMarketingFrameSignal,
     getCampaignReadiness,
@@ -44,6 +51,7 @@ import {
     type ApprovalGateSignal,
     type MeasurementLoopSignal,
     type MarketingConnectionType,
+    type MarketingFrameType,
     type Storyboard,
     type StoryboardFrame,
     type FrameBasicsPatch,
@@ -51,7 +59,7 @@ import {
     type ProjectProgress,
     type ProjectProgressSummary,
 } from '@storyboard-os/marketing-domain';
-import { statusColors, statusLabels, textColors, typeScale } from '@storyboard-os/core';
+import { statusColors, statusLabels, textColors, typeScale, type BoardDensity } from '@storyboard-os/core';
 import {
     categorizeApprovalSignals,
     shouldShowLaunchBlockersPanel,
@@ -147,6 +155,12 @@ export type MarketingSaveStatus =
     | { kind: 'failed'; message: string; code?: string }
     | null;
 
+const MARKETING_FRAME_TYPE_OPTIONS: ReadonlyArray<TopologyOption<MarketingFrameType>> =
+    MARKETING_FRAME_TYPES.map(value => ({ value, label: FRAME_TYPE_LABELS[value] }));
+
+const MARKETING_CONNECTION_TYPE_OPTIONS: ReadonlyArray<TopologyOption<MarketingConnectionType>> =
+    MARKETING_CONNECTION_TYPES.map(value => ({ value, label: CONNECTION_TYPE_LABELS[value] }));
+
 interface Props {
     storyboard: Storyboard;
     handoffHref?: string;
@@ -167,6 +181,26 @@ interface Props {
     projectProgress?: ProjectProgress;
     progressSummary?: ProjectProgressSummary;
     saveStatus?: MarketingSaveStatus;
+    topology?: {
+        addDisabled?: boolean;
+        density?: BoardDensity;
+        banner?: TopologyBannerMessage | null;
+        undo?: TopologyUndoControls;
+        onAddFrame: (type: MarketingFrameType, selectedFrameId?: string | null) => boolean;
+        onDuplicateFrame?: (frameId: string) => boolean;
+        onRemoveFrame: (frameId: string) => boolean;
+        onAddConnection: (input: {
+            fromFrameId: string;
+            toFrameId: string;
+            type: MarketingConnectionType;
+            label?: string;
+        }) => boolean;
+        onUpdateConnection: (
+            connectionId: string,
+            patch: { type?: MarketingConnectionType; label?: string | null },
+        ) => boolean;
+        onRemoveConnection: (connectionId: string) => boolean;
+    };
 }
 
 // Exported as the default at the bottom of the file, wrapped in an error
@@ -183,22 +217,36 @@ function MarketingStoryboardCanvasInner({
     projectProgress,
     progressSummary,
     saveStatus,
+    topology,
 }: Props) {
     const handoffHref = customHandoffHref ?? `/campaigns/${storyboard.id}/handoff`;
     const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
     const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
     const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
+    const [connectArmed, setConnectArmed] = useState(false);
+    const [connectFromId, setConnectFromId] = useState<string | null>(null);
+    const [connectToId, setConnectToId] = useState<string | null>(null);
     const [scale, setScale] = useState(1);
 
     const canvasRef = useRef<ViewportHandle | null>(null);
 
     const handleSelectFrame = useCallback((id: string | null) => {
+        if (connectArmed && id) {
+            if (!connectFromId) {
+                setConnectFromId(id);
+            } else if (id !== connectFromId) {
+                setConnectToId(id);
+            }
+            return;
+        }
         setSelectedFrameId(id);
+        setSelectedConnectionId(null);
         setEditingFrameId(null);
-    }, []);
+    }, [connectArmed, connectFromId]);
 
     const handleSelectConnection = useCallback((id: string | null) => {
         setSelectedConnectionId(id);
+        setSelectedFrameId(null);
         setEditingFrameId(null);
     }, []);
 
@@ -406,6 +454,57 @@ function MarketingStoryboardCanvasInner({
 
                     {/* Viewport controls */}
                     <ViewControls canvasRef={canvasRef} scale={scale} />
+
+                    {/* Authoring topology toolbar (project boards only) */}
+                    {topology && (
+                        <TopologyToolbar
+                            frameTypeOptions={MARKETING_FRAME_TYPE_OPTIONS}
+                            connectionTypeOptions={MARKETING_CONNECTION_TYPE_OPTIONS}
+                            defaultFrameType="message"
+                            defaultConnectionType="sequence"
+                            itemNoun="beat"
+                            frames={storyboard.frames.map(f => ({ id: f.id, title: f.title }))}
+                            selectedFrameId={selectedFrameId}
+                            selectedConnectionId={selectedConnectionId}
+                            addDisabled={Boolean(topology.addDisabled)}
+                            density={topology.density}
+                            banner={topology.banner ?? null}
+                            undo={topology.undo}
+                            connectArmed={connectArmed}
+                            connectFromId={connectFromId}
+                            connectToId={connectToId}
+                            onArmConnect={armed => {
+                                setConnectArmed(armed);
+                                if (!armed) {
+                                    setConnectFromId(null);
+                                    setConnectToId(null);
+                                }
+                            }}
+                            onConnectFromChange={setConnectFromId}
+                            onConnectToChange={setConnectToId}
+                            onAddFrame={type => topology.onAddFrame(type, selectedFrameId)}
+                            onDuplicateSelected={
+                                topology.onDuplicateFrame && selectedFrameId
+                                    ? () => { topology.onDuplicateFrame?.(selectedFrameId); }
+                                    : undefined
+                            }
+                            onAddConnection={topology.onAddConnection}
+                            onDeleteSelected={() => {
+                                if (selectedConnectionId) {
+                                    if (topology.onRemoveConnection(selectedConnectionId)) {
+                                        setSelectedConnectionId(null);
+                                    }
+                                    return;
+                                }
+                                if (selectedFrameId) {
+                                    if (topology.onRemoveFrame(selectedFrameId)) {
+                                        setSelectedFrameId(null);
+                                        setEditingFrameId(null);
+                                    }
+                                }
+                            }}
+                        />
+                    )}
                 </div>
 
                 {/* Inline beat editor (authored project boards only) */}
@@ -458,6 +557,15 @@ function MarketingStoryboardCanvasInner({
                         fromTitle={connFromFrame.title}
                         toTitle={connToFrame.title}
                         onClose={() => setSelectedConnectionId(null)}
+                        onDelete={
+                            topology
+                                ? () => {
+                                    if (topology.onRemoveConnection(selectedConnection.id)) {
+                                        setSelectedConnectionId(null);
+                                    }
+                                }
+                                : undefined
+                        }
                     />
                 )}
             </div>
@@ -564,9 +672,10 @@ interface ConnectionPanelProps {
     fromTitle: string;
     toTitle: string;
     onClose: () => void;
+    onDelete?: () => void;
 }
 
-function ConnectionPanel({ connection, fromTitle, toTitle, onClose }: ConnectionPanelProps) {
+function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: ConnectionPanelProps) {
     const typeLabel = humanizeConnectionType(connection.type);
     const accentColor = connectionTypeColor(connection.type);
     const explanation = connectionTypeExplanation(connection.type);
@@ -675,6 +784,25 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose }: Connection
                             {connection.label}
                         </p>
                     </div>
+                )}
+
+                {onDelete && (
+                    <button
+                        type="button"
+                        onClick={onDelete}
+                        style={{
+                            background: 'rgba(239,68,68,0.14)',
+                            border: '1px solid rgba(239,68,68,0.4)',
+                            borderRadius: 6,
+                            color: '#FCA5A5',
+                            fontSize: 12,
+                            fontWeight: 700,
+                            padding: '6px 10px',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        Delete connection
+                    </button>
                 )}
             </div>
         </aside>

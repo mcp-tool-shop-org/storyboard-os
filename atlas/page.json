@@ -106,40 +106,40 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 1,
       "assigned": 0,
-      "changed": 5,
+      "changed": 16,
       "moved": 0,
-      "parts": 3,
-      "removed": 0,
+      "parts": 5,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-app-shell/src/history.test.ts.",
+        "sentence": "CI now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/storyboard-app-shell/src/history.test.ts"
+          "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/history.test.ts.",
+        "sentence": "Publish to npm now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.",
         "subjects": [
           ".github/workflows/publish.yml",
-          "packages/storyboard-app-shell/src/history.test.ts"
+          "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 5 changed content, across 3 parts.",
+        "sentence": "1 file added, 1 removed and 16 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
-      "generatedAt": "2026-12-10T10:13:59.142Z"
+      "commit": "a0fabc9639682efdab89aa8b70d7b922e1a1e085",
+      "generatedAt": "2026-12-10T10:20:53.805Z"
     },
     "unchanged": false
   },
@@ -148,7 +148,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a0fabc9639682efdab89aa8b70d7b922e1a1e085",
+  "commit": "3435befa79d162c99f94e4b162689f8bd2678566",
   "defaultBranch": "main",
   "derived": "16 parts, mostly TypeScript (242 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.",
   "doors": [
@@ -195,12 +195,12 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "rpg-storyboard",
           "depth": 0,
-          "files": 39
+          "files": 38
         },
         {
           "boundary": "rpg-storyboard-domain",
@@ -270,6 +270,7 @@
         "packages/marketing-storyboard-domain/src/beatStatus.test.ts",
         "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
         "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
+        "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
         "packages/marketing-storyboard-domain/src/frameSignals.test.ts",
         "packages/marketing-storyboard-domain/src/handoff.test.ts",
         "packages/marketing-storyboard-domain/src/labels.test.ts",
@@ -320,7 +321,7 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 80,
+      "runsCount": 81,
       "runsMore": 137,
       "sends": [
         "uploads coverage to Codecov"
@@ -375,12 +376,12 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "rpg-storyboard",
           "depth": 0,
-          "files": 39
+          "files": 38
         },
         {
           "boundary": "rpg-storyboard-domain",
@@ -445,6 +446,7 @@
         "packages/marketing-storyboard-domain/src/beatStatus.test.ts",
         "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
         "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
+        "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
         "packages/marketing-storyboard-domain/src/frameSignals.test.ts",
         "packages/marketing-storyboard-domain/src/handoff.test.ts",
         "packages/marketing-storyboard-domain/src/labels.test.ts",
@@ -493,7 +495,7 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 78,
+      "runsCount": 79,
       "runsMore": 134,
       "sends": [
         "creates a GitHub release",
@@ -585,21 +587,6 @@
     },
     {
       "files": [
-        "apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx",
-        "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
-      ],
-      "name": "TopologyToolbar",
-      "partLabels": [
-        "rpg-storyboard",
-        "storyboard-app-shell"
-      ],
-      "parts": [
-        "rpg-storyboard",
-        "storyboard-app-shell"
-      ]
-    },
-    {
-      "files": [
         "packages/marketing-storyboard-domain/src/project.ts",
         "packages/rpg-storyboard-domain/src/project.ts"
       ],
@@ -646,11 +633,26 @@
         "marketing-storyboard",
         "rpg-storyboard"
       ]
+    },
+    {
+      "files": [
+        "packages/cinematic-storyboard-domain/src/labels.ts",
+        "packages/marketing-storyboard-domain/src/labels.ts"
+      ],
+      "name": "humanizeConnectionType",
+      "partLabels": [
+        "cinematic-storyboard-domain",
+        "marketing-storyboard-domain"
+      ],
+      "parts": [
+        "cinematic-storyboard-domain",
+        "marketing-storyboard-domain"
+      ]
     }
   ],
   "duplicatesLead": "These are candidates from names and call order, not a judgement.",
   "duplicatesNote": [
-    "And 9 more pairs."
+    "And 8 more pairs."
   ],
   "edges": [
     {
@@ -681,10 +683,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T10:20:53.805Z",
+  "generatedAt": "2026-12-10T10:34:21.491Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
-    "18 reads go to a path their caller passes, not to this repository.",
+    "17 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -720,14 +722,14 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 84,
+  "testFiles": 85,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
-    "marketing-storyboard-domain": 17,
+    "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "storyboard-app-shell": 9,
     "storyboard-canvas": 13,
-    "storyboard-core": 46,
+    "storyboard-core": 48,
     "storyboard-routing": 2,
     "storyboard-storage": 5
   },

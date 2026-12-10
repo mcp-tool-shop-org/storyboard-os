@@ -24,6 +24,7 @@ import {
   setTestCriterionComplete,
   getProjectProgress,
   addFrame,
+  duplicateRpgFrame,
   removeFrame,
   addConnection,
   updateConnection,
@@ -35,25 +36,52 @@ import type { StoryboardFrameType, StoryboardConnectionType } from '../../lib/st
 import { addBeatBlocked, densityBanner, topologyOpBanner, type TopologyBanner } from '../../lib/storyboard/topology';
 import StoryboardCanvas, { type SaveStatus } from '../StoryboardCanvas';
 import { measureBoardDensity, textColors } from '@storyboard-os/core';
-import { ErrorBoundary } from '@storyboard-os/app-shell';
+import { findSpawnPosition } from '@storyboard-os/canvas';
+import { ErrorBoundary, useProjectHistory } from '@storyboard-os/app-shell';
 import CorruptStoreRecovery from './CorruptStoreRecovery';
 
 function ProjectBoardInner() {
-  const [project, setProject]   = useState<RpgStoryboardProject | null>(null);
   const [loading, setLoading]   = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [storeUnreadable, setStoreUnreadable] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>(null);
   const [topoBanner, setTopoBanner] = useState<TopologyBanner | null>(null);
 
-  // Keep a mutable ref to the latest project so handlePositionChange
-  // always reads the most current value without a stale closure.
-  const projectRef = useRef<RpgStoryboardProject | null>(null);
-
   // Timer ref for clearing the "Saved" chip after 2 seconds
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Monotonic sequence counter so older async IndexedDB saves never overwrite newer chip states
   const saveSeqRef = useRef(0);
+
+  const persistAsync = useCallback((updated: RpgStoryboardProject) => {
+    setSaveStatus('saving');
+    const seq = ++saveSeqRef.current;
+    void saveProjectAsync(updated).then((result) => {
+      if (seq !== saveSeqRef.current) return;
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+      if (result.ok) {
+        setSaveStatus('saved');
+        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
+      } else {
+        const prefix = result.code === 'QUOTA_EXCEEDED'
+          ? 'Storage full — '
+          : result.code === 'STORE_CORRUPT'
+            ? 'Storage corrupt — '
+            : 'Save error — ';
+        setSaveStatus({
+          kind: 'failed',
+          message: `${prefix}${result.message}`,
+          code: result.code,
+        });
+      }
+    });
+  }, []);
+
+  const history = useProjectHistory<RpgStoryboardProject | null>(null, {
+    onChange: (updated) => {
+      if (updated) persistAsync(updated);
+    },
+  });
+  const { project, projectRef, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
 
   // ── Load project from IndexedDB (or localStorage fallback) on mount ────────
   useEffect(() => {
@@ -79,14 +107,13 @@ function ProjectBoardInner() {
         setLoading(false);
         return;
       }
-      projectRef.current = p;
-      setProject(p);
+      reset(p);
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reset]);
 
   // Cleanup saved timer on unmount
   useEffect(() => {
@@ -95,49 +122,17 @@ function ProjectBoardInner() {
     };
   }, []);
 
-  // ── Shared save helper ─────────────────────────────────────────────────────
-  //
-  // F-AP-201 + Phase 3A: update projectRef.current and React state
-  // synchronously (zero stale closures), immediately show 'saving', and await
-  // the serialized IndexedDB transaction before transitioning to 'saved' (or a
-  // sticky failure chip if quota/storage errors occur).
-  const persistAndNotify = useCallback((updated: RpgStoryboardProject) => {
-    projectRef.current = updated;
-    setProject(updated);
-    setSaveStatus('saving');
-    const seq = ++saveSeqRef.current;
-    void saveProjectAsync(updated).then((result) => {
-      if (seq !== saveSeqRef.current) return;
-      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-      if (result.ok) {
-        setSaveStatus('saved');
-        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
-      } else {
-        const prefix = result.code === 'QUOTA_EXCEEDED'
-          ? 'Storage full — '
-          : result.code === 'STORE_CORRUPT'
-            ? 'Storage corrupt — '
-            : 'Save error — ';
-        setSaveStatus({
-          kind: 'failed',
-          message: `${prefix}${result.message}`,
-          code: result.code,
-        });
-      }
-    });
-  }, []);
-
-  // ── Frame position change → update project → save to localStorage ──────────
+  // ── Frame position change → commit onto 50-step Undo ring → save ───────────
   const handlePositionChange = useCallback(
     (frameId: string, position: { x: number; y: number }) => {
       const current = projectRef.current;
       if (!current) return;
-      persistAndNotify(updateFramePosition(current, frameId, position));
+      commit(updateFramePosition(current, frameId, position), { coalesceKey: `pos:${frameId}` });
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
 
-  // ── Frame content change → update project → save to localStorage ───────────
+  // ── Frame content change → commit onto 50-step Undo ring → save ────────────
   const handleFrameContentChange = useCallback(
     (
       frameId: string,
@@ -153,12 +148,12 @@ function ProjectBoardInner() {
       const afterAnn = annotations
         ? updateFrameAnnotations(afterContent, frameId, annotations)
         : afterContent;
-      persistAndNotify(afterAnn);
+      commit(afterAnn);
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
 
-  // ── Progress change → update project → save to localStorage ───────────────
+  // ── Progress change → commit onto 50-step Undo ring → save ────────────────
   const handleProgressChange = useCallback(
     (frameId: string, type: 'checklist' | 'test', index: number, complete: boolean) => {
       const current = projectRef.current;
@@ -166,9 +161,9 @@ function ProjectBoardInner() {
       const updated = type === 'checklist'
         ? setChecklistItemComplete(current, frameId, index, complete)
         : setTestCriterionComplete(current, frameId, index, complete);
-      persistAndNotify(updated);
+      commit(updated);
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
 
   // ── Topology (manual only — C3: no proposed edges) ────────────────────────
@@ -176,21 +171,28 @@ function ProjectBoardInner() {
     const banner = topologyOpBanner(result);
     setTopoBanner(banner);
     if (!result.ok) return false;
-    persistAndNotify(result.project);
+    commit(result.project);
     return true;
-  }, [persistAndNotify]);
+  }, [commit]);
 
-  const handleAddFrame = useCallback((type: StoryboardFrameType): boolean => {
+  const handleAddFrame = useCallback((type: StoryboardFrameType, selectedFrameId?: string | null): boolean => {
     const current = projectRef.current;
     if (!current) return false;
-    return applyTopology(addFrame(current, { type }));
-  }, [applyTopology]);
+    const position = findSpawnPosition(current.storyboard.frames, selectedFrameId);
+    return applyTopology(addFrame(current, { type, position }));
+  }, [applyTopology, projectRef]);
+
+  const handleDuplicateFrame = useCallback((frameId: string): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(duplicateRpgFrame(current, frameId));
+  }, [applyTopology, projectRef]);
 
   const handleRemoveFrame = useCallback((frameId: string): boolean => {
     const current = projectRef.current;
     if (!current) return false;
     return applyTopology(removeFrame(current, frameId));
-  }, [applyTopology]);
+  }, [applyTopology, projectRef]);
 
   const handleAddConnection = useCallback((input: {
     fromFrameId: string;
@@ -201,7 +203,7 @@ function ProjectBoardInner() {
     const current = projectRef.current;
     if (!current) return false;
     return applyTopology(addConnection(current, input));
-  }, [applyTopology]);
+  }, [applyTopology, projectRef]);
 
   const handleUpdateConnection = useCallback((
     connectionId: string,
@@ -210,13 +212,59 @@ function ProjectBoardInner() {
     const current = projectRef.current;
     if (!current) return false;
     return applyTopology(updateConnection(current, connectionId, patch));
-  }, [applyTopology]);
+  }, [applyTopology, projectRef]);
 
   const handleRemoveConnection = useCallback((connectionId: string): boolean => {
     const current = projectRef.current;
     if (!current) return false;
     return applyTopology(removeConnection(current, connectionId));
-  }, [applyTopology]);
+  }, [applyTopology, projectRef]);
+
+  const density = useMemo(
+    () => (project ? measureBoardDensity(project.storyboard) : undefined),
+    [project],
+  );
+  const banner = useMemo(
+    () => topoBanner ?? (density ? densityBanner(density) : null),
+    [topoBanner, density],
+  );
+  const topology = useMemo(() => {
+    if (!density) return undefined;
+    return {
+      addDisabled: addBeatBlocked(density),
+      density,
+      banner,
+      undo: {
+        canUndo,
+        canRedo,
+        undoDepth,
+        redoDepth,
+        onUndo: () => { undo(); },
+        onRedo: () => { redo(); },
+      },
+      onAddFrame: handleAddFrame,
+      onDuplicateFrame: handleDuplicateFrame,
+      onRemoveFrame: handleRemoveFrame,
+      onAddConnection: handleAddConnection,
+      onUpdateConnection: handleUpdateConnection,
+      onRemoveConnection: handleRemoveConnection,
+    };
+  }, [
+    density,
+    banner,
+    canUndo,
+    canRedo,
+    undoDepth,
+    redoDepth,
+    undo,
+    redo,
+    handleAddFrame,
+    handleDuplicateFrame,
+    handleRemoveFrame,
+    handleAddConnection,
+    handleUpdateConnection,
+    handleRemoveConnection,
+  ]);
 
   // ── Render states ──────────────────────────────────────────────────────────
 
@@ -245,25 +293,6 @@ function ProjectBoardInner() {
   }
 
   const progressSummary = getProjectProgress(project);
-  const density = measureBoardDensity(project.storyboard);
-  const banner = topoBanner ?? densityBanner(density);
-  const topology = useMemo(() => ({
-    addDisabled: addBeatBlocked(density),
-    banner,
-    onAddFrame: handleAddFrame,
-    onRemoveFrame: handleRemoveFrame,
-    onAddConnection: handleAddConnection,
-    onUpdateConnection: handleUpdateConnection,
-    onRemoveConnection: handleRemoveConnection,
-  }), [
-    density,
-    banner,
-    handleAddFrame,
-    handleRemoveFrame,
-    handleAddConnection,
-    handleUpdateConnection,
-    handleRemoveConnection,
-  ]);
 
   return (
     <StoryboardCanvas

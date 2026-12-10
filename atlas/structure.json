@@ -3426,7 +3426,7 @@
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "73cc0d353bdc5bf5eb5c90eaca2f2911d9fe30cb22482dd4a3c165cf07718d5b",
+          "hash": "0ab8450de9b1478e242e83bcee1ee7d901732437f8a557cf1d3a765b9469925e",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -3592,7 +3592,7 @@
           "exports": [
             "MarketingStoryboardCanvas"
           ],
-          "hash": "394a3f2b270b7ad8a90b83955f096bca2087ffc927b1ca0f8e40eaeb536be8d8",
+          "hash": "b1bbcc88d4c9f8cecf24267959f9e4b45917e3590c1624e0a6b1a14d88903407",
           "importNames": [
             {
               "form": "import",
@@ -3646,10 +3646,25 @@
                   "name": "ErrorBoundary"
                 },
                 {
+                  "name": "TopologyToolbar"
+                },
+                {
                   "name": "ViewControls"
                 },
                 {
                   "name": "createBoardViewStorage"
+                },
+                {
+                  "name": "TopologyBannerMessage",
+                  "type": true
+                },
+                {
+                  "name": "TopologyOption",
+                  "type": true
+                },
+                {
+                  "name": "TopologyUndoControls",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/app-shell",
@@ -3658,8 +3673,17 @@
             },
             {
               "form": "import",
-              "line": 30,
+              "line": 34,
               "names": [
+                {
+                  "name": "FRAME_TYPE_LABELS"
+                },
+                {
+                  "name": "MARKETING_CONNECTION_TYPES"
+                },
+                {
+                  "name": "MARKETING_FRAME_TYPES"
+                },
                 {
                   "name": "getMarketingFrameBadges"
                 },
@@ -3714,6 +3738,10 @@
                   "type": true
                 },
                 {
+                  "name": "MarketingFrameType",
+                  "type": true
+                },
+                {
                   "name": "Storyboard",
                   "type": true
                 },
@@ -3744,7 +3772,7 @@
             },
             {
               "form": "import",
-              "line": 54,
+              "line": 62,
               "names": [
                 {
                   "name": "statusColors"
@@ -3757,6 +3785,10 @@
                 },
                 {
                   "name": "typeScale"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/core",
@@ -3902,7 +3934,7 @@
           "exports": [
             "MarketingProjectBoard"
           ],
-          "hash": "3b3ba709a8d6cdad627b368bb63adbdc8fea429e695c0a340fe5c292377540d7",
+          "hash": "d0b41e862aea4bbe32d9e43c16321aa2cad24fb30846bc5c8704c43a8b5be4e8",
           "importNames": [
             {
               "form": "import",
@@ -3933,10 +3965,22 @@
               "line": 13,
               "names": [
                 {
-                  "name": "updateFramePosition"
+                  "name": "addMarketingConnection"
                 },
                 {
-                  "name": "updateMarketingBeat"
+                  "name": "addMarketingFrame"
+                },
+                {
+                  "name": "duplicateMarketingFrame"
+                },
+                {
+                  "name": "getProjectProgress"
+                },
+                {
+                  "name": "removeMarketingConnection"
+                },
+                {
+                  "name": "removeMarketingFrame"
                 },
                 {
                   "name": "setChecklistItemComplete"
@@ -3945,18 +3989,36 @@
                   "name": "setTestCriterionComplete"
                 },
                 {
-                  "name": "getProjectProgress"
+                  "name": "updateFramePosition"
                 },
                 {
-                  "name": "MarketingStoryboardProject",
-                  "type": true
+                  "name": "updateMarketingBeat"
+                },
+                {
+                  "name": "updateMarketingConnection"
                 },
                 {
                   "name": "FrameBasicsPatch",
                   "type": true
                 },
                 {
+                  "name": "MarketingConnectionType",
+                  "type": true
+                },
+                {
                   "name": "MarketingFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "MarketingFrameType",
+                  "type": true
+                },
+                {
+                  "name": "MarketingStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "MarketingTopologyResult",
                   "type": true
                 }
               ],
@@ -3966,13 +4028,44 @@
             },
             {
               "form": "import",
-              "line": 23,
+              "line": 32,
+              "names": [
+                {
+                  "name": "measureBoardDensity"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 33,
+              "names": [
+                {
+                  "name": "findSpawnPosition"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/canvas",
+              "specifier": "@storyboard-os/canvas",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 34,
               "names": [
                 {
                   "name": "CorruptStoreRecovery"
                 },
                 {
                   "name": "ErrorBoundary"
+                },
+                {
+                  "name": "useProjectHistory"
+                },
+                {
+                  "name": "TopologyBannerMessage",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/app-shell",
@@ -3982,6 +4075,8 @@
           ],
           "importOrder": [
             "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/marketing-storyboard/src/lib/projectStorage.ts",
             "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx"
@@ -3990,12 +4085,22 @@
             "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
             "apps/marketing-storyboard/src/lib/projectStorage.ts",
             "packages/marketing-storyboard-domain/src/index.ts",
-            "packages/storyboard-app-shell/src/index.ts"
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
           ],
           "packages": [
             {
               "manifest": "apps/marketing-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/canvas"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
             },
             {
               "manifest": "apps/marketing-storyboard/package.json",
@@ -5626,6 +5731,88 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "13029850beeac2d6cadd13d4d91a3e9318af9ef310b4c7785011dde811748a68",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "DENSITY_HARD_CAP"
+                },
+                {
+                  "name": "DENSITY_SOFT_CAP"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/marketing-storyboard-domain/src/project.ts",
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts",
+            "packages/marketing-storyboard-domain/src/validate.ts",
+            "packages/marketing-storyboard-domain/src/handoff.ts"
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts",
+            "packages/marketing-storyboard-domain/src/project.ts",
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/marketing-storyboard-domain/src/validate.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "e9feb4bc2259e3b18a8b7a8d4d1913f0c4c3b9da4c1a1095ae8e0713980b1b3c",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts"
@@ -5813,11 +6000,26 @@
             {
               "in": "generateCampaignHandoff",
               "kind": "throw",
-              "line": 560
+              "line": 528
             }
           ],
-          "hash": "a4b64fa790e5700b1a716a2768a5be46c5b2c9a99f2af381ed6eb324c3a26976",
+          "hash": "c6fefb1437e4c56b9e82d25a930ffa3ec2430d4e8738fd3ff34976345ab2b836",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "topologicalOrderCycleSafe"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
+            "packages/storyboard-core/src/index.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts",
             "packages/marketing-storyboard-domain/src/project.ts",
@@ -5829,12 +6031,19 @@
             "packages/marketing-storyboard-domain/src/labels.ts",
             "packages/marketing-storyboard-domain/src/launchReadiness.ts",
             "packages/marketing-storyboard-domain/src/project.ts",
-            "packages/marketing-storyboard-domain/src/schema.ts"
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
           ],
           "path": "packages/marketing-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "75cbc56d2d3ed98c5f78266f08f15761dd1f1d6e7b71ea12475874469c31f4a2",
+          "hash": "9ddcac985d90afa6115827ed4c0c7363baca0d0c039e1d9cdf52f41aed3d05ec",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/version.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
@@ -6012,16 +6221,43 @@
             "getApprovalGateSignals",
             "getCampaignCriticalPath",
             "getCampaignLaunchReadiness",
-            "getMeasurementLoopSignals"
+            "getMeasurementLoopSignals",
+            "isForwardCampaignEdge",
+            "isPreLaunchFrame"
           ],
-          "hash": "e889aa22d076b020a696f14ef8a44ef267d500ac4576577c3617c9f66dbea84b",
+          "hash": "d5bed9684044f3593e04b3327f76fa46283ee6c9255aa4bded636a03fb9968d5",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "findStronglyConnectedComponents"
+                },
+                {
+                  "name": "topologicalOrderCycleSafe"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
+            "packages/storyboard-core/src/index.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts"
           ],
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/beatStatus.ts",
-            "packages/marketing-storyboard-domain/src/schema.ts"
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
           ],
           "path": "packages/marketing-storyboard-domain/src/launchReadiness.ts"
         },
@@ -6076,7 +6312,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8409034abf94e48909e444fb191294553fb3a787ef8fcefbc09e6516623e279a",
+          "hash": "203721dc8ce1eea0a2c9034061c67e0889809f3c964761c07fcd4fa4e21c1005",
           "importNames": [
             {
               "form": "import",
@@ -6118,21 +6354,84 @@
         },
         {
           "exports": [
+            "addMarketingConnection",
+            "addMarketingFrame",
             "createCampaignProject",
+            "defaultMarketingFrameContent",
+            "duplicateMarketingFrame",
             "getFrameProgress",
             "getProjectProgress",
+            "removeMarketingConnection",
+            "removeMarketingFrame",
             "setChecklistItemComplete",
             "setTestCriterionComplete",
             "updateFrameAnnotations",
             "updateFrameBasics",
             "updateFrameContent",
             "updateFramePosition",
-            "updateMarketingBeat"
+            "updateMarketingBeat",
+            "updateMarketingConnection"
           ],
-          "hash": "a23d4e492eb1e22fcc5d22dd79e4d446fa654166dec36e60b6593e4fba542459",
+          "hash": "e134d1689f6fa89be65fe61a4120119836cd8a6d85c8723944b9524eec7a0f5a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "addConnection"
+                },
+                {
+                  "name": "addFrame"
+                },
+                {
+                  "name": "duplicateFrame"
+                },
+                {
+                  "name": "measureBoardDensity"
+                },
+                {
+                  "name": "removeConnection"
+                },
+                {
+                  "name": "removeFrameCascade"
+                },
+                {
+                  "name": "updateConnection"
+                },
+                {
+                  "name": "DENSITY_SOFT_CAP"
+                },
+                {
+                  "name": "DENSITY_HARD_CAP"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/marketing-storyboard-domain/src/templates.ts",
+            "packages/marketing-storyboard-domain/src/validate.ts"
+          ],
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts",
-            "packages/marketing-storyboard-domain/src/templates.ts"
+            "packages/marketing-storyboard-domain/src/templates.ts",
+            "packages/marketing-storyboard-domain/src/validate.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
           ],
           "path": "packages/marketing-storyboard-domain/src/project.ts"
         },
@@ -6334,12 +6633,15 @@
           "exports": [
             "validateMarketingStoryboard"
           ],
-          "hash": "6c57b09d678852f8417763ec00035f5ebbcf0d5c54775edc0dc0fb2eac251a53",
+          "hash": "20c10d160a975aec439a2ce1a3d182f94a1e4963e49ae11877dc83fdf7d32499",
           "importNames": [
             {
               "form": "import",
               "line": 19,
               "names": [
+                {
+                  "name": "findStronglyConnectedComponents"
+                },
                 {
                   "name": "validateStoryboard"
                 },
@@ -6359,9 +6661,11 @@
           ],
           "importOrder": [
             "packages/storyboard-core/src/index.ts",
-            "packages/marketing-storyboard-domain/src/schema.ts"
+            "packages/marketing-storyboard-domain/src/schema.ts",
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts"
           ],
           "importsFiles": [
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/storyboard-core/src/index.ts"
           ],
@@ -6427,7 +6731,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 17,
+      "testedBy": 18,
       "unresolvedSites": 0
     },
     {
@@ -6601,7 +6905,7 @@
           "exports": [
             "StoryboardCanvas"
           ],
-          "hash": "88458b4a97956188a1c0df8ff4dd583d6849d30deb94df8059cc68813931edb0",
+          "hash": "cfa49582d7dedfbf5c17c865d13b92e7e02c08a17cfdd52456742dca1a169d0c",
           "importNames": [
             {
               "form": "import",
@@ -6724,6 +7028,10 @@
                 },
                 {
                   "name": "spacing"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/core",
@@ -6741,7 +7049,14 @@
                   "name": "HANDBOOK_URL"
                 },
                 {
+                  "name": "TopologyToolbar"
+                },
+                {
                   "name": "ViewControls"
+                },
+                {
+                  "name": "TopologyUndoControls",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/app-shell",
@@ -6760,12 +7075,10 @@
             "packages/storyboard-app-shell/src/index.ts",
             "apps/rpg-storyboard/src/components/storyboard/FrameInspector.tsx",
             "apps/rpg-storyboard/src/components/storyboard/FanControls.tsx",
-            "apps/rpg-storyboard/src/components/projects/BeatEditPanel.tsx",
-            "apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx"
+            "apps/rpg-storyboard/src/components/projects/BeatEditPanel.tsx"
           ],
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/BeatEditPanel.tsx",
-            "apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx",
             "apps/rpg-storyboard/src/components/storyboard/FanControls.tsx",
             "apps/rpg-storyboard/src/components/storyboard/FrameInspector.tsx",
             "apps/rpg-storyboard/src/lib/storyboard/boardViewStorage.ts",
@@ -7045,7 +7358,7 @@
           "exports": [
             "ProjectBoard"
           ],
-          "hash": "d349e18e29785f6c315e0b73784092cb52d02109e3af791536ad3f26bff8bd2f",
+          "hash": "071ccceeeeafd962b486735ddcc3cecf607510a4d620c813b388c1604eb6944a",
           "importNames": [
             {
               "form": "import",
@@ -7076,7 +7389,7 @@
             },
             {
               "form": "import",
-              "line": 32,
+              "line": 33,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -7101,7 +7414,7 @@
             },
             {
               "form": "import",
-              "line": 37,
+              "line": 38,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -7116,10 +7429,25 @@
             },
             {
               "form": "import",
-              "line": 38,
+              "line": 39,
+              "names": [
+                {
+                  "name": "findSpawnPosition"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/canvas",
+              "specifier": "@storyboard-os/canvas",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 40,
               "names": [
                 {
                   "name": "ErrorBoundary"
+                },
+                {
+                  "name": "useProjectHistory"
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/app-shell",
@@ -7135,6 +7463,7 @@
             "apps/rpg-storyboard/src/lib/storyboard/topology.ts",
             "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx",
             "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/rpg-storyboard/src/components/projects/CorruptStoreRecovery.tsx"
           ],
@@ -7147,12 +7476,17 @@
             "apps/rpg-storyboard/src/lib/storyboard/topology.ts",
             "packages/rpg-storyboard-domain/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
             "packages/storyboard-core/src/index.ts"
           ],
           "packages": [
             {
               "manifest": "apps/rpg-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/rpg-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/canvas"
             },
             {
               "manifest": "apps/rpg-storyboard/package.json",
@@ -7407,54 +7741,6 @@
             }
           ],
           "path": "apps/rpg-storyboard/src/components/projects/ProjectList.tsx"
-        },
-        {
-          "exports": [
-            "TopologyToolbar"
-          ],
-          "hash": "baea307f61c99e64d55138b7d8af2ad4aa0f1b8e1b33d18c8cd08c87744a2f75",
-          "importNames": [
-            {
-              "form": "import",
-              "line": 10,
-              "names": [
-                {
-                  "name": "useState"
-                }
-              ],
-              "purl": "pkg:npm/react",
-              "specifier": "react",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 17,
-              "names": [
-                {
-                  "name": "textColors"
-                }
-              ],
-              "purl": "pkg:npm/%40storyboard-os/core",
-              "specifier": "@storyboard-os/core",
-              "typeOnly": false
-            }
-          ],
-          "importsFiles": [
-            "apps/rpg-storyboard/src/lib/storyboard/schema.ts",
-            "apps/rpg-storyboard/src/lib/storyboard/topology.ts",
-            "packages/storyboard-core/src/index.ts"
-          ],
-          "packages": [
-            {
-              "manifest": "apps/rpg-storyboard/package.json",
-              "purl": "pkg:npm/%40storyboard-os/core"
-            },
-            {
-              "manifest": "apps/rpg-storyboard/package.json",
-              "purl": "pkg:npm/react"
-            }
-          ],
-          "path": "apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx"
         },
         {
           "exports": [
@@ -7811,7 +8097,7 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/handoffLoad.ts"
         },
         {
-          "hash": "d8165d5a540a3a60b25430e6ff3dc9540f0b846bb3268a3f7fe62b4005b958ae",
+          "hash": "d78c052bf1a6df97da2f8f02d0044ea65540368170ae1f360a9485f13ef97f7e",
           "importNames": [
             {
               "form": "reexport",
@@ -7848,6 +8134,9 @@
                   "name": "addFrame"
                 },
                 {
+                  "name": "duplicateRpgFrame"
+                },
+                {
                   "name": "removeFrame"
                 },
                 {
@@ -7872,7 +8161,7 @@
             },
             {
               "form": "reexport",
-              "line": 28,
+              "line": 29,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -9612,7 +9901,7 @@
             "generateProjectHandoff",
             "generateProjectMarkdown"
           ],
-          "hash": "11fac431b0f43b6cb29c0f54c3d0e52c190ae0b5043360affb563d0954ef6f95",
+          "hash": "c69b2bb315784225b34db9344e9c7521f11c2d37e9483cabae554ec2c73dfc60",
           "importNames": [
             {
               "form": "import",
@@ -9620,6 +9909,9 @@
               "names": [
                 {
                   "name": "statusLabels"
+                },
+                {
+                  "name": "topologicalOrderCycleSafe"
                 },
                 {
                   "name": "StoryboardConnection",
@@ -9764,7 +10056,7 @@
           "path": "packages/rpg-storyboard-domain/src/handoffValidate.ts"
         },
         {
-          "hash": "58226052072932871a2868690339ab7c537f85bdca26686f3ade57999eeacfc3",
+          "hash": "f41412372926e36339393dc2223d7ca912757fb7b2dc2bc93c7bd42d8b681708",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/version.ts",
             "packages/rpg-storyboard-domain/src/schema.ts",
@@ -9803,7 +10095,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "57f6b70d8e7799329cd9589652250765a155ae8af50b3215afc6874fd8a0d57a",
+          "hash": "29399356b4fc18d9c71748ae30ea870d9df219674c006a82f36e6d4985432bbf",
           "importNames": [
             {
               "form": "import",
@@ -9825,7 +10117,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 26,
               "names": [
                 {
                   "name": "DENSITY_SOFT_CAP"
@@ -9869,6 +10161,7 @@
             "addConnection",
             "addFrame",
             "createProject",
+            "duplicateRpgFrame",
             "getFrameProgress",
             "getProjectProgress",
             "removeConnection",
@@ -9881,14 +10174,32 @@
             "updateFrameContent",
             "updateFramePosition"
           ],
-          "hash": "0f2b30d144187b449ad3e21694e149dff2de700403a3e5c912ae1f1e9cc40e41",
+          "hash": "c20a4c77c02644312c44676398743c1840430f7e987ee0532335fa05f1ad3f67",
           "importNames": [
             {
               "form": "import",
               "line": 27,
               "names": [
                 {
+                  "name": "addConnection"
+                },
+                {
+                  "name": "addFrame"
+                },
+                {
+                  "name": "duplicateFrame"
+                },
+                {
                   "name": "measureBoardDensity"
+                },
+                {
+                  "name": "removeConnection"
+                },
+                {
+                  "name": "removeFrameCascade"
+                },
+                {
+                  "name": "updateConnection"
                 },
                 {
                   "name": "DENSITY_SOFT_CAP"
@@ -10277,14 +10588,14 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 2,
+          "reads": 1,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 2,
+      "outsideReads": 1,
       "role": "code",
       "testRunners": [
         "vitest"
@@ -12887,7 +13198,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 46,
+      "testedBy": 48,
       "unresolvedSites": 0
     },
     {
@@ -13802,12 +14113,12 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "rpg-storyboard",
           "depth": 0,
-          "files": 39
+          "files": 38
         },
         {
           "boundary": "rpg-storyboard-domain",
@@ -14282,6 +14593,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/frameSignals.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
@@ -15052,7 +15377,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 88,
+      "runsCount": 89,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -15117,7 +15442,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -15253,7 +15578,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -15810,12 +16135,12 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "rpg-storyboard",
           "depth": 0,
-          "files": 39
+          "files": 38
         },
         {
           "boundary": "rpg-storyboard-domain",
@@ -16063,6 +16388,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
@@ -16438,7 +16770,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 86,
+      "runsCount": 87,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -16508,7 +16840,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -16794,7 +17126,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "a0fabc9639682efdab89aa8b70d7b922e1a1e085",
+    "commit": "3435befa79d162c99f94e4b162689f8bd2678566",
     "tracked": 424
   },
   "landings": [
@@ -18799,7 +19131,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 84,
+  "testFiles": 85,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

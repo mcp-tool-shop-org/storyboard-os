@@ -11,16 +11,32 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  updateFramePosition,
-  updateMarketingBeat,
+  addMarketingConnection,
+  addMarketingFrame,
+  duplicateMarketingFrame,
+  getProjectProgress,
+  removeMarketingConnection,
+  removeMarketingFrame,
   setChecklistItemComplete,
   setTestCriterionComplete,
-  getProjectProgress,
-  type MarketingStoryboardProject,
+  updateFramePosition,
+  updateMarketingBeat,
+  updateMarketingConnection,
   type FrameBasicsPatch,
+  type MarketingConnectionType,
   type MarketingFrameContent,
+  type MarketingFrameType,
+  type MarketingStoryboardProject,
+  type MarketingTopologyResult,
 } from '@storyboard-os/marketing-domain';
-import { CorruptStoreRecovery, ErrorBoundary } from '@storyboard-os/app-shell';
+import { measureBoardDensity } from '@storyboard-os/core';
+import { findSpawnPosition } from '@storyboard-os/canvas';
+import {
+  CorruptStoreRecovery,
+  ErrorBoundary,
+  useProjectHistory,
+  type TopologyBannerMessage,
+} from '@storyboard-os/app-shell';
 import {
   downloadRawMarketingStoreBlobAsync,
   hydrateMarketingStore,
@@ -31,15 +47,36 @@ import {
 import MarketingStoryboardCanvas, { type MarketingSaveStatus } from '../MarketingStoryboardCanvas';
 
 function MarketingProjectBoardInner() {
-  const [project, setProject] = useState<MarketingStoryboardProject | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [storeUnreadable, setStoreUnreadable] = useState(false);
   const [saveStatus, setSaveStatus] = useState<MarketingSaveStatus>(null);
+  const [topoBanner, setTopoBanner] = useState<TopologyBannerMessage | null>(null);
 
-  const projectRef = useRef<MarketingStoryboardProject | null>(null);
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
+
+  const persistAsync = useCallback((updated: MarketingStoryboardProject) => {
+    setSaveStatus('saving');
+    const seq = ++saveSeqRef.current;
+    void saveMarketingProjectAsync(updated).then((res) => {
+      if (seq !== saveSeqRef.current) return;
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+      if (res.ok) {
+        setSaveStatus('saved');
+        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
+      } else {
+        setSaveStatus({ kind: 'failed', message: res.message, code: res.code });
+      }
+    });
+  }, []);
+
+  const history = useProjectHistory<MarketingStoryboardProject | null>(null, {
+    onChange: (updated) => {
+      if (updated) persistAsync(updated);
+    },
+  });
+  const { project, projectRef, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
 
   useEffect(() => {
     let cancelled = false;
@@ -62,14 +99,13 @@ function MarketingProjectBoardInner() {
         setLoading(false);
         return;
       }
-      projectRef.current = found;
-      setProject(found);
+      reset(found);
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reset]);
 
   useEffect(() => {
     return () => {
@@ -77,39 +113,22 @@ function MarketingProjectBoardInner() {
     };
   }, []);
 
-  const persistAndNotify = useCallback((updated: MarketingStoryboardProject) => {
-    projectRef.current = updated;
-    setProject(updated);
-    setSaveStatus('saving');
-    const seq = ++saveSeqRef.current;
-    void saveMarketingProjectAsync(updated).then((res) => {
-      if (seq !== saveSeqRef.current) return;
-      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-      if (res.ok) {
-        setSaveStatus('saved');
-        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
-      } else {
-        setSaveStatus({ kind: 'failed', message: res.message, code: res.code });
-      }
-    });
-  }, []);
-
   const handlePositionChange = useCallback(
     (frameId: string, position: { x: number; y: number }) => {
       const current = projectRef.current;
       if (!current) return;
-      persistAndNotify(updateFramePosition(current, frameId, position));
+      commit(updateFramePosition(current, frameId, position), { coalesceKey: `pos:${frameId}` });
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
 
   const handleBeatChange = useCallback(
     (frameId: string, basics: FrameBasicsPatch, content: Partial<MarketingFrameContent>) => {
       const current = projectRef.current;
       if (!current) return;
-      persistAndNotify(updateMarketingBeat(current, frameId, { basics, content }));
+      commit(updateMarketingBeat(current, frameId, { basics, content }));
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
 
   const handleProgressChange = useCallback(
@@ -120,15 +139,113 @@ function MarketingProjectBoardInner() {
         type === 'checklist'
           ? setChecklistItemComplete(current, frameId, index, complete)
           : setTestCriterionComplete(current, frameId, index, complete);
-      persistAndNotify(updated);
+      commit(updated);
     },
-    [persistAndNotify],
+    [commit, projectRef],
   );
+
+  const applyTopology = useCallback((result: MarketingTopologyResult): boolean => {
+    if (!result.ok) {
+      setTopoBanner({ text: result.message, tone: 'error' });
+      return false;
+    }
+    setTopoBanner(result.warning ? { text: result.warning, tone: 'warn' } : null);
+    commit(result.project);
+    return true;
+  }, [commit]);
+
+  const handleAddFrame = useCallback((type: MarketingFrameType, selectedFrameId?: string | null): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    const position = findSpawnPosition(current.storyboard.frames, selectedFrameId);
+    return applyTopology(addMarketingFrame(current, { type, position }));
+  }, [applyTopology, projectRef]);
+
+  const handleDuplicateFrame = useCallback((frameId: string): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(duplicateMarketingFrame(current, frameId));
+  }, [applyTopology, projectRef]);
+
+  const handleRemoveFrame = useCallback((frameId: string): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(removeMarketingFrame(current, frameId));
+  }, [applyTopology, projectRef]);
+
+  const handleAddConnection = useCallback((input: {
+    fromFrameId: string;
+    toFrameId: string;
+    type: MarketingConnectionType;
+    label?: string;
+  }): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(addMarketingConnection(current, input));
+  }, [applyTopology, projectRef]);
+
+  const handleUpdateConnection = useCallback((
+    connectionId: string,
+    patch: { type?: MarketingConnectionType; label?: string | null },
+  ): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(updateMarketingConnection(current, connectionId, patch));
+  }, [applyTopology, projectRef]);
+
+  const handleRemoveConnection = useCallback((connectionId: string): boolean => {
+    const current = projectRef.current;
+    if (!current) return false;
+    return applyTopology(removeMarketingConnection(current, connectionId));
+  }, [applyTopology, projectRef]);
 
   const progressSummary = useMemo(
     () => (project ? getProjectProgress(project) : undefined),
     [project],
   );
+
+  const density = useMemo(
+    () => (project ? measureBoardDensity(project.storyboard) : undefined),
+    [project],
+  );
+
+  const topology = useMemo(() => {
+    if (!density) return undefined;
+    return {
+      addDisabled: density.level === 'over',
+      density,
+      banner: topoBanner,
+      undo: {
+        canUndo,
+        canRedo,
+        undoDepth,
+        redoDepth,
+        onUndo: () => { undo(); },
+        onRedo: () => { redo(); },
+      },
+      onAddFrame: handleAddFrame,
+      onDuplicateFrame: handleDuplicateFrame,
+      onRemoveFrame: handleRemoveFrame,
+      onAddConnection: handleAddConnection,
+      onUpdateConnection: handleUpdateConnection,
+      onRemoveConnection: handleRemoveConnection,
+    };
+  }, [
+    density,
+    topoBanner,
+    canUndo,
+    canRedo,
+    undoDepth,
+    redoDepth,
+    undo,
+    redo,
+    handleAddFrame,
+    handleDuplicateFrame,
+    handleRemoveFrame,
+    handleAddConnection,
+    handleUpdateConnection,
+    handleRemoveConnection,
+  ]);
 
   if (loading) {
     return <StateScreen text="Loading campaign…" />;
@@ -159,6 +276,7 @@ function MarketingProjectBoardInner() {
       projectProgress={project.progress}
       progressSummary={progressSummary}
       saveStatus={saveStatus}
+      topology={topology}
     />
   );
 }
