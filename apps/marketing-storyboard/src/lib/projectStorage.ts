@@ -16,6 +16,7 @@ import {
   validateStoryboard,
   type MarketingStoryboardProject,
 } from '@storyboard-os/marketing-domain';
+import { triggerJsonDownload } from '@storyboard-os/app-shell';
 import {
   createProjectStore,
   isRecord,
@@ -105,28 +106,12 @@ export function deleteMarketingProjectAsync(id: string): Promise<WriteResult> {
   return marketingProjectStore.deleteProjectAsync(id);
 }
 
-function triggerJsonDownload(raw: string, filename: string): boolean {
-  if (typeof document === 'undefined' || typeof URL === 'undefined') return false;
-  try {
-    const blob = new Blob([raw], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export async function downloadRawMarketingStoreBlobAsync(
   filename = 'marketing-sb-projects-raw.json',
 ): Promise<boolean> {
   const raw = await marketingProjectStore.getRawStoreBlobAsync();
   if (raw === null || raw === '') return false;
-  return triggerJsonDownload(raw, filename);
+  return triggerJsonDownload(filename, raw);
 }
 
 export function serializeMarketingProjectPack(project: MarketingStoryboardProject): string {
@@ -135,7 +120,7 @@ export function serializeMarketingProjectPack(project: MarketingStoryboardProjec
 
 export function downloadMarketingProjectPack(project: MarketingStoryboardProject): boolean {
   const json = serializeMarketingProjectPack(project);
-  return triggerJsonDownload(json, projectPackFilename(project.title, `marketing-${project.id}`));
+  return triggerJsonDownload(projectPackFilename(project.title, `marketing-${project.id}`), json);
 }
 
 export async function importMarketingProjectPack(

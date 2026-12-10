@@ -1,0 +1,43 @@
+{
+  "name": "@storyboard-os/app-shell",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Internal shared React chrome, storage I/O, viewport persistence, and responsive layout helpers for Storyboard OS vertical apps.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --external react --external react-dom --external @storyboard-os/core --external @storyboard-os/canvas --external @storyboard-os/routing --external @storyboard-os/storage",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@storyboard-os/canvas": "workspace:*",
+    "@storyboard-os/core": "workspace:*",
+    "@storyboard-os/routing": "workspace:*",
+    "@storyboard-os/storage": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.0.0",
+    "vitest": "^5.1.2"
+  }
+}

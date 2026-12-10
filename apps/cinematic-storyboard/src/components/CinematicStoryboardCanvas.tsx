@@ -19,10 +19,16 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
     StoryboardCanvas as KonvaBoard,
-    type StoryboardCanvasConfig,
     type CanvasFrame,
     type ViewportHandle,
 } from '@storyboard-os/canvas';
+import {
+    BrandMark,
+    ErrorBoundary,
+    ViewControls,
+    createBoardViewStorage,
+    useCompactViewport,
+} from '@storyboard-os/app-shell';
 import {
     getCinematicFrameBadges,
     getSequenceReadiness,
@@ -44,41 +50,16 @@ import {
     type CinematicProgressSummary,
 } from '@storyboard-os/cinematic-domain';
 import type { Storyboard } from '@storyboard-os/cinematic-domain';
-import { statusColors } from '@storyboard-os/core';
+import { statusColors, surfaces, textColors } from '@storyboard-os/core';
+import {
+    CINEMATIC_CANVAS_CONFIG,
+    CINEMATIC_CONNECTION_COLORS,
+    CINEMATIC_LEGEND,
+    CINEMATIC_STATUS_HEADER_COLORS,
+} from '../lib/cinematicCanvasConfig';
 import CinematicFrameInspector from './CinematicFrameInspector';
 import CinematicShotEditPanel from './projects/CinematicShotEditPanel';
 import ProductionSignalPanel from './ProductionSignalPanel';
-import ErrorBoundary from './ErrorBoundary';
-
-// ─── Cinematic canvas config ──────────────────────────────────────────────────
-
-const CINEMATIC_CANVAS_CONFIG: StoryboardCanvasConfig = {
-    frameTypeStyles: {
-        sequence:     { bg: '#0c1620', accent: '#475569', label: 'SEQUENCE' },
-        shot:         { bg: '#0c1a2e', accent: '#3B82F6', label: 'SHOT' },
-        camera_move:  { bg: '#071a1a', accent: '#06B6D4', label: 'CAMERA' },
-        action:       { bg: '#1f0e00', accent: '#F97316', label: 'ACTION' },
-        dialogue:     { bg: '#14092e', accent: '#A855F7', label: 'DIALOGUE' },
-        transition:   { bg: '#0e0e1a', accent: '#6366F1', label: 'TRANSITION' },
-        vfx:          { bg: '#1a0e1a', accent: cinematicColors.vfx, label: 'VFX' },
-        audio:        { bg: '#071a0c', accent: '#22C55E', label: 'AUDIO' },
-        edit_beat:    { bg: '#1a1500', accent: '#EAB308', label: 'EDIT' },
-    },
-    connectionTypeStyles: {
-        sequence:        { stroke: '#475569', strokeWidth: 1.5 },
-        match_cut:       { stroke: '#3B82F6', dash: [8, 4], strokeWidth: 2 },
-        cutaway:         { stroke: '#F97316', dash: [6, 3], strokeWidth: 1.5 },
-        reaction:        { stroke: '#A855F7', dash: [6, 3], strokeWidth: 2 },
-        transition:      { stroke: '#6366F1', dash: [6, 3], strokeWidth: 1.5 },
-        continuity:      { stroke: '#22C55E', dash: [4, 4], strokeWidth: 1.5 },
-        parallel_action: { stroke: '#EAB308', dash: [8, 4], strokeWidth: 2 },
-        fallback:        { stroke: '#334155', dash: [4, 4], strokeWidth: 1.5 },
-    },
-    defaultFrameStyle: { bg: '#0e1018', accent: '#475569', label: 'FRAME' },
-    defaultConnectionStyle: { stroke: '#475569', strokeWidth: 1.5 },
-};
-
-// ─── Connection type display config ──────────────────────────────────────────
 
 const CONNECTION_TYPE_LABELS: Record<string, string> = {
     sequence:        'Sequence',
@@ -91,16 +72,7 @@ const CONNECTION_TYPE_LABELS: Record<string, string> = {
     fallback:        'Fallback',
 };
 
-const CONNECTION_TYPE_COLORS: Record<string, string> = {
-    sequence:        '#475569',
-    match_cut:       '#3B82F6',
-    cutaway:         '#F97316',
-    reaction:        '#A855F7',
-    transition:      '#6366F1',
-    continuity:      '#22C55E',
-    parallel_action: '#EAB308',
-    fallback:        '#334155',
-};
+const CONNECTION_TYPE_COLORS: Record<string, string> = CINEMATIC_CONNECTION_COLORS;
 
 const CONNECTION_EXPLANATIONS: Record<string, string> = {
     sequence:        'This shot follows sequentially. Hard cut or standard transition.',
@@ -113,15 +85,8 @@ const CONNECTION_EXPLANATIONS: Record<string, string> = {
     fallback:        'Alternative path — used if the primary shot is not achievable.',
 };
 
-// ─── Legend ───────────────────────────────────────────────────────────────────
-
-const LEGEND = [
-    { type: 'sequence', color: '#475569', label: 'Sequence', dashed: false, weight: 1.5 },
-    { type: 'match_cut', color: '#3B82F6', label: 'Match Cut', dashed: true, weight: 2 },
-    { type: 'reaction', color: '#A855F7', label: 'Reaction', dashed: true, weight: 2 },
-    { type: 'parallel_action', color: '#EAB308', label: DOMAIN_CONNECTION_TYPE_LABELS.parallel_action, dashed: true, weight: 2 },
-    { type: 'continuity', color: '#22C55E', label: 'Continuity', dashed: true, weight: 1.5 },
-];
+const LEGEND = CINEMATIC_LEGEND;
+const cinematicBoardViewStorage = createBoardViewStorage('cinematic-sb');
 
 // ─── Layout constants ─────────────────────────────────────────────────────────
 
@@ -189,6 +154,7 @@ function CinematicStoryboardCanvasInner({
     const [scale, setScale] = useState(1);
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
     const [typeFilter, setTypeFilter] = useState<string[] | null>(null);
+    const compactViewport = useCompactViewport();
 
     const canvasRef = useRef<ViewportHandle | null>(null);
 
@@ -321,21 +287,29 @@ function CinematicStoryboardCanvasInner({
 
             {/* ── Header bar ────────────────────────────────────────────────────── */}
             <header style={{
-                height: HEADER_HEIGHT,
-                padding: '0 20px',
-                background: 'rgba(15,23,42,0.97)',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
-                display: 'flex', alignItems: 'center', gap: 16,
+                minHeight: HEADER_HEIGHT,
+                padding: '6px 16px',
+                background: surfaces.bgChrome,
+                borderBottom: `1px solid ${surfaces.border}`,
+                display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
                 flexShrink: 0, zIndex: 30,
             }}>
-                <a href={backHref ?? '/'} style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                <BrandMark accent={cinematicColors.vfx} homeHref="/" showHandbookLink={!compactViewport} />
+                <a href={backHref ?? '/'} style={{ fontSize: 11, color: textColors.secondary, textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                     {backLabel ? `← ${backLabel}` : 'Cinematic Storyboard'}
                 </a>
                 <span style={{ color: '#1e293b' }}>|</span>
                 {reelControls && (
                     <button
                         type="button"
-                        onClick={reelControls.onToggle}
+                        onClick={() => {
+                            if (compactViewport && !reelControls.open) {
+                                setSelectedFrameId(null);
+                                setSelectedConnectionId(null);
+                                setShowSignals(false);
+                            }
+                            reelControls.onToggle();
+                        }}
                         aria-pressed={reelControls.open}
                         style={{
                             fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 4,
@@ -348,11 +322,11 @@ function CinematicStoryboardCanvasInner({
                         Reel ({reelControls.sequenceCount})
                     </button>
                 )}
-                <span style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: 14, fontWeight: 700, color: textColors.heading, whiteSpace: 'nowrap' }}>
                     {storyboard.title}
                 </span>
-                {storyboard.description && (
-                    <span style={{ fontSize: 12, color: '#475569', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {storyboard.description && !compactViewport && (
+                    <span style={{ fontSize: 12, color: textColors.secondary, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {storyboard.description}
                     </span>
                 )}
@@ -384,7 +358,16 @@ function CinematicStoryboardCanvasInner({
                     <HealthBadge health={productionSignals.health} reason={productionSignals.healthReason} />
                     <button
                         type="button"
-                        onClick={() => setShowSignals(s => !s)}
+                        onClick={() => {
+                            setShowSignals(s => {
+                                const next = !s;
+                                if (next && compactViewport) {
+                                    setSelectedFrameId(null);
+                                    setSelectedConnectionId(null);
+                                }
+                                return next;
+                            });
+                        }}
                         title="Production Signals (P)"
                         aria-pressed={showSignals}
                         style={{
@@ -427,6 +410,7 @@ function CinematicStoryboardCanvasInner({
                 }}>
                     <KonvaBoard
                         ref={canvasRef}
+                        boardKey={storyboard.id}
                         frames={canvasFrames}
                         connections={nestView.connections}
                         config={CINEMATIC_CANVAS_CONFIG}
@@ -435,7 +419,10 @@ function CinematicStoryboardCanvasInner({
                         selectedConnectionId={selectedConnectionId}
                         onSelectConnection={handleSelectConnection}
                         onFramePositionChange={onFramePositionChange}
-                        onViewStateChange={v => setScale(v.scale)}
+                        onViewStateChange={v => {
+                            setScale(v.scale);
+                            cinematicBoardViewStorage.save(storyboard.id, v);
+                        }}
                         autoFit
                     />
 
@@ -553,58 +540,9 @@ function CinematicStoryboardCanvasInner({
     );
 }
 
-// ─── ViewControls ─────────────────────────────────────────────────────────────
-
-const BTN: React.CSSProperties = {
-    background: 'rgba(15,24,42,0.92)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    borderRadius: 5,
-    color: '#94a3b8',
-    cursor: 'pointer',
-    fontSize: 15,
-    fontWeight: 700,
-    lineHeight: 1,
-    padding: '6px 10px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'border-color 0.12s, color 0.12s',
-    userSelect: 'none',
-};
-
-function CtrlBtn({ label, title, onClick }: { label: string; title: string; onClick: () => void }) {
-    return (
-        <button title={title} onClick={onClick} style={BTN}>
-            {label}
-        </button>
-    );
-}
-
-function ViewControls({ canvasRef, scale }: { canvasRef: React.RefObject<ViewportHandle | null>; scale: number }) {
-    const pct = Math.round(scale * 100);
-    return (
-        <div style={{
-            position: 'absolute', bottom: 12, right: 12,
-            display: 'flex', gap: 4, zIndex: 20,
-            alignItems: 'center',
-        }}>
-            <span style={{ fontSize: 10, color: '#475569', marginRight: 4 }}>{pct}%</span>
-            <CtrlBtn label="+" title="Zoom in (=)" onClick={() => canvasRef.current?.zoomIn()} />
-            <CtrlBtn label="−" title="Zoom out (-)" onClick={() => canvasRef.current?.zoomOut()} />
-            <CtrlBtn label="⊡" title="Fit to frames (F)" onClick={() => canvasRef.current?.fitToFrames()} />
-            <CtrlBtn label="1:1" title="Reset (0)" onClick={() => canvasRef.current?.resetView()} />
-        </div>
-    );
-}
-
 // ─── ReadinessCounts ──────────────────────────────────────────────────────────
 
-const STATUS_HEADER_COLORS: Record<CinematicBeatStatusLevel, string> = {
-    ready: '#22C55E',
-    partial: '#F97316',
-    draft: '#6B7280',
-    blocked: '#EF4444',
-};
+const STATUS_HEADER_COLORS: Record<CinematicBeatStatusLevel, string> = CINEMATIC_STATUS_HEADER_COLORS;
 
 function ReadinessCounts({ summary }: { summary: { ready: number; partial: number; draft: number; blocked: number } }) {
     // Annotate the source array, not the filter result — contextual typing does

@@ -20,14 +20,15 @@ import {
   type FrameBasicsPatch,
   type MarketingFrameContent,
 } from '@storyboard-os/marketing-domain';
+import { CorruptStoreRecovery, ErrorBoundary } from '@storyboard-os/app-shell';
 import {
+  downloadRawMarketingStoreBlobAsync,
   hydrateMarketingStore,
   getMarketingProject,
   saveMarketingProjectAsync,
   getLastMarketingReadWarning,
 } from '../../lib/projectStorage';
 import MarketingStoryboardCanvas, { type MarketingSaveStatus } from '../MarketingStoryboardCanvas';
-import ErrorBoundary from '../ErrorBoundary';
 
 function MarketingProjectBoardInner() {
   const [project, setProject] = useState<MarketingStoryboardProject | null>(null);
@@ -133,7 +134,14 @@ function MarketingProjectBoardInner() {
     return <StateScreen text="Loading campaign…" />;
   }
   if (storeUnreadable) {
-    return <StateScreen text="Campaign storage is corrupt. Open Projects to recover." href="/projects" linkLabel="← Projects" />;
+    return (
+      <CorruptStoreRecovery
+        onDownloadRawBlob={downloadRawMarketingStoreBlobAsync}
+        title="Saved campaign store could not be read"
+        backHref="/projects"
+        backLabel="← Back to Projects"
+      />
+    );
   }
   if (notFound || !project) {
     return <StateScreen text="Campaign project not found." href="/projects" linkLabel="← Back to Projects" />;

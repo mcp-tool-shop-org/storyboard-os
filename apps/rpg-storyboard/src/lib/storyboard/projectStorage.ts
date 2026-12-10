@@ -18,6 +18,7 @@ import {
   validateRpgStoryboard,
   type RpgStoryboardProject,
 } from '@storyboard-os/rpg-domain';
+import { triggerJsonDownload } from '@storyboard-os/app-shell';
 import {
   createProjectStore,
   isRecord,
@@ -160,32 +161,16 @@ export function getRawStoreBlobAsync(): Promise<string | null> {
   return rpgProjectStore.getRawStoreBlobAsync();
 }
 
-function triggerJsonDownload(raw: string, filename: string): boolean {
-  if (typeof document === 'undefined' || typeof URL === 'undefined') return false;
-  try {
-    const blob = new Blob([raw], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export function downloadRawStoreBlob(filename = 'rpg-sb-projects-raw.json'): boolean {
   const raw = getRawStoreBlob();
   if (raw === null || raw === '') return false;
-  return triggerJsonDownload(raw, filename);
+  return triggerJsonDownload(filename, raw);
 }
 
 export async function downloadRawStoreBlobAsync(filename = 'rpg-sb-projects-raw.json'): Promise<boolean> {
   const raw = await getRawStoreBlobAsync();
   if (raw === null || raw === '') return false;
-  return triggerJsonDownload(raw, filename);
+  return triggerJsonDownload(filename, raw);
 }
 
 // ─── Project Pack (.storyboard.json) export / import ─────────────────────────
@@ -200,7 +185,7 @@ export function serializeRpgProjectPack(project: RpgStoryboardProject): string {
 
 export function downloadRpgProjectPack(project: RpgStoryboardProject): boolean {
   const json = serializeRpgProjectPack(project);
-  return triggerJsonDownload(json, projectPackFilename(project.title, `rpg-${project.id}`));
+  return triggerJsonDownload(projectPackFilename(project.title, `rpg-${project.id}`), json);
 }
 
 export async function importRpgProjectPack(

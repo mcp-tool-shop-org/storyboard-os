@@ -19,6 +19,7 @@ import {
   validateStoryboard,
   type CinematicStoryboardProject,
 } from '@storyboard-os/cinematic-domain';
+import { triggerJsonDownload } from '@storyboard-os/app-shell';
 import {
   createProjectStore,
   isRecord,
@@ -137,28 +138,12 @@ export function deleteCinematicProjectAsync(id: string): Promise<WriteResult> {
   return cinematicProjectStore.deleteProjectAsync(id);
 }
 
-function triggerJsonDownload(raw: string, filename: string): boolean {
-  if (typeof document === 'undefined' || typeof URL === 'undefined') return false;
-  try {
-    const blob = new Blob([raw], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export async function downloadRawCinematicStoreBlobAsync(
   filename = 'cinematic-sb-projects-raw.json',
 ): Promise<boolean> {
   const raw = await cinematicProjectStore.getRawStoreBlobAsync();
   if (raw === null || raw === '') return false;
-  return triggerJsonDownload(raw, filename);
+  return triggerJsonDownload(filename, raw);
 }
 
 export function serializeCinematicProjectPack(project: CinematicStoryboardProject): string {
@@ -167,7 +152,7 @@ export function serializeCinematicProjectPack(project: CinematicStoryboardProjec
 
 export function downloadCinematicProjectPack(project: CinematicStoryboardProject): boolean {
   const json = serializeCinematicProjectPack(project);
-  return triggerJsonDownload(json, projectPackFilename(project.title, `cinematic-${project.id}`));
+  return triggerJsonDownload(projectPackFilename(project.title, `cinematic-${project.id}`), json);
 }
 
 export async function importCinematicProjectPack(

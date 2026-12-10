@@ -19,12 +19,14 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
     StoryboardCanvas as KonvaBoard,
-    type StoryboardCanvasConfig,
     type CanvasFrame,
-    type CanvasConnectionStyle,
     type ViewportHandle,
-    DEFAULT_FRAME_STYLE,
 } from '@storyboard-os/canvas';
+import {
+    ErrorBoundary,
+    ViewControls,
+    createBoardViewStorage,
+} from '@storyboard-os/app-shell';
 import {
     getMarketingFrameBadges,
     getMarketingFrameSignal,
@@ -35,7 +37,6 @@ import {
     getMeasurementLoopSignals,
     marketingColors,
     LAUNCH_READINESS_LABELS,
-    FRAME_TYPE_LABELS,
     CONNECTION_TYPE_LABELS,
     humanizeConnectionType,
     type CampaignBeatStatusLevel,
@@ -60,59 +61,25 @@ import {
     pendingGatePathDetail,
     type BlockedBeatEntry,
 } from '../lib/launchBlockers';
+import {
+    MARKETING_BADGE_LEGEND,
+    MARKETING_CANVAS_CONFIG,
+    MARKETING_CONNECTION_COLORS,
+    MARKETING_LEGEND,
+    MARKETING_SLATE_LINE,
+    MARKETING_SLATE_LINE_DIM,
+} from '../lib/marketingCanvasConfig';
 import MarketingFrameInspector from './MarketingFrameInspector';
 import MarketingBeatEditPanel from './projects/MarketingBeatEditPanel';
-import ErrorBoundary from './ErrorBoundary';
 
-// ─── Neutral connection greys ─────────────────────────────────────────────────
-// The two authored slate line colors reused across the config, legend, and
-// connection panel. No shared status token maps to them (they are chrome, not
-// status), so they stay as named locals — a single source rather than scattered
-// literals.
+const SLATE_LINE = MARKETING_SLATE_LINE;
+const SLATE_LINE_DIM = MARKETING_SLATE_LINE_DIM;
+const CONNECTION_TYPE_COLORS = MARKETING_CONNECTION_COLORS;
+const LEGEND = MARKETING_LEGEND;
+const BADGE_LEGEND = MARKETING_BADGE_LEGEND;
+const marketingBoardViewStorage = createBoardViewStorage('marketing-sb');
 
-const SLATE_LINE = '#475569';
-const SLATE_LINE_DIM = '#334155';
-
-// ─── Marketing canvas config ──────────────────────────────────────────────────
-// Accent + connection stroke colors come from the shared token API
-// (@storyboard-os/core statusColors + @storyboard-os/marketing-domain
-// marketingColors) so the card badge, legend, inspector, and header all read
-// from one source and can never drift. The per-type `bg` tints are unique dark
-// washes (not status colors), so they stay literal.
-
-const MARKETING_CANVAS_CONFIG: StoryboardCanvasConfig = {
-    frameTypeStyles: {
-        audience: { bg: '#0c1a2e', accent: statusColors.state, label: 'AUDIENCE' },
-        message: { bg: '#14092e', accent: statusColors.accent, label: 'MESSAGE' },
-        touchpoint: { bg: '#071a0c', accent: statusColors.spec, label: 'TOUCHPOINT' },
-        asset: { bg: '#1f0e00', accent: statusColors.partial, label: 'ASSET' },
-        approval: { bg: '#1f0808', accent: statusColors.blocked, label: 'APPROVAL' },
-        launch_event: { bg: '#1a1500', accent: marketingColors.critical, label: FRAME_TYPE_LABELS.launch_event.toUpperCase() },
-        conversion: { bg: '#0e1a1a', accent: '#06B6D4', label: 'CONVERSION' },
-        follow_up: { bg: '#0e0e1a', accent: '#6366F1', label: 'FOLLOW-UP' },
-        measurement: { bg: '#1a0e1a', accent: '#EC4899', label: 'MEASUREMENT' },
-    },
-    connectionTypeStyles: {
-        sequence: { stroke: SLATE_LINE, strokeWidth: 1.5 },
-        dependency: { stroke: statusColors.blocked, dash: [8, 4], strokeWidth: 2 },
-        // The "Approval Gate" connection reads the same amber as the GATE badge.
-        approval: { stroke: marketingColors.gate, dash: [6, 3], strokeWidth: 2 },
-        optional: { stroke: SLATE_LINE_DIM, dash: [4, 4], strokeWidth: 1.5 },
-        // Segment paths from audience beats (schema MarketingConnectionType).
-        choice: { stroke: statusColors.accent, dash: [8, 4], strokeWidth: 2.5 },
-        // Load-bearing gate outcomes (e.g. demo approval → launch announcement).
-        consequence: { stroke: statusColors.blocked, strokeWidth: 2.5 },
-    } satisfies Record<MarketingConnectionType, CanvasConnectionStyle>,
-    // Byte-identical to the canvas package's exported fallback frame style —
-    // reuse it verbatim rather than hand-copying the literal.
-    defaultFrameStyle: DEFAULT_FRAME_STYLE,
-    defaultConnectionStyle: { stroke: SLATE_LINE, strokeWidth: 1.5 },
-};
-
-// ─── Connection type display config ──────────────────────────────────────────
-// Labels come from domain CONNECTION_TYPE_LABELS / humanizeConnectionType
-// (F-e40ab66e) so the selected-edge panel matches HTML/markdown. Legend may
-// abbreviate, but the short map is keyed on MarketingConnectionType.
+export { MARKETING_BADGE_LEGEND };
 
 const CONNECTION_TYPE_SHORT_LABELS: Record<MarketingConnectionType, string> = {
     sequence: 'Flow',
@@ -121,15 +88,6 @@ const CONNECTION_TYPE_SHORT_LABELS: Record<MarketingConnectionType, string> = {
     optional: 'Optional',
     choice: 'Segment',
     consequence: 'Consequence',
-};
-
-const CONNECTION_TYPE_COLORS: Record<MarketingConnectionType, string> = {
-    sequence: SLATE_LINE,
-    dependency: statusColors.blocked,
-    approval: marketingColors.gate,
-    optional: SLATE_LINE_DIM,
-    choice: statusColors.accent,
-    consequence: statusColors.blocked,
 };
 
 const CONNECTION_EXPLANATIONS: Record<MarketingConnectionType, string> = {
@@ -152,41 +110,6 @@ function connectionTypeColor(type: string): string {
 function connectionTypeExplanation(type: string): string | null {
     return isMarketingConnectionType(type) ? CONNECTION_EXPLANATIONS[type] : null;
 }
-
-// ─── Legend ───────────────────────────────────────────────────────────────────
-
-const LEGEND: Array<{
-    type: MarketingConnectionType;
-    color: string;
-    dashed: boolean;
-    weight: number;
-}> = [
-    { type: 'sequence', color: SLATE_LINE, dashed: false, weight: 1.5 },
-    { type: 'dependency', color: statusColors.blocked, dashed: true, weight: 2 },
-    { type: 'approval', color: marketingColors.gate, dashed: true, weight: 2 },
-    { type: 'optional', color: SLATE_LINE_DIM, dashed: true, weight: 1.5 },
-    { type: 'choice', color: statusColors.accent, dashed: true, weight: 2.5 },
-    { type: 'consequence', color: statusColors.blocked, dashed: false, weight: 2.5 },
-];
-
-// ─── Badge legend ───────────────────────────────────────────────────────────
-// The card-badge color key in the footer. VP-002: GATE reads amber
-// (marketingColors.gate) so it matches the card badge — it was hardcoded red
-// (#EF4444, the `blocked` hue), which made the legend disagree with the card.
-// VP-004: CRITICAL is present here (marketingColors.critical) — the critical-
-// path badge previously had no legend entry and collided with the launch_event
-// accent. Every swatch reads from a domain/status token; a test pins
-// GATE === marketingColors.gate so the card-vs-legend bug can't return.
-
-const BADGE_LEGEND: Array<{ text: string; color: string }> = [
-    { text: 'STATE', color: marketingColors.state },
-    { text: 'GATE', color: marketingColors.gate },
-    { text: 'CRITICAL', color: marketingColors.critical },
-    { text: 'SPEC', color: marketingColors.ready },
-];
-
-// Exported for the color-reconciliation test (mkt legend GATE === domain token).
-export { BADGE_LEGEND as MARKETING_BADGE_LEGEND };
 
 // ─── Layout constants ─────────────────────────────────────────────────────────
 
@@ -465,6 +388,7 @@ function MarketingStoryboardCanvasInner({
                 }}>
                     <KonvaBoard
                         ref={canvasRef}
+                        boardKey={storyboard.id}
                         frames={canvasFrames}
                         connections={storyboard.connections}
                         config={MARKETING_CANVAS_CONFIG}
@@ -473,7 +397,10 @@ function MarketingStoryboardCanvasInner({
                         selectedConnectionId={selectedConnectionId}
                         onSelectConnection={handleSelectConnection}
                         onFramePositionChange={onFramePositionChange}
-                        onViewStateChange={v => setScale(v.scale)}
+                        onViewStateChange={v => {
+                            setScale(v.scale);
+                            marketingBoardViewStorage.save(storyboard.id, v);
+                        }}
                         autoFit
                     />
 
@@ -581,50 +508,6 @@ function MarketingStoryboardCanvasInner({
                     </span>
                 </div>
             </footer>
-        </div>
-    );
-}
-
-// ─── ViewControls ─────────────────────────────────────────────────────────────
-
-const BTN: React.CSSProperties = {
-    background: 'rgba(15,24,42,0.92)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    borderRadius: 5,
-    color: textColors.secondary,
-    cursor: 'pointer',
-    fontSize: 15,
-    fontWeight: 700,
-    lineHeight: 1,
-    padding: '6px 10px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition: 'border-color 0.12s, color 0.12s',
-    userSelect: 'none',
-};
-
-function CtrlBtn({ label, title, onClick }: { label: string; title: string; onClick: () => void }) {
-    return (
-        <button title={title} onClick={onClick} style={BTN}>
-            {label}
-        </button>
-    );
-}
-
-function ViewControls({ canvasRef, scale }: { canvasRef: React.RefObject<ViewportHandle | null>; scale: number }) {
-    const pct = Math.round(scale * 100);
-    return (
-        <div style={{
-            position: 'absolute', bottom: 12, right: 12,
-            display: 'flex', gap: 4, zIndex: 20,
-            alignItems: 'center',
-        }}>
-            <span style={{ fontSize: 10, color: textColors.muted, marginRight: 4 }}>{pct}%</span>
-            <CtrlBtn label="+" title="Zoom in (=)" onClick={() => canvasRef.current?.zoomIn()} />
-            <CtrlBtn label="−" title="Zoom out (-)" onClick={() => canvasRef.current?.zoomOut()} />
-            <CtrlBtn label="⊡" title="Fit to frames (F)" onClick={() => canvasRef.current?.fitToFrames()} />
-            <CtrlBtn label="1:1" title="Reset (0)" onClick={() => canvasRef.current?.resetView()} />
         </div>
     );
 }

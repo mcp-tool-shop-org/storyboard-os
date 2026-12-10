@@ -26,7 +26,7 @@ import {
 import { hydrateProjectStore, getProject, getLastReadWarning } from '../../lib/storyboard/projectStorage';
 import { loadProjectHandoff } from '../../lib/storyboard/handoffLoad';
 import { statusLabels, textColors } from '@storyboard-os/core';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 import CorruptStoreRecovery from './CorruptStoreRecovery';
 
 // ─── Const display maps ───────────────────────────────────────────────────────

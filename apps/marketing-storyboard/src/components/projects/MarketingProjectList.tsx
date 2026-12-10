@@ -34,7 +34,7 @@ import {
   downloadRawMarketingStoreBlobAsync,
   type ReadWarning,
 } from '../../lib/projectStorage';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 
 const TEMPLATE_LABELS: Record<string, string> = {
   product_launch: 'Product Launch',

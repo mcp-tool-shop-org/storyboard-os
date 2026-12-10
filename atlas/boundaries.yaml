@@ -44,6 +44,10 @@ boundaries:
     globs:
       - site/**
     role: site
+  - name: storyboard-app-shell
+    globs:
+      - packages/storyboard-app-shell/**
+    role: code
   - name: storyboard-canvas
     globs:
       - packages/storyboard-canvas/**

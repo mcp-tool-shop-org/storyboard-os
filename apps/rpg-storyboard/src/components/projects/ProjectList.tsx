@@ -15,7 +15,7 @@ import {
 import { resolveProjectsEmptyCopy } from '../../lib/storyboard/projectListEmpty';
 import type { RpgStoryboardProject } from '@storyboard-os/rpg-domain';
 import { textColors } from '@storyboard-os/core';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 
 const TEMPLATE_LABELS: Record<string, string> = {
   quest_flow:    'Quest Flow',
