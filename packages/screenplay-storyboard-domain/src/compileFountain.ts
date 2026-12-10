@@ -49,15 +49,27 @@ const AUTO_HEADING_PREFIXES = [
   'EST ',
 ] as const;
 
-// Neutralize Fountain boneyard (`/*` / `*/`) and note (`[[` / `]]`) delimiters cleanly.
+// Neutralize Fountain boneyard (`/*` / `*/`) and note (`[[` / `]]`) delimiters cleanly
+// using a single-pass O(N) scan so consecutive runs like `[[[` or `/*/*/` can never
+// re-form a delimiter pair across replacement boundaries.
 export function escapeFountainDelimiters(text: string): string {
-  return text
-    .replace(/\r\n/g, '\n')
-    .replace(/\r/g, '\n')
-    .replace(/\/\*/g, '/ *')
-    .replace(/\*\//g, '* /')
-    .replace(/\[\[/g, '[ [')
-    .replace(/\]\]/g, '] ]');
+  const normalized = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  let out = '';
+  let prev = '';
+  for (let i = 0; i < normalized.length; i++) {
+    const ch = normalized[i];
+    if (
+      (prev === '/' && ch === '*') ||
+      (prev === '*' && ch === '/') ||
+      (prev === '[' && ch === '[') ||
+      (prev === ']' && ch === ']')
+    ) {
+      out += ' ';
+    }
+    out += ch;
+    prev = ch;
+  }
+  return out;
 }
 
 function sanitizeSingleLine(text: string): string {

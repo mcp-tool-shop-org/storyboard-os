@@ -183,7 +183,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "screenplay-storyboard-domain",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -941,8 +941,8 @@
         "path": "apps/rpg-storyboard/vitest.config.ts"
       },
       {
-        "commits": 22,
-        "lines": 685,
+        "commits": 23,
+        "lines": 713,
         "path": "atlas/README.md"
       },
       {
@@ -951,18 +951,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 22,
-        "lines": 3437,
+        "commits": 23,
+        "lines": 3542,
         "path": "atlas/page.json"
       },
       {
-        "commits": 22,
-        "lines": 9832,
+        "commits": 23,
+        "lines": 10064,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 22,
-        "lines": 28168,
+        "commits": 23,
+        "lines": 28444,
         "path": "atlas/structure.json"
       },
       {
@@ -1051,8 +1051,8 @@
         "path": "docs/snapshot-checklist.md"
       },
       {
-        "commits": 5,
-        "lines": 122,
+        "commits": 6,
+        "lines": 124,
         "path": "docs/v1.6-execution-plan.md"
       },
       {
@@ -1642,6 +1642,26 @@
       },
       {
         "commits": 1,
+        "lines": 247,
+        "path": "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 290,
+        "path": "packages/screenplay-storyboard-domain/src/compileFdx.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 271,
+        "path": "packages/screenplay-storyboard-domain/src/compileFountain.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 119,
+        "path": "packages/screenplay-storyboard-domain/src/compileGate.ts"
+      },
+      {
+        "commits": 1,
         "lines": 299,
         "path": "packages/screenplay-storyboard-domain/src/demo-screenplay.ts"
       },
@@ -1656,8 +1676,8 @@
         "path": "packages/screenplay-storyboard-domain/src/handoff.ts"
       },
       {
-        "commits": 1,
-        "lines": 152,
+        "commits": 2,
+        "lines": 167,
         "path": "packages/screenplay-storyboard-domain/src/index.ts"
       },
       {
@@ -2391,9 +2411,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T11:12:40.076Z",
+  "generatedAt": "2026-12-10T11:17:42.887Z",
   "generatedFrom": {
-    "commit": "5c5377c63b3838bebfe032a6bb3b6a7f904a9d3d"
+    "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2939,43 +2959,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 20,
-      "shared": 20,
+      "either": 21,
+      "shared": 21,
       "strength": 1
     },
     {
@@ -3157,16 +3177,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T06:09:48-05:00",
+    "headDate": "2026-12-10T06:14:52-05:00",
     "inScopeFiles": 455,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 59,
+    "qualifyingCommits": 60,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T11:09:48.000Z",
+    "since": "2026-06-13T11:14:52.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

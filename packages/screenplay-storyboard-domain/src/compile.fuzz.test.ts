@@ -176,6 +176,7 @@ describe('Post-C4 Screenplay compilers (.fountain & .fdx) + gate + fuzz suite', 
     expect(pair.stripped).toBe(2);
     expect(escapeXml('<a&b>"\'').xml).toBe('&lt;a&amp;b&gt;&quot;&apos;');
     expect(escapeFountainDelimiters('a/*b*/c[[d]]')).toBe('a/ *b* /c[ [d] ]');
+    expect(escapeFountainDelimiters('[[[note]]] /*/*/')).toBe('[ [ [note] ] ] / * / * /');
   });
 
   it('fuzz: arbitrary Unicode, control chars, XML injection, and Fountain syntax traps never throw or break output invariants', () => {

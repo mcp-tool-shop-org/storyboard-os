@@ -1,16 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit 5c5377c by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit fc16200 by Atlas 1.28.0.
 
 ## What this is
 
 17 parts, mostly TypeScript (261 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 14 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (9df3bb0)
+## What changed since 2026-12-10 (5c5377c)
 
-- CI now also runs packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts.
-- Publish to npm now also runs packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts.
-- 4 files added and 2 changed content, across 2 parts.
+Nothing structural changed since 2026-12-10; 2 files changed content.
 
 ## What comes in
 

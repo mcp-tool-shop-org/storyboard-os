@@ -107,49 +107,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
       "changed": 2,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 2 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-12-10; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9df3bb0ed64d0e179002a1fa2c01affe1f1b1dea",
-      "generatedAt": "2026-12-10T11:05:21.191Z"
+      "commit": "5c5377c63b3838bebfe032a6bb3b6a7f904a9d3d",
+      "generatedAt": "2026-12-10T11:12:40.076Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5c5377c63b3838bebfe032a6bb3b6a7f904a9d3d",
+  "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35",
   "defaultBranch": "main",
   "derived": "17 parts, mostly TypeScript (261 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 14 parts. It deploys a site to GitHub Pages.",
   "doors": [
@@ -702,7 +686,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T11:12:40.076Z",
+  "generatedAt": "2026-12-10T11:17:42.887Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "17 reads go to a path their caller passes, not to this repository.",
