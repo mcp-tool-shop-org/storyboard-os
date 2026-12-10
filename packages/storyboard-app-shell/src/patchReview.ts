@@ -94,6 +94,7 @@ export function preparePatchReview<
   rawJson: unknown,
   currentBoard: TBoard,
   expectedDomain: string,
+  expectedStoryboardId?: string,
 ): PatchReviewPreparationResult<TBoard> {
   const validated = validatePatchProposalStructure(rawJson);
   if (!validated.ok) {
@@ -116,6 +117,25 @@ export function preparePatchReview<
           code: 'PATCH_INVALID_ENVELOPE',
           path: '/domain',
           message: `Expected domain "${expectedDomain}", got "${proposal.domain}".`,
+        },
+      ],
+    };
+  }
+
+  if (
+    expectedStoryboardId &&
+    proposal.targetStoryboardId &&
+    proposal.targetStoryboardId !== expectedStoryboardId
+  ) {
+    return {
+      ok: false,
+      code: 'PATCH_STORYBOARD_MISMATCH',
+      message: `Patch proposal targets sequence "${proposal.targetStoryboardId}", but the active board is "${expectedStoryboardId}". Switch to "${proposal.targetStoryboardId}" first.`,
+      issues: [
+        {
+          code: 'PATCH_INVALID_ENVELOPE',
+          path: '/targetStoryboardId',
+          message: `Expected sequence "${expectedStoryboardId}", got "${proposal.targetStoryboardId}".`,
         },
       ],
     };

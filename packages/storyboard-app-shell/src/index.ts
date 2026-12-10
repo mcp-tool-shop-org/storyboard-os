@@ -80,6 +80,7 @@ export type {
   FileSystemWritableLike,
   FileSystemFileHandleLike,
   FsaWindowLike,
+  PickLocalJsonResult,
   OpenLocalJsonResult,
   SaveLocalJsonResult,
 } from './fsaBridge';

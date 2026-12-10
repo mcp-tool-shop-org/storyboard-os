@@ -449,6 +449,7 @@ function CinematicProjectBoardInner() {
         <PatchReviewDrawer
           domain="cinematic"
           currentBoard={activeSequence}
+          expectedStoryboardId={activeSequence.id}
           onAcceptVariant={(nextBoard, variantId) => {
             const current = projectRef.current;
             if (!current) return;

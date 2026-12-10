@@ -103,6 +103,17 @@ describe('patchReview (Feature Pass C3 browser simulator)', () => {
       code: 'PATCH_DOMAIN_MISMATCH',
     });
 
+    // Target storyboard mismatch rejected cleanly (multi-sequence Cinematic protection)
+    expect(
+      preparePatchReview({ ...proposal, targetStoryboardId: 'seq-2' }, board, 'screenplay', 'seq-1'),
+    ).toMatchObject({
+      ok: false,
+      code: 'PATCH_STORYBOARD_MISMATCH',
+    });
+    expect(
+      preparePatchReview({ ...proposal, targetStoryboardId: 'seq-1' }, board, 'screenplay', 'seq-1'),
+    ).toMatchObject({ ok: true });
+
     // Invalid proposal rejected cleanly
     expect(preparePatchReview('{bad json', board, 'screenplay')).toMatchObject({
       ok: false,
@@ -154,16 +165,31 @@ describe('fsaBridge (progressive File System Access API)', () => {
       },
     };
 
+    let capturedAccept: unknown;
     const mockWin: FsaWindowLike = {
       isSecureContext: true,
-      showOpenFilePicker: async () => [mockHandle],
+      showOpenFilePicker: async opts => {
+        capturedAccept = opts;
+        return [mockHandle];
+      },
       showSaveFilePicker: async () => mockHandle,
     };
 
     expect(isFileSystemAccessSupported(mockWin)).toBe(true);
 
-    const picked = await pickLocalJsonFileWithFsa({ win: mockWin });
-    expect(picked).toMatchObject({ ok: true, filename: 'demo.storyboard.json', text: '{"ok":true}' });
+    // Multi-dot extensions are filtered out to avoid Chromium TypeError, falling back to ['.json']
+    const picked = await pickLocalJsonFileWithFsa({
+      extensions: ['.storyboard-patch.json'],
+      win: mockWin,
+    });
+    expect(picked).toMatchObject({
+      ok: true,
+      mode: 'fsa-picker',
+      filename: 'demo.storyboard.json',
+      text: '{"ok":true}',
+    });
+    expect(JSON.stringify(capturedAccept)).toContain('[".json"]');
+    expect(JSON.stringify(capturedAccept)).not.toContain('.storyboard-patch.json');
 
     // Save via existing handle writes in-place
     const savedInPlace = await saveLocalJsonFile('demo.storyboard.json', '{"v":1}', {
@@ -177,7 +203,7 @@ describe('fsaBridge (progressive File System Access API)', () => {
     const savedPicker = await saveLocalJsonFile('demo.storyboard.json', '{"v":2}', { win: mockWin });
     expect(savedPicker).toMatchObject({ ok: true, mode: 'fsa-picker' });
 
-    // AbortError cancels cleanly
+    // AbortError cancels cleanly (distinguished from unsupported so callers don't pop a fallback picker)
     const abortWin: FsaWindowLike = {
       isSecureContext: true,
       showOpenFilePicker: async () => {
@@ -191,7 +217,7 @@ describe('fsaBridge (progressive File System Access API)', () => {
         throw err;
       },
     };
-    expect(await pickLocalJsonFileWithFsa({ win: abortWin })).toBeNull();
+    expect(await pickLocalJsonFileWithFsa({ win: abortWin })).toEqual({ ok: false, mode: 'cancelled' });
     expect(await saveLocalJsonFile('demo.json', '{}', { win: abortWin })).toMatchObject({
       ok: false,
       mode: 'cancelled',
@@ -210,6 +236,28 @@ describe('fsaBridge (progressive File System Access API)', () => {
     expect(
       await saveLocalJsonFile('demo.json', '{}', { existingHandle: brokenHandle, win: undefined }),
     ).toMatchObject({ ok: false, mode: 'unsupported' });
-    expect(await pickLocalJsonFileWithFsa({ win: undefined })).toBeNull();
+    expect(await pickLocalJsonFileWithFsa({ win: undefined })).toEqual({
+      ok: false,
+      mode: 'unsupported',
+    });
+
+    // Non-AbortError rejection from picker degrades to unsupported
+    const failingPickerWin: FsaWindowLike = {
+      isSecureContext: true,
+      showOpenFilePicker: async () => {
+        throw new TypeError('picker failed');
+      },
+      showSaveFilePicker: async () => {
+        throw new TypeError('save failed');
+      },
+    };
+    expect(await pickLocalJsonFileWithFsa({ win: failingPickerWin })).toEqual({
+      ok: false,
+      mode: 'unsupported',
+    });
+    expect(await saveLocalJsonFile('demo.json', '{}', { win: failingPickerWin })).toMatchObject({
+      ok: false,
+      mode: 'unsupported',
+    });
   });
 });

@@ -33,12 +33,21 @@ export interface FsaWindowLike {
   readonly showSaveFilePicker?: (opts?: Record<string, unknown>) => Promise<FileSystemFileHandleLike>;
 }
 
-export interface OpenLocalJsonResult {
-  readonly ok: true;
-  readonly text: string;
-  readonly filename: string;
-  readonly handle?: FileSystemFileHandleLike;
-}
+export type PickLocalJsonResult =
+  | {
+      readonly ok: true;
+      readonly mode: 'fsa-picker';
+      readonly text: string;
+      readonly filename: string;
+      readonly handle: FileSystemFileHandleLike;
+    }
+  | {
+      readonly ok: false;
+      readonly mode: 'cancelled' | 'unsupported';
+    };
+
+/** @deprecated Alias kept for callers importing the ok-variant name. */
+export type OpenLocalJsonResult = Extract<PickLocalJsonResult, { readonly ok: true }>;
 
 export interface SaveLocalJsonResult {
   readonly ok: boolean;
@@ -51,6 +60,18 @@ function defaultWindow(): FsaWindowLike | undefined {
   return typeof window !== 'undefined' ? (window as unknown as FsaWindowLike) : undefined;
 }
 
+/**
+ * Chromium's File System Access API requires single-dot suffixes (e.g. `.json`)
+ * in `types[].accept`; multi-dot extensions like `.storyboard.json` throw a
+ * TypeError. Filter to valid single-dot suffixes with a `.json` fallback.
+ */
+function normalizeFsaExtensions(extensions?: readonly string[]): string[] {
+  const valid = (extensions ?? ['.json']).filter(
+    ext => ext.startsWith('.') && ext.length >= 2 && ext.length <= 16 && !ext.slice(1).includes('.'),
+  );
+  return valid.length > 0 ? valid : ['.json'];
+}
+
 /** True when Chromium File System Access API pickers are available in a secure context. */
 export function isFileSystemAccessSupported(win: FsaWindowLike | undefined = defaultWindow()): boolean {
   if (!win) return false;
@@ -60,16 +81,19 @@ export function isFileSystemAccessSupported(win: FsaWindowLike | undefined = def
 
 /**
  * Open a local JSON file (`.storyboard-patch.json` or `.storyboard.json`) using
- * `showOpenFilePicker` when supported. Returns `null` when FSA is unavailable
- * or the user cancels so callers can fall back cleanly to `<input type="file">`.
+ * `showOpenFilePicker` when supported. Distinguishes user cancellation (`cancelled`)
+ * from unavailable FSA (`unsupported`) so callers only fall back to `<input type="file">`
+ * when FSA is unavailable.
  */
 export async function pickLocalJsonFileWithFsa(options?: {
   readonly description?: string;
   readonly extensions?: readonly string[];
   readonly win?: FsaWindowLike;
-}): Promise<OpenLocalJsonResult | null> {
+}): Promise<PickLocalJsonResult> {
   const win = options?.win ?? defaultWindow();
-  if (!isFileSystemAccessSupported(win) || !win?.showOpenFilePicker) return null;
+  if (!isFileSystemAccessSupported(win) || !win?.showOpenFilePicker) {
+    return { ok: false, mode: 'unsupported' };
+  }
 
   try {
     const handles = await win.showOpenFilePicker({
@@ -78,19 +102,21 @@ export async function pickLocalJsonFileWithFsa(options?: {
         {
           description: options?.description ?? 'Storyboard OS JSON',
           accept: {
-            'application/json': [...(options?.extensions ?? ['.json'])],
+            'application/json': normalizeFsaExtensions(options?.extensions),
           },
         },
       ],
     });
     const handle = handles[0];
-    if (!handle) return null;
+    if (!handle) return { ok: false, mode: 'cancelled' };
     const file = await handle.getFile();
     const text = await file.text();
-    return { ok: true, text, filename: handle.name, handle };
+    return { ok: true, mode: 'fsa-picker', text, filename: handle.name, handle };
   } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') return null;
-    return null;
+    if (err instanceof Error && err.name === 'AbortError') {
+      return { ok: false, mode: 'cancelled' };
+    }
+    return { ok: false, mode: 'unsupported' };
   }
 }
 
@@ -127,8 +153,8 @@ export async function saveLocalJsonFile(
         suggestedName: filename,
         types: [
           {
-            description: 'Storyboard OS Project Pack',
-            accept: { 'application/json': ['.storyboard.json', '.json'] },
+            description: 'Storyboard OS Project Pack (.storyboard.json)',
+            accept: { 'application/json': ['.json'] },
           },
         ],
       });

@@ -33,6 +33,7 @@ export interface PatchReviewDrawerProps<
 > {
   readonly domain: string;
   readonly currentBoard: TBoard;
+  readonly expectedStoryboardId?: string;
   readonly onAcceptVariant: (nextBoard: TBoard, variantId: string) => void;
   readonly onClose: () => void;
 }
@@ -42,6 +43,7 @@ export function PatchReviewDrawer<
 >({
   domain,
   currentBoard,
+  expectedStoryboardId,
   onAcceptVariant,
   onClose,
 }: PatchReviewDrawerProps<TBoard>) {
@@ -51,17 +53,20 @@ export function PatchReviewDrawer<
 
   function loadPatchText(text: string, name: string) {
     setFilename(name);
-    setReview(preparePatchReview(text, currentBoard, domain));
+    setReview(preparePatchReview(text, currentBoard, domain, expectedStoryboardId));
   }
 
   async function handlePickPatch() {
     if (isFileSystemAccessSupported()) {
       const picked = await pickLocalJsonFileWithFsa({
         description: 'Contrastive Patch Proposal (.storyboard-patch.json)',
-        extensions: ['.json', '.storyboard-patch.json'],
+        extensions: ['.json'],
       });
-      if (picked) {
+      if (picked.ok) {
         loadPatchText(picked.text, picked.filename);
+        return;
+      }
+      if (picked.mode === 'cancelled') {
         return;
       }
     }
