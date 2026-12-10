@@ -54,9 +54,9 @@ Every frame carries `objective`, `audienceSegment`, `customerStateBefore`, `cust
 
 The critical-path algorithm traverses these edges to find the longest path to `launch_event`.
 
-## Authoring loop (`/campaigns`)
+## Authoring loop (`/projects` & `/campaigns`)
 
-Boards are static SSG demos. There is no `localStorage` and no project list. Treat the handoff export as the deliverable.
+Author durable campaigns locally at **`/projects`** (persisted in IndexedDB `marketing-sb` via `@storyboard-os/storage`, with lossless `.storyboard.json` Project Pack import/export, inline beat editing, interactive checklist/test progress, and live brief regeneration at `/projects/handoff?id=...`). Reference demo/template boards under `/campaigns/*` remain zero-storage static SSG routes.
 
 ### 1. Open a campaign
 

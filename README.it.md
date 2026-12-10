@@ -90,6 +90,7 @@ La Fase 1 ha stabilito l'area di applicazione per l'anteprima in sola lettura: r
 | `@storyboard-os/cinematic-domain` | Contratto per la produzione cinematografica: 9 tipi di scena, linguaggio della telecamera, requisiti per VFX/audio/continuità, segnali di produzione (stato, carico, complessità, scene bloccate), consegna del brief di produzione, 3 modelli, sequenza di trailer di esempio. |
 | `@storyboard-os/canvas` | Renderer Konva: scene, connessioni, selezione, trascinamento, badge di tipo, etichette di connessione, viewport zoom/pan. Configurazione del dominio passata. |
 | `@storyboard-os/routing` | Helper URL configurabili: generazione di percorsi per la struttura e le scene. Nessuna dipendenza. |
+| `@storyboard-os/storage` | Archivio di progetti IndexedDB indipendente dal dominio, con coda di scrittura asincrona serializzata, `localStorage` fallback/migrazione, quarantena per record corrotti e importazione/esportazione di pacchetti di progetto `.storyboard.json` senza perdita di dati (protetta da C4 contro i passaggi di consegne `formatVersion`). Nessuna dipendenza. |
 
 ## App
 
@@ -110,16 +111,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -136,11 +138,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-Una quarta area di applicazione creerebbe il proprio pacchetto di dominio e riutilizzerebbe `@storyboard-os/core`, `@storyboard-os/canvas` e `@storyboard-os/routing` senza toccare alcun pacchetto di dominio esistente. Tre aree di applicazione hanno ora dimostrato questo modello: zero modifiche alla tela, al nucleo o al routing.
+Una quarta componente verticale creerebbe il proprio pacchetto di dominio e riutilizzerebbe `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing` e `@storyboard-os/storage` senza toccare alcun pacchetto di dominio esistente. Tre componenti verticali hanno ora dimostrato questo modello: nessuna modifica a canvas, core o routing.
 
 Consulta [`docs/architecture.md`](docs/architecture.md) per i dettagli completi.
 
@@ -148,15 +153,15 @@ Consulta [`docs/architecture.md`](docs/architecture.md) per i dettagli completi.
 
 ## Guida rapida
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -168,10 +173,10 @@ L'ambito dei test viene filtrato automaticamente per i pacchetti `@storyboard-os
 
 ## Modello di fiducia
 
-Storyboard OS è un'applicazione **locale per browser** (tre aree di applicazione): nessun server, nessun account, nessuna comunicazione di rete.
+Storyboard OS è un'**applicazione browser locale** (tre componenti verticali) — nessun server, nessun account, nessun traffico di rete in uscita (applicato dal browser `Content-Security-Policy: connect-src 'none'`).
 
-- **Dati interessati:** **solo RPG** — dati del progetto (specifiche delle scene, posizioni degli elementi, avanzamento della checklist) nel browser `localStorage` sulla macchina dell'utente. Le demo statiche di marketing e cinematografiche vengono esportate e non utilizzano `localStorage` oggi.
-- **Dati NON interessati:** Nessuna credenziale, nessuna informazione di pagamento, nessun dato personale oltre a ciò che l'operatore digita nei campi delle specifiche (RPG) o a ciò che viene inserito nel contenuto della demo statica.
+- **Dati interessati:** dati del progetto creati (specifiche di scene/inquadrature, posizioni sulla lavagna, avanzamento della lista di controllo/test, ordinamento personalizzato delle sequenze) memorizzati localmente in database IndexedDB isolati per ciascuna componente verticale tramite `@storyboard-os/storage` (`rpg-sb`, `marketing-sb`, `cinematic-sb`, con fallback automatico `localStorage`). Le rotte statiche SSG per demo/modelli non accedono mai all'archiviazione del browser. L'importazione/esportazione di pacchetti di progetto `.storyboard.json` senza perdita di dati viene eseguita esclusivamente sul lato client.
+- **Dati NON interessati:** nessuna credenziale, nessuna informazione di pagamento, nessun dato personale oltre a ciò che l'operatore digita nei campi di specifica modificabili o inserisce nei contenuti demo statici.
 - **Nessuna richiesta di rete in fase di esecuzione.** Ogni applicazione è un sito statico. Dopo il caricamento iniziale della pagina, non vengono effettuate richieste di rete.
 - **Nessun telemetria.** Non vengono raccolti o trasmessi dati.
 
@@ -181,7 +186,7 @@ Per il modello completo di fiducia e la segnalazione di vulnerabilità, vedere [
 
 ## Stato
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,10 +195,10 @@ Per il modello completo di fiducia e la segnalazione di vulnerabilità, vedere [
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | Fase | Descrizione | Stato |
@@ -226,6 +231,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | Passaggio delle funzionalità: nove modelli d'oro + cataloghi SSG; sequenza cinematografica `/reels/demo-launch-reel`; nidificazione (`parentFrameId` + `collapsedIds`); adattatori di motore unidirezionali; passaggi JSON Schema | ✅ |
 | v1.3.1–1.3.2 | Sicurezza e rafforzamento tramite fuzzing — Punteggio OpenSSF Scorecard + badge per il superamento delle migliori pratiche (`#17826`); `fast-check` suite di fuzzing su tutti e 6 i pacchetti; correzione delle dipendenze; affidabilità della pubblicazione di versioni immutabili | ✅ |
 | v1.3.3 | Toolchain e procedure di rilascio — Migrazione all’area di lavoro pnpm 11+ (`strictPeerDependencies: true`); collegamento di sviluppo loopback `127.0.0.1`; `connect-src 'none'` CSP; matrice CI con Node 22/24/26; gate CI/rilascio automatizzati `shipcheck` + `front-door` | ✅ |
+| v1.4.0 | Persistenza e portabilità multi-verticale — archivio `@storyboard-os/storage` IndexedDB + pacchetti di progetto `.storyboard.json` senza perdita di dati (protezione C4 contro i passaggi di consegne); CRUD del browser `/projects` per marketing e contenuti cinematografici + sequenze personalizzate; 7 pacchetti · 3 applicazioni · 69 pagine | ✅ |
 
 ---
 

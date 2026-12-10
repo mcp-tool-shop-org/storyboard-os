@@ -90,6 +90,7 @@ A Fase 1 estabeleceu a área de atuação de visualização somente leitura: ren
 | `@storyboard-os/cinematic-domain` | Contrato de produção cinematográfica: 9 tipos de quadro, linguagem da câmera, requisitos de VFX/áudio/continuidade, sinais de produção (saúde, carga, complexidade, cenas bloqueadas), entrega do resumo da produção, 3 modelos, sequência de trailer de demonstração. |
 | `@storyboard-os/canvas` | Renderizador de canvas Konva: quadros, conexões, seleção, arrastar, badges de tipo, rótulos de conexão, viewport de zoom/pan. Configuração de domínio passada. |
 | `@storyboard-os/routing` | Helpers de URL configuráveis: geração de rota de quadro e painel. Sem dependências. |
+| `@storyboard-os/storage` | Armazenamento de projetos IndexedDB independente de domínio, com fila de escrita assíncrona serializada, `localStorage` de fallback/migração, quarentena de registros corrompidos e importação/exportação de pacotes de projeto `.storyboard.json` sem perdas (protegido por C4 contra transferências `formatVersion`). Sem dependências. |
 
 ## Aplicativos
 
@@ -110,16 +111,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -136,11 +138,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-Uma quarta área de atuação criaria seu próprio pacote de domínio e reutilizaria `@storyboard-os/core`, `@storyboard-os/canvas` e `@storyboard-os/routing` sem tocar em nenhum pacote de domínio existente. Três áreas de atuação já provaram esse padrão: zero alterações no canvas, no núcleo ou no roteamento.
+Uma quarta vertical criaria seu próprio pacote de domínio e reutilizaria `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing` e `@storyboard-os/storage` sem alterar nenhum pacote de domínio existente. Três verticais já comprovaram esse padrão: nenhuma alteração na interface, no núcleo ou no roteamento.
 
 Consulte [`docs/architecture.md`](docs/architecture.md) para obter detalhes completos.
 
@@ -148,15 +153,15 @@ Consulte [`docs/architecture.md`](docs/architecture.md) para obter detalhes comp
 
 ## Guia rápido
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -168,10 +173,10 @@ O escopo de teste é filtrado automaticamente para os pacotes `@storyboard-os/*`
 
 ## Modelo de confiança
 
-O Storyboard OS é um **aplicativo de navegador somente local** (três áreas de atuação) — sem servidor, sem contas, sem saída de rede.
+Storyboard OS é um **aplicativo de navegador exclusivamente local** (três verticais) — sem servidor, sem contas, sem saída de dados para a rede (aplicado pelo navegador `Content-Security-Policy: connect-src 'none'`).
 
-- **Dados afetados:** **Apenas RPG** — dados do projeto (especificações de cenas, posições no storyboard, progresso da lista de verificação) no navegador `localStorage` na máquina do usuário. Os painéis de demonstração estáticos de marketing e cinematografia são exportados e não usam `localStorage` hoje.
-- **Dados NÃO afetados:** Nenhum dado de credencial, nenhuma informação de pagamento, nenhum dado pessoal além do que o operador digita nos campos de especificação (RPG) ou o que é incluído no conteúdo da demonstração estática.
+- **Dados acessados:** Dados de projeto criados (especificações de cenas/sequências, posições no storyboard, progresso da lista de verificação/teste, ordem personalizada de sequências) armazenados localmente em bancos de dados IndexedDB isolados por vertical, por meio de `@storyboard-os/storage` (`rpg-sb`, `marketing-sb`, `cinematic-sb`, com fallback automático `localStorage`). Rotas estáticas de demonstração/modelo SSG nunca acessam o armazenamento do navegador. A importação/exportação de pacotes de projeto `.storyboard.json` sem perdas é executada estritamente no lado do cliente.
+- **Dados NÃO acessados:** Nenhuma credencial, nenhuma informação de pagamento, nenhum dado pessoal além do que o operador digita nos campos de especificação editáveis ou cria no conteúdo de demonstração estático.
 - **Nenhuma solicitação de rede em tempo de execução.** Cada aplicativo é um site estático. Após o carregamento inicial da página, nenhuma solicitação de rede é feita.
 - **Nenhuma telemetria.** Nada é coletado ou transmitido.
 
@@ -181,7 +186,7 @@ Consulte [`SECURITY.md`](SECURITY.md) para obter o modelo completo de confiança
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,10 +195,10 @@ Consulte [`SECURITY.md`](SECURITY.md) para obter o modelo completo de confiança
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | Fase | Descrição | Status |
@@ -226,6 +231,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | Passagem de recursos — nove modelos de ouro + catálogos SSG; sequência cinematográfica `/reels/demo-launch-reel`; aninhamento (`parentFrameId` + `collapsedIds`); adaptadores de mecanismo unidirecionais; transferências JSON Schema | ✅ |
 | v1.3.1–1.3.2 | Segurança e reforço contra vulnerabilidades — OpenSSF Scorecard + Distintivo de cumprimento das melhores práticas (`#17826`); `fast-check` conjuntos de testes de fuzz em todos os 6 pacotes; correção de dependências; confiabilidade na publicação de versões imutáveis | ✅ |
 | v1.3.3 | Conjunto de ferramentas e higiene do lançamento — Migração para o espaço de trabalho pnpm 11+ (`strictPeerDependencies: true`); ligação de desenvolvimento loopback `127.0.0.1`; `connect-src 'none'` CSP; matriz CI do Node 22/24/26; portões de CI/lançamento automatizados `shipcheck` + `front-door` | ✅ |
+| v1.4.0 | Persistência e portabilidade multi-vertical — `@storyboard-os/storage` IndexedDB armazenamento + pacotes de projeto `.storyboard.json` sem perdas (proteção de transferência C4); Marketing e Cinema `/projects`, operações CRUD no navegador + sequências personalizadas; 7 pacotes · 3 aplicativos · 69 páginas | ✅ |
 
 ---
 

@@ -90,6 +90,7 @@
 | `@storyboard-os/cinematic-domain` | सिनेमाई उत्पादन अनुबंध: 9 फ्रेम प्रकार, कैमरा भाषा, वीएफएक्स / ऑडियो / निरंतरता आवश्यकताएं, उत्पादन संकेत (स्वास्थ्य, बोझ, जटिलता, अवरुद्ध शॉट्स), उत्पादन संक्षिप्त हैंडऑफ़, 3 टेम्पलेट, डेमो ट्रेलर अनुक्रम। |
 | `@storyboard-os/canvas` | कोन्वा कैनवस रेंडरर: फ्रेम, कनेक्शन, चयन, खींचें, प्रकार बैज, कनेक्शन लेबल, ज़ूम / पैन दृश्य। डोमेन कॉन्फ़िगरेशन पारित किया गया। |
 | `@storyboard-os/routing` | कॉन्फ़िगर करने योग्य यूआरएल सहायक: बोर्ड और फ्रेम मार्ग पीढ़ी। कोई निर्भरता नहीं। |
+| `@storyboard-os/storage` | डोमेन-स्वतंत्र IndexedDB प्रोजेक्ट स्टोर, जिसमें क्रमबद्ध अतुल्यकालिक लेखन कतार, `localStorage` बैकअप/माइग्रेशन, दूषित रिकॉर्ड संगरोध और बिना किसी डेटा हानि के `.storyboard.json` प्रोजेक्ट पैक आयात/निर्यात (C4 द्वारा `formatVersion` हस्तांतरण से सुरक्षित) शामिल है। इसमें कोई निर्भरता नहीं है। |
 
 ## ऐप्स
 
@@ -110,16 +111,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -136,11 +138,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-एक चौथा क्षेत्र अपना स्वयं का डोमेन पैकेज बनाएगा और `@storyboard-os/core`, `@storyboard-os/canvas` और `@storyboard-os/routing` का पुन: उपयोग करेगा बिना किसी मौजूदा डोमेन पैकेज को छुए। तीन क्षेत्रों ने अब इस पैटर्न को साबित कर दिया है: कैनवस, कोर या रूटिंग में कोई बदलाव नहीं।
+चौथा वर्टिकल अपना डोमेन पैकेज बनाएगा और `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing` और `@storyboard-os/storage` का पुन: उपयोग करेगा, बिना किसी मौजूदा डोमेन पैकेज को प्रभावित किए। अब तीन वर्टिकल ने इस पैटर्न को साबित कर दिया है: कैनवस, कोर या रूटिंग में कोई बदलाव नहीं।
 
 पूर्ण विवरण के लिए [`docs/architecture.md`](docs/architecture.md) देखें।
 
@@ -148,15 +153,15 @@ apps/cinematic-storyboard
 
 ## त्वरित शुरुआत
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -168,10 +173,10 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
 
 ## विश्वास मॉडल
 
-स्टोरीबोर्ड ओएस एक **केवल-स्थानीय ब्राउज़र एप्लिकेशन** है (तीन क्षेत्र) — कोई सर्वर नहीं, कोई खाता नहीं, कोई नेटवर्क आउटपुट नहीं।
+स्टोरीबोर्ड ओएस एक **केवल स्थानीय ब्राउज़र एप्लिकेशन** (तीन वर्टिकल) है - कोई सर्वर नहीं, कोई खाता नहीं, कोई नेटवर्क आउटपुट नहीं (ब्राउज़र `Content-Security-Policy: connect-src 'none'` द्वारा लागू)।
 
-- **डेटा जिस पर कार्रवाई की गई:** **केवल RPG** — ब्राउज़र `localStorage` में उपयोगकर्ता के डिवाइस पर प्रोजेक्ट डेटा (बीट स्पेसिफिकेशन, बोर्ड पोजीशन, चेकलिस्ट प्रगति)। मार्केटिंग और सिनेमैटिक शिप स्टैटिक डेमो बोर्ड, जिसमें हैंडऑफ़ एक्सपोर्ट शामिल है, और आज `localStorage` का उपयोग न करें।
-- **डेटा जिस पर कार्रवाई नहीं की गई:** कोई क्रेडेंशियल नहीं, कोई भुगतान जानकारी नहीं, ऑपरेटर द्वारा स्पेसिफिकेशन फ़ील्ड (RPG) में टाइप किए गए डेटा या स्टैटिक डेमो सामग्री में शामिल डेटा से परे कोई व्यक्तिगत डेटा नहीं।
+- **उपयोग किया गया डेटा:** निर्मित प्रोजेक्ट डेटा (बीट/शॉट विनिर्देश, बोर्ड स्थितियां, चेकलिस्ट/परीक्षण प्रगति, कस्टम रील ऑर्डरिंग) को `@storyboard-os/storage` के माध्यम से अलग-अलग वर्टिकल IndexedDB डेटाबेस में स्थानीय रूप से संग्रहीत किया जाता है (`rpg-sb`, `marketing-sb`, `cinematic-sb`, स्वचालित `localStorage` बैकअप के साथ)। स्थिर एसएसजी डेमो/टेम्पलेट रूट कभी भी ब्राउज़र स्टोरेज को प्रभावित नहीं करते हैं। बिना किसी डेटा हानि के `.storyboard.json` प्रोजेक्ट पैक आयात/निर्यात पूरी तरह से क्लाइंट-साइड पर चलता है।
+- **उपयोग नहीं किया गया डेटा:** कोई क्रेडेंशियल नहीं, कोई भुगतान जानकारी नहीं, ऑपरेटर द्वारा संपादन योग्य विनिर्देश क्षेत्रों में या स्थिर डेमो सामग्री में लेखक द्वारा दर्ज की गई जानकारी से परे कोई व्यक्तिगत डेटा नहीं।
 - **रनटाइम पर कोई नेटवर्क अनुरोध नहीं।** प्रत्येक ऐप एक स्टैटिक साइट है। प्रारंभिक पेज लोड के बाद, कोई नेटवर्क कॉल नहीं किया जाता है।
 - **कोई टेलीमेट्री नहीं।** कुछ भी एकत्र या प्रसारित नहीं किया जाता है।
 
@@ -181,7 +186,7 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
 
 ## स्थिति
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,10 +195,10 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | चरण | विवरण | स्थिति |
@@ -226,6 +231,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | फ़ीचर पास — नौ स्वर्ण टेम्पलेट + SSG कैटलॉग; सिनेमैटिक सीक्वेंसप्लेलिस्ट `/reels/demo-launch-reel`; नेस्ट (`parentFrameId` + `collapsedIds`); वन-वे इंजन एडेप्टर; JSON स्कीमा हैंडऑफ़ | ✅ |
 | v1.3.1–1.3.2 | सुरक्षा और फ़ज़ परीक्षण को मजबूत बनाना — OpenSSF स्कोरकार्ड + सर्वोत्तम प्रथाओं को पास करने वाला बैज (`#17826`); सभी 6 पैकेजों में `fast-check` फ़ज़ परीक्षण सूट; निर्भरता सुधार; अपरिवर्तनीय-रिलीज़ प्रकाशन विश्वसनीयता | ✅ |
 | v1.3.3 | टूलचेन और रिलीज़ स्वच्छता — pnpm 11+ वर्कस्पेस माइग्रेशन (`strictPeerDependencies: true`); लूपबैक `127.0.0.1` देव बाइंडिंग; `connect-src 'none'` सीएस़पी; नोड 22/24/26 सीआई मैट्रिक्स; स्वचालित `shipcheck` + `front-door` सीआई/रिलीज़ गेट | ✅ |
+| v1.4.0 | मल्टी-वर्टिकल दृढ़ता और पोर्टेबिलिटी - `@storyboard-os/storage` IndexedDB स्टोर + बिना किसी डेटा हानि के `.storyboard.json` प्रोजेक्ट पैक (C4 हस्तांतरण सुरक्षा); मार्केटिंग और सिनेमैटिक `/projects` ब्राउज़र सीआरयूडी + कस्टम रील; 7 पैकेज · 3 ऐप्स · 69 पृष्ठ | ✅ |
 
 ---
 

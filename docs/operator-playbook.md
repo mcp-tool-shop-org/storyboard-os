@@ -145,32 +145,30 @@ Use the cinematic-domain v1.1.0 changes as the worked example:
 
 ---
 
-## 5. RPG store recovery (localStorage)
+## 5. Browser store recovery (IndexedDB, localStorage fallback & Project Packs)
 
-**Applies only to `apps/rpg-storyboard`.** Storage key: `rpg-sb:projects`.
-Envelope shape: `{ schemaVersion, projects[] }` (`CURRENT_SCHEMA_VERSION` = 1).
-Marketing and cinematic have no project store — skip this section for those apps.
+**Applies to all three verticals** via `@storyboard-os/storage`:
+- `apps/rpg-storyboard`: IndexedDB `rpg-sb` (one-time non-destructive migration from legacy `localStorage['rpg-sb:projects']`; legacy key retained + marked `rpg-sb:projects:migrated` for rollback)
+- `apps/marketing-storyboard`: IndexedDB `marketing-sb` (fallback key `marketing-sb:projects`)
+- `apps/cinematic-storyboard`: IndexedDB `cinematic-sb` (fallback key `cinematic-sb:projects`)
 
-Public API: `saveProject` / `getProject` / `listProjects` / `deleteProject` /
-`getLastReadWarning`. Writes return `WriteResult`; reads may set a `ReadWarning`.
+Envelope shape: `{ schemaVersion, projects[] }` (`CURRENT_SCHEMA_VERSION` = 1) stored under object store `'store'`, key `'envelope'`. Static SSG demo routes (`/storyboards/*`, `/campaigns/*`, `/sequences/*`, `/reels/*`) never touch browser storage.
+
+Public API: `hydrate`, `listProjects`, `getProject`, `saveProjectAsync`, `deleteProjectAsync`, `getLastReadWarning`, `importProjectPack`, `exportProjectPack`. Writes return `WriteResult`; reads and imports may emit a `ReadWarning`.
 
 ### QUOTA_EXCEEDED
 
 **Symptom:** Save chip / create-project form shows a quota failure; `WriteResult`
 `code: 'QUOTA_EXCEEDED'`.
 
-**Cause:** Browser localStorage cap (often ~5–10 MB), too many large projects,
-or private-mode quirks misreported as quota on some browsers.
+**Cause:** Origin storage quota reached (IndexedDB permits hundreds of MB, while
+`localStorage` fallback caps around ~5–10 MB), or private-mode restrictions.
 
 **Recovery:**
 
-1. Open `/projects`, delete boards you no longer need (each delete is also a
-   `WriteResult` — if delete itself fails, continue with DevTools).
-2. Export handoffs (Markdown/JSON) for anything you must keep.
-3. DevTools → Application → Local Storage → origin → remove other large keys
-   if present; last resort clear `rpg-sb:projects` after export.
-4. Retry save. If every `setItem` fails (Safari private mode), use a normal
-   browser profile — the app cannot persist there.
+1. Open `/projects`, export lossless Project Packs (`.storyboard.json`) for projects you want to archive, and delete projects you no longer need.
+2. In DevTools → Application → IndexedDB → origin (or Local Storage when on fallback), inspect `rpg-sb` / `marketing-sb` / `cinematic-sb` or clear unused site data.
+3. Retry save. In restricted private-browsing profiles that refuse all storage writes, use a standard browser profile and back up via Project Pack export.
 
 ### NEWER_SCHEMA
 
@@ -184,25 +182,23 @@ or wiped. Soft-sanitization drops only crash-shaped frames/connections.
 
 1. Prefer reopening the **newer** deploy that wrote the store.
 2. Do not manually edit `schemaVersion` downward in DevTools.
-3. If you must stay on the older build: export what you can from the newer
-   build, then create fresh projects on the older build.
+3. If you must stay on the older build: export Project Packs from the newer build before making edits on an older build.
 
-### Corrupt store / dropped records
+### Corrupt store / dropped records / handoff import warning
 
 | Warning | Meaning | Recovery |
 |---------|---------|----------|
-| `STORE_UNREADABLE` | Root JSON unusable (not array, not envelope). Storage left untouched. | Export nothing from the API. In DevTools, copy the raw value elsewhere, then clear `rpg-sb:projects` and recreate. |
-| `RECORDS_DROPPED` | Some records failed validation; omitted from the list but still in storage. | Note `dropped` count. Valid projects still load. To purge bad records: export good projects via handoff, clear the key, re-import by recreating from templates + paste. |
+| `STORE_UNREADABLE` | Root envelope unusable (not array, not `{ schemaVersion, projects }`). Storage left untouched and writes refused (`STORE_CORRUPT`). | Click **Download raw storage blob** on `/projects`, then clear the affected IndexedDB database (`rpg-sb`, `marketing-sb`, or `cinematic-sb`) in DevTools → Application → IndexedDB and re-import your `.storyboard.json` Project Packs. |
+| `RECORDS_DROPPED` | Some records failed validation; omitted from the list but still in storage. | Note `dropped` count. Valid projects still load. Export each good project via **Export Pack** (`.storyboard.json`), clear the database, and re-import cleanly. |
+| `HANDOFF_NOT_PROJECT_PACK` | User uploaded a downstream `formatVersion` Handoff JSON (`formatVersion: 1` RPG/Marketing or `formatVersion: 3` Cinematic) into the Project Pack importer. | Handoff briefs are one-way deliverables (C4). Use **Export Pack** (`.storyboard.json`, carrying `schemaVersion`) on `/projects` to transfer editable projects across browsers. |
 
-**Dev signal:** `[projectStorage]` `console.warn` lines fire on drop / unreadable
-/ migration / newer-schema — useful when the UI banner is dismissed.
+**Dev signal:** `[projectStorage]` / `[marketingProjectStorage]` / `[cinematicProjectStorage]` `console.warn` lines fire on drop / unreadable / migration / newer-schema.
 
 ### Safe operator habits
 
-- Treat handoff Markdown/JSON as the durable backup, not localStorage.
-- After a major browser clear or profile switch, expect an empty project list.
-- Never paste raw localStorage dumps containing unpublished quest IP into public
-  issues without scrubbing (see SECURITY.md).
+- Export lossless **Project Packs (`.storyboard.json`)** from `/projects` as your portable backup across machines and browsers (separate from downstream `formatVersion` handoff briefs).
+- After a major browser clear or profile switch, re-import your `.storyboard.json` Project Packs on `/projects`.
+- Never commit or paste raw storage dumps or exported Project Packs containing unpublished IP, CRM segments, or NDA scripts into public repos or issues (see `SECURITY.md`).
 
 ---
 

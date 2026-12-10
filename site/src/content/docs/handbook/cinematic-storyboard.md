@@ -58,9 +58,9 @@ Every frame carries `intent`, `visualDescription`, camera language, `durationEst
 
 Continuity **connections** feed the continuity-risk signal.
 
-## Authoring loop (`/sequences`)
+## Authoring loop (`/projects`, `/sequences` & `/reels`)
 
-Boards are static SSG demos. There is no `localStorage`. The authored unit is the **sequence**. Grouping many sequences is a shipped **playlist / reel** — [Cinematic playlist](./cinematic-playlist/).
+Author durable multi-sequence projects and custom reels locally at **`/projects`** (persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, with lossless `.storyboard.json` Project Pack import/export, inline shot editing across all 9 frame types, and live `formatVersion` 3 production briefs at `/projects/handoff?id=...`). Sequences remain the authored unit; custom reels store an ordered `reelSequenceIds` playlist. Static SSG demo routes (`/sequences/*`, `/reels/demo-launch-reel`) remain zero-storage reference boards — see [Cinematic playlist](./cinematic-playlist/).
 
 ### 1. Open a sequence
 

@@ -90,6 +90,7 @@
 | `@storyboard-os/cinematic-domain` | シネマティック制作契約：9つのフレームタイプ、カメラの表現、VFX／オーディオ／連続性の要件、制作シグナル（健全性、負担、複雑さ、問題のあるショット）、制作概要の引き渡し、3つのテンプレート、デモ予告編シーケンス。 |
 | `@storyboard-os/canvas` | Konvaキャンバスレンダラー：フレーム、接続、選択、ドラッグ、タイプバッジ、接続ラベル、ズーム／パンビューポート。ドメイン構成が渡されます。 |
 | `@storyboard-os/routing` | 設定可能なURLヘルパー：ボードとフレームのルート生成。依存関係はありません。 |
+| `@storyboard-os/storage` | ドメインに依存しないIndexedDBプロジェクトストア。シリアライズされた非同期書き込みキュー、`localStorage`によるフォールバック/移行、破損したレコードの隔離、およびロスレスな`.storyboard.json`プロジェクトパックのインポート/エクスポート（C4による保護、`formatVersion`による引き継ぎに対応）。依存関係はなし。 |
 
 ## アプリケーション
 
@@ -110,16 +111,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -136,11 +138,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-4番目の分野を作成すると、独自のドメインパッケージを作成し、既存のドメインパッケージに触れることなく、`@storyboard-os/core`、`@storyboard-os/canvas`、および`@storyboard-os/routing`を再利用できます。3つの分野でこのパターンが証明されました。キャンバス、コア、またはルーティングに変更はありません。
+4つ目の垂直方向のコンポーネントを作成すると、独自のドメインパッケージが作成され、既存のドメインパッケージに触れることなく、`@storyboard-os/core`、`@storyboard-os/canvas`、`@storyboard-os/routing`、および`@storyboard-os/storage`を再利用できます。現在、このパターンが3つの垂直方向のコンポーネントで実証されています。キャンバス、コア、またはルーティングに変更はありません。
 
 詳細は、[`docs/architecture.md`](docs/architecture.md)を参照してください。
 
@@ -148,15 +153,15 @@ apps/cinematic-storyboard
 
 ## クイックスタート
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -168,10 +173,10 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
 
 ## 信頼モデル
 
-Storyboard OSは、**ローカルのみのブラウザアプリケーション**（3つの分野）です。サーバー、アカウント、ネットワークへのデータ送信はありません。
+ストーリーボードOSは、**ローカルでのみ動作するブラウザアプリケーション**（3つの垂直方向のコンポーネント）であり、サーバー、アカウント、ネットワークへのデータ送信は一切行いません（ブラウザの`Content-Security-Policy: connect-src 'none'`によって強制されます）。
 
-- **アクセスされたデータ:** **RPGのみ** — ユーザーのデバイス上のブラウザ `localStorage` 内のプロジェクトデータ（ビートの仕様、ボードの位置、チェックリストの進捗）。マーケティングおよびシネマティック部門は、ハンドオフのエクスポート機能付きの静的なデモボードを使用しますが、本日は `localStorage` は使用しません。
-- **アクセスされないデータ:** 認証情報、支払い情報、オペレーターが仕様フィールド（RPG）に入力する情報や、静的なデモコンテンツに作成された情報以外の個人データは一切使用しません。
+- **アクセスされるデータ:** 作成されたプロジェクトデータ（シーン/ショットの仕様、ボードの位置、チェックリスト/テストの進捗状況、カスタムリールの順序）は、各垂直方向のコンポーネントごとに隔離されたIndexedDBデータベースに、`@storyboard-os/storage`を介してローカルに保存されます（`rpg-sb`、`marketing-sb`、`cinematic-sb`、および自動的な`localStorage`によるフォールバック）。静的なSSGデモ/テンプレートのルートは、ブラウザストレージにアクセスしません。ロスレスな`.storyboard.json`プロジェクトパックのインポート/エクスポートは、クライアント側でのみ実行されます。
+- **アクセスされないデータ:** 認証情報、支払い情報、オペレーターが編集可能な仕様フィールドに入力するか、静的なデモコンテンツに作成するデータ以外の個人データは一切アクセスされません。
 - **実行時のネットワークリクエストはありません。** 各アプリケーションは静的なサイトです。最初のページ読み込み後、ネットワークへのアクセスは一切行われません。
 - **テレメトリーは行いません。** データの収集や送信は行いません。
 
@@ -181,7 +186,7 @@ Storyboard OSは、**ローカルのみのブラウザアプリケーション**
 
 ## ステータス
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,10 +195,10 @@ Storyboard OSは、**ローカルのみのブラウザアプリケーション**
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | フェーズ | 説明 | ステータス |
@@ -226,6 +231,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | 機能パス — 9つのゴールドテンプレート + SSGカタログ、シネマティックシーケンスプレイリスト `/reels/demo-launch-reel`、ネスト（`parentFrameId` + `collapsedIds`）、一方通行のエンジンアダプター、JSONスキーマのハンドオフ | ✅ |
 | v1.3.1–1.3.2 | セキュリティとファジングによる強化 — OpenSSF スコアカード + ベストプラクティス合格バッジ（`#17826`）；6つのパッケージすべてに対して `fast-check` ファジングスイート；依存関係の修正；不変リリースによる公開の信頼性向上 | ✅ |
 | v1.3.3 | ツールチェーンとリリースの衛生管理 — pnpm 11+ ワークスペースへの移行（`strictPeerDependencies: true`）；loopback `127.0.0.1` の開発用バインディング；`connect-src 'none'` CSP；Node 22/24/26 CIマトリックス；自動化された `shipcheck` + `front-door` CI/リリースゲート | ✅ |
+| v1.4.0 | 複数の垂直方向のコンポーネントに対応した永続化と移植性 — `@storyboard-os/storage` IndexedDBストア + ロスレスな`.storyboard.json`プロジェクトパック（C4による引き継ぎの保護）；マーケティングおよびシネマティックな`/projects`ブラウザCRUD + カスタムリール；7つのパッケージ · 3つのアプリケーション · 69ページ | ✅ |
 
 ---
 

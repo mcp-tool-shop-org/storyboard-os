@@ -29,34 +29,31 @@ Include:
 
 ## Trust Model
 
-Storyboard OS is a **local-only browser application** shipped as three verticals — `rpg-storyboard`, `marketing-storyboard`, and `cinematic-storyboard`. Shared posture: no server, no accounts, no network egress, no telemetry.
+Storyboard OS is a **local-only browser application** shipped as three verticals — `rpg-storyboard`, `marketing-storyboard`, and `cinematic-storyboard`. Shared posture: no server, no accounts, no network egress (enforced by browser `Content-Security-Policy: connect-src 'none'`), no telemetry.
 
-**Persistence differs by vertical:**
+**Isolated per-vertical browser persistence (`@storyboard-os/storage`):**
 
-| Vertical | Persistence today | Data in browser |
-|----------|-------------------|-----------------|
-| **rpg-storyboard** | Yes — `localStorage` key `rpg-sb:projects` | Quest titles, beat specs, board positions, checklist/test progress, designer notes, player-visible text |
-| **marketing-storyboard** | None — SSG demo / template boards | No project store; campaign content is build-time static |
-| **cinematic-storyboard** | None — SSG demo / template boards | No project store; sequence content is build-time static |
+| Vertical | Authoring store (`/projects`) | Static reference routes (zero storage) | Data in browser |
+|----------|-------------------------------|----------------------------------------|-----------------|
+| **rpg-storyboard** | IndexedDB `rpg-sb` (one-time non-destructive migration from `localStorage` key `rpg-sb:projects`) | `/storyboards/*`, `/templates` | Quest titles, beat specs, board positions, checklist/test progress, designer notes, player-visible text |
+| **marketing-storyboard** | IndexedDB `marketing-sb` (fallback key `marketing-sb:projects`) | `/campaigns/*` | Campaign titles, beat specs, audience/channel/approval/metrics fields, board positions, checklist/test progress |
+| **cinematic-storyboard** | IndexedDB `cinematic-sb` (fallback key `cinematic-sb:projects`) | `/sequences/*`, `/reels/demo-launch-reel` | Multi-sequence projects (`storyboards[]`), ordered custom reel playlist (`reelSequenceIds`), structured camera/VFX/audio/continuity shot specs, board positions, checklist/test progress |
 
-Cinematic grouping is a shipped playlist/reel of sequence ids (SSG at `/reels/demo-launch-reel`), not a localStorage project clone. Do not assume marketing or cinematic read or trust a browser store.
+Each vertical stores projects in its own isolated IndexedDB database and validates its domain tag on Project Pack (`.storyboard.json`) import. Static SSG demo and template routes never read or write browser storage.
 
-- **Data NOT touched (all verticals):** No credentials, no authentication tokens, no payment information, no personal information beyond what an operator types into editable RPG fields or authors into static demo content. No project data is ever uploaded.
-- **Network requests:** None at runtime, in any vertical. Each app is served as static HTML/JS. After the initial page load, no network calls are made.
-- **Permissions required:** RPG needs browser `localStorage` access to persist projects. Marketing and cinematic need no special permissions beyond loading the static site. No camera, microphone, location, or file-system access in any vertical.
+- **Data NOT touched (all verticals):** No credentials, no authentication tokens, no payment information, no personal information beyond what an operator types into editable project fields or authors into static demo content. No project data is ever uploaded.
+- **Network requests:** None at runtime, in any vertical. Each app is served as static HTML/JS with `<meta http-equiv="Content-Security-Policy" ... connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'>`. After the initial page load, zero network calls are made.
+- **Permissions required:** Browser `IndexedDB` (with automatic `localStorage` fallback when IndexedDB is unavailable) to persist user-authored projects under `/projects`. Static reference routes require no storage permissions. No camera, microphone, location, or background file-system access in any vertical (Project Pack import/export uses explicit user-initiated browser file pickers/downloads only).
 - **No telemetry:** Nothing is collected or transmitted by any vertical. No analytics, no error reporting, no usage tracking.
 
 ## Scope
 
 Attack surface common to all three verticals:
 
-- **XSS via authored content:** Spec fields (beat specs, campaign briefs, shot descriptions, dialogue, notes) are plain text. If rendered as HTML without sanitization, malicious content could execute. All spec content is rendered as text, not HTML, in all three apps. For RPG, an attacker with access to the same-origin `localStorage` could plant hostile strings; for marketing/cinematic the content is in the shipped static bundle / domain fixtures.
-- **Dependency vulnerabilities:** Standard npm supply-chain risk across shared packages (`@storyboard-os/core`, `canvas`, `routing`, `rpg-domain`, `marketing-domain`, `cinematic-domain`) and the three app shells. Dependabot monitors for updates.
-
-**RPG-only persistence surface:**
-
-- **localStorage tampering:** Data under `rpg-sb:projects` is readable by any JavaScript on the same origin. The RPG app validates records on read (`WriteResult` / `ReadWarning`); malformed records are dropped from the in-memory list with a notice, not used to blank the whole registry. Marketing and cinematic do not share this namespace and have no store to corrupt.
-- **Store resilience:** Quota exceeded, `NEWER_SCHEMA` (store written by a newer build), and corrupt roots/records are handled in `apps/rpg-storyboard` `projectStorage.ts`. Recovery steps: [`docs/operator-playbook.md`](docs/operator-playbook.md) §5.
+- **XSS via authored content:** Spec fields (beat specs, campaign briefs, shot descriptions, dialogue, notes) are plain text. If rendered as HTML without sanitization, malicious content could execute. All spec content is rendered as text, not HTML, in all three apps. An attacker with script access on the same origin could plant hostile strings in IndexedDB / `localStorage` or upload a crafted `.storyboard.json` Project Pack; all inputs pass through `@storyboard-os/storage` + `@storyboard-os/core` validation seawalls and render strictly as plain text.
+- **C4 Authority Boundary (Project Pack vs. Handoff):** Project Pack imports (`.storyboard.json`, `schemaVersion: 1`) explicitly reject downstream `formatVersion` handoff artifacts (`formatVersion: 1` RPG/Marketing, `formatVersion: 3` Cinematic) with a structured `HANDOFF_NOT_PROJECT_PACK` warning and reject cross-vertical packs (`domain` mismatch).
+- **Dependency vulnerabilities:** Standard npm supply-chain risk across shared packages (`@storyboard-os/core`, `canvas`, `routing`, `storage`, `rpg-domain`, `marketing-domain`, `cinematic-domain`) and the three app shells. Dependabot, CodeQL, and unsuppressed `pnpm audit --prod --audit-level=high` monitor every PR.
+- **Browser store tampering & resilience:** Each vertical's isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`) validates records on read (`WriteResult` / `ReadWarning`), drops malformed records without wiping sibling projects, refuses writes to corrupt store roots (`STORE_CORRUPT`), handles `QuotaExceededError`, and preserves `NEWER_SCHEMA` stores without downgrading. RPG retains legacy `localStorage['rpg-sb:projects']` untouched on one-time IndexedDB migration for rollback safety. Recovery steps: [`docs/operator-playbook.md`](docs/operator-playbook.md) §5.
 
 ## Per-vertical considerations
 
