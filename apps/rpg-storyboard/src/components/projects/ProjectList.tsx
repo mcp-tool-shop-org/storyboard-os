@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  hydrateProjectStore,
   listProjects,
   getLastReadWarning,
-  downloadRawStoreBlob,
-  deleteProject,
+  downloadRawStoreBlobAsync,
+  downloadRpgProjectPack,
+  importRpgProjectPack,
+  deleteProjectAsync,
   type ReadWarning,
 } from '../../lib/storyboard/projectStorage';
 import { resolveProjectsEmptyCopy } from '../../lib/storyboard/projectListEmpty';
@@ -38,6 +41,8 @@ function readWarningTitle(warning: ReadWarning): string {
     }
     case 'RECORDS_DROPPED':
       return `${warning.dropped} saved ${warning.dropped === 1 ? 'project' : 'projects'} skipped`;
+    case 'HANDOFF_NOT_PROJECT_PACK':
+      return 'Handoff export cannot be imported as a Project Pack';
     default: {
       const _exhaustive: never = warning.code;
       void _exhaustive;
@@ -46,8 +51,8 @@ function readWarningTitle(warning: ReadWarning): string {
   }
 }
 
-function handleDownloadRawBlob(): void {
-  const ok = downloadRawStoreBlob();
+async function handleDownloadRawBlob(): Promise<void> {
+  const ok = await downloadRawStoreBlobAsync();
   if (!ok) {
     window.alert('No raw storage blob is present for this origin.');
   }
@@ -58,7 +63,10 @@ function ProjectListInner() {
   const [readWarning, setReadWarning] = useState<ReadWarning | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [actionErrorTitle, setActionErrorTitle] = useState('Action failed');
+  const [importNotice, setImportNotice] = useState<string | null>(null);
   const [storeCorruptWrite, setStoreCorruptWrite] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   function refresh() {
     setProjects(listProjects());
@@ -69,11 +77,18 @@ function ProjectListInner() {
   }
 
   useEffect(() => {
-    refresh();
-    setLoaded(true);
+    let cancelled = false;
+    void hydrateProjectStore().then(() => {
+      if (cancelled) return;
+      refresh();
+      setLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  function handleDelete(project: RpgStoryboardProject, e: React.MouseEvent) {
+  async function handleDelete(project: RpgStoryboardProject, e: React.MouseEvent) {
     // Card is an <a>; stop navigation when the delete control is used.
     e.preventDefault();
     e.stopPropagation();
@@ -81,19 +96,71 @@ function ProjectListInner() {
       `Delete “${project.title}”? This cannot be undone.`,
     );
     if (!ok) return;
-    const result = deleteProject(project.id);
+    const result = await deleteProjectAsync(project.id);
     if (!result.ok) {
       const prefix = result.code === 'QUOTA_EXCEEDED'
         ? 'Storage full — '
         : result.code === 'STORE_CORRUPT'
           ? 'Storage corrupt — '
           : 'Delete failed — ';
+      setActionErrorTitle('Could not delete project');
       setActionError(`${prefix}${result.message}`);
+      setImportNotice(null);
       if (result.code === 'STORE_CORRUPT') setStoreCorruptWrite(true);
       return;
     }
     setActionError(null);
+    setImportNotice(null);
     setStoreCorruptWrite(false);
+    refresh();
+  }
+
+  function handleExportPack(project: RpgStoryboardProject, e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    const ok = downloadRpgProjectPack(project);
+    if (!ok) {
+      setActionErrorTitle('Could not export Project Pack');
+      setActionError('Browser download API is unavailable in this environment.');
+    }
+  }
+
+  function handleImportClick() {
+    fileInputRef.current?.click();
+  }
+
+  async function handleFileSelected(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    // Reset input so re-selecting the same file triggers onChange again.
+    e.target.value = '';
+    if (!file) return;
+
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      setActionErrorTitle('Could not read file');
+      setActionError('The selected file could not be read.');
+      setImportNotice(null);
+      return;
+    }
+
+    const result = await importRpgProjectPack(text);
+    if (!result.ok) {
+      setActionErrorTitle(readWarningTitle(result.warning));
+      setActionError(result.warning.message);
+      setImportNotice(null);
+      if (result.writeResult && !result.writeResult.ok && result.writeResult.code === 'STORE_CORRUPT') {
+        setStoreCorruptWrite(true);
+      }
+      return;
+    }
+
+    setActionError(null);
+    setStoreCorruptWrite(false);
+    const suffix = result.renamed ? ' (saved as a copy to preserve existing project ID)' : '';
+    const extraWarn = result.warning ? ` — ${result.warning.message}` : '';
+    setImportNotice(`Imported “${result.project.title}”${suffix}${extraWarn}`);
     refresh();
   }
 
@@ -123,11 +190,19 @@ function ProjectListInner() {
         </div>
       )}
 
-      {/* ── Delete / write failure ── */}
+      {/* ── Delete / import / write failure ── */}
       {actionError && (
         <div role="alert" style={styles.actionError}>
-          <span style={styles.actionErrorTitle}>Could not delete project</span>
+          <span style={styles.actionErrorTitle}>{actionErrorTitle}</span>
           <span style={styles.readWarningBody}>{actionError}</span>
+        </div>
+      )}
+
+      {/* ── Import confirmation ── */}
+      {importNotice && (
+        <div role="status" style={styles.importNotice}>
+          <span style={styles.importNoticeTitle}>Project Pack imported</span>
+          <span style={styles.readWarningBody}>{importNotice}</span>
         </div>
       )}
 
@@ -137,17 +212,41 @@ function ProjectListInner() {
           <p style={styles.sectionLabel}>RPG Authoring</p>
           <h1 style={styles.heading}>Your Projects</h1>
         </div>
-        {createDisabled ? (
-          <span
-            style={styles.newBtnDisabled}
-            aria-disabled="true"
-            title="Create is disabled until browser storage is repaired"
+        <div style={styles.headerActions}>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,.storyboard.json,application/json"
+            onChange={handleFileSelected}
+            style={{ display: 'none' }}
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+          <button
+            type="button"
+            onClick={handleImportClick}
+            disabled={createDisabled}
+            style={createDisabled ? styles.newBtnDisabled : styles.importBtn}
+            title={
+              createDisabled
+                ? 'Import is disabled until browser storage is repaired'
+                : 'Import an editable Project Pack (.storyboard.json)'
+            }
           >
-            + New Project
-          </span>
-        ) : (
-          <a href="/templates" style={styles.newBtn}>+ New Project</a>
-        )}
+            Import Pack
+          </button>
+          {createDisabled ? (
+            <span
+              style={styles.newBtnDisabled}
+              aria-disabled="true"
+              title="Create is disabled until browser storage is repaired"
+            >
+              + New Project
+            </span>
+          ) : (
+            <a href="/templates" style={styles.newBtn}>+ New Project</a>
+          )}
+        </div>
       </div>
 
       {/* ── Empty state (first-run vs corrupt recovery) ── */}
@@ -198,7 +297,16 @@ function ProjectListInner() {
                 </a>
                 <button
                   type="button"
-                  onClick={(e) => handleDelete(project, e)}
+                  onClick={(e) => handleExportPack(project, e)}
+                  style={styles.exportBtn}
+                  aria-label={`Export Project Pack for ${project.title}`}
+                  title="Export lossless Project Pack (.storyboard.json)"
+                >
+                  Export Pack
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => { void handleDelete(project, e); }}
                   style={styles.deleteBtn}
                   aria-label={`Delete project ${project.title}`}
                   title="Delete project"
@@ -275,6 +383,21 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     color: '#fca5a5',
   },
+  importNotice: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 4,
+    padding: '12px 16px',
+    marginBottom: 24,
+    background: 'rgba(34,197,94,0.08)',
+    border: '1px solid rgba(34,197,94,0.28)',
+    borderRadius: 8,
+  },
+  importNoticeTitle: {
+    fontSize: 12,
+    fontWeight: 700,
+    color: '#86efac',
+  },
   header: {
     display: 'flex',
     alignItems: 'flex-start',
@@ -282,6 +405,23 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: 40,
     gap: 16,
     flexWrap: 'wrap',
+  },
+  headerActions: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    flexWrap: 'wrap',
+  },
+  importBtn: {
+    fontSize: 12,
+    fontWeight: 700,
+    padding: '8px 14px',
+    borderRadius: 6,
+    background: 'transparent',
+    color: '#cbd5e1',
+    border: '1px solid rgba(255,255,255,0.14)',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
   },
   sectionLabel: {
     fontSize: 10,
@@ -436,6 +576,18 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 14,
     color: textColors.secondary,
     flexShrink: 0,
+  },
+  exportBtn: {
+    flexShrink: 0,
+    fontSize: 11,
+    fontWeight: 700,
+    padding: '6px 10px',
+    borderRadius: 4,
+    background: 'transparent',
+    color: '#94a3b8',
+    border: '1px solid rgba(148,163,184,0.35)',
+    cursor: 'pointer',
+    letterSpacing: '0.04em',
   },
   deleteBtn: {
     flexShrink: 0,

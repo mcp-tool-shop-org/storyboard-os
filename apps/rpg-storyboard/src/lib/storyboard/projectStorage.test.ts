@@ -15,15 +15,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
+import { IDBFactory } from 'fake-indexeddb';
 import {
   listProjects,
   getProject,
   saveProject,
+  saveProjectAsync,
   deleteProject,
   getLastReadWarning,
+  hydrateProjectStore,
+  resetProjectStoreCache,
+  serializeRpgProjectPack,
+  importRpgProjectPack,
   CURRENT_SCHEMA_VERSION,
 } from './projectStorage';
-import type { RpgStoryboardProject } from '@storyboard-os/rpg-domain';
+import { createProject, generateProjectHandoff, type RpgStoryboardProject } from '@storyboard-os/rpg-domain';
 
 const STORAGE_KEY = 'rpg-sb:projects';
 
@@ -52,10 +58,13 @@ const fakeLocalStorage = {
 
 beforeEach(() => {
   backing.clear();
+  delete (globalThis as Record<string, unknown>).indexedDB;
+  resetProjectStoreCache();
 });
 
 afterAll(() => {
   delete (globalThis as Record<string, unknown>).localStorage;
+  delete (globalThis as Record<string, unknown>).indexedDB;
 });
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
@@ -652,6 +661,83 @@ describe('NEWER_SCHEMA — stripped frame/connection warning', () => {
         c.some(arg => JSON.stringify(arg).includes('strippedFrameIds')),
       ),
     ).toBe(true);
+    spy.mockRestore();
+  });
+});
+
+// ─── Phase 3A — RPG Project Pack (.storyboard.json) & IndexedDB migration ─────
+
+describe('Phase 3A — RPG Project Pack export/import & C4 Handoff guard', () => {
+  it('exports and re-imports a real RPG project losslessly including progress', async () => {
+    const proj = createProject({ title: 'The Salt Wharf', templateId: 'quest_flow' });
+    const firstFrameId = proj.storyboard.frames[0].id;
+    const withProgress: RpgStoryboardProject = {
+      ...proj,
+      progress: {
+        frames: {
+          [firstFrameId]: { checklist: { '0': true }, testCriteria: { '0': true } },
+        },
+      },
+    };
+
+    const json = serializeRpgProjectPack(withProgress);
+    const imported = await importRpgProjectPack(json);
+    expect(imported.ok).toBe(true);
+    if (imported.ok) {
+      expect(imported.renamed).toBe(false);
+      expect(imported.project.id).toBe(withProgress.id);
+      expect(imported.project.progress.frames[firstFrameId]?.checklist['0']).toBe(true);
+      expect(getProject(withProgress.id)?.title).toBe('The Salt Wharf');
+    }
+  });
+
+  it('rejects a real RPG ProjectHandoff JSON (formatVersion: 1) with HANDOFF_NOT_PROJECT_PACK', async () => {
+    const proj = createProject({ title: 'Downstream Quest', templateId: 'quest_flow' });
+    const handoff = generateProjectHandoff(proj);
+    const result = await importRpgProjectPack(JSON.stringify(handoff));
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.warning.code).toBe('HANDOFF_NOT_PROJECT_PACK');
+      expect(result.warning.message).toContain('formatVersion: 1');
+    }
+    expect(listProjects()).toEqual([]);
+  });
+
+  it('rejects structurally broken RPG packs via validateStoryboard seawall', async () => {
+    const broken = makeProject('broken-edge');
+    broken.storyboard.connections = [
+      { id: 'bad-conn', fromFrameId: 'nonexistent-from', toFrameId: 'broken-edge-f1', type: 'sequence' },
+    ];
+    const json = serializeRpgProjectPack(broken);
+    const result = await importRpgProjectPack(json);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.warning.code).toBe('RECORDS_DROPPED');
+      expect(result.errors?.some((e) => e.code === 'BROKEN_CONNECTION_FROM')).toBe(true);
+    }
+  });
+
+  it('migrates legacy localStorage projects into IndexedDB while retaining legacy key', async () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const legacy = makeProject('rpg-mig-1');
+    const rawLegacy = JSON.stringify({ schemaVersion: 1, projects: [legacy] });
+    backing.set(STORAGE_KEY, rawLegacy);
+    (globalThis as Record<string, unknown>).indexedDB = new IDBFactory();
+
+    const loaded = await hydrateProjectStore();
+    expect(loaded.map((p) => p.id)).toEqual(['rpg-mig-1']);
+    // Legacy key stays intact for rollback; marker set.
+    expect(backing.get(STORAGE_KEY)).toBe(rawLegacy);
+    expect(backing.has(`${STORAGE_KEY}:migrated`)).toBe(true);
+
+    // Subsequent writes land in IndexedDB without mutating legacy localStorage.
+    const added = makeProject('rpg-idb-2');
+    expect(await saveProjectAsync(added)).toEqual({ ok: true });
+    expect(backing.get(STORAGE_KEY)).toBe(rawLegacy);
+
+    resetProjectStoreCache();
+    const reloaded = await hydrateProjectStore();
+    expect(reloaded.map((p) => p.id).sort()).toEqual(['rpg-idb-2', 'rpg-mig-1']);
     spy.mockRestore();
   });
 });

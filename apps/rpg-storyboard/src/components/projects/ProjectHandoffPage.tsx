@@ -20,7 +20,7 @@ import {
   type ProjectHandoffBeat,
   type BeatStatusLevel,
 } from '@storyboard-os/rpg-domain';
-import { getProject, getLastReadWarning } from '../../lib/storyboard/projectStorage';
+import { hydrateProjectStore, getProject, getLastReadWarning } from '../../lib/storyboard/projectStorage';
 import { loadProjectHandoff } from '../../lib/storyboard/handoffLoad';
 import { statusLabels, textColors } from '@storyboard-os/core';
 import ErrorBoundary from '../ErrorBoundary';
@@ -102,41 +102,48 @@ function ProjectHandoffPageInner() {
   const [boardHref, setBoardHref] = useState('/projects');
 
   useEffect(() => {
+    let cancelled = false;
     // Distinct not-found vs generate-failed — generation throws must not look
     // like the project vanished (F-9462df76).
     const params = new URLSearchParams(window.location.search);
-    const result = loadProjectHandoff(
-      params.get('id'),
-      getProject,
-      generateProjectHandoff,
-      getLastReadWarning,
-    );
-    if (result.status === 'ok') {
-      setBoardHref(result.boardHref);
-      setHandoff(result.handoff);
-      setLoading(false);
-      return;
-    }
-    if (result.status === 'generate_failed') {
-      if (typeof console !== 'undefined') {
-        console.error('[ProjectHandoffPage] failed to generate handoff:', result.message);
+    void hydrateProjectStore().then(() => {
+      if (cancelled) return;
+      const result = loadProjectHandoff(
+        params.get('id'),
+        getProject,
+        generateProjectHandoff,
+        getLastReadWarning,
+      );
+      if (result.status === 'ok') {
+        setBoardHref(result.boardHref);
+        setHandoff(result.handoff);
+        setLoading(false);
+        return;
       }
-      setLoadError({
-        kind: 'generate_failed',
-        message: result.message,
-        boardHref: result.boardHref,
-      });
-      setBoardHref(result.boardHref);
+      if (result.status === 'generate_failed') {
+        if (typeof console !== 'undefined') {
+          console.error('[ProjectHandoffPage] failed to generate handoff:', result.message);
+        }
+        setLoadError({
+          kind: 'generate_failed',
+          message: result.message,
+          boardHref: result.boardHref,
+        });
+        setBoardHref(result.boardHref);
+        setLoading(false);
+        return;
+      }
+      if (result.status === 'store_unreadable') {
+        setLoadError({ kind: 'store_unreadable' });
+        setLoading(false);
+        return;
+      }
+      setLoadError({ kind: 'not_found' });
       setLoading(false);
-      return;
-    }
-    if (result.status === 'store_unreadable') {
-      setLoadError({ kind: 'store_unreadable' });
-      setLoading(false);
-      return;
-    }
-    setLoadError({ kind: 'not_found' });
-    setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleDownloadMd = useCallback(() => {

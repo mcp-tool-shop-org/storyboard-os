@@ -56,3 +56,7 @@ boundaries:
     globs:
       - packages/storyboard-routing/**
     role: code
+  - name: storyboard-storage
+    globs:
+      - packages/storyboard-storage/**
+    role: code

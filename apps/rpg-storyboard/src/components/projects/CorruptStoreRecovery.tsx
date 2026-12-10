@@ -2,14 +2,14 @@
 // Must not look like "project not found" — the blob is still in localStorage.
 
 import React from 'react';
-import { downloadRawStoreBlob } from '../../lib/storyboard/projectStorage';
+import { downloadRawStoreBlobAsync } from '../../lib/storyboard/projectStorage';
 import { CORRUPT_STORE } from '../../lib/storyboard/projectListEmpty';
 
 export default function CorruptStoreRecovery() {
   const copy = CORRUPT_STORE;
 
-  function handleDownload() {
-    const ok = downloadRawStoreBlob();
+  async function handleDownload() {
+    const ok = await downloadRawStoreBlobAsync();
     if (!ok && typeof window !== 'undefined') {
       window.alert('No raw storage blob is present for this origin.');
     }

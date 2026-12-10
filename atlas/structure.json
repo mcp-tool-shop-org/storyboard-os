@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c1509931461d988f652592b2f85d7ddae93524eea36a88d21adc6e90987fe64b",
+          "hash": "65be28162e70076a9cf17b6d98536f9381193ad1ff17822c10fe35e5af28ac23",
           "path": ".github/dependabot.yml"
         },
         {
@@ -19,19 +19,19 @@
             {
               "in": "runPackDryRun",
               "kind": "throw",
-              "line": 85
+              "line": 86
             },
             {
               "in": "runPackDryRun",
               "kind": "throw",
-              "line": 92
+              "line": 93
             },
             {
               "kind": "catch",
-              "line": 123
+              "line": 124
             }
           ],
-          "hash": "722fb67648a9fb99e384d1fc5e7a58d1dd7148be514c8cf7c36ad32495c1cacf",
+          "hash": "0d48ca8ee6d6a9c3cb7309e378c44acef550c3531fe3b415a913c7bd23c5bd4b",
           "path": ".github/scripts/check-pack-contents.mjs",
           "sequences": []
         },
@@ -55,16 +55,24 @@
           "sequences": []
         },
         {
-          "hash": "2932190e30ec58bd225ceb5644ffe22ff2c815570a1017a10527796d6561cc54",
+          "hash": "e7db3b441a5f36176f900b552b19f31d7fb975520430d82e79f50eb00159fdee",
+          "path": ".github/scripts/publish-package.sh"
+        },
+        {
+          "hash": "ff8de19a67a53902e9217598d0b7a656bdfe4d2f232544c86bf45ade4da2312b",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "aeb4461ea95519678846367089508e16f04fe459ac9ead3c8d13f04ed3fa547a",
+          "hash": "c60952184a17a15cfbabe96a5d72b3c46c8bb9f44848925afa3fd5be4e6dfe96",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "5fc32debe63f4a99afde218961631f8ae61dd25dfbc01e74df20190ea19bca7b",
+          "hash": "5bf86cc5425e24ae42f5babfbc0edd1168f6f89e285f629b236b0e86ff4e3770",
           "path": ".github/workflows/publish.yml"
+        },
+        {
+          "hash": "19cb0d3fc5494bd67ed7d5c5d53cd42296d4d6f6515ef9dbbc4d07147c22e777",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -159,7 +167,7 @@
           "path": "apps/cinematic-storyboard/astro.config.mjs"
         },
         {
-          "hash": "7650377220fa215e9b54cca5c2092468060dbf7c4b739f59f4c08ee58b8d2975",
+          "hash": "f2632af4b67c0b4dd953ceefbce5d75b83f605e54f874bfb8f428e3a6e3d431b",
           "path": "apps/cinematic-storyboard/package.json"
         },
         {
@@ -774,7 +782,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6c890a8b62341f4b2b2561029d3baf8be98aa1da73f84e5a691a3fbd87b6f100",
+          "hash": "ca5578aa4b5f7128352dc2d2672a200b8ea690ed3618796b3b0d112cdda11e9f",
           "importNames": [
             {
               "form": "import",
@@ -801,7 +809,7 @@
           "path": "apps/cinematic-storyboard/src/pages/404.astro"
         },
         {
-          "hash": "9d4afd13a6f7055b35a0b534f0296bf23e32c7d1d806eeaddf4d7fdd1078f5b6",
+          "hash": "b9e9b911d8d61346bace4579180dc9ddc22373e53496086f2f467f6906c63778",
           "importNames": [
             {
               "form": "import",
@@ -834,7 +842,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "7140ad66c1bfaba161771cec9a12d797cf8cc570e886c4016bee1a218cb75f3e",
+          "hash": "37f83d4f633585157584c9e9c7e7c3e76459d56d20bb8bd29d09043300d695d6",
           "importNames": [
             {
               "form": "import",
@@ -871,7 +879,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "0e48370cf4b082550f8ec06ddb1e942cb81cc97997cf2e8d5659a03071a35462",
+          "hash": "f16189627e61ccdbea78bc33c21d02683b0cdd7ab1de64881ad9f9cb19d0609c",
           "importNames": [
             {
               "form": "import",
@@ -910,7 +918,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "44134cadbb911a5f44a3468dc1f04022e14b6a9c62ebe90de99d87f97505299d",
+          "hash": "f17c05c68add8ad100d8e70724d7fce3265355ac283b04ab0cbb100de2382436",
           "importNames": [
             {
               "form": "import",
@@ -1037,7 +1045,7 @@
           "path": "packages/cinematic-storyboard-domain/README.md"
         },
         {
-          "hash": "f22a6cd32716678f4e4955e8d0ff8b08717ac88676117cf39f0b392072f7061c",
+          "hash": "0ed90e2b431dd298ac522487681ab9ba2ce62ece59f594b88c45a8fdb934e3b2",
           "path": "packages/cinematic-storyboard-domain/package.json"
         },
         {
@@ -1142,7 +1150,7 @@
             "getCinematicBeatStatus",
             "getSequenceReadiness"
           ],
-          "hash": "57d2a8d78901ba4d9867fba7663dfb4e94267b898346d5cda2abcea46a1b285e",
+          "hash": "eb22c10ae26843e0f85f92770e5fb3cb33679a24873235307ced7315144867fa",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
@@ -1198,6 +1206,56 @@
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/cardBeat.ts"
+        },
+        {
+          "hash": "69878bc7c4607257c21fa3136043958dfa51846348f830c61838d02bc25aadac",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "4191ca90ce11e03546a6d682838cc1d3035f00f9880026c1fb51cb5e57875048",
@@ -1642,7 +1700,7 @@
             "indexCinematicNest",
             "visibleCinematicBoard"
           ],
-          "hash": "73c1ec6f3a1f592dab540e7153fa962d405a8f9bab44879bffb39f9571f1a8e1",
+          "hash": "2eed24596f281b695af6048d1b64c88a088dc2f5b02b854edf13626db4b1ef5b",
           "importNames": [
             {
               "form": "import",
@@ -1727,7 +1785,7 @@
             "listSequenceStaticPaths",
             "serializeSequencePlaylistJson"
           ],
-          "hash": "41724ce9722ad61f340b0e235f196358006a2e86f48537fcdfd33c9d5ce7d8eb",
+          "hash": "c569892989d7c4a467ac78a26d142353ddc6f010a71c86ceda7bf09d85da18eb",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/demo-sequence.ts",
@@ -1788,7 +1846,7 @@
             "parseDurationRange",
             "parseDurationSeconds"
           ],
-          "hash": "f800bd7555e476f0c6724b6b3ad4b45a781f609c5a58535fed945dbf3ef89a1a",
+          "hash": "bdadc02795f057c9041cc79eedeb462d6a6bc176223f435bbf79bb8ee18be3a5",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts"
@@ -1939,7 +1997,7 @@
           "exports": [
             "validateCinematicStoryboard"
           ],
-          "hash": "b0fe2bc102d05d40da13f4714019f5fd974314378d528612b3a9bc3de17ec1b9",
+          "hash": "6db93aa59a6bd9d88e42c437be92cfdac4d46c2e91fa29ce62d33eca476febbd",
           "importNames": [
             {
               "form": "import",
@@ -2097,7 +2155,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 16,
+      "testedBy": 17,
       "unresolvedSites": 0
     },
     {
@@ -2181,7 +2239,7 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "0a6bfa5d28b85c0919f4b1d329e10d65110862a082a3c706f9f313d52c0050d9",
+          "hash": "987424d41fefb75ca24888461190c7aad5863d997c7eaae953f52fa896252987",
           "path": "docs/snapshot-checklist.md"
         }
       ],
@@ -2244,7 +2302,7 @@
           "path": "apps/marketing-storyboard/astro.config.mjs"
         },
         {
-          "hash": "2fc0a247223618407a61938f8f4b4ff4fa5b9e6f6033b4081587f2c106d7ac64",
+          "hash": "29ea1b73bbcfc262baa37c5cae7dc562e53b8b761a78909ee04292ac0f1775f4",
           "path": "apps/marketing-storyboard/package.json"
         },
         {
@@ -2888,7 +2946,7 @@
           "path": "apps/marketing-storyboard/src/lib/launchBlockers.ts"
         },
         {
-          "hash": "3f8ec70cdca37d94ff9d90633c41a38690ab727cc1f4714b7fe41fc7fd5119ff",
+          "hash": "c7652c0f68e976e162c3d1512927dade2da3f750bc452b280f79a340ae57f3a3",
           "importNames": [
             {
               "form": "import",
@@ -2938,7 +2996,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "10160bfd87a918765804e2334f04290f39153a8ade904b9d0961cf3ee6fb90d5",
+          "hash": "03b49ca3d307b1c3999bbbac65528ba264e9ae752ab4976860f30effa432458d",
           "importNames": [
             {
               "form": "import",
@@ -2992,7 +3050,7 @@
               "line": 40
             }
           ],
-          "hash": "aca5e3aa36417c279e33d8b128646435293efe61a3252f2eeb73882f72f174ab",
+          "hash": "1eb5a335a65e7031b304d7c39af56eacc92abe306c10c146309552eec9916086",
           "importNames": [
             {
               "form": "import",
@@ -3096,7 +3154,7 @@
           "path": "apps/marketing-storyboard/src/pages/campaigns/[campaignId]/handoff.astro"
         },
         {
-          "hash": "941e698de8db6b9c2109599aead27f8486a5cfb7247b5423a166ca2cf8ee6680",
+          "hash": "af7668c69c58cfbd6c1be755e95b9eaabe3a48a68060dbbb8b6ebff4ef08acf1",
           "importNames": [
             {
               "form": "import",
@@ -3213,7 +3271,7 @@
           "path": "packages/marketing-storyboard-domain/README.md"
         },
         {
-          "hash": "1052271ff1b77dc711d25458d9cf833e4555af1d27a852826ed225319729df90",
+          "hash": "b0d77eb4e17219921ac8a48e8ff5b56a5ae93f596520495eaa99c9a294f37c67",
           "path": "packages/marketing-storyboard-domain/package.json"
         },
         {
@@ -3325,7 +3383,7 @@
             "getCampaignBeatStatus",
             "getCampaignReadiness"
           ],
-          "hash": "83e393ab35f18611e75621fd7fca2423a5e386a68fbca5eab24ed65b66176c7a",
+          "hash": "a4632e29760c4e99595d505f47e83a1d487fe6391a57b600f4c9572a12781196",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts"
           ],
@@ -3774,6 +3832,56 @@
           "path": "packages/marketing-storyboard-domain/src/launchReadiness.ts"
         },
         {
+          "hash": "b8c47c2887be2eb3fd2124dd19c5dcd4e2ea57364bee9b2b6cc002285b4985cb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "b5bcf30118054c42b2372ce081b5115fece76ba58e7b6ea26e869a6904739be6",
           "importNames": [
             {
@@ -4028,7 +4136,7 @@
           "exports": [
             "validateMarketingStoryboard"
           ],
-          "hash": "78f0da0aedb0268bacb6e38063b780a6631a43a430d2957df1ca611487528037",
+          "hash": "5389c8d79bf7ec75ee24b51bea40157a63f8178252302d36885faf0f8789a898",
           "importNames": [
             {
               "form": "import",
@@ -4116,7 +4224,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -4132,59 +4240,63 @@
           "path": ".gitignore"
         },
         {
-          "hash": "eaa97d104210f002f23afb1f393e88adecbac9581600c02ee681cf59a5c6af02",
+          "hash": "92917622631d962cc58b4352d19855237658315e471dade050c4147e8d23628a",
           "path": ".npmrc"
         },
         {
-          "hash": "7c22b8d3cd8aeeceef1b622da8f61d12eced50460703dffbb56faf45219f8d37",
+          "hash": "a4406d5f76862d9d9688b31388f52f5ca391d6f189c9bc418c42aad1fa7d79c2",
           "path": "CHANGELOG.md"
+        },
+        {
+          "hash": "e0a7d4784a3d1f3af19205aac608668f69217c38bdc98379aa5a5ff93376cbe4",
+          "path": "CONTRIBUTING.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "571255138d7d2bed3bc0bd5c6fcd5ccdb284dc6ca5081d0740671910c0e0419a",
+          "hash": "246a35055ef640f350cc20f2e414da3cca0cd047984d381e4954b8054a43a032",
           "path": "README.es.md"
         },
         {
-          "hash": "deef2d960666809f49c7b15cf5287ffb036cbfb22c26f4ac7f021790422c208a",
+          "hash": "9d22052c6a6253d0ec7d543798a468e129c2437731cfb1053baddd0f0053329d",
           "path": "README.fr.md"
         },
         {
-          "hash": "269538e6e741a60646a491918a818b0279b035e0cd9df0cc591eb0ead9ebd790",
+          "hash": "4ca29dde18c2a48adce67581b6afa781677b398bf0de6e432b462306e235dd5c",
           "path": "README.hi.md"
         },
         {
-          "hash": "7aead733e4bd213c42984b59130363d594b4e3887f51fc552ce4db7f2ebae3cb",
+          "hash": "32a265473093c12577e94a4741aa166c0138b5495a3be0754bf1b7e3f2d0c8e0",
           "path": "README.it.md"
         },
         {
-          "hash": "00a05be1f6dc8a82d758284617e59bd6670fb318002c5821449885d076cd3f92",
+          "hash": "b971b7a94bf3e830709bc6d7a2e0fb05e41a6cd1db6465eecb2720e90ef93706",
           "path": "README.ja.md"
         },
         {
-          "hash": "3c1f9a4ce5234a4a9ba79b9b7dd60cb0af2996a2ca7cc99394862900d132fd1e",
+          "hash": "4263aea21ff7df266ed5af5046cb6013b73f1ac7cac51120ecca03d977a399ae",
           "path": "README.md"
         },
         {
-          "hash": "bf02adf7ba4354c5677109716bb7b1c3680d4c180d3253b027a54896c343b7a7",
+          "hash": "24b01352b5ebab6fb8cbadf296ef88c539a9d30f7836f1697897f00c63a6016e",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "de8b943ecda31538e1fef03e8b8d5a2c8f3b673fe322b556f97952042cd8fff1",
+          "hash": "7b431881e57784eec99208c006c91220963538b809ecfe018839ec3159e44e40",
           "path": "README.zh.md"
         },
         {
-          "hash": "94a725afe18b39b8ba6b890918d84bce2b1df09c4d2a8d9e9d15dadefbe1874a",
+          "hash": "d8042ed7331b7e8936006d8fd9b61e1d30ccf872eb734bb8de61a9f224ed61eb",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "1fbe00513b94a17415726c149807eb15347ee8b6698aea146cd37aabb5927b7a",
+          "hash": "f777fc0cf96f38d9e91f669369fcdced409a8076d4b8587ce8cfc4eb1a6652c9",
           "path": "SECURITY.md"
         },
         {
-          "hash": "9db842c6a34060e5607df8cd1b037da5457a18c5ca243432b1a2a53dc141b7e7",
+          "hash": "de08ad2824f170ab8bfd4add8fa77bb8102d2964a8b0ab5121100a79f2110b54",
           "path": "SHIP_GATE.md"
         },
         {
@@ -4192,15 +4304,15 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "fe6debe44e8b21f242557d48aefe7d0fe3f7b26d5f8a22fe5a2d7baaf764244f",
+          "hash": "315c277c0d220ef72f7cc88822696b7129863a2a1d73ab85edd58c59aadccd44",
           "path": "package.json"
         },
         {
-          "hash": "d14c4a679bd613da83c0cde82eae5e71ca60a34243f0c811656622bf4c29b2e6",
+          "hash": "113fd32e534c0d25df4353abef474f205ed0306d886f359b5de39272136d49bd",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "a217151bf9170d00ad8f52cbac7a16c059030a91e8a1dde74c4e53cf26f7b0f3",
+          "hash": "9df8a2eb7b2285ea50848268012a624a9c148024add75fcecee46bcc04872cb8",
           "path": "pnpm-workspace.yaml"
         }
       ],
@@ -4263,7 +4375,7 @@
           "path": "apps/rpg-storyboard/astro.config.mjs"
         },
         {
-          "hash": "6e71d0c10f64a1ad3acb1c71df59e160463a8297e13af9c38cfe925b61b9a658",
+          "hash": "395d0ac484d551c092173eb75d1338452d8372a8ce33ccdf5f889e52125f4e6e",
           "path": "apps/rpg-storyboard/package.json"
         },
         {
@@ -4558,7 +4670,7 @@
           "exports": [
             "CorruptStoreRecovery"
           ],
-          "hash": "2c267ede5a3b7a5ca8518708c02c124a78a058d602cdadb7129a670e6fd5de32",
+          "hash": "566f22aadadea820ca335372e614ffef2bed6f4457abab9f826fdfc749593a38",
           "importNames": [
             {
               "form": "import",
@@ -4593,7 +4705,7 @@
           "exports": [
             "CreateProjectForm"
           ],
-          "hash": "f73002a60947dfc7d09a3aa4fb485d826d55ddf8d529df95d7dd583ff922849c",
+          "hash": "b148e27e4584d631e631bf767d8ab354b3f8aaa4e02314012c71f62fd9bef047",
           "importNames": [
             {
               "form": "import",
@@ -4716,7 +4828,7 @@
           "exports": [
             "ProjectBoard"
           ],
-          "hash": "f3a87df3d71194b47e48d9e036b2484912c1c494a2555646f4bf441f43a1b0a8",
+          "hash": "d4b6dc887192f464bba49355ea08237e43c4f608f1446fd583f2b229de948b77",
           "importNames": [
             {
               "form": "import",
@@ -4747,7 +4859,7 @@
             },
             {
               "form": "import",
-              "line": 24,
+              "line": 29,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -4772,7 +4884,7 @@
             },
             {
               "form": "import",
-              "line": 29,
+              "line": 34,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -4832,10 +4944,10 @@
             {
               "in": "ProjectHandoffPageInner",
               "kind": "catch",
-              "line": 157
+              "line": 164
             }
           ],
-          "hash": "238a9bce9ed453816a05cf4a4a2ae34d7d66f14e12ea3e3a969ed141916021e4",
+          "hash": "7f93cfb50fb9d4cbd72bb1385465893baf0df493e6ce7b55e63a7c8df155e608",
           "importNames": [
             {
               "form": "import",
@@ -4937,7 +5049,14 @@
           "exports": [
             "ProjectList"
           ],
-          "hash": "ddb7571cfb29023698c02bc30a82ed7d49d39c947e2dff2674040d532fa59366",
+          "failurePaths": [
+            {
+              "in": "handleFileSelected",
+              "kind": "catch",
+              "line": 141
+            }
+          ],
+          "hash": "a2a28789b8b3a8df75a87b337bf20158d76661594bbc25579e220b179ef0a4af",
           "importNames": [
             {
               "form": "import",
@@ -4950,6 +5069,9 @@
                   "name": "useEffect"
                 },
                 {
+                  "name": "useRef"
+                },
+                {
                   "name": "useState"
                 }
               ],
@@ -4959,7 +5081,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -4972,7 +5094,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "textColors"
@@ -5631,7 +5753,7 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/projectListEmpty.ts"
         },
         {
-          "hash": "13bd7062cccedaa896457fa2a8c766b2d722d353fa72a77cf6532ca728a89324",
+          "hash": "cfaa62fadc2c47ce63a1862187aa7ba650aca1cdd9495ba7412823622016f624",
           "importNames": [
             {
               "form": "import",
@@ -5662,8 +5784,26 @@
             },
             {
               "form": "import",
-              "line": 26,
+              "line": 18,
               "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 32,
+              "names": [
+                {
+                  "name": "createProject"
+                },
+                {
+                  "name": "generateProjectHandoff"
+                },
                 {
                   "name": "RpgStoryboardProject",
                   "type": true
@@ -5671,7 +5811,7 @@
               ],
               "purl": "pkg:npm/%40storyboard-os/rpg-domain",
               "specifier": "@storyboard-os/rpg-domain",
-              "typeOnly": true
+              "typeOnly": false
             }
           ],
           "importsFiles": [
@@ -5685,6 +5825,10 @@
             },
             {
               "manifest": "apps/rpg-storyboard/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "apps/rpg-storyboard/package.json",
               "purl": "pkg:npm/vitest"
             }
           ],
@@ -5694,51 +5838,43 @@
         {
           "exports": [
             "deleteProject",
+            "deleteProjectAsync",
             "downloadRawStoreBlob",
+            "downloadRawStoreBlobAsync",
+            "downloadRpgProjectPack",
+            "exportRpgProjectPack",
+            "flushProjectStore",
             "getLastReadWarning",
             "getProject",
             "getRawStoreBlob",
+            "getRawStoreBlobAsync",
+            "hydrateProjectStore",
+            "importRpgProjectPack",
             "listProjects",
-            "saveProject"
+            "resetProjectStoreCache",
+            "saveProject",
+            "saveProjectAsync",
+            "serializeRpgProjectPack"
           ],
           "failurePaths": [
             {
-              "in": "getRawStoreBlob",
-              "kind": "catch",
-              "line": 132
-            },
-            {
-              "in": "downloadRawStoreBlob",
-              "kind": "catch",
-              "line": 155
-            },
-            {
-              "in": "devWarn",
+              "in": "triggerJsonDownload",
               "kind": "catch",
               "line": 171
-            },
-            {
-              "in": "readRawEntries",
-              "kind": "catch",
-              "line": 431
-            },
-            {
-              "in": "readAll",
-              "kind": "catch",
-              "line": 446
-            },
-            {
-              "in": "writeAll",
-              "kind": "catch",
-              "line": 584
             }
           ],
-          "hash": "86633d031bffbe714780b44824f101c49ff914d59e15b9fd67e5cd8996509c45",
+          "hash": "f15244854f64fde9823c60496772fdd5acc47073bd4dfa71ef69012208a5e5b3",
           "importNames": [
             {
               "form": "import",
-              "line": 44,
+              "line": 13,
               "names": [
+                {
+                  "name": "validateStoryboard"
+                },
+                {
+                  "name": "validateRpgStoryboard"
+                },
                 {
                   "name": "RpgStoryboardProject",
                   "type": true
@@ -5746,16 +5882,72 @@
               ],
               "purl": "pkg:npm/%40storyboard-os/rpg-domain",
               "specifier": "@storyboard-os/rpg-domain",
-              "typeOnly": true
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "createProjectStore"
+                },
+                {
+                  "name": "isRecord"
+                },
+                {
+                  "name": "isValidSingleBoardProject"
+                },
+                {
+                  "name": "softSanitizeSingleBoardProject"
+                },
+                {
+                  "name": "parseProjectPack"
+                },
+                {
+                  "name": "projectPackFilename"
+                },
+                {
+                  "name": "WriteResult",
+                  "type": true
+                },
+                {
+                  "name": "ReadWarning",
+                  "type": true
+                },
+                {
+                  "name": "ProjectPack",
+                  "type": true
+                },
+                {
+                  "name": "ImportProjectOptions",
+                  "type": true
+                },
+                {
+                  "name": "StoreImportResult",
+                  "type": true
+                },
+                {
+                  "name": "ProjectValidationIssue",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
             }
           ],
           "importsFiles": [
-            "packages/rpg-storyboard-domain/src/index.ts"
+            "packages/rpg-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
           ],
           "packages": [
             {
               "manifest": "apps/rpg-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/rpg-domain"
+            },
+            {
+              "manifest": "apps/rpg-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
             }
           ],
           "path": "apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts"
@@ -6141,7 +6333,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "cfccc1f3ce482a3c7b7dd9cc824d0842d446634d8e828aa24d7a62f280ae4698",
+          "hash": "0714395bc9ea45c73516dddcfca6594f771da90e822ff4002f4c1d4545c07075",
           "importNames": [
             {
               "form": "import",
@@ -6168,28 +6360,28 @@
           "path": "apps/rpg-storyboard/src/pages/index.astro"
         },
         {
-          "hash": "a2632d7ceda8fc7055003aca5fac58da14dcab62d1d020f00f0461cafffa99ff",
+          "hash": "b0f4ae5bd49b84fea1985a20ae247631ecdfcd4960728e0fea5bfeb1a0fc04cc",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectBoard.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/board.astro"
         },
         {
-          "hash": "b59c4558ea0dd8fa9a9eddebe719e7a28410d965c98505927d487c2c9f10b2b6",
+          "hash": "04468643e2fca3c52cc3604bf2105565d86a9bc1aaded047de6b6293c494c95f",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectHandoffPage.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/handoff.astro"
         },
         {
-          "hash": "162d0a22746790c6161b38501092d6aeab807c497c5f2a6a9d8d1b0cadfefdea",
+          "hash": "a0ef46d58bef7d0f3bc3e129d5c585074aadd61d99bb05b05e9a5ad172925702",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectList.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/index.astro"
         },
         {
-          "hash": "525b23b03c9e1a56fed3701d134a7283df6a9007f3ec4b129a2b8a89f7a0151b",
+          "hash": "efe10f3f9e754fbb02b390a2dc3de7bb11f7af3cf77ec3f7d4fc1bfd210bc70b",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/NewProjectPage.tsx"
           ],
@@ -6199,7 +6391,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "94daba4b502bf337cf9f3a96438141477d4a88b0d003f5cdbc7ee910e983bb45",
+          "hash": "07a3538607e95e7c4837e264265038393f713cb41af1263ba601c5985b43e9d7",
           "importNames": [
             {
               "form": "import",
@@ -6238,7 +6430,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "b8dc21ec35ca04650b09d91e8f664410263012e0a12337d0971f8539c32c7a3d",
+          "hash": "abf458a020003259db1ca2d76ca5ecde5f8a8a1216582850dcf8af88d2a62bb2",
           "importNames": [
             {
               "form": "import",
@@ -6283,7 +6475,7 @@
               "line": 30
             }
           ],
-          "hash": "d60a32607e0dff0e439a234e1fb6ad0a458c3bc7582b3010f1f88a40f433dbe0",
+          "hash": "59ce3c956d4654a597f37bb2c0d7d32f59895a9ab55bd352a6eeffadafc29384",
           "importNames": [
             {
               "form": "import",
@@ -6353,7 +6545,7 @@
           "path": "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/handoff.astro"
         },
         {
-          "hash": "4ec96f91aa472355eeb7b11764192af30c63fc81f990eda138863a06b66b38e2",
+          "hash": "f57e41fe2ab695977a8d0f0e51ed4afa565a12f2f45aa09688662716f672b259",
           "importNames": [
             {
               "form": "import",
@@ -6491,7 +6683,7 @@
           "path": "packages/rpg-storyboard-domain/README.zh.md"
         },
         {
-          "hash": "2ec216392817c50f2edec929efafe6fb79fb08cd15f9105d26ab527ff59eb1c3",
+          "hash": "e1a762f4b9bf39004728938e72150ea3e72a5488e23abee61e2543f105863bb1",
           "path": "packages/rpg-storyboard-domain/package.json"
         },
         {
@@ -6542,7 +6734,7 @@
             "getBeatStatus",
             "getStoryboardReadiness"
           ],
-          "hash": "318d90823bc906ae3c627bfcecda9fc8eabf1ddee0b4cd5c952080be541a9712",
+          "hash": "53011a1ff57ae73671565e43338224e628ff709b54eeafb7663806bc40a3c087",
           "importsFiles": [
             "packages/rpg-storyboard-domain/src/schema.ts"
           ],
@@ -7356,6 +7548,56 @@
           "path": "packages/rpg-storyboard-domain/src/project.ts"
         },
         {
+          "hash": "98bf6e1a70f1659d88b3d3a5e3cf0276698163df2a12da278c5bd482dbbe4800",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/rpg-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/rpg-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/rpg-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "663c8eb27c99fbbaebdc86f8722684463d17f4c8d3f63b206db8c6fed33380df",
           "importNames": [
             {
@@ -7515,7 +7757,7 @@
           "exports": [
             "validateRpgStoryboard"
           ],
-          "hash": "4b05d65a69fcf36a4ba4865dc57b5a29dc55a39090226e9b49ba21d0dd50b4ce",
+          "hash": "bee6fe7272eecddc2a9257109c01bf40acdd3983341fc454fda1852dbf20ca5b",
           "importNames": [
             {
               "form": "import",
@@ -7669,7 +7911,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -7737,7 +7979,7 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "d3681a9587f53a280e0f90ec872fd21eef1624012882f3f2f398730ebeafa81a",
+          "hash": "6d544b74758ec34c8f5aec7762bf8c0b2fd1e73757e6f170446cae0233fde9b5",
           "path": "site/package.json"
         },
         {
@@ -7830,7 +8072,7 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "12d8f514c41bc6b7a4dfd71827f6b130fb2485e9b2c5d85b97eb2a25b1285114",
+          "hash": "c69bb552d122d29acbd0c62aff6ee7dbd05730da0503a6721daa6ccae7863dbf",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -7959,7 +8201,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "55caf27799df193cbbb0fe70b65b47d903c1342463b06fda05ed62023b83e85e",
+          "hash": "244559699a34c4cd8cb22b9506c46e8116546fc0c68d458ad117ba0e392f9d40",
           "importNames": [
             {
               "form": "import",
@@ -8053,7 +8295,7 @@
           "path": "packages/storyboard-canvas/README.zh.md"
         },
         {
-          "hash": "70e53f00e4c0c9782f3d48a37d2ad2e65ba5a1d7eaec5a5c4329f6c0e2791447",
+          "hash": "7a3cf1580652ea61b792da3d52249d2404267db5ad7537cbb2924294927931f5",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
@@ -8279,7 +8521,7 @@
           "path": "packages/storyboard-canvas/src/FrameCard.tsx"
         },
         {
-          "hash": "02efe9ec2f406b2b5913a1edd8842fbc26d96d5c200391c6e5a60b11e5cf6fc7",
+          "hash": "bff2bc44afcb4c2d606ac8ba3af4fd216134a05a4dd69ae2ac897027e95c3f34",
           "importNames": [
             {
               "form": "import",
@@ -8424,8 +8666,63 @@
             "isNavKey",
             "nextFrameIndex"
           ],
-          "hash": "a0b5586121457e1f9475b8d7e0daf5ba3fb10026f478945c61aba19e0feec7c1",
+          "hash": "81427e299856d6ac8ff1212d1709a4aa9180323fc68f98cb42f80bf5b1db1981",
           "path": "packages/storyboard-canvas/src/a11yNav.ts"
+        },
+        {
+          "hash": "9e88d349796dde90a79e8fc8b8c118b1353cd6f5ba77284c6f518974fb9f1a21",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-canvas/src/frameText.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-canvas/src/frameText.ts",
+            "packages/storyboard-canvas/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-canvas/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-canvas/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "b0bb84c57f6189a71b454fbe77a843b21abb687848fc61ac527502f39c09a20e",
@@ -8477,7 +8774,7 @@
           "path": "packages/storyboard-canvas/src/densityChip.ts"
         },
         {
-          "hash": "c45d998b1406e7c4b5368d8a481fc04f8207c928de3cd935f49c4f90531e3637",
+          "hash": "186cd7b378e266f397b5025fd9e53fcbcac81bc29f62a410eb75464057a8b942",
           "importNames": [
             {
               "form": "import",
@@ -8523,7 +8820,7 @@
             "frameTypeLabel",
             "headerLabel"
           ],
-          "hash": "542fe89c00c6caa3021c095e97feee8e19a7e4bb3a40affd2c494ab8597805ef",
+          "hash": "85f875b90786f56ca24461cec9c341cf10781030d3a19f1a69833f9052caff23",
           "importOrder": [
             "packages/storyboard-canvas/src/types.ts",
             "packages/storyboard-canvas/src/defaults.ts",
@@ -8650,7 +8947,7 @@
             "reconcilePositions",
             "shouldAutoFit"
           ],
-          "hash": "5961064529803f96bedf879f5b70b36ef4a7612ee87330b25bb8d5573d50be99",
+          "hash": "6544730766ae7df3b835411071b772b68b0c484d236c2a44b1b0d1619f0a2917",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
@@ -8748,7 +9045,7 @@
             "zoomAtPoint",
             "zoomFromCenter"
           ],
-          "hash": "b1bf564d75abe87b4cba142f147332897af31887056195c4b219b512d4f76ec3",
+          "hash": "bc11c478e358cf24f6599aab76a92dd6a825cbe15daee99d72cf218d6db4fcaa",
           "importsFiles": [
             "packages/storyboard-canvas/src/defaults.ts"
           ],
@@ -8799,7 +9096,7 @@
             "childIds",
             "toIdSet"
           ],
-          "hash": "900d2a8e66e12a14c90443a568c21bbe665d6397c750a2d94683a16bd4798f32",
+          "hash": "fada36dc85c16633a0c31863a9d769d9fbd7dfd9f19f81e56ba7cbb51c40e02c",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
@@ -8854,7 +9151,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -8904,12 +9201,62 @@
           "path": "packages/storyboard-core/README.zh.md"
         },
         {
-          "hash": "0fc1c87dd921083fb9208fd06ec433e41eb06804d6b9e673e95c20b6dda3b8ad",
+          "hash": "64f146bd00d866ad95a75ba490cd7f0494cca1c45bffaa9bfcf2ef7f62325707",
           "path": "packages/storyboard-core/package.json"
         },
         {
           "hash": "eae1cc5e0f8bdd9ffec8700ec5425eb479cc1603f3e799a4ff51f5a8673f9898",
           "path": "packages/storyboard-core/schema/storyboard.schema.json"
+        },
+        {
+          "hash": "f174ae0122aadce9acc49381389b9a3a6e792ae032827f637d179fa64f69df0a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-core/src/core.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "2a97c61a88cb832eb9112c7071814e67c3938194f5d8f4634d4ae8704be1b7e3",
@@ -9143,7 +9490,7 @@
           "exports": [
             "validateStoryboard"
           ],
-          "hash": "2611239e9d8ff6617631738d6de53be58be8278a0e4fda39699b114f86eff582",
+          "hash": "515221c7a4d350dfca6f86a855b6d852cdedbbda9fec910f4d84ee827109db7c",
           "importsFiles": [
             "packages/storyboard-core/src/schema.ts"
           ],
@@ -9198,7 +9545,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 36,
+      "testedBy": 37,
       "unresolvedSites": 0
     },
     {
@@ -9248,7 +9595,7 @@
           "path": "packages/storyboard-routing/README.zh.md"
         },
         {
-          "hash": "b3d7e8c18278f12c4521654f266e04692b44ffa57b2fc8414fd96bf3a2a803ab",
+          "hash": "82348cffe48827aaf51e13513fa6d8af124384295d6ebce59552ce2768547601",
           "path": "packages/storyboard-routing/package.json"
         },
         {
@@ -9258,6 +9605,56 @@
           ],
           "path": "packages/storyboard-routing/src/index.ts",
           "reexportsOnly": true
+        },
+        {
+          "hash": "fe148d655b8a6dbddfada21d656b2ea30c3a473ba9c4e50a767eb932a7ccea65",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-routing/src/routes.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-routing/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-routing/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-routing/src/routes.fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "4367ff728d8c126dd0d3735ba0d163199aec87d4a2547966521669362f1677de",
@@ -9297,7 +9694,7 @@
           "exports": [
             "createStoryboardRoutes"
           ],
-          "hash": "befee70c53039e0f6e2e0f31a5a23786a21ff69cca32a59e3ed76e36bdf5505a",
+          "hash": "9e8e39c1c3ba5b896a7241c82ec40fcb047533871299ca78dc69e9584692ceb9",
           "path": "packages/storyboard-routing/src/routes.ts"
         },
         {
@@ -9339,7 +9736,392 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/storyboard-storage/src/index.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/storyboard-storage/LICENSE"
+        },
+        {
+          "hash": "6cb05c286ac6f37f49ffd3fd633441a89ddc7a205e4d7cf6a641e84e3b65d880",
+          "path": "packages/storyboard-storage/README.md"
+        },
+        {
+          "hash": "c8ff60e0752a6e84f1272621ce3903680b9777c5eb6923fb0032cc4aa41a0e3e",
+          "path": "packages/storyboard-storage/package.json"
+        },
+        {
+          "exports": [
+            "idbDeleteDatabase",
+            "idbReadEnvelope",
+            "idbReadMeta",
+            "idbWriteEnvelope",
+            "idbWriteMeta"
+          ],
+          "failurePaths": [
+            {
+              "in": "openDb",
+              "kind": "catch",
+              "line": 20
+            },
+            {
+              "in": "withStore",
+              "kind": "catch",
+              "line": 50
+            },
+            {
+              "in": "withStore",
+              "kind": "catch",
+              "line": 59
+            }
+          ],
+          "hash": "7475133ec1c2ed62769bbee52eb38b397a748ac085353fa7967afa7dc0d30729",
+          "importsFiles": [
+            "packages/storyboard-storage/src/types.ts"
+          ],
+          "path": "packages/storyboard-storage/src/idb.ts"
+        },
+        {
+          "hash": "40e742c12823974a20183e703159f97933ee53549f8c7cd693a023824b3e4013",
+          "importOrder": [
+            "packages/storyboard-storage/src/store.ts",
+            "packages/storyboard-storage/src/pack.ts",
+            "packages/storyboard-storage/src/validate.ts",
+            "packages/storyboard-storage/src/idb.ts",
+            "packages/storyboard-storage/src/types.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-storage/src/idb.ts",
+            "packages/storyboard-storage/src/pack.ts",
+            "packages/storyboard-storage/src/store.ts",
+            "packages/storyboard-storage/src/types.ts",
+            "packages/storyboard-storage/src/validate.ts"
+          ],
+          "path": "packages/storyboard-storage/src/index.ts",
+          "reexportsOnly": true
+        },
+        {
+          "exports": [
+            "exportProjectPack",
+            "isHandoffDocument",
+            "parseProjectPack",
+            "projectPackFilename",
+            "serializeProjectPackJson"
+          ],
+          "failurePaths": [
+            {
+              "in": "parseProjectPack",
+              "kind": "catch",
+              "line": 157
+            },
+            {
+              "in": "parseProjectPack",
+              "kind": "catch",
+              "line": 314
+            },
+            {
+              "in": "parseProjectPack",
+              "kind": "catch",
+              "line": 328
+            }
+          ],
+          "hash": "ba285f65d01906d4aa8eccaf32d256f7964ef33cfdba8fb4673cb07a331af509",
+          "importsFiles": [
+            "packages/storyboard-storage/src/types.ts",
+            "packages/storyboard-storage/src/validate.ts"
+          ],
+          "path": "packages/storyboard-storage/src/pack.ts"
+        },
+        {
+          "hash": "a79ae2465a04495de9b99f9fc003c64fe9609e7b208da4606220389ef3d3efcd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-storage/src/storage.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "df8e5e7914f42b9a0d46c705e24a588032703ea304c2e8b4ce2f3ee2deadc5da",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-storage/src/storage.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "createProjectStore"
+          ],
+          "failurePaths": [
+            {
+              "in": "devWarn",
+              "kind": "catch",
+              "line": 99
+            },
+            {
+              "in": "isValidProject",
+              "kind": "catch",
+              "line": 107
+            },
+            {
+              "in": "runMigrationLadder",
+              "kind": "catch",
+              "line": 124
+            },
+            {
+              "in": "readLocalStorageRaw",
+              "kind": "catch",
+              "line": 269
+            },
+            {
+              "in": "readLocalStorageRaw",
+              "kind": "catch",
+              "line": 276
+            },
+            {
+              "in": "writeLocalStorage",
+              "kind": "catch",
+              "line": 325
+            },
+            {
+              "in": "enqueueIdbWrite",
+              "kind": "catch",
+              "line": 357
+            },
+            {
+              "in": "hydrate",
+              "kind": "catch",
+              "line": 397
+            },
+            {
+              "in": "hydrate",
+              "kind": "catch",
+              "line": 453
+            },
+            {
+              "in": "hydrate",
+              "kind": "catch",
+              "line": 462
+            },
+            {
+              "in": "hydrate",
+              "kind": "catch",
+              "line": 497
+            },
+            {
+              "in": "readRawLocalStorageEntries",
+              "kind": "catch",
+              "line": 573
+            },
+            {
+              "in": "getRawStoreBlob",
+              "kind": "catch",
+              "line": 674
+            },
+            {
+              "in": "getRawStoreBlob",
+              "kind": "catch",
+              "line": 684
+            },
+            {
+              "in": "getRawStoreBlobAsync",
+              "kind": "catch",
+              "line": 700
+            }
+          ],
+          "hash": "0c5a38f1b414534879c137a4d1afe5fd5f5cdd541b3caddf888609cd9ac412fb",
+          "importOrder": [
+            "packages/storyboard-storage/src/types.ts",
+            "packages/storyboard-storage/src/validate.ts",
+            "packages/storyboard-storage/src/pack.ts",
+            "packages/storyboard-storage/src/idb.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-storage/src/idb.ts",
+            "packages/storyboard-storage/src/pack.ts",
+            "packages/storyboard-storage/src/types.ts",
+            "packages/storyboard-storage/src/validate.ts"
+          ],
+          "path": "packages/storyboard-storage/src/store.ts"
+        },
+        {
+          "hash": "0a5dd2719056e9b69c2db92e2bb9baaa6ad3a66ab57a60a80bd8538ba4eeded0",
+          "path": "packages/storyboard-storage/src/types.ts"
+        },
+        {
+          "exports": [
+            "isQuotaError",
+            "isRecord",
+            "isValidMultiBoardProject",
+            "isValidSingleBoardProject",
+            "isValidStoredBoard",
+            "isValidStoredConnection",
+            "isValidStoredFrame",
+            "safeErrorMessage",
+            "softSanitizeMultiBoardProject",
+            "softSanitizeSingleBoardProject",
+            "softSanitizeStoredFrame"
+          ],
+          "hash": "98f6a03e94642f3da43782d93d385a1c757f9382cd9b6c1261e1a36b694571fa",
+          "importsFiles": [
+            "packages/storyboard-storage/src/types.ts"
+          ],
+          "path": "packages/storyboard-storage/src/validate.ts"
+        },
+        {
+          "hash": "d5c5877426d19aa2a1f2021f0b7eddc5d054bf05cf095320c4b11e415d6265f5",
+          "path": "packages/storyboard-storage/tsconfig.json"
+        },
+        {
+          "hash": "12b0af88a3ba9fa1290772d71283964bc1277502269078e68a7b01ad1d215e1c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-storage/vitest.config.ts"
+        }
+      ],
+      "globs": [
+        "packages/storyboard-storage/**"
+      ],
+      "importConfidence": "full",
+      "name": "storyboard-storage",
+      "origin": "authored",
+      "role": "code",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 3,
       "unresolvedSites": 0
     }
   ],
@@ -9362,6 +10144,14 @@
             "pnpm"
           ],
           "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Verify peer dependencies"
         },
         {
           "dir": "",
@@ -9426,6 +10216,55 @@
             "pnpm"
           ],
           "step": "Assert site dist artifacts"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npx",
+            "pnpm"
+          ],
+          "step": "Shipcheck gates"
+        },
+        {
+          "dir": "",
+          "job": "node-compat",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "node-compat",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Verify peer dependencies"
+        },
+        {
+          "dir": "",
+          "job": "node-compat",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Verify workspace"
+        },
+        {
+          "dir": "",
+          "job": "node-compat",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Build site"
+        },
+        {
+          "dir": "",
+          "job": "node-compat",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Assert site dist artifacts"
         }
       ],
       "elsewhere": [],
@@ -9450,13 +10289,46 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "node-compat",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                },
+                {
+                  "from": "26",
+                  "range": ">=26.0.0 <27.0.0-0"
+                }
+              ],
+              "step": "2",
+              "uses": "actions/setup-node",
+              "version": "${{ matrix.node-version }}"
             }
           ]
         },
@@ -9499,7 +10371,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "marketing-storyboard",
@@ -9509,7 +10381,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "rpg-storyboard",
@@ -9519,7 +10391,7 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 29
+          "files": 30
         },
         {
           "boundary": "site",
@@ -9529,24 +10401,39 @@
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 11
+          "files": 12
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 3
+          "files": 4
+        },
+        {
+          "boundary": "storyboard-storage",
+          "depth": 0,
+          "files": 8
         }
       ],
       "readers": [],
       "runs": [
         {
+          "job": "node-compat",
+          "path": ".github/scripts/check-pack-contents.mjs",
+          "runKind": "executes"
+        },
+        {
           "job": "verify",
           "path": ".github/scripts/check-pack-contents.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
+          "path": ".github/scripts/check-site-dist.mjs",
           "runKind": "executes"
         },
         {
@@ -9555,9 +10442,24 @@
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/cinematic-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "apps/cinematic-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/cinematic-storyboard/src/",
           "runKind": "executes",
           "via": "astro build"
         },
@@ -9570,9 +10472,24 @@
           "via": "astro build"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/marketing-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "apps/marketing-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/marketing-storyboard/src/",
           "runKind": "executes",
           "via": "astro build"
         },
@@ -9585,9 +10502,24 @@
           "via": "astro build"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/rpg-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "apps/rpg-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/rpg-storyboard/src/",
           "runKind": "executes",
           "via": "astro build"
         },
@@ -9600,9 +10532,23 @@
           "via": "astro build"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/adapters.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/adapters.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9614,9 +10560,37 @@
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9628,9 +10602,23 @@
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/handoff.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9643,14 +10631,34 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/cinematic-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/cinematic-storyboard-domain/src/index.ts",
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/labels.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/labels.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/nest.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9662,9 +10670,23 @@
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/playlist.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/playlist.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/productionSignals.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9676,9 +10698,23 @@
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/templates.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/templates.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/validate.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -9690,7 +10726,7 @@
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
         {
-          "job": "verify",
+          "job": "node-compat",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/validateProductionBrief.test.ts",
           "runKind": "executes",
@@ -9699,7 +10735,28 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/validateProductionBrief.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/adapters.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/adapters.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/beatStatus.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
@@ -9711,7 +10768,7 @@
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
         {
-          "job": "verify",
+          "job": "node-compat",
           "matched": true,
           "path": "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
@@ -9720,7 +10777,28 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/frameSignals.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/frameSignals.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/handoff.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
@@ -9733,14 +10811,34 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/marketing-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/marketing-storyboard-domain/src/index.ts",
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/labels.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/marketing-storyboard-domain/src/labels.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/launchReadiness.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
@@ -9752,9 +10850,37 @@
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/marketing-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/templates.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
@@ -9766,7 +10892,7 @@
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
         },
         {
-          "job": "verify",
+          "job": "node-compat",
           "matched": true,
           "path": "packages/marketing-storyboard-domain/src/validate.test.ts",
           "runKind": "executes",
@@ -9775,7 +10901,28 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/validate.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/rpg-storyboard-domain/src/beatStatus.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/beatStatus.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/choiceFans.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -9787,9 +10934,23 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/combatSpec.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/combatSpec.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/compileTres.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -9801,9 +10962,23 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/contentGuards.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/contentGuards.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/frameSignals.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -9815,9 +10990,23 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/handoff.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/handoff.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/handoffValidate.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -9830,14 +11019,48 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/rpg-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/rpg-storyboard-domain/src/index.ts",
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/templates.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -9849,7 +11072,7 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
-          "job": "verify",
+          "job": "node-compat",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/worldForge.test.ts",
           "runKind": "executes",
@@ -9858,7 +11081,42 @@
         {
           "job": "verify",
           "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/worldForge.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/densityChip.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
@@ -9870,9 +11128,23 @@
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/frameText.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-canvas/src/frameText.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/humanizeType.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
@@ -9885,14 +11157,34 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/storyboard-canvas/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/storyboard-canvas/src/index.ts",
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/positions.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-canvas/src/positions.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/typeBarFill.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
@@ -9904,9 +11196,23 @@
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/viewport.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-canvas/src/viewport.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/visibility.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
@@ -9918,6 +11224,27 @@
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/core.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-core/src/core.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/density.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-core/src/density.test.ts",
@@ -9926,14 +11253,34 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/storyboard-core/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/storyboard-core/src/index.ts",
           "runKind": "executes"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/nest.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-core/src/nest.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/schema.lockstep.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
@@ -9945,9 +11292,23 @@
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/tokens.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-core/src/tokens.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/validate.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
@@ -9960,9 +11321,36 @@
         },
         {
           "built": true,
+          "job": "node-compat",
+          "path": "packages/storyboard-routing/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
           "job": "verify",
           "path": "packages/storyboard-routing/src/index.ts",
           "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-routing/src/routes.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-routing/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-routing/src/routes.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-routing/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-routing/src/routes.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-routing/vitest.config.ts"
         },
         {
           "job": "verify",
@@ -9972,9 +11360,64 @@
           "via": "vitest packages/storyboard-routing/vitest.config.ts"
         },
         {
+          "built": true,
+          "job": "node-compat",
+          "path": "packages/storyboard-storage/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
+          "job": "verify",
+          "path": "packages/storyboard-storage/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
           "job": "verify",
           "matched": true,
           "path": "site/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "node-compat",
+          "matched": true,
+          "path": "site/src/",
           "runKind": "executes",
           "via": "astro build"
         },
@@ -9987,7 +11430,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 64,
+      "runsCount": 73,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10040,7 +11483,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 13,
+          "files": 14,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -10052,7 +11495,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 10,
+          "files": 11,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -10064,7 +11507,7 @@
         {
           "config": "packages/rpg-storyboard-domain/vitest.config.ts",
           "dir": "packages/rpg-storyboard-domain",
-          "files": 11,
+          "files": 12,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -10076,7 +11519,7 @@
         {
           "config": "packages/storyboard-canvas/vitest.config.ts",
           "dir": "packages/storyboard-canvas",
-          "files": 8,
+          "files": 9,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -10088,7 +11531,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 5,
+          "files": 6,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -10100,13 +11543,155 @@
         {
           "config": "packages/storyboard-routing/vitest.config.ts",
           "dir": "packages/storyboard-routing",
-          "files": 1,
+          "files": 2,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
           "through": [
             "pnpm test",
             "pnpm test (packages/storyboard-routing)"
+          ]
+        },
+        {
+          "config": "packages/storyboard-storage/vitest.config.ts",
+          "dir": "packages/storyboard-storage",
+          "files": 2,
+          "job": "verify",
+          "runner": "vitest",
+          "step": "Run tests",
+          "through": [
+            "pnpm test",
+            "pnpm test (packages/storyboard-storage)"
+          ]
+        },
+        {
+          "config": "apps/cinematic-storyboard/vitest.config.ts",
+          "dir": "apps/cinematic-storyboard",
+          "files": 4,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (apps/cinematic-storyboard)"
+          ]
+        },
+        {
+          "config": "apps/marketing-storyboard/vitest.config.ts",
+          "dir": "apps/marketing-storyboard",
+          "files": 3,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (apps/marketing-storyboard)"
+          ]
+        },
+        {
+          "config": "apps/rpg-storyboard/vitest.config.ts",
+          "dir": "apps/rpg-storyboard",
+          "files": 6,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (apps/rpg-storyboard)"
+          ]
+        },
+        {
+          "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
+          "dir": "packages/cinematic-storyboard-domain",
+          "files": 14,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/cinematic-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/marketing-storyboard-domain/vitest.config.ts",
+          "dir": "packages/marketing-storyboard-domain",
+          "files": 11,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/marketing-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/rpg-storyboard-domain/vitest.config.ts",
+          "dir": "packages/rpg-storyboard-domain",
+          "files": 12,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/rpg-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/storyboard-canvas/vitest.config.ts",
+          "dir": "packages/storyboard-canvas",
+          "files": 9,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/storyboard-canvas)"
+          ]
+        },
+        {
+          "config": "packages/storyboard-core/vitest.config.ts",
+          "dir": "packages/storyboard-core",
+          "files": 6,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/storyboard-core)"
+          ]
+        },
+        {
+          "config": "packages/storyboard-routing/vitest.config.ts",
+          "dir": "packages/storyboard-routing",
+          "files": 2,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/storyboard-routing)"
+          ]
+        },
+        {
+          "config": "packages/storyboard-storage/vitest.config.ts",
+          "dir": "packages/storyboard-storage",
+          "files": 2,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/storyboard-storage)"
           ]
         }
       ],
@@ -10126,6 +11711,9 @@
             ".github/scripts/**",
             ".github/workflows/ci.yml",
             ".npmrc",
+            "README.md",
+            "SECURITY.md",
+            "SHIP_GATE.md",
             "apps/**",
             "atlas/**",
             "codecov.yml",
@@ -10201,13 +11789,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         },
@@ -10342,6 +11930,14 @@
           "programs": [
             "pnpm"
           ],
+          "step": "Verify peer dependencies"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "pnpm"
+          ],
           "step": "Verify build before publish (trust-but-verify)"
         },
         {
@@ -10365,6 +11961,15 @@
           "dir": "",
           "job": "publish",
           "programs": [
+            "npx",
+            "pnpm"
+          ],
+          "step": "Shipcheck release gates"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
             "echo",
             "jq",
             "pnpm",
@@ -10377,19 +11982,16 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "1",
             "echo",
             "gh"
           ],
-          "step": "Attach SBOM to GitHub release"
+          "step": "Stage SBOM on GitHub release"
         },
         {
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
           ],
           "step": "Publish @storyboard-os/core"
         },
@@ -10397,9 +11999,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
           ],
           "step": "Publish @storyboard-os/routing"
         },
@@ -10407,9 +12007,15 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
+          ],
+          "step": "Publish @storyboard-os/storage"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "bash"
           ],
           "step": "Publish @storyboard-os/rpg-domain"
         },
@@ -10417,9 +12023,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
           ],
           "step": "Publish @storyboard-os/canvas"
         },
@@ -10427,9 +12031,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
           ],
           "step": "Publish @storyboard-os/marketing-domain"
         },
@@ -10437,9 +12039,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "echo",
-            "jq",
-            "pnpm"
+            "bash"
           ],
           "step": "Publish @storyboard-os/cinematic-domain"
         },
@@ -10449,9 +12049,20 @@
           "programs": [
             "echo",
             "jq",
-            "pnpm"
+            "npm",
+            "seq",
+            "sleep"
           ],
           "step": "Post-publish smoke verify"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "echo",
+            "gh"
+          ],
+          "step": "Seal GitHub release"
         }
       ],
       "elsewhere": [],
@@ -10479,13 +12090,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "3",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         }
@@ -10515,11 +12126,14 @@
         {
           "job": "publish",
           "path": "packages/storyboard-routing/package.json"
+        },
+        {
+          "job": "publish",
+          "path": "packages/storyboard-storage/package.json"
         }
       ],
       "name": "Publish to npm",
       "permissions": [
-        "contents:read",
         "contents:write",
         "id-token:write"
       ],
@@ -10528,7 +12142,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "cinematic-storyboard",
@@ -10538,7 +12152,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "marketing-storyboard",
@@ -10548,7 +12162,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 22
+          "files": 23
         },
         {
           "boundary": "rpg-storyboard",
@@ -10558,22 +12172,27 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 29
+          "files": 30
         },
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 11
+          "files": 12
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 3
+          "files": 4
+        },
+        {
+          "boundary": "storyboard-storage",
+          "depth": 0,
+          "files": 8
         }
       ],
       "readers": [],
@@ -10581,6 +12200,11 @@
         {
           "job": "publish",
           "path": ".github/scripts/check-pack-contents.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": ".github/scripts/publish-package.sh",
           "runKind": "executes"
         },
         {
@@ -10618,7 +12242,7 @@
           "matched": true,
           "path": "apps/rpg-storyboard/astro.config.mjs",
           "runKind": "executes",
-          "via": "astro build"
+          "via": ".github/scripts/publish-package.sh → astro preview"
         },
         {
           "directory": true,
@@ -10626,7 +12250,7 @@
           "matched": true,
           "path": "apps/rpg-storyboard/src/",
           "runKind": "executes",
-          "via": "astro build"
+          "via": ".github/scripts/publish-package.sh → astro preview"
         },
         {
           "job": "publish",
@@ -10646,6 +12270,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -10783,6 +12414,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/project.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
@@ -10873,6 +12511,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/rpg-storyboard-domain/src/templates.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
@@ -10888,6 +12533,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
         },
@@ -10949,6 +12601,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-core/src/core.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-core/src/density.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
@@ -10996,12 +12655,39 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-routing/src/routes.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-routing/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-routing/src/routes.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-routing/vitest.config.ts"
+        },
+        {
+          "built": true,
+          "job": "publish",
+          "path": "packages/storyboard-storage/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/storage.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 61,
+      "runsCount": 71,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -11014,43 +12700,9 @@
         "opensIssues": false,
         "opensIssuesOnFailure": false,
         "opensPullRequests": false,
-        "packages": [
-          {
-            "dir": "packages/cinematic-storyboard-domain",
-            "name": "@storyboard-os/cinematic-domain",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/marketing-storyboard-domain",
-            "name": "@storyboard-os/marketing-domain",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/rpg-storyboard-domain",
-            "name": "@storyboard-os/rpg-domain",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/storyboard-canvas",
-            "name": "@storyboard-os/canvas",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/storyboard-core",
-            "name": "@storyboard-os/core",
-            "registry": "npm"
-          },
-          {
-            "dir": "packages/storyboard-routing",
-            "name": "@storyboard-os/routing",
-            "registry": "npm"
-          }
-        ],
-        "publishes": true,
-        "publishesTo": [
-          "npm"
-        ],
-        "releases": false
+        "publishes": false,
+        "publishesTo": [],
+        "releases": true
       },
       "stages": [],
       "tests": [
@@ -11093,7 +12745,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 13,
+          "files": 14,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11105,7 +12757,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 10,
+          "files": 11,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11117,7 +12769,7 @@
         {
           "config": "packages/rpg-storyboard-domain/vitest.config.ts",
           "dir": "packages/rpg-storyboard-domain",
-          "files": 11,
+          "files": 12,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11129,7 +12781,7 @@
         {
           "config": "packages/storyboard-canvas/vitest.config.ts",
           "dir": "packages/storyboard-canvas",
-          "files": 8,
+          "files": 9,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11141,7 +12793,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 5,
+          "files": 6,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11153,7 +12805,7 @@
         {
           "config": "packages/storyboard-routing/vitest.config.ts",
           "dir": "packages/storyboard-routing",
-          "files": 1,
+          "files": 2,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -11161,9 +12813,27 @@
             "pnpm test",
             "pnpm test (packages/storyboard-routing)"
           ]
+        },
+        {
+          "config": "packages/storyboard-storage/vitest.config.ts",
+          "dir": "packages/storyboard-storage",
+          "files": 2,
+          "job": "publish",
+          "runner": "vitest",
+          "step": "Verify build before publish (trust-but-verify)",
+          "through": [
+            "pnpm test",
+            "pnpm test (packages/storyboard-storage)"
+          ]
         }
       ],
       "triggers": [
+        {
+          "event": "push",
+          "tags": [
+            "v*"
+          ]
+        },
         {
           "event": "release",
           "types": [
@@ -11177,6 +12847,7 @@
       "uses": [
         "actions/checkout",
         "actions/setup-node",
+        "actions/upload-artifact",
         "pnpm/action-setup"
       ],
       "usesWorkflowToken": true
@@ -11185,42 +12856,39 @@
       "checksCount": 0,
       "commands": [],
       "elsewhere": [],
-      "entry": "packages/cinematic-storyboard-domain/src/index.ts",
-      "file": "packages/cinematic-storyboard-domain/package.json",
-      "kind": "package",
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
       "landings": [],
       "mentions": [],
-      "name": "@storyboard-os/cinematic-domain",
-      "permissions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
       "pushes": false,
-      "reach": [
-        {
-          "boundary": "cinematic-storyboard-domain",
-          "depth": 0,
-          "files": 17
-        },
-        {
-          "boundary": "storyboard-core",
-          "depth": 2,
-          "enters": {
-            "file": "packages/storyboard-core/src/index.ts",
-            "from": "packages/cinematic-storyboard-domain/src/frameSignals.ts"
-          },
-          "files": 6
-        }
-      ],
+      "reach": [],
       "readers": [],
-      "runs": [
-        {
-          "path": "packages/cinematic-storyboard-domain/schema/production-brief.json",
-          "runKind": "executes"
-        },
-        {
-          "path": "packages/cinematic-storyboard-domain/src/index.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 2,
+      "runs": [],
+      "runsCount": 0,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -11233,257 +12901,24 @@
         "releases": false
       },
       "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "packages/marketing-storyboard-domain/src/index.ts",
-      "file": "packages/marketing-storyboard-domain/package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "@storyboard-os/marketing-domain",
-      "permissions": [],
-      "pushes": false,
-      "reach": [
+      "triggers": [
         {
-          "boundary": "marketing-storyboard-domain",
-          "depth": 0,
-          "files": 13
+          "event": "branch_protection_rule"
         },
         {
-          "boundary": "storyboard-core",
-          "depth": 2,
-          "enters": {
-            "file": "packages/storyboard-core/src/index.ts",
-            "from": "packages/marketing-storyboard-domain/src/frameSignals.ts"
-          },
-          "files": 6
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json",
-          "runKind": "executes"
+          "cron": "7 8 * * 6",
+          "event": "schedule"
         },
         {
-          "path": "packages/marketing-storyboard-domain/src/index.ts",
-          "runKind": "executes"
+          "event": "workflow_dispatch"
         }
       ],
-      "runsCount": 2,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "packages/rpg-storyboard-domain/src/index.ts",
-      "file": "packages/rpg-storyboard-domain/package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "@storyboard-os/rpg-domain",
-      "permissions": [],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "rpg-storyboard-domain",
-          "depth": 0,
-          "files": 18
-        },
-        {
-          "boundary": "storyboard-core",
-          "depth": 2,
-          "enters": {
-            "file": "packages/storyboard-core/src/index.ts",
-            "from": "packages/rpg-storyboard-domain/src/choiceFans.ts"
-          },
-          "files": 6
-        }
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "packages/rpg-storyboard-domain/schema/project-handoff.json",
-          "runKind": "executes"
-        },
-        {
-          "path": "packages/rpg-storyboard-domain/schema/quest-handoff.json",
-          "runKind": "executes"
-        },
-        {
-          "path": "packages/rpg-storyboard-domain/src/index.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 3,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "packages/storyboard-canvas/src/index.ts",
-      "file": "packages/storyboard-canvas/package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "@storyboard-os/canvas",
-      "permissions": [],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "storyboard-canvas",
-          "depth": 0,
-          "files": 15
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "packages/storyboard-canvas/src/index.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 1,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "packages/storyboard-core/src/index.ts",
-      "file": "packages/storyboard-core/package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "@storyboard-os/core",
-      "permissions": [],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "storyboard-core",
-          "depth": 0,
-          "files": 7
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "packages/storyboard-core/schema/storyboard.schema.json",
-          "runKind": "executes"
-        },
-        {
-          "path": "packages/storyboard-core/src/index.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 2,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
-      "usesWorkflowToken": false
-    },
-    {
-      "checksCount": 0,
-      "commands": [],
-      "elsewhere": [],
-      "entry": "packages/storyboard-routing/src/index.ts",
-      "file": "packages/storyboard-routing/package.json",
-      "kind": "package",
-      "landings": [],
-      "mentions": [],
-      "name": "@storyboard-os/routing",
-      "permissions": [],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "storyboard-routing",
-          "depth": 0,
-          "files": 2
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "path": "packages/storyboard-routing/src/index.ts",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 1,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "triggers": [],
-      "uses": [],
       "usesWorkflowToken": false
     }
   ],
@@ -11549,6 +12984,11 @@
       "to": "storyboard-routing"
     },
     {
+      "from": "rpg-storyboard",
+      "kind": "file",
+      "to": "storyboard-storage"
+    },
+    {
       "from": "rpg-storyboard-domain",
       "kind": "file",
       "to": "storyboard-core"
@@ -11556,8 +12996,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1bd0bcee95cee47dba7e42caefc7e35cbd45b782",
-    "tracked": 331
+    "commit": "d3395f108261a41629ceb1002d807b943a7d87d4",
+    "tracked": 353
   },
   "landings": [
     {
@@ -11852,9 +13292,45 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/storyboard-storage",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "packages/storyboard-storage/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": ".github/scripts/check-site-dist.mjs",
           "call": "existsSync",
           "confidence": "ast"
+        },
+        {
+          "by": "CONTRIBUTING.md",
+          "call": "--filter",
+          "confidence": "text"
         }
       ],
       "target": "site",
@@ -11914,49 +13390,56 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/cinematic-domain",
       "path": "packages/cinematic-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/marketing-domain",
       "path": "packages/marketing-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/canvas",
       "path": "packages/storyboard-canvas/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/core",
       "path": "packages/storyboard-core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
     },
     {
       "name": "@storyboard-os/routing",
       "path": "packages/storyboard-routing/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.3.3"
+    },
+    {
+      "name": "@storyboard-os/storage",
+      "path": "packages/storyboard-storage/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.3.3"
     },
     {
       "name": "site",
@@ -11975,8 +13458,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "@astrojs/react",
       "purl": "pkg:npm/%40astrojs/react",
-      "range": "^6.0.0",
-      "version": "6.0.5",
+      "range": "^7.1.9",
+      "version": "7.1.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12025,8 +13508,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "konva",
       "purl": "pkg:npm/konva",
-      "range": "^9.0.0",
-      "version": "9.3.22",
+      "range": "^10.12.0",
+      "version": "10.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12035,8 +13518,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "react",
       "purl": "pkg:npm/react",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12045,8 +13528,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "react-dom",
       "purl": "pkg:npm/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12055,8 +13538,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "react-konva",
       "purl": "pkg:npm/react-konva",
-      "range": "^18.2.10",
-      "version": "18.2.16",
+      "range": "^19.3.2",
+      "version": "19.3.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12075,8 +13558,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "@types/react",
       "purl": "pkg:npm/%40types/react",
-      "range": "^18.0.0",
-      "version": "18.3.31",
+      "range": "^19.3.3",
+      "version": "19.3.3",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12085,8 +13568,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "@types/react-dom",
       "purl": "pkg:npm/%40types/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.7",
+      "range": "^19.3.0",
+      "version": "19.3.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12095,8 +13578,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12115,8 +13598,8 @@
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12125,8 +13608,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "@astrojs/react",
       "purl": "pkg:npm/%40astrojs/react",
-      "range": "^6.0.0",
-      "version": "6.0.5",
+      "range": "^7.1.9",
+      "version": "7.1.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12175,8 +13658,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "konva",
       "purl": "pkg:npm/konva",
-      "range": "^9.0.0",
-      "version": "9.3.22",
+      "range": "^10.12.0",
+      "version": "10.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12185,8 +13668,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "react",
       "purl": "pkg:npm/react",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12195,8 +13678,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "react-dom",
       "purl": "pkg:npm/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12205,8 +13688,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "react-konva",
       "purl": "pkg:npm/react-konva",
-      "range": "^18.2.10",
-      "version": "18.2.16",
+      "range": "^19.3.2",
+      "version": "19.3.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12225,8 +13708,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "@types/react",
       "purl": "pkg:npm/%40types/react",
-      "range": "^18.0.0",
-      "version": "18.3.31",
+      "range": "^19.3.3",
+      "version": "19.3.3",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12235,8 +13718,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "@types/react-dom",
       "purl": "pkg:npm/%40types/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.7",
+      "range": "^19.3.0",
+      "version": "19.3.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12245,8 +13728,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12265,8 +13748,8 @@
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12275,8 +13758,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "@astrojs/react",
       "purl": "pkg:npm/%40astrojs/react",
-      "range": "^6.0.0",
-      "version": "6.0.5",
+      "range": "^7.1.9",
+      "version": "7.1.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12321,6 +13804,16 @@
     },
     {
       "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/rpg-storyboard/package.json",
+      "name": "@storyboard-os/storage",
+      "purl": "pkg:npm/%40storyboard-os/storage",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
       "kind": "registry",
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "astro",
@@ -12335,8 +13828,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "konva",
       "purl": "pkg:npm/konva",
-      "range": "^9.0.0",
-      "version": "9.3.22",
+      "range": "^10.12.0",
+      "version": "10.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12345,8 +13838,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "react",
       "purl": "pkg:npm/react",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12355,8 +13848,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "react-dom",
       "purl": "pkg:npm/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12365,8 +13858,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "react-konva",
       "purl": "pkg:npm/react-konva",
-      "range": "^18.2.10",
-      "version": "18.2.16",
+      "range": "^19.3.2",
+      "version": "19.3.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12385,8 +13878,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "@types/react",
       "purl": "pkg:npm/%40types/react",
-      "range": "^18.0.0",
-      "version": "18.3.31",
+      "range": "^19.3.3",
+      "version": "19.3.3",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12395,8 +13888,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "@types/react-dom",
       "purl": "pkg:npm/%40types/react-dom",
-      "range": "^18.0.0",
-      "version": "18.3.7",
+      "range": "^19.3.0",
+      "version": "19.3.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12405,8 +13898,18 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.12",
-      "version": "4.1.12",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/rpg-storyboard/package.json",
+      "name": "fake-indexeddb",
+      "purl": "pkg:npm/fake-indexeddb",
+      "range": "^6.2.9",
+      "version": "6.2.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12425,8 +13928,8 @@
       "manifest": "apps/rpg-storyboard/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.12",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12435,8 +13938,8 @@
       "manifest": "package.json",
       "name": "@cyclonedx/cyclonedx-npm",
       "purl": "pkg:npm/%40cyclonedx/cyclonedx-npm",
-      "range": "6.0.1",
-      "version": "6.0.1",
+      "range": "7.0.1",
+      "version": "7.0.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12445,8 +13948,18 @@
       "manifest": "package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^24.13.3",
-      "version": "24.13.3",
+      "range": "^26.6.11",
+      "version": "26.6.11",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12455,8 +13968,8 @@
       "manifest": "package.json",
       "name": "tsup",
       "purl": "pkg:npm/tsup",
-      "range": "^8.5.1",
-      "version": "8.5.1",
+      "range": "^9.0.0",
+      "version": "9.0.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12475,8 +13988,18 @@
       "manifest": "packages/cinematic-storyboard-domain/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/cinematic-storyboard-domain/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12495,8 +14018,8 @@
       "manifest": "packages/cinematic-storyboard-domain/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12515,8 +14038,18 @@
       "manifest": "packages/marketing-storyboard-domain/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/marketing-storyboard-domain/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12535,8 +14068,8 @@
       "manifest": "packages/marketing-storyboard-domain/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12555,8 +14088,18 @@
       "manifest": "packages/rpg-storyboard-domain/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/rpg-storyboard-domain/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12575,8 +14118,8 @@
       "manifest": "packages/rpg-storyboard-domain/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12585,8 +14128,8 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "@types/react",
       "purl": "pkg:npm/%40types/react",
-      "range": "^18.0.0",
-      "version": "18.3.31",
+      "range": "^19.3.3",
+      "version": "19.3.3",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12595,8 +14138,18 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-canvas/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12605,8 +14158,8 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "konva",
       "purl": "pkg:npm/konva",
-      "range": "^9.0.0",
-      "version": "9.3.22",
+      "range": "^10.12.0",
+      "version": "10.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12615,8 +14168,8 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "react",
       "purl": "pkg:npm/react",
-      "range": "^18.0.0",
-      "version": "18.3.1",
+      "range": "^19.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12625,8 +14178,8 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "react-konva",
       "purl": "pkg:npm/react-konva",
-      "range": "^18.2.10",
-      "version": "18.2.16",
+      "range": "^19.3.2",
+      "version": "19.3.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12645,8 +14198,8 @@
       "manifest": "packages/storyboard-canvas/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12656,7 +14209,7 @@
       "name": "konva",
       "purl": "pkg:npm/konva",
       "range": ">=9.0.0",
-      "version": "9.3.22",
+      "version": "10.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12666,7 +14219,7 @@
       "name": "react",
       "purl": "pkg:npm/react",
       "range": ">=18.0.0",
-      "version": "18.3.1",
+      "version": "19.3.1",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12676,7 +14229,7 @@
       "name": "react-konva",
       "purl": "pkg:npm/react-konva",
       "range": ">=18.0.0",
-      "version": "18.2.16",
+      "version": "19.3.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12685,8 +14238,18 @@
       "manifest": "packages/storyboard-core/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-core/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12705,8 +14268,8 @@
       "manifest": "packages/storyboard-core/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12715,8 +14278,18 @@
       "manifest": "packages/storyboard-routing/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "4.1.11",
-      "version": "4.1.11",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-routing/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12735,8 +14308,58 @@
       "manifest": "packages/storyboard-routing/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.11",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-storage/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-storage/package.json",
+      "name": "fake-indexeddb",
+      "purl": "pkg:npm/fake-indexeddb",
+      "range": "^6.2.9",
+      "version": "6.2.9",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-storage/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-storage/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.0.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/storyboard-storage/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12755,8 +14378,8 @@
       "manifest": "site/package.json",
       "name": "@mcptoolshop/site-theme",
       "purl": "pkg:npm/%40mcptoolshop/site-theme",
-      "range": "^1.1.0",
-      "version": "1.7.0",
+      "range": "^2.2.0",
+      "version": "2.2.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12791,77 +14414,10 @@
     }
   ],
   "packageFacts": 1,
-  "packagesPublished": [
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/cinematic-storyboard-domain/package.json",
-      "name": "@storyboard-os/cinematic-domain",
-      "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    },
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/marketing-storyboard-domain/package.json",
-      "name": "@storyboard-os/marketing-domain",
-      "purl": "pkg:npm/%40storyboard-os/marketing-domain",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    },
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/rpg-storyboard-domain/package.json",
-      "name": "@storyboard-os/rpg-domain",
-      "purl": "pkg:npm/%40storyboard-os/rpg-domain",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    },
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/storyboard-canvas/package.json",
-      "name": "@storyboard-os/canvas",
-      "purl": "pkg:npm/%40storyboard-os/canvas",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    },
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/storyboard-core/package.json",
-      "name": "@storyboard-os/core",
-      "purl": "pkg:npm/%40storyboard-os/core",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    },
-    {
-      "doors": [
-        "Publish to npm"
-      ],
-      "how": "named by the publish",
-      "manifest": "packages/storyboard-routing/package.json",
-      "name": "@storyboard-os/routing",
-      "purl": "pkg:npm/%40storyboard-os/routing",
-      "repository": "https://github.com/mcp-tool-shop-org/storyboard-os",
-      "version": "1.3.0"
-    }
-  ],
+  "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 61,
+  "testFiles": 69,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",
@@ -12873,6 +14429,7 @@
     "packages/storyboard-canvas",
     "packages/storyboard-core",
     "packages/storyboard-routing",
+    "packages/storyboard-storage",
     "site"
   ]
 }
