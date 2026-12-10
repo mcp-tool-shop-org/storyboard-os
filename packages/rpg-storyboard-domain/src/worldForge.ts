@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / worldForge.ts ──────────────────────────────────────────────
 //
 // One-way world-forge pack compile of schema-valid QuestHandoff / ProjectHandoff.

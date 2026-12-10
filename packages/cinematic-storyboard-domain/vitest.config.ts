@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
@@ -24,7 +27,9 @@ export default defineConfig({
       enabled: coverageLeg,
       provider: 'v8',
       reporter: ['text', 'lcovonly'],
-      include: ['src/**'],
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.test.ts'],
+      thresholds: { branches: 80, statements: 90 },
     },
   },
 });

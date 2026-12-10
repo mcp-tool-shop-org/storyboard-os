@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // Full-page recovery for STORE_UNREADABLE / STORE_CORRUPT on board and handoff.
 // Must not look like "project not found" — the blob is still in localStorage.
 

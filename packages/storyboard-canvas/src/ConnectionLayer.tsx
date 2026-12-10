@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / ConnectionLayer.tsx ─────────────────────────────────
 //
 // Konva Group that renders all storyboard connections as labeled arrows.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / FrameCard.tsx ───────────────────────────────────────
 //
 // Konva Group that renders one storyboard frame as a card.

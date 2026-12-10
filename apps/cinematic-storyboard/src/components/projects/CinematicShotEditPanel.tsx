@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / CinematicShotEditPanel.tsx ───────────────────────
 //
 // Inline shot editor across all 9 Cinematic frame types.

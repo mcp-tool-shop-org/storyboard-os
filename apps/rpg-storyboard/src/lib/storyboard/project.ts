@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── lib/storyboard/project.ts ───────────────────────────────────────────────
 //
 // Thin re-export. App code imports from this adapter rather than directly from

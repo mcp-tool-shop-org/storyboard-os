@@ -48,9 +48,17 @@ Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 | E. Identity (soft) | 9/10 | 9/10 |
 | **Overall** | **37/50** | **44/50** |
 
+### OpenSSF Gold Technical Assurance Case (Phase 4)
+
+- **`test_branch_coverage80` & `test_statement_coverage90`:** Every workspace `vitest.config.ts` enforces hard V8 coverage thresholds when `COVERAGE_LEG=true` in CI (`Test + Build` on `main` and PRs):
+  - All 7 `@storyboard-os/*` packages enforce **`branches >= 80%`** and **`statements >= 90%`** across 100% of pure TypeScript modules (`src/**/*.ts`).
+  - All 3 Astro app shells (`apps/*/src/lib/**/*.ts`) enforce **`branches >= 80%`** across all TypeScript library modules.
+  - **Documented UI exclusion set:** Declarative Konva `<Stage>` React components (`**/*.tsx`) and static Astro page templates (`**/*.astro`) are excluded from headless Node V8 instrumentation because `react-konva` mounts an HTML5 2D canvas scene graph rather than a DOM tree; those views are type-checked via `astro check` and compiled statically on every CI run.
+- **`license_per_file` & `copyright_per_file`:** Every `.ts`, `.tsx`, and `.astro` source file under `packages/`, `apps/`, and `site/src/` carries `SPDX-License-Identifier: MIT` and `Copyright (c) 2026 mcp-tool-shop`, enforced on every commit and release by `pnpm run check:spdx` (`.github/scripts/check-spdx.mjs`).
+- **`hardened_site`, `crypto_tls12`, `build_reproducible`:** GitHub Pages enforces TLS 1.2+ / HSTS; all 24 vertical `.astro` pages enforce strict browser CSP (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`); releases attach CycloneDX SBOMs and pass `shipcheck pack` + `check-pack-contents.mjs` + `--provenance`.
+
 ### Still open
 
 - npm Trusted Publisher bind on npmjs.com (operator-side; `NODE_AUTH_TOKEN` stays until then).
-- Coverage thresholds (≥80% branch coverage for OpenSSF Gold) and per-file SPDX headers — scheduled for Phase 4.
-- Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`) for OpenSSF Silver.
+- Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`, `contributors_unassociated`, `two_person_review`) for OpenSSF Silver/Gold.
 - CLI/MCP/desktop/vscode rows remain `SKIP` (browser-static product).

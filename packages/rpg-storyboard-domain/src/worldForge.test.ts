@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── worldForge.test.ts ──────────────────────────────────────────────────────
 //
 // F-b82a6045: one-way world-forge pack adapter from schema-valid

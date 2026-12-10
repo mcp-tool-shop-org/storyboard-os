@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / adapters.test.ts ─────────────────────────────────────
 //
 // Compile adapters over schema-validated CampaignHandoff (F-df7eed25, F-684f138c).

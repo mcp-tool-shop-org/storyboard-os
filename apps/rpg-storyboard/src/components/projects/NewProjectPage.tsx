@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // Reads `?templateId=` from the URL at runtime, then renders CreateProjectForm.
 // Used by the static /projects/new page — the template ID cannot be known at
 // build time since it comes from the user's navigation choice.

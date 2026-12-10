@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / lib/projectStorage.ts ────────────────────────────
 //
 // Browser project store for Marketing campaigns backed by @storyboard-os/storage.

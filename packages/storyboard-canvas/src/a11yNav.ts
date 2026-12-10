@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / a11yNav.ts ──────────────────────────────────────────
 //
 // HU-001: pure keyboard-navigation math for the accessible frame list.

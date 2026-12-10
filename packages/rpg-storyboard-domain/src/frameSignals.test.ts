@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── frameSignals.test.ts ─────────────────────────────────────────────────────
 //
 // Tests for RPG domain frame signal helpers.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── @storyboard-os/storage ───────────────────────────────────────────────────
 //
 // Domain-agnostic browser persistence for Storyboard OS verticals.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / defaults.ts ─────────────────────────────────────────
 //
 // VP-011: single source of truth for the neutral fallback styles.

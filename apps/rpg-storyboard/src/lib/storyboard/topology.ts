@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── topology.ts ──────────────────────────────────────────────────────────────
 //
 // Project-board helpers for manual topology authoring (F-e8c70228).

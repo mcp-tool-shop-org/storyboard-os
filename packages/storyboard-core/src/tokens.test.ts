@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / tokens.test.ts ─────────────────────────────────────────
 //
 // Guards the shared design-token contract that every domain + app consumes:

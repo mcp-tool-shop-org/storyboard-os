@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / MarketingProjectBoard.tsx ────────────────────────
 //
 // Interactive authoring board for a browser-persisted Marketing campaign

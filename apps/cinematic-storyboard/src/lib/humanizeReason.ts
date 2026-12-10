@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / lib/humanizeReason.ts ─────────────────────────────
 //
 // Shared labels for beatStatus missing-reason codes. Used by the frame

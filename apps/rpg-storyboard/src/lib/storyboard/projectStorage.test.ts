@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── projectStorage.test.ts ───────────────────────────────────────────────────
 //
 // AP-003 receipts: readAll must never let one corrupt localStorage record
@@ -24,8 +27,15 @@ import {
   deleteProject,
   getLastReadWarning,
   hydrateProjectStore,
+  flushProjectStore,
   resetProjectStoreCache,
+  getRawStoreBlob,
+  getRawStoreBlobAsync,
+  downloadRawStoreBlob,
+  downloadRawStoreBlobAsync,
+  exportRpgProjectPack,
   serializeRpgProjectPack,
+  downloadRpgProjectPack,
   importRpgProjectPack,
   CURRENT_SCHEMA_VERSION,
 } from './projectStorage';
@@ -738,6 +748,60 @@ describe('Phase 3A — RPG Project Pack export/import & C4 Handoff guard', () =>
     resetProjectStoreCache();
     const reloaded = await hydrateProjectStore();
     expect(reloaded.map((p) => p.id).sort()).toEqual(['rpg-idb-2', 'rpg-mig-1']);
+    spy.mockRestore();
+  });
+
+  it('supports export, download helpers, flush, conflict rename, and corrupt-store import refusal', async () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const proj = createProject({ title: 'Port City', templateId: 'quest_flow' });
+    expect(exportRpgProjectPack(proj).domain).toBe('rpg');
+    expect(saveProject(proj)).toEqual({ ok: true });
+    await flushProjectStore();
+    expect(getRawStoreBlob()).toContain(proj.id);
+    expect(await getRawStoreBlobAsync()).toContain(proj.id);
+
+    // Without document/URL, downloads fail closed safely.
+    expect(downloadRpgProjectPack(proj)).toBe(false);
+    expect(downloadRawStoreBlob()).toBe(false);
+    expect(await downloadRawStoreBlobAsync()).toBe(false);
+
+    // With stubbed document + URL, downloads succeed cleanly.
+    const clicked: string[] = [];
+    const origDoc = (globalThis as Record<string, unknown>).document;
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    (globalThis as Record<string, unknown>).document = {
+      createElement: () => ({ href: '', download: '', click() { clicked.push(this.download); } }),
+    };
+    URL.createObjectURL = () => 'blob:mock';
+    URL.revokeObjectURL = () => {};
+    try {
+      expect(downloadRpgProjectPack(proj)).toBe(true);
+      expect(downloadRawStoreBlob()).toBe(true);
+      expect(await downloadRawStoreBlobAsync()).toBe(true);
+      expect(clicked.some((n) => n.endsWith('.storyboard.json'))).toBe(true);
+    } finally {
+      if (origDoc === undefined) delete (globalThis as Record<string, unknown>).document;
+      else (globalThis as Record<string, unknown>).document = origDoc;
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+    }
+
+    // Re-importing same ID renames safely on conflict.
+    const dup = await importRpgProjectPack(serializeRpgProjectPack(proj), {
+      generateId: () => 'renamed-rpg-copy',
+    });
+    expect(dup.ok).toBe(true);
+    if (dup.ok) {
+      expect(dup.renamed).toBe(true);
+      expect(dup.project.id).toBe('renamed-rpg-copy');
+    }
+
+    // Corrupt root refuses import cleanly.
+    backing.set(STORAGE_KEY, '{corrupt');
+    resetProjectStoreCache();
+    const refused = await importRpgProjectPack(serializeRpgProjectPack(proj));
+    expect(refused.ok).toBe(false);
     spy.mockRestore();
   });
 });

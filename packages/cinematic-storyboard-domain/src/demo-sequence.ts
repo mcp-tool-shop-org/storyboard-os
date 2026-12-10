@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Demo Sequence ─────────────────────────────────────────
 //
 // "Storyboard OS Launch Trailer" — a production-ready trailer storyboard

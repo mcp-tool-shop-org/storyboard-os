@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── JSON Schema 2020-12 subset evaluator ────────────────────────────────────
 //
 // Ajv is not a package dependency (lockfile is out of this domain's glob).

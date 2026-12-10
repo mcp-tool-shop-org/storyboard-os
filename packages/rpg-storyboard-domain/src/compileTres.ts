@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / compileTres.ts ─────────────────────────────────────────────
 //
 // One-way Godot Resource (.tres) compile of schema-valid handoff JSON.

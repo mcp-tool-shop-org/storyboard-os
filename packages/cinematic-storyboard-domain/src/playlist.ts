@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Sequence Playlist ────────────────────────────────────
 //
 // Thin Sequencer-style reel: orders already-authored sequence ids with optional

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── CinematicFrameInspector — null-content regression ───────────────────────
 //
 // Domain DM-002: core validation / load can deliver null or missing content.

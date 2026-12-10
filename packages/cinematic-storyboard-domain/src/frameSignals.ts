@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Frame Signals (Canvas Badges) ────────────────────────
 
 import type { StoryboardFrame } from './schema';

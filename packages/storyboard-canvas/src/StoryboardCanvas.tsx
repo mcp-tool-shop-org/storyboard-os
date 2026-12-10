@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / StoryboardCanvas.tsx ────────────────────────────────
 //
 // Reusable Konva Stage renderer for storyboard frames and connections.

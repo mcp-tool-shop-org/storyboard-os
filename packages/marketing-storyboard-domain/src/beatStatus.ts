@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / beatStatus.ts ────────────────────────────────────────
 //
 // Authoritative marketing readiness model.

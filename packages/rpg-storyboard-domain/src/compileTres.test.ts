@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── compileTres.test.ts ─────────────────────────────────────────────────────
 //
 // F-06b6d0b3: compileHandoffToTres runs only on schema-valid JSON. One-way

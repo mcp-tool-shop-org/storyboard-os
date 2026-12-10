@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / handoffValidate.ts ─────────────────────────────────────────
 //
 // Bounded JSON Schema 2020-12 validator for QuestHandoff / ProjectHandoff.

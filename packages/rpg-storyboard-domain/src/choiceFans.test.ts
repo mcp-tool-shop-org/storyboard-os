@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── choiceFans.test.ts ──────────────────────────────────────────────────────
 //
 // F-b0fe9ec9: nest/collapse outgoing choice→consequence fans under the parent

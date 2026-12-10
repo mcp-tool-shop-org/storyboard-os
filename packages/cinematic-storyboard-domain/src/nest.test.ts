@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-domain / nest.test.ts ──────────────────────────────────────────
 //
 // Sequence headers group shots (parentSequenceId). Cutaway/reaction fans

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / demo-campaign.ts ─────────────────────────────────────
 //
 // Demo campaign: "Launch rpg-storyboard as first Storyboard OS vertical"

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── @storyboard-os/storage — idb.ts ──────────────────────────────────────────
 //
 // Minimal, zero-dependency Promise wrapper over browser IndexedDB.

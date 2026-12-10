@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard / validate.ts ─────────────────────────────────────────────
 //
 // Thin re-export. Structural validation from @storyboard-os/core;

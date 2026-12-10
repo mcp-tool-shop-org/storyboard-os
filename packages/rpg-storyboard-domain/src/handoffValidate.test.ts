@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── handoffValidate.test.ts ─────────────────────────────────────────────────
 //
 // F-24fbdeab: published JSON Schema 2020-12 for QuestHandoff / ProjectHandoff.
@@ -314,5 +317,63 @@ describe('generateHandoff invokes validation (fail closed on broken connections)
       [makeConn('a', 'b', 'not_a_type')],
     );
     expect(() => generateHandoff(board)).toThrow(HandoffEnvelopeError);
+  });
+});
+
+describe('validateHandoff / validateProjectHandoff — schema constraint branches', () => {
+  it('flags non-object roots, invalid date-time format, minLength, minimum/maximum, and unknown properties', () => {
+    expect(validateHandoff(null).valid).toBe(false);
+    expect(validateHandoff([]).valid).toBe(false);
+    expect(validateHandoff('nope').valid).toBe(false);
+
+    const base = generateHandoff(makeBoard([makeFrame('a', 'hook', {}, 'Opening')]));
+
+    const badDate = validateHandoff({ ...base, generatedAt: 'not-a-timestamp' });
+    expect(badDate.valid).toBe(false);
+    expect(badDate.issues.some((i) => i.code === 'FORMAT')).toBe(true);
+
+    const emptyId = validateHandoff({ ...base, id: '' });
+    expect(emptyId.valid).toBe(false);
+    expect(emptyId.issues.some((i) => i.code === 'MIN_LENGTH')).toBe(true);
+
+    const badMinMax = validateHandoff({
+      ...base,
+      readiness: { ...base.readiness, total: -1, readyFraction: 2.5 },
+    });
+    expect(badMinMax.valid).toBe(false);
+    expect(badMinMax.issues.some((i) => i.code === 'MINIMUM')).toBe(true);
+    expect(badMinMax.issues.some((i) => i.code === 'MAXIMUM')).toBe(true);
+
+    const badEnum = validateHandoff({
+      ...base,
+      beats: [{ ...base.beats[0], status: 'unknown_level' }],
+    });
+    expect(badEnum.valid).toBe(false);
+    expect(badEnum.issues.some((i) => i.code === 'ENUM')).toBe(true);
+
+    const extraProp = validateHandoff({ ...base, unexpectedKey: true });
+    expect(extraProp.valid).toBe(false);
+    expect(extraProp.issues.some((i) => i.code === 'ADDITIONAL')).toBe(true);
+
+    const badFloat = validateHandoff({ ...base, formatVersion: 1.5 });
+    expect(badFloat.valid).toBe(false);
+    expect(badFloat.issues.some((i) => i.code === 'TYPE')).toBe(true);
+  });
+
+  it('reports content-level empty strings in C4 beat arrays without failing the envelope', () => {
+    const base = generateHandoff(makeBoard([makeFrame('a', 'hook', {}, 'Opening')]));
+    const withEmptyC4 = {
+      ...base,
+      beats: [
+        {
+          ...base.beats[0],
+          entryConditions: [''],
+          requiredAssets: ['   '],
+        },
+      ],
+    };
+    const res = validateHandoff(withEmptyC4);
+    expect(res.valid).toBe(true);
+    expect(res.issues.filter((i) => i.severity === 'content').length).toBeGreaterThanOrEqual(2);
   });
 });

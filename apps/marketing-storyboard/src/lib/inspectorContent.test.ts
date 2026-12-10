@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── inspectorContent.test.ts ─────────────────────────────────────────────────
 //
 // F-894d310e: MarketingFrameInspector previously did `const content = frame.content`

@@ -87,6 +87,7 @@ jobs:
       - name: Verify build before publish (trust-but-verify)
         run: |
           pnpm audit --prod --audit-level=high
+          pnpm run check:spdx
           pnpm run build:packages
           pnpm run check
           pnpm test

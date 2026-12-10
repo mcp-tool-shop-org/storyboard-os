@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import React, { useState } from 'react';
 import { createProject } from '../../lib/storyboard/project';
 import { hydrateProjectStore, saveProjectAsync } from '../../lib/storyboard/projectStorage';

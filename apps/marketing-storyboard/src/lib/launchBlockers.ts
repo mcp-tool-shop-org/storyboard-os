@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / lib/launchBlockers.ts ─────────────────────────────
 //
 // Pure categorization logic for the Launch Blockers panel.

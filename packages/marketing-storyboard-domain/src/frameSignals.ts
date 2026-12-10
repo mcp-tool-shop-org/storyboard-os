@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / frameSignals.ts ──────────────────────────────────────
 //
 // Domain helpers that extract campaign-state and flow signals from marketing

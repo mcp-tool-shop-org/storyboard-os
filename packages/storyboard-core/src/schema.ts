@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / schema.ts ──────────────────────────────────────────────
 //
 // Generic storyboard primitives. No domain-specific vocabulary.

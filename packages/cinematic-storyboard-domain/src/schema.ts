@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Storyboard Domain — Schema ────────────────────────────────────
 //
 // Production-ready visual sequence planner for trailers, cutscenes, short films,

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard-domain / schema.ts ───────────────────────────────────────
 //
 // RPG game-authoring domain types. Specializes the generic primitives from
