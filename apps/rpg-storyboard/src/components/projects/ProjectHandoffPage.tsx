@@ -19,6 +19,7 @@ import {
   generateProjectMarkdown,
   generateProjectHandoff,
   serializeProjectHandoffJson,
+  compileRpgToGodotTres,
   type ProjectHandoff,
   type ProjectHandoffBeat,
   type BeatStatusLevel,
@@ -171,6 +172,21 @@ function ProjectHandoffPageInner() {
     }
   }, [handoff]);
 
+  const handleDownloadTres = useCallback(() => {
+    if (!handoff) return;
+    try {
+      const rawJson = serializeProjectHandoffJson(handoff);
+      const compiled = compileRpgToGodotTres(rawJson);
+      if (compiled.ok) {
+        download(compiled.artifact, `${handoff.projectId}-combat.tres`, 'text/plain;charset=utf-8');
+      }
+    } catch (err) {
+      if (typeof console !== 'undefined') {
+        console.error('[ProjectHandoffPage] Godot .tres compile aborted.', err);
+      }
+    }
+  }, [handoff]);
+
   if (loading) return <StateScreen text="Generating handoff…" />;
   if (loadError?.kind === 'store_unreadable') {
     return <CorruptStoreRecovery />;
@@ -227,6 +243,13 @@ function ProjectHandoffPageInner() {
           style={btnStyle}
         >
           ↓ JSON
+        </button>
+        <button
+          onClick={handleDownloadTres}
+          title="Post-C4 Godot 4 .tres compile adapter (derived from validated Handoff JSON)"
+          style={btnStyle}
+        >
+          ↓ Godot .tres
         </button>
       </nav>
 

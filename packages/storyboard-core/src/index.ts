@@ -70,3 +70,19 @@ export type {
   SurfaceName,
   TextColorName,
 } from './tokens';
+
+export {
+  parseCompileInput,
+  detectWrongArtifactKind,
+  buildFidelityReport,
+} from './compileTypes';
+
+export type {
+  CompileGateErrorCode,
+  CompileGateIssue,
+  CompileFidelityNotice,
+  CompileFidelityReport,
+  CompileGateResult,
+  CompileResult,
+  CompileGateOptions,
+} from './compileTypes';

@@ -16,7 +16,13 @@ import { isEmptyCombatSpec, normalizeCombatSpec } from './combatSpec';
 import { isProjectHandoff, requireSchemaValidHandoff } from './compileGate';
 
 function gdString(value: string): string {
-  return `"${value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`;
+  return `"${value
+    .replace(/\0/g, '')
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\r/g, '\\r')
+    .replace(/\n/g, '\\n')
+    .replace(/\t/g, '\\t')}"`;
 }
 
 function gdIdent(raw: string, fallback: string): string {
