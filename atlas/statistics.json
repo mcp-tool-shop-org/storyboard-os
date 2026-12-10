@@ -17,7 +17,7 @@
       "confidence": "low",
       "highWater": null,
       "name": ".github",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -283,6 +283,7 @@
           "screenplay-storyboard",
           "screenplay-storyboard-domain",
           "storyboard-app-shell",
+          "storyboard-mcp",
           "storyboard-sidecar"
         ]
       },
@@ -292,6 +293,22 @@
       "highWater": null,
       "name": "storyboard-core",
       "qualifyingSourceCommits": 8,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "storyboard-mcp",
+      "qualifyingSourceCommits": 0,
       "rebaseline": null
     },
     {
@@ -319,14 +336,16 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "storyboard-mcp"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "storyboard-sidecar",
-      "qualifyingSourceCommits": 0,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -366,8 +385,8 @@
         "path": ".github/scripts/check-docs-commands.mjs"
       },
       {
-        "commits": 3,
-        "lines": 177,
+        "commits": 4,
+        "lines": 178,
         "path": ".github/scripts/check-pack-contents.mjs"
       },
       {
@@ -391,8 +410,8 @@
         "path": ".github/scripts/publish-package.sh"
       },
       {
-        "commits": 35,
-        "lines": 416,
+        "commits": 36,
+        "lines": 418,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -1121,28 +1140,28 @@
         "path": "apps/screenplay-storyboard/vitest.config.ts"
       },
       {
-        "commits": 24,
-        "lines": 751,
+        "commits": 25,
+        "lines": 807,
         "path": "atlas/README.md"
       },
       {
-        "commits": 5,
-        "lines": 74,
+        "commits": 6,
+        "lines": 78,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 24,
-        "lines": 3716,
+        "commits": 25,
+        "lines": 3969,
         "path": "atlas/page.json"
       },
       {
-        "commits": 24,
-        "lines": 10133,
+        "commits": 25,
+        "lines": 10405,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 24,
-        "lines": 30530,
+        "commits": 25,
+        "lines": 32491,
         "path": "atlas/structure.json"
       },
       {
@@ -1231,13 +1250,13 @@
         "path": "docs/snapshot-checklist.md"
       },
       {
-        "commits": 7,
-        "lines": 126,
+        "commits": 8,
+        "lines": 128,
         "path": "docs/v1.6-execution-plan.md"
       },
       {
-        "commits": 27,
-        "lines": 95,
+        "commits": 28,
+        "lines": 97,
         "path": "package.json"
       },
       {
@@ -2368,6 +2387,81 @@
       {
         "commits": 1,
         "lines": 21,
+        "path": "packages/storyboard-sidecar/LICENSE"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "packages/storyboard-sidecar/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "packages/storyboard-sidecar/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "packages/storyboard-sidecar/src/cli.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1012,
+        "path": "packages/storyboard-sidecar/src/commands.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 179,
+        "path": "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 74,
+        "path": "packages/storyboard-sidecar/src/errors.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "packages/storyboard-sidecar/src/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "packages/storyboard-sidecar/src/logger.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 379,
+        "path": "packages/storyboard-sidecar/src/runner.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 316,
+        "path": "packages/storyboard-sidecar/src/sandbox.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 434,
+        "path": "packages/storyboard-sidecar/src/sidecar.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "packages/storyboard-sidecar/src/version.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "packages/storyboard-sidecar/tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "packages/storyboard-sidecar/vitest.config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
         "path": "packages/storyboard-storage/LICENSE"
       },
       {
@@ -2436,8 +2530,8 @@
         "path": "packages/storyboard-storage/vitest.config.ts"
       },
       {
-        "commits": 31,
-        "lines": 16475,
+        "commits": 32,
+        "lines": 16514,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -2591,9 +2685,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T12:00:38.305Z",
+  "generatedAt": "2026-12-10T12:13:16.867Z",
   "generatedFrom": {
-    "commit": "3b3d519cc150bdfbfed8aff78ef931931fcc6da7"
+    "commit": "8abb53ecd4f9fbdbe0c6ab4a8f705a3efd875ae1"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3139,43 +3233,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 22,
-      "shared": 22,
+      "either": 23,
+      "shared": 23,
       "strength": 1
     },
     {
@@ -3191,41 +3285,6 @@
       "either": 7,
       "shared": 5,
       "strength": 0.714286
-    },
-    {
-      "a": "package.json",
-      "b": "packages/cinematic-storyboard-domain/package.json",
-      "either": 22,
-      "shared": 11,
-      "strength": 0.5
-    },
-    {
-      "a": "package.json",
-      "b": "packages/marketing-storyboard-domain/package.json",
-      "either": 22,
-      "shared": 11,
-      "strength": 0.5
-    },
-    {
-      "a": "package.json",
-      "b": "packages/rpg-storyboard-domain/package.json",
-      "either": 22,
-      "shared": 11,
-      "strength": 0.5
-    },
-    {
-      "a": "package.json",
-      "b": "packages/storyboard-canvas/package.json",
-      "either": 22,
-      "shared": 11,
-      "strength": 0.5
-    },
-    {
-      "a": "package.json",
-      "b": "packages/storyboard-core/package.json",
-      "either": 22,
-      "shared": 11,
-      "strength": 0.5
     },
     {
       "a": "packages/cinematic-storyboard-domain/package.json",
@@ -3350,16 +3409,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T06:36:16-05:00",
-    "inScopeFiles": 497,
+    "headDate": "2026-12-10T07:05:31-05:00",
+    "inScopeFiles": 510,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 61,
+    "qualifyingCommits": 62,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T11:36:16.000Z",
+    "since": "2026-06-13T12:05:31.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

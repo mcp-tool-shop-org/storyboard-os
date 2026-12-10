@@ -58,3 +58,10 @@ export type {
 
 export { runCli } from './runner';
 export type { CliRunResult } from './runner';
+
+export {
+  SCHEMA_ARTIFACT_MAP,
+  SCHEMA_ARTIFACT_NAMES,
+  readCanonicalSchemaText,
+} from './schemas';
+export type { SchemaArtifactName } from './schemas';

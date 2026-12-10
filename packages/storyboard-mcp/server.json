@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-tool-shop-org/storyboard-os",
+  "title": "Storyboard OS MCP Server",
+  "description": "Local stdio MCP server for Storyboard OS packs, validation, handoffs, compiles, and C3 patches.",
+  "version": "1.5.0",
+  "repository": {
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os",
+    "source": "github",
+    "subfolder": "packages/storyboard-mcp"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@storyboard-os/mcp",
+      "version": "1.5.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--workspace",
+          "description": "Directory confining all storyboard pack reads and optional writes (defaults to cwd).",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--allow-write",
+          "description": "Enable writing handoffs, compiled artifacts, new packs, and .storyboard-patch.json files.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

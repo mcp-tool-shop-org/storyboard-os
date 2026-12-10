@@ -64,6 +64,10 @@ boundaries:
     globs:
       - packages/storyboard-core/**
     role: code
+  - name: storyboard-mcp
+    globs:
+      - packages/storyboard-mcp/**
+    role: code
   - name: storyboard-routing
     globs:
       - packages/storyboard-routing/**

@@ -24,6 +24,7 @@ const PACKAGES = [
   'packages/cinematic-storyboard-domain',
   'packages/screenplay-storyboard-domain',
   'packages/storyboard-sidecar',
+  'packages/storyboard-mcp',
 ];
 
 const REQUIRED = [
