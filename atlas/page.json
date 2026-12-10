@@ -100,73 +100,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 3,
       "assigned": 0,
-      "changed": 259,
+      "changed": 9,
       "moved": 0,
-      "parts": 14,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs .github/scripts/check-spdx.mjs.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          ".github/scripts/check-spdx.mjs"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs .github/scripts/check-spdx.mjs.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          ".github/scripts/check-spdx.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "apps/ is now read by .github/scripts/check-spdx.mjs.",
-        "subjects": [
-          "apps/",
-          ".github/scripts/check-spdx.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/ is now read by .github/scripts/check-spdx.mjs.",
-        "subjects": [
-          "packages/",
-          ".github/scripts/check-spdx.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/src/ is now read by .github/scripts/check-spdx.mjs.",
-        "subjects": [
-          "site/src/",
-          ".github/scripts/check-spdx.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "1 file added and 259 changed content, across 14 parts.",
+        "sentence": "Nothing structural changed since 2026-12-10; 3 files added and 9 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "52f0184c34618ac8669ebecdf8b2879441c1f962",
-      "generatedAt": "2026-12-10T00:18:40.045Z"
+      "commit": "e5fce01239309082563b9618acc7640feac5607d",
+      "generatedAt": "2026-12-10T00:54:58.916Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e5fce01239309082563b9618acc7640feac5607d",
+  "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
   "defaultBranch": "main",
   "derived": "15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (7), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
   "doors": [
@@ -653,7 +613,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T00:54:58.916Z",
+  "generatedAt": "2026-12-10T01:28:08.504Z",
   "limits": [
     "1 write and 2 reads use paths built at run time and are not named here.",
     "15 reads go to a path their caller passes, not to this repository.",

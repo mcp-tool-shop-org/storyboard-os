@@ -26,60 +26,69 @@ A frame without those fields is a story note. Storyboard OS makes the distinctio
 
 ## Three workflows
 
+All three verticals share the same local-first architecture (`@storyboard-os/storage`): durable browser authoring backed by an isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`) with lossless `.storyboard.json` Project Pack import/export, alongside zero-storage static SSG reference boards. No backend, no accounts, no server, and zero runtime network egress.
+
 ### rpg-storyboard
 
 | Workflow | Entry point | Purpose |
 |---|---|---|
-| **Project boards** (durable) | `/projects` | Design, edit, track progress, generate handoffs |
-| **Template preview** (read-only) | `/templates` | Browse production templates and demo quest |
+| **Project boards** (durable) | `/projects`, `/projects/board` | Create from templates, edit beats inline, track progress, import/export `.storyboard.json` Project Packs (IndexedDB `rpg-sb`) |
+| **Live project handoff** | `/projects/handoff` | Regenerate Markdown + JSON (`formatVersion: 1`) from live IndexedDB state with `[x]`/`[ ]` progress |
+| **Template & demo previews** (read-only SSG) | `/templates`, `/storyboards/:id` | Browse gold templates and the Tollhouse Ledger demo quest without touching browser storage |
 
-Project boards persist across reload. No backend, no accounts, no server — everything lives in localStorage.
+One-time non-destructive migration automatically upgrades legacy `localStorage['rpg-sb:projects']` data into IndexedDB `rpg-sb` while keeping the old key untouched for rollback safety.
 
 ### marketing-storyboard
 
 | Workflow | Entry point | Purpose |
 |---|---|---|
-| **Campaign board** | `/campaigns/:id` | Full campaign canvas with launch readiness signals |
-| **Campaign brief** | `/campaigns/:id/handoff` | Markdown + JSON export for execution team |
+| **Project boards** (durable) | `/projects`, `/projects/board` | Author campaigns locally, edit beats inline, recalculate launch readiness/gates live, import/export `.storyboard.json` Project Packs (IndexedDB `marketing-sb`) |
+| **Live campaign brief** | `/projects/handoff` | Regenerate Markdown (with `## Launch` summary + `[x]`/`[ ]` progress) + JSON (`formatVersion: 1`) from live IndexedDB state |
+| **Campaign reference boards** (read-only SSG) | `/campaigns/:id`, `/campaigns/:id/handoff` | Explore authored demo and template campaigns with build-time briefs and zero browser storage |
 
-The marketing board answers: Can this campaign ship, and what blocks it? Boards are static SSG demos — no localStorage persistence in this vertical today.
+The marketing board answers: Can this campaign ship, and what blocks it?
 
 ### cinematic-storyboard
 
 | Workflow | Entry point | Purpose |
 |---|---|---|
-| **Sequence board** | `/sequences/:id` | Full cinematic canvas with production signals (health, burden, complexity) |
-| **Production brief** | `/sequences/:id/handoff` | Markdown + JSON export for production team |
+| **Project boards & custom reels** (durable) | `/projects`, `/projects/board` | Author multi-sequence projects (`storyboards[]`), assemble ordered custom reels (`reelSequenceIds`) in the **Reel** drawer, edit all 9 shot types inline, import/export `.storyboard.json` Project Packs (IndexedDB `cinematic-sb`) |
+| **Live production brief** | `/projects/handoff` | Regenerate per-sequence Markdown (`[x]`/`[ ]` progress) + structured-camera JSON (`formatVersion: 3`) from live IndexedDB state |
+| **Sequence & reel reference routes** (read-only SSG) | `/sequences/:id`, `/sequences/:id/handoff`, `/reels/demo-launch-reel` | Explore authored demo/template sequences and the shipped demo [playlist / reel](./cinematic-playlist/) with zero browser storage |
 
-The cinematic board answers: What makes this sequence hard to shoot, animate, edit, or hand off? Same as marketing: static SSG demos today. Sequences are the authored unit; grouping them is a [playlist / reel](./cinematic-playlist/), not an RPG `localStorage` project.
+The cinematic board answers: What makes this sequence hard to shoot, animate, edit, or hand off? Even inside durable multi-sequence projects, sequences remain the authored unit and reels remain ordered playlists of sequence IDs.
 
-## The handoff
+## The handoff & Project Packs
 
-**Handoff →** opens that vertical's export page. Only RPG regenerates from a live project store. Per-vertical first-run URLs: [Getting Started](./getting-started/).
+**Handoff →** opens that vertical's export page. Per-vertical first-run URLs: [Getting Started](./getting-started/).
 
-### RPG — live project export
+### Live project exports (`/projects/handoff` — all three verticals)
 
-On an RPG project board, **Handoff →** regenerates from live `localStorage` state:
+On any durable project board across RPG, marketing, or cinematic, **Handoff →** regenerates from live IndexedDB state:
 
 - Project identity and template provenance
-- Progress summary: checklist done/total, tests done/total
-- All beats in topological quest order (Kahn's algorithm — upstream dependencies before downstream outcomes)
-- Each beat shows edited content, readiness status, and `[x]` / `[ ]` completion
+- Progress summary: checklist done/total, tests done/total (without mutating immutable spec strings)
+- All beats/shots in topological order (Kahn's algorithm — upstream dependencies before downstream outcomes)
+- Edited content, derived readiness/launch/production signals, and `[x]` / `[ ]` completion overlays
 
-Download as **Markdown** (developer-readable) or **JSON** (schema-validated, `formatVersion` 1). Contract: [Handoff JSON contract](./handoff-json/). Engine-native files are compile adapters, never the authoring source.
+Download as **Markdown** (developer/producer-readable) or **JSON** (schema-validated: `formatVersion: 1` for RPG and marketing, `formatVersion: 3` structured camera for cinematic). Contract: [Handoff JSON contract](./handoff-json/). Engine-native files are compile adapters, never the authoring source.
 
-### Marketing and cinematic — SSG briefs
+### Static SSG reference briefs
 
-Marketing `/campaigns/:id/handoff` and cinematic `/sequences/:id/handoff` are static SSG campaign / production briefs. There is no project store and no progress overlay — Markdown and JSON are generated from the authored demo or template board at build time, then offered as a download. Cinematic JSON is `formatVersion` **3** (structured camera). Importers must switch on the discriminator.
+Reference routes (`/storyboards/:id/handoff`, `/campaigns/:id/handoff`, `/sequences/:id/handoff`) export build-time Markdown and JSON directly from static authored demo/template boards with zero browser storage and no progress overlay.
+
+### Lossless Project Packs (`.storyboard.json`)
+
+Every vertical's `/projects` list and board header also supports **Export Pack** / **Import Pack** for cross-browser backup and portability (`kind: "storyboard-project-pack"`, `schemaVersion: 1`). Project Packs preserve full editable state, board positions, and progress — and strictly enforce the C4 authority boundary by rejecting downstream `formatVersion` handoff files (`HANDOFF_NOT_PROJECT_PACK`) and cross-vertical domain mismatches.
 
 ## Next steps
 
 - [Getting Started](./getting-started/) — install and first-run paths for RPG, marketing, and cinematic
 - [Authoring Workflow](./usage/) — the RPG design loop from project creation to handoff
-- [Marketing campaigns](./marketing-storyboard/) — launch readiness, inspect a beat, Launch Blockers, export a brief
-- [Cinematic sequences](./cinematic-storyboard/) — production signals, inspect a shot, export a brief
-- [Cinematic playlist](./cinematic-playlist/) — shipped reel (`/reels/demo-launch-reel`); not an RPG project clone
-- [Architecture](./architecture/) — package map, card vs inspector, density cap, no-AI-auto-wire
+- [Marketing campaigns](./marketing-storyboard/) — launch readiness, inline editing, Project Packs, Launch Blockers, live briefs
+- [Cinematic sequences](./cinematic-storyboard/) — production signals, multi-sequence authoring, custom reels, Project Packs, live briefs
+- [Cinematic playlist](./cinematic-playlist/) — shipped SSG reel (`/reels/demo-launch-reel`) and custom reels under `/projects`
+- [Architecture](./architecture/) — 7-package map, `@storyboard-os/storage`, card vs inspector, density cap, no-AI-auto-wire
 - [Reference](./reference/) — frame types, connection types, readiness model, API
-- [Handoff JSON contract](./handoff-json/) — `formatVersion`, C4 fields, Markdown vs JSON, engine adapters
-- [Operator playbook](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md) — fourth vertical, release/publish rerun, breaking changes, RPG store recovery
+- [Handoff JSON contract](./handoff-json/) — `formatVersion`, C4 fields, Markdown vs JSON, Project Pack boundary, engine adapters
+- [Operator playbook](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md) — fourth vertical, release/publish rerun, breaking changes, per-vertical IndexedDB store recovery

@@ -4,9 +4,9 @@
 > [`SHIP_GATE.md`](SHIP_GATE.md) — this file does not invent shipcheck totals.
 
 **Repo:** mcp-tool-shop-org/storyboard-os  
-**Date:** 2026-09-15  
-**Type tags:** `[npm]` (six `@storyboard-os/*` packages) · browser-static apps · docs site  
-**Release line scored:** 1.3.0 (Phase 10 full treatment)
+**Date:** 2026-12-09  
+**Type tags:** `[npm]` (seven `@storyboard-os/*` packages) · browser-static apps · docs site  
+**Release line scored:** 1.4.0 (Phases 1–4 hardening, multi-vertical parity & OpenSSF Silver/Gold readiness)
 
 ## Pre-Remediation Assessment
 
@@ -57,8 +57,15 @@ Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 - **`license_per_file` & `copyright_per_file`:** Every `.ts`, `.tsx`, and `.astro` source file under `packages/`, `apps/`, and `site/src/` carries `SPDX-License-Identifier: MIT` and `Copyright (c) 2026 mcp-tool-shop`, enforced on every commit and release by `pnpm run check:spdx` (`.github/scripts/check-spdx.mjs`).
 - **`hardened_site`, `crypto_tls12`, `build_reproducible`:** GitHub Pages enforces TLS 1.2+ / HSTS; all 24 vertical `.astro` pages enforce strict browser CSP (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`); releases attach CycloneDX SBOMs and pass `shipcheck pack` + `check-pack-contents.mjs` + `--provenance`.
 
-### Still open
+### OpenSSF Silver Governance & Assurance Bundle (Phase 4B)
 
-- npm Trusted Publisher bind on npmjs.com (operator-side; `NODE_AUTH_TOKEN` stays until then).
-- Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`, `contributors_unassociated`, `two_person_review`) for OpenSSF Silver/Gold.
+- **`[governance]`, `[roles_responsibilities]`, `[access_continuity]`, `[bus_factor]`:** Documented in [`GOVERNANCE.md`](GOVERNANCE.md), including the solo-studio decision model, role table, 7-day encrypted credential lockbox / succession plan satisfying `[access_continuity]` (MUST), and documented solo-studio `[bus_factor]` (SHOULD) mitigations.
+- **`[contribution_requirements]`, `[dco]`, `[coding_standards]`, `[coding_standards_enforced]`, `[test_policy_mandated]`, `[tests_documented_added]`, `[regression_tests_added50]`:** Documented in [`CONTRIBUTING.md`](CONTRIBUTING.md) with DCO 1.1 `Signed-off-by` sign-off, strict TypeScript/SPDX/no-throw/CSP standards enforced via `pnpm run verify`, and mandatory feature + `>= 50%` bug-fix regression test policy.
+- **`[code_of_conduct]` & `[documentation_roadmap]`:** Standard Contributor Covenant v2.1 in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and 12-month technical + governance roadmap (with explicit non-goals) in [`ROADMAP.md`](ROADMAP.md).
+- **`[assurance_case]`, `[vulnerability_response_process]`, `[vulnerability_report_credit]`, `[signed_releases]`, `[build_repeatable]`:** Documented in [`SECURITY.md`](SECURITY.md) with `<= 14d` initial triage / `<= 60d` fix SLAs, explicit reporter credit, a structured threat-to-evidence Assurance Case, and `npm audit signatures` + CycloneDX SBOM verification commands.
+- **OIDC Trusted Publishing live across all 7 packages:** Verified on `v1.4.0` (`publish.yml` + `npm-publish` environment, `GitHub Actions <npm-oidc-no-reply@github.com>`, SLSA v1 provenance on all 7 `@storyboard-os/*@1.4.0` packages).
+
+### Still open (OpenSSF Gold multi-maintainer criteria)
+
+- Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`, `contributors_unassociated >= 2`, `two_person_review >= 50%`) required specifically for OpenSSF **Gold** (300%).
 - CLI/MCP/desktop/vscode rows remain `SKIP` (browser-static product).

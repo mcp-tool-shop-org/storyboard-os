@@ -106,8 +106,8 @@ export const config: SiteConfig = {
           desc: 'RPG: quest_flow, quest_branch, cutscene_beat. Marketing: product_launch, campaign_funnel, content_to_conversion. Cinematic: trailer_flow, cutscene_sequence, explainer_video. Every generated frame ships with full spec depth — not a blank starting point.',
         },
         {
-          title: 'Progress without spec mutation (RPG)',
-          desc: 'On RPG projects, checklist and test completion live in project.progress, never in the spec strings. The handoff regenerates from live state — edited content plus current progress, always in sync.',
+          title: 'Progress without spec mutation (all 3 verticals)',
+          desc: 'Across RPG, marketing, and cinematic projects, checklist and test completion live in project.progress, never in the spec strings. Handoffs regenerate from live IndexedDB state — edited content plus current progress, always in sync.',
         },
         {
           title: 'Launch readiness (marketing)',
