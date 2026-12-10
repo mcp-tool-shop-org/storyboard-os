@@ -1,16 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit 3afefbd by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 1822814 by Atlas 1.28.0.
 
 ## What this is
 
 16 parts, mostly TypeScript (233 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (e4b4317)
+## What changed since 2026-12-10 (3afefbd)
 
-- CI now also runs packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts, packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts, packages/rpg-storyboard-domain/src/compileGate.test.ts and 1 more.
-- Publish to npm now also runs packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts, packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts, packages/rpg-storyboard-domain/src/compileGate.test.ts and 1 more.
-- 9 files added and 10 changed content, across 8 parts.
+Nothing structural changed since 2026-12-10; 33 files changed content.
 
 ## What comes in
 

@@ -153,14 +153,14 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1470 tests)
+pnpm test       # runs all package + app tests (1524 tests)
 pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
@@ -186,19 +186,19 @@ See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability repo
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1524 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
-       ls packages/ | wc -l            # package count
+       ls packages/ | wc -l            # package count (7 published + 1 private app-shell)
        ls apps/ | wc -l                # app count
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
-1470/1470 tests passing
+v1.5.0 — Private app-shell parity, routing/canvas extensibility, Post-C4 compile adapters
+1524/1524 tests passing
 69/69 pages built
-7 packages · 3 apps
+7 published packages · 3 apps
 ```
 
 | Phase | Description | Status |
@@ -232,6 +232,7 @@ v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD 
 | v1.3.1–1.3.2 | Security & fuzz hardening — OpenSSF Scorecard + Best Practices Passing badge (`#17826`); `fast-check` fuzz suites across all 6 packages; dependency remediation; immutable-release publish reliability | ✅ |
 | v1.3.3 | Toolchain & release hygiene — pnpm 11+ workspace migration (`strictPeerDependencies: true`); loopback `127.0.0.1` dev binding; `connect-src 'none'` CSP; Node 22/24/26 CI matrix; automated `shipcheck` + `front-door` CI/release gates | ✅ |
 | v1.4.0 | Multi-vertical persistence & portability — `@storyboard-os/storage` IndexedDB store + lossless `.storyboard.json` Project Packs (C4 handoff guard); Marketing & Cinematic `/projects` browser CRUD + custom reels; 7 packages · 3 apps · 69 pages | ✅ |
+| v1.5.0 | App-shell consolidation & Post-C4 compilers — private `@storyboard-os/app-shell` + 3-app deduplication & color parity; `parseBoardRoute()` + canvas `boardKey` / drag-snap / C2 badges + runtime `VERSION`; Godot `.tres`, OWASP-safe Marketing CSV/JSON, and Unreal Sequencer JSON Post-C4 compile adapters; OpenSSF Best Practices Silver (274%) | ✅ |
 
 ---
 

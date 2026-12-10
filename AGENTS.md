@@ -13,7 +13,7 @@ pnpm --filter site build && pnpm run check:site-dist
 npx --yes @dogfood-lab/atlas@1.28.0 check
 ```
 
-Additional CI gates: `pnpm peers check`, `pnpm audit --audit-level=moderate`, `COVERAGE_LEG=true pnpm -r test`, and `pnpm --filter site exec site-theme front-door verify --out ..`.
+Additional CI gates: `pnpm peers check`, `pnpm audit --audit-level=moderate`, `pnpm run check:versions`, `pnpm run check:docs-commands`, `COVERAGE_LEG=true pnpm -r test`, and `pnpm --filter site exec site-theme front-door verify --out ..`.
 
 ## Workspace Tiers & Isolation
 
@@ -21,6 +21,7 @@ Boundaries are enforced by `atlas/boundaries.yaml` (`atlas map && atlas check` w
 
 - **Tier 0 (zero runtime deps, published):** `packages/storyboard-core`, `packages/storyboard-routing`, `packages/storyboard-storage`. Never import domain, canvas, or app code.
 - **Tier 1 (published):** `packages/storyboard-canvas` (`react`, `react-konva`, `konva` peers only); `packages/rpg-storyboard-domain`, `packages/marketing-storyboard-domain`, `packages/cinematic-storyboard-domain` (import `@storyboard-os/core` only; never import sibling domains).
+- **Tier 1.5 (private internal workspace):** `packages/storyboard-app-shell` (`"private": true`; imports Tier-0 + `canvas` + `react` only; never published to npm, never imported by published packages).
 - **Tier 2 (private static apps & docs):** `apps/rpg-storyboard`, `apps/marketing-storyboard`, `apps/cinematic-storyboard`, `site`. Never import across verticals.
 
 ## Non-Negotiable Invariants

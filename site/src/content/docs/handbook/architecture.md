@@ -19,6 +19,7 @@ Three verticals have proven this architecture: RPG, marketing, and cinematic all
 apps/rpg-storyboard
   ├── @storyboard-os/rpg-domain
   │     └── @storyboard-os/core
+  ├── @storyboard-os/app-shell (private Tier-1.5)
   ├── @storyboard-os/canvas
   ├── @storyboard-os/routing
   └── @storyboard-os/storage
@@ -26,13 +27,17 @@ apps/rpg-storyboard
 apps/marketing-storyboard
   ├── @storyboard-os/marketing-domain
   │     └── @storyboard-os/core
+  ├── @storyboard-os/app-shell (private Tier-1.5)
   ├── @storyboard-os/canvas
+  ├── @storyboard-os/routing
   └── @storyboard-os/storage
 
 apps/cinematic-storyboard
   ├── @storyboard-os/cinematic-domain
   │     └── @storyboard-os/core
+  ├── @storyboard-os/app-shell (private Tier-1.5)
   ├── @storyboard-os/canvas
+  ├── @storyboard-os/routing
   └── @storyboard-os/storage
 ```
 
@@ -47,9 +52,10 @@ apps/cinematic-storyboard
 | `@storyboard-os/rpg-domain` | `@storyboard-os/core` only |
 | `@storyboard-os/marketing-domain` | `@storyboard-os/core` only |
 | `@storyboard-os/cinematic-domain` | `@storyboard-os/core` only |
-| `apps/rpg-storyboard` | `rpg-domain`, `canvas`, `routing`, `storage` |
-| `apps/marketing-storyboard` | `marketing-domain`, `canvas`, `storage` |
-| `apps/cinematic-storyboard` | `cinematic-domain`, `canvas`, `storage` |
+| `@storyboard-os/app-shell` *(private)* | `core`, `canvas`, `routing`, `storage`, `react`, `react-dom` |
+| `apps/rpg-storyboard` | `rpg-domain`, `app-shell`, `canvas`, `routing`, `storage` |
+| `apps/marketing-storyboard` | `marketing-domain`, `app-shell`, `canvas`, `routing`, `storage` |
+| `apps/cinematic-storyboard` | `cinematic-domain`, `app-shell`, `canvas`, `routing`, `storage` |
 
 The three domain packages do not import from each other. Cross-package imports in the wrong direction break the isolation and must not be added.
 

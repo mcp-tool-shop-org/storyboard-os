@@ -91,6 +91,10 @@ By signing off a commit, you certify the four clauses of DCO v1.1: (a) the contr
 4. **Verify locally before pushing:** Ensure `pnpm run verify`, `COVERAGE_LEG=true pnpm -r test`, `pnpm --filter site build`, `pnpm run check:site-dist`, and `atlas check` all pass cleanly.
 5. **Submit a pull request against `main`:** Summarize the change, link any related issue, and list verification performed. All required CI checks (`Test + Build`, Node LTS matrix, CodeQL) must pass before merge.
 
+## Finding Small Tasks
+
+New or casual contributors can browse self-contained starter issues labeled [`good first issue`](https://github.com/mcp-tool-shop-org/storyboard-os/labels/good%20first%20issue) on GitHub Issues — each issue specifies target file(s), acceptance criteria, and the exact verification command.
+
 ## Security Issues
 
 Do **not** open a public issue for security vulnerabilities. Report them privately via [GitHub Security Advisories](https://github.com/mcp-tool-shop-org/storyboard-os/security/advisories/new) or as described in [`SECURITY.md`](SECURITY.md).

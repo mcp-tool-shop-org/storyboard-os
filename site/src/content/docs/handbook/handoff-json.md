@@ -65,15 +65,17 @@ Across all three verticals, `/projects/handoff` regenerates live Markdown with `
 
 Lossless **Project Packs** (`.storyboard.json`, `kind: "storyboard-project-pack"`, `schemaVersion: 1`) are the browser-to-browser authoring backup format handled by `@storyboard-os/storage`. They are strictly separate from one-way downstream **Handoff JSON** (`formatVersion: 1 | 3`): uploading a handoff JSON to **Import Pack** is rejected with `HANDOFF_NOT_PROJECT_PACK` rather than silently coerced.
 
-## Engine-native is an adapter
+## Engine-native is an adapter (Post-C4)
 
-Godot `.tres`, Unreal Sequencer / `.uasset`, world-forge packs, HubSpot, ICS — **compile after** the JSON schema gate. They are never:
+Godot `.tres`, Unreal Sequencer Import Manifest JSON, and Marketing task CSV/JSON bundles **compile strictly after** the C4 JSON schema gate (`gateRpgHandoff`, `gateCampaignHandoff`, `gateProductionBrief`). Every compile gate rejects `.storyboard.json` Project Packs and raw Storyboard graphs with `COMPILE_WRONG_ARTIFACT_KIND`, rejects wrong `formatVersion` discriminators (including legacy `formatVersion: 1 | 2` Cinematic briefs), and returns a structured `CompileResult<T>` with an explicit `CompileFidelityReport`.
 
-- the file the designer authors
-- the file the handoff page downloads as the source of truth
-- a reason to skip `formatVersion`
+| Vertical | Post-C4 Compile Gate | Downstream Adapter(s) |
+|---|---|---|
+| RPG (`formatVersion: 1`) | `gateRpgHandoff(raw, opts?)` | `compileRpgToGodotTres(raw, opts?)` (Godot 4 `format=3` `.tres`) |
+| Marketing (`formatVersion: 1`) | `gateCampaignHandoff(raw, opts?)` | `compileCampaignToTasksJson(raw, opts?)`, `compileCampaignToCsv(raw, opts?)` (RFC 4180 + OWASP formula-neutralized CSV) |
+| Cinematic (`formatVersion: 3`) | `gateProductionBrief(raw, opts?)` | `compileToUnrealSequencerJson(raw, opts?)` (integer-tick UE5 Sequencer Import Manifest JSON) |
 
-A Godot exporter, if one ships later, reads validated JSON (or the domain object that stamped it) and emits `.tres`. It must not become the canonical store. This handbook does not ship an exporter.
+Downstream artifacts are never the file the designer authors, never round-tripped back onto the board, and never stored in browser IndexedDB.
 
 ## Generators
 
