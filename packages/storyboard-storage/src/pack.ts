@@ -30,6 +30,7 @@ const HANDOFF_SCHEMA_MARKERS = [
   'project-handoff',
   'campaign-handoff',
   'production-brief',
+  'screenplay-handoff',
 ];
 
 /**

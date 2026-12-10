@@ -1,0 +1,22 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+import ScreenplayProjectHandoffPage from '../../components/projects/ScreenplayProjectHandoffPage';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:" />
+  <title>Table-Read &amp; Compile — Screenplay Storyboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; background: #0b1120; color: #f1f5f9; font-family: ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <ScreenplayProjectHandoffPage client:only="react" />
+</body>
+</html>

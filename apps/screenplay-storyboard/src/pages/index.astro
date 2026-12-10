@@ -1,0 +1,82 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+import {
+  listPublishedScreenplays,
+  getScreenplayTableReadSignals,
+} from '@storyboard-os/screenplay-domain';
+import { surfaces, textColors } from '@storyboard-os/core';
+import { sceneBoardHref, sceneHandoffHref } from '../lib/routes';
+
+const screenplays = listPublishedScreenplays();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:" />
+  <title>Screenplay Storyboard — Visual Script Structure &amp; Compiler</title>
+  <style define:vars={{
+    textHeading: textColors.heading,
+    textSecondary: textColors.secondary,
+    bgPage: surfaces.bgPage,
+  }}>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bgPage);
+      color: var(--textHeading);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 760px; margin: 0 auto; padding: 72px 24px; }
+    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #F59E0B; margin-bottom: 12px; }
+    h1 { font-size: 36px; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .lead { font-size: 15px; color: var(--textSecondary); line-height: 1.6; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 700; }
+    .btn-primary { background: #F59E0B; color: #0b1120; }
+    .btn-secondary { border: 1px solid rgba(255,255,255,0.16); color: var(--textHeading); }
+    .grid { display: grid; gap: 12px; }
+    .card { padding: 16px; border-radius: 8px; background: rgba(15,24,42,0.8); border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .card h2 { font-size: 16px; margin-bottom: 4px; }
+    .card p { font-size: 12px; color: var(--textSecondary); }
+    .links { display: flex; gap: 8px; }
+    .links a { font-size: 12px; font-weight: 700; color: #93c5fd; text-decoration: none; padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(59,130,246,0.35); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">Storyboard OS · Screenplay Vertical</div>
+    <h1>Screenplay Storyboard</h1>
+    <p class="lead">
+      Author beat-by-beat screenplays with industry 1/8th-page timing, setup/payoff checks, dual-dialogue blocks, table-read readiness telemetry, and Post-C4 Fountain (.fountain) + Final Draft (.fdx) compilers — zero network egress.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/scenes/screenplay-01">Open Demo: The Harbour Ledger</a>
+      <a class="btn btn-secondary" href="/projects">Local Projects</a>
+      <a class="btn btn-secondary" href="/templates">Gold Templates (3)</a>
+    </div>
+
+    <div class="grid">
+      {screenplays.map(sp => {
+        const sig = getScreenplayTableReadSignals(sp);
+        return (
+          <div class="card">
+            <div>
+              <h2>{sp.title}</h2>
+              <p>{sp.frames.length} beats · {sig.formattedLength} (~{sig.estimatedRuntimeMinutes} min)</p>
+            </div>
+            <div class="links">
+              <a href={sceneBoardHref(sp.id)}>Board</a>
+              <a href={sceneHandoffHref(sp.id)}>Handoff &amp; Compile</a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </main>
+</body>
+</html>

@@ -4,6 +4,7 @@
     "apps/cinematic-storyboard/",
     "apps/marketing-storyboard/",
     "apps/rpg-storyboard/",
+    "apps/screenplay-storyboard/",
     "assets/",
     "docs/",
     "root",
@@ -19,6 +20,7 @@
         "marketing-storyboard-domain",
         "rpg-storyboard",
         "rpg-storyboard-domain",
+        "screenplay-storyboard",
         "screenplay-storyboard-domain",
         "storyboard-app-shell"
       ],
@@ -33,6 +35,7 @@
         "cinematic-storyboard",
         "marketing-storyboard",
         "rpg-storyboard",
+        "screenplay-storyboard",
         "storyboard-app-shell"
       ],
       "importedByTests": [],
@@ -45,7 +48,8 @@
       "importedBy": [
         "cinematic-storyboard",
         "marketing-storyboard",
-        "rpg-storyboard"
+        "rpg-storyboard",
+        "screenplay-storyboard"
       ],
       "importedByTests": [],
       "kind": "part",
@@ -57,12 +61,24 @@
       "importedBy": [
         "cinematic-storyboard",
         "marketing-storyboard",
-        "rpg-storyboard"
+        "rpg-storyboard",
+        "screenplay-storyboard"
       ],
       "importedByTests": [],
       "kind": "part",
       "name": "storyboard-storage",
       "partLabel": "storyboard-storage"
+    },
+    {
+      "doors": 2,
+      "importedBy": [
+        "rpg-storyboard",
+        "screenplay-storyboard"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "storyboard-routing",
+      "partLabel": "storyboard-routing"
     },
     {
       "doors": 2,
@@ -93,49 +109,101 @@
       "kind": "part",
       "name": "rpg-storyboard-domain",
       "partLabel": "rpg-storyboard-domain"
-    },
-    {
-      "doors": 2,
-      "importedBy": [
-        "rpg-storyboard"
-      ],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "storyboard-routing",
-      "partLabel": "storyboard-routing"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 27,
       "assigned": 0,
-      "changed": 2,
+      "changed": 5,
       "moved": 0,
-      "parts": 1,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "screenplay-storyboard now imports screenplay-storyboard-domain.",
+        "subjects": [
+          "screenplay-storyboard",
+          "screenplay-storyboard-domain"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "screenplay-storyboard now imports storyboard-app-shell.",
+        "subjects": [
+          "screenplay-storyboard",
+          "storyboard-app-shell"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "screenplay-storyboard now imports storyboard-canvas.",
+        "subjects": [
+          "screenplay-storyboard",
+          "storyboard-canvas"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "And 3 more new imports between parts.",
+        "subjects": []
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs apps/screenplay-storyboard/astro.config.mjs and apps/screenplay-storyboard/src/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "apps/screenplay-storyboard/astro.config.mjs",
+          "apps/screenplay-storyboard/src/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs apps/screenplay-storyboard/astro.config.mjs and apps/screenplay-storyboard/src/.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "apps/screenplay-storyboard/astro.config.mjs",
+          "apps/screenplay-storyboard/src/"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "apps/screenplay-storyboard/src/pages/ is now read by apps/screenplay-storyboard/src/lib/screenplayBoards.test.ts.",
+        "subjects": [
+          "apps/screenplay-storyboard/src/pages/",
+          "apps/screenplay-storyboard/src/lib/screenplayBoards.test.ts"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "screenplay-storyboard is a new part, drawn from `apps/screenplay-storyboard/**`.",
+        "subjects": [
+          "screenplay-storyboard"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 2 files changed content.",
+        "sentence": "27 files added and 5 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5c5377c63b3838bebfe032a6bb3b6a7f904a9d3d",
-      "generatedAt": "2026-12-10T11:12:40.076Z"
+      "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35",
+      "generatedAt": "2026-12-10T11:17:42.887Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35",
+  "commit": "2b808d583572738e4fdb62c4619af3c613201418",
   "defaultBranch": "main",
-  "derived": "17 parts, mostly TypeScript (261 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 14 parts. It deploys a site to GitHub Pages.",
+  "derived": "18 parts, mostly TypeScript (276 files), Astro (34), JavaScript (10), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 15 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -194,6 +262,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard",
+          "depth": 0,
+          "files": 24
+        },
+        {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
           "files": 18
@@ -241,6 +314,8 @@
         "apps/marketing-storyboard/src/",
         "apps/rpg-storyboard/astro.config.mjs",
         "apps/rpg-storyboard/src/",
+        "apps/screenplay-storyboard/astro.config.mjs",
+        "apps/screenplay-storyboard/src/",
         "packages/cinematic-storyboard-domain/src/adapters.test.ts",
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
@@ -315,8 +390,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 84,
-      "runsMore": 140,
+      "runsCount": 86,
+      "runsMore": 155,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -384,6 +459,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard",
+          "depth": 0,
+          "files": 24
+        },
+        {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
           "files": 18
@@ -426,6 +506,8 @@
         "apps/marketing-storyboard/src/",
         "apps/rpg-storyboard/astro.config.mjs",
         "apps/rpg-storyboard/src/",
+        "apps/screenplay-storyboard/astro.config.mjs",
+        "apps/screenplay-storyboard/src/",
         "packages/cinematic-storyboard-domain/src/adapters.test.ts",
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
@@ -498,8 +580,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 82,
-      "runsMore": 137,
+      "runsCount": 84,
+      "runsMore": 152,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -623,18 +705,23 @@
       "files": [
         "apps/cinematic-storyboard/src/pages/sequences/[sequenceId]/handoff.astro",
         "apps/marketing-storyboard/src/pages/campaigns/[campaignId]/handoff.astro",
-        "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/handoff.astro"
+        "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/frames/[frameId].astro",
+        "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/handoff.astro",
+        "apps/screenplay-storyboard/src/pages/scenes/[sceneId]/frames/[frameId].astro",
+        "apps/screenplay-storyboard/src/pages/scenes/[sceneId]/handoff.astro"
       ],
       "name": "getStaticPaths",
       "partLabels": [
         "cinematic-storyboard",
         "marketing-storyboard",
-        "rpg-storyboard"
+        "rpg-storyboard",
+        "screenplay-storyboard"
       ],
       "parts": [
         "cinematic-storyboard",
         "marketing-storyboard",
-        "rpg-storyboard"
+        "rpg-storyboard",
+        "screenplay-storyboard"
       ]
     },
     {
@@ -686,10 +773,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T11:17:42.887Z",
+  "generatedAt": "2026-12-10T11:31:04.426Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
-    "17 reads go to a path their caller passes, not to this repository.",
+    "18 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -704,6 +791,7 @@
     "root": "the repository root",
     "rpg-storyboard": "rpg-storyboard",
     "rpg-storyboard-domain": "rpg-storyboard-domain",
+    "screenplay-storyboard": "screenplay-storyboard",
     "screenplay-storyboard-domain": "screenplay-storyboard-domain",
     "site": "site",
     "storyboard-app-shell": "storyboard-app-shell",
@@ -712,7 +800,7 @@
     "storyboard-routing": "storyboard-routing",
     "storyboard-storage": "storyboard-storage"
   },
-  "parts": 17,
+  "parts": 18,
   "readers": [],
   "repo": "mcp-tool-shop-org/storyboard-os",
   "sequences": [],
@@ -726,17 +814,17 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 88,
+  "testFiles": 91,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
-    "screenplay-storyboard-domain": 3,
-    "storyboard-app-shell": 9,
-    "storyboard-canvas": 13,
-    "storyboard-core": 53,
-    "storyboard-routing": 2,
-    "storyboard-storage": 5
+    "screenplay-storyboard-domain": 6,
+    "storyboard-app-shell": 11,
+    "storyboard-canvas": 14,
+    "storyboard-core": 54,
+    "storyboard-routing": 3,
+    "storyboard-storage": 6
   },
   "testedCodeParts": 9,
   "unnamedWrites": 1,

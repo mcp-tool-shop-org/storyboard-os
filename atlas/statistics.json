@@ -182,6 +182,24 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "screenplay-storyboard",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "screenplay-storyboard"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "screenplay-storyboard-domain",
       "qualifyingSourceCommits": 2,
       "rebaseline": null
@@ -211,7 +229,8 @@
         "importsOnly": [
           "cinematic-storyboard",
           "marketing-storyboard",
-          "rpg-storyboard"
+          "rpg-storyboard",
+          "screenplay-storyboard"
         ]
       },
       "cohesion": null,
@@ -232,6 +251,7 @@
           "cinematic-storyboard",
           "marketing-storyboard",
           "rpg-storyboard",
+          "screenplay-storyboard",
           "storyboard-app-shell"
         ]
       },
@@ -256,6 +276,7 @@
           "marketing-storyboard-domain",
           "rpg-storyboard",
           "rpg-storyboard-domain",
+          "screenplay-storyboard",
           "screenplay-storyboard-domain",
           "storyboard-app-shell"
         ]
@@ -275,7 +296,8 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "rpg-storyboard"
+          "rpg-storyboard",
+          "screenplay-storyboard"
         ]
       },
       "cohesion": null,
@@ -295,7 +317,8 @@
         "importsOnly": [
           "cinematic-storyboard",
           "marketing-storyboard",
-          "rpg-storyboard"
+          "rpg-storyboard",
+          "screenplay-storyboard"
         ]
       },
       "cohesion": null,
@@ -942,7 +965,7 @@
       },
       {
         "commits": 23,
-        "lines": 713,
+        "lines": 711,
         "path": "atlas/README.md"
       },
       {
@@ -952,12 +975,12 @@
       },
       {
         "commits": 23,
-        "lines": 3542,
+        "lines": 3552,
         "path": "atlas/page.json"
       },
       {
         "commits": 23,
-        "lines": 10064,
+        "lines": 10084,
         "path": "atlas/statistics.json"
       },
       {
@@ -1642,7 +1665,7 @@
       },
       {
         "commits": 1,
-        "lines": 247,
+        "lines": 248,
         "path": "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts"
       },
       {
@@ -1652,7 +1675,7 @@
       },
       {
         "commits": 1,
-        "lines": 271,
+        "lines": 283,
         "path": "packages/screenplay-storyboard-domain/src/compileFountain.ts"
       },
       {
@@ -2411,9 +2434,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T11:17:42.887Z",
+  "generatedAt": "2026-12-10T11:31:04.426Z",
   "generatedFrom": {
-    "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35"
+    "commit": "2b808d583572738e4fdb62c4619af3c613201418"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3177,8 +3200,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T06:14:52-05:00",
-    "inScopeFiles": 455,
+    "headDate": "2026-12-10T06:22:04-05:00",
+    "inScopeFiles": 482,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 60,
@@ -3186,7 +3209,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T11:14:52.000Z",
+    "since": "2026-06-13T11:22:04.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
