@@ -136,3 +136,30 @@ export type {
   SequencerShotList,
   GodotResourceList,
 } from './adapters';
+
+export {
+  createCinematicProject,
+  addSequenceToProject,
+  removeSequenceFromProject,
+  reorderReelSequences,
+  getProjectSequence,
+  getOrderedReelSequences,
+  updateCinematicFramePosition,
+  updateCinematicShot,
+  getCinematicFrameProgress,
+  getCinematicSequenceProgressSummary,
+  setCinematicChecklistComplete,
+  setCinematicTestCriterionComplete,
+  generateCinematicProjectSequenceMarkdown,
+} from './project';
+export type {
+  CinematicFrameProgress,
+  CinematicSequenceProgress,
+  CinematicProjectProgress,
+  CinematicProgressSummary,
+  CinematicStoryboardProject,
+  CreateCinematicProjectInput,
+  AddSequenceInput,
+  CinematicFrameBasicsPatch,
+  CinematicShotPatch,
+} from './project';

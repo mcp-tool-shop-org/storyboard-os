@@ -26,6 +26,7 @@ import {
     type CinematicBeatStatusLevel,
     type StoryboardFrame,
     type CinematicFrameType,
+    type CinematicFrameProgress,
 } from '@storyboard-os/cinematic-domain';
 import { humanizeReason } from '../lib/humanizeReason';
 
@@ -79,6 +80,12 @@ interface Props {
     nestedKind?: 'sequence' | 'fan';
     nestedExpanded?: boolean;
     onToggleNested?: () => void;
+    /** Optional edit trigger (authored project boards only). */
+    onEditShot?: () => void;
+    /** Optional per-frame progress record (authored project boards only). */
+    frameProgress?: CinematicFrameProgress;
+    /** Optional interactive progress handler (authored project boards only). */
+    onProgressChange?: (type: 'checklist' | 'test', index: number, complete: boolean) => void;
 }
 
 export default function CinematicFrameInspector({
@@ -88,6 +95,9 @@ export default function CinematicFrameInspector({
     nestedKind,
     nestedExpanded = false,
     onToggleNested,
+    onEditShot,
+    frameProgress,
+    onProgressChange,
 }: Props) {
     const accent = TYPE_COLORS[frame.type];
     const status = getCinematicBeatStatus(frame);
@@ -122,15 +132,30 @@ export default function CinematicFrameInspector({
                         {frame.title}
                     </span>
                 </div>
-                <button
-                    onClick={onClose}
-                    style={{
-                        background: 'none', border: 'none', color: '#475569',
-                        cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
-                        flexShrink: 0,
-                    }}
-                    aria-label="Close inspector"
-                >×</button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                    {onEditShot && (
+                        <button
+                            type="button"
+                            onClick={onEditShot}
+                            style={{
+                                fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 4,
+                                background: 'rgba(59,130,246,0.14)', border: '1px solid rgba(59,130,246,0.4)',
+                                color: '#93c5fd', cursor: 'pointer',
+                            }}
+                        >
+                            Edit Shot ✎
+                        </button>
+                    )}
+                    <button
+                        onClick={onClose}
+                        style={{
+                            background: 'none', border: 'none', color: '#475569',
+                            cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
+                            flexShrink: 0,
+                        }}
+                        aria-label="Close inspector"
+                    >×</button>
+                </div>
             </div>
 
             {/* ── Summary ─────────────────────────────────────────────────────────── */}
@@ -349,13 +374,30 @@ export default function CinematicFrameInspector({
                 {/* Implementation checklist */}
                 {content.implementationChecklist && content.implementationChecklist.length > 0 && (
                     <ContentSection title="Checklist">
-                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-                            {content.implementationChecklist.map((item, i) => (
-                                <li key={i} style={{ fontSize: 11, color: '#94a3b8', display: 'flex', gap: 6, alignItems: 'flex-start' }}>
-                                    <span style={{ color: '#334155', fontSize: 10 }}>☐</span>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
+                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                            {content.implementationChecklist.map((item, i) => {
+                                const checked = frameProgress?.checklist[String(i)] === true;
+                                return (
+                                    <li key={i} style={{ fontSize: 11, color: checked ? '#86efac' : '#94a3b8', display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                                        {onProgressChange ? (
+                                            <label style={{ display: 'flex', gap: 6, alignItems: 'flex-start', cursor: 'pointer' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={(e) => onProgressChange('checklist', i, e.target.checked)}
+                                                    style={{ marginTop: 2 }}
+                                                />
+                                                <span style={{ textDecoration: checked ? 'line-through' : 'none' }}>{item}</span>
+                                            </label>
+                                        ) : (
+                                            <>
+                                                <span style={{ color: '#334155', fontSize: 10 }}>☐</span>
+                                                <span>{item}</span>
+                                            </>
+                                        )}
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </ContentSection>
                 )}
@@ -363,13 +405,30 @@ export default function CinematicFrameInspector({
                 {/* Test criteria */}
                 {content.testCriteria && content.testCriteria.length > 0 && (
                     <ContentSection title="Test Criteria">
-                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-                            {content.testCriteria.map((item, i) => (
-                                <li key={i} style={{ fontSize: 11, color: '#94a3b8', display: 'flex', gap: 6, alignItems: 'flex-start' }}>
-                                    <span style={{ color: '#334155', fontSize: 10 }}>✓</span>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
+                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                            {content.testCriteria.map((item, i) => {
+                                const checked = frameProgress?.testCriteria[String(i)] === true;
+                                return (
+                                    <li key={i} style={{ fontSize: 11, color: checked ? '#93c5fd' : '#94a3b8', display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                                        {onProgressChange ? (
+                                            <label style={{ display: 'flex', gap: 6, alignItems: 'flex-start', cursor: 'pointer' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={(e) => onProgressChange('test', i, e.target.checked)}
+                                                    style={{ marginTop: 2 }}
+                                                />
+                                                <span style={{ textDecoration: checked ? 'line-through' : 'none' }}>{item}</span>
+                                            </label>
+                                        ) : (
+                                            <>
+                                                <span style={{ color: '#334155', fontSize: 10 }}>✓</span>
+                                                <span>{item}</span>
+                                            </>
+                                        )}
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </ContentSection>
                 )}

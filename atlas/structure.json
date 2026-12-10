@@ -167,7 +167,7 @@
           "path": "apps/cinematic-storyboard/astro.config.mjs"
         },
         {
-          "hash": "f2632af4b67c0b4dd953ceefbce5d75b83f605e54f874bfb8f428e3a6e3d431b",
+          "hash": "a8281962b7964cb997ce3b8745a0fdb70014e1891f6fd57ecc565be62435e9cd",
           "path": "apps/cinematic-storyboard/package.json"
         },
         {
@@ -246,7 +246,7 @@
           "exports": [
             "CinematicFrameInspector"
           ],
-          "hash": "2fb9626169f75124af3b07d861ef6b7789fa7a318c75230e892bb09771256138",
+          "hash": "137843f6c5c2883d44af02ebd3268a95ea6aac90163749a3d0d8bc8db6e52730",
           "importNames": [
             {
               "form": "import",
@@ -275,6 +275,10 @@
                 {
                   "name": "CinematicFrameType",
                   "type": true
+                },
+                {
+                  "name": "CinematicFrameProgress",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
@@ -302,7 +306,7 @@
           "exports": [
             "CinematicStoryboardCanvas"
           ],
-          "hash": "c14cacc4e3887a9dfcf8b4ae971b780579ee77f4079019c3b80100768a9e6b74",
+          "hash": "f116a2d6bf957e82bb9c4af9bcb60f92cd66df5e4355fa4ed6ba2f1e5132a3ea",
           "importNames": [
             {
               "form": "import",
@@ -399,6 +403,22 @@
                 {
                   "name": "SequenceHealthLevel",
                   "type": true
+                },
+                {
+                  "name": "CinematicFrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "CinematicSequenceProgress",
+                  "type": true
+                },
+                {
+                  "name": "CinematicProgressSummary",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
@@ -407,7 +427,7 @@
             },
             {
               "form": "import",
-              "line": 39,
+              "line": 43,
               "names": [
                 {
                   "name": "Storyboard",
@@ -420,7 +440,7 @@
             },
             {
               "form": "import",
-              "line": 40,
+              "line": 44,
               "names": [
                 {
                   "name": "statusColors"
@@ -436,6 +456,7 @@
             "packages/cinematic-storyboard-domain/src/index.ts",
             "packages/storyboard-core/src/index.ts",
             "apps/cinematic-storyboard/src/components/CinematicFrameInspector.tsx",
+            "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx",
             "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx",
             "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx"
           ],
@@ -443,6 +464,7 @@
             "apps/cinematic-storyboard/src/components/CinematicFrameInspector.tsx",
             "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx",
             "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx",
+            "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx",
             "packages/cinematic-storyboard-domain/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
             "packages/storyboard-core/src/index.ts"
@@ -647,6 +669,391 @@
           "path": "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx"
         },
         {
+          "exports": [
+            "CinematicProjectBoard"
+          ],
+          "hash": "0b0087acc1e37153ab02c0f00541ad9f93228646cfedaa18a9945ac5402a8fc2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "CINEMATIC_TEMPLATES"
+                },
+                {
+                  "name": "addSequenceToProject"
+                },
+                {
+                  "name": "removeSequenceFromProject"
+                },
+                {
+                  "name": "reorderReelSequences"
+                },
+                {
+                  "name": "getProjectSequence"
+                },
+                {
+                  "name": "getOrderedReelSequences"
+                },
+                {
+                  "name": "updateCinematicFramePosition"
+                },
+                {
+                  "name": "updateCinematicShot"
+                },
+                {
+                  "name": "setCinematicChecklistComplete"
+                },
+                {
+                  "name": "setCinematicTestCriterionComplete"
+                },
+                {
+                  "name": "getCinematicSequenceProgressSummary"
+                },
+                {
+                  "name": "CinematicStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "CinematicTemplateId",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameContent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "apps/cinematic-storyboard/src/components/CinematicStoryboardCanvas.tsx",
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/CinematicStoryboardCanvas.tsx",
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "packages/cinematic-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx"
+        },
+        {
+          "exports": [
+            "CinematicProjectHandoffPage"
+          ],
+          "failurePaths": [
+            {
+              "in": "CinematicProjectHandoffInner",
+              "kind": "catch",
+              "line": 92
+            }
+          ],
+          "hash": "cca1517ab980c9c063fe303759efa9f21fa9a42dc8b45fe1334a8b86d0d46f0f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "getProjectSequence"
+                },
+                {
+                  "name": "getOrderedReelSequences"
+                },
+                {
+                  "name": "getCinematicFrameProgress"
+                },
+                {
+                  "name": "getCinematicSequenceProgressSummary"
+                },
+                {
+                  "name": "generateProductionBrief"
+                },
+                {
+                  "name": "generateCinematicProjectSequenceMarkdown"
+                },
+                {
+                  "name": "serializeProductionBriefJson"
+                },
+                {
+                  "name": "formatProductionBriefCamera"
+                },
+                {
+                  "name": "humanizeFrameType"
+                },
+                {
+                  "name": "humanizeStatus"
+                },
+                {
+                  "name": "CinematicStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "ProductionBrief",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "packages/cinematic-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectHandoffPage.tsx"
+        },
+        {
+          "exports": [
+            "CinematicProjectList"
+          ],
+          "failurePaths": [
+            {
+              "in": "handleFileSelected",
+              "kind": "catch",
+              "line": 162
+            }
+          ],
+          "hash": "844bfb8a7f73ceaf398b14ab0cc191652d803a23d64fed385870a2b5ab0f2db7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "CINEMATIC_TEMPLATES"
+                },
+                {
+                  "name": "createCinematicProject"
+                },
+                {
+                  "name": "getOrderedReelSequences"
+                },
+                {
+                  "name": "getSequenceProductionSignals"
+                },
+                {
+                  "name": "CinematicStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "CinematicTemplateId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "packages/cinematic-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
+        },
+        {
+          "exports": [
+            "CinematicShotEditPanel"
+          ],
+          "hash": "99b1fb62029d0833fbec60f344ec49cbd6da2fbc16ed36daa32e66b85e03ce5e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "CINEMATIC_SHOT_SIZES"
+                },
+                {
+                  "name": "CINEMATIC_CAMERA_MOVES"
+                },
+                {
+                  "name": "FRAME_TYPE_LABELS"
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameType",
+                  "type": true
+                },
+                {
+                  "name": "CinematicShotSize",
+                  "type": true
+                },
+                {
+                  "name": "CinematicCameraMove",
+                  "type": true
+                },
+                {
+                  "name": "CinematicFrameBasicsPatch",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx"
+        },
+        {
           "hash": "5a498a2ff3c0abb338aff60209dfe32fb591fc5ad359182c5a14910f4c2fff8f",
           "noStatements": true,
           "path": "apps/cinematic-storyboard/src/env.d.ts"
@@ -691,6 +1098,221 @@
           ],
           "hash": "b79ea7c2eed4c3a889fc4b925a15055af6202e9950a8c64c96373a43bbeea922",
           "path": "apps/cinematic-storyboard/src/lib/humanizeReason.ts"
+        },
+        {
+          "hash": "522aca67664bd59f715b46c1be1e6fc98a3bb23d08fb9baabdea094201cdf4da",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterAll"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createCinematicProject"
+                },
+                {
+                  "name": "addSequenceToProject"
+                },
+                {
+                  "name": "reorderReelSequences"
+                },
+                {
+                  "name": "setCinematicChecklistComplete"
+                },
+                {
+                  "name": "generateProductionBrief"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "exportProjectPack"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts"
+          ],
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/lib/projectStorage.ts",
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/lib/projectStorage.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "deleteCinematicProjectAsync",
+            "downloadCinematicProjectPack",
+            "downloadRawCinematicStoreBlobAsync",
+            "flushCinematicStore",
+            "getCinematicProject",
+            "getLastCinematicReadWarning",
+            "hydrateCinematicStore",
+            "importCinematicProjectPack",
+            "listCinematicProjects",
+            "resetCinematicStoreCache",
+            "saveCinematicProjectAsync",
+            "serializeCinematicProjectPack"
+          ],
+          "failurePaths": [
+            {
+              "in": "triggerJsonDownload",
+              "kind": "catch",
+              "line": 148
+            }
+          ],
+          "hash": "8238476713f46f8609d2249e6068ae6cbb271b7e879d481e218aa9c1c1ddbfe4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "validateStoryboard"
+                },
+                {
+                  "name": "CinematicStoryboardProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain",
+              "specifier": "@storyboard-os/cinematic-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "createProjectStore"
+                },
+                {
+                  "name": "isRecord"
+                },
+                {
+                  "name": "isValidMultiBoardProject"
+                },
+                {
+                  "name": "softSanitizeMultiBoardProject"
+                },
+                {
+                  "name": "parseProjectPack"
+                },
+                {
+                  "name": "projectPackFilename"
+                },
+                {
+                  "name": "WriteResult",
+                  "type": true
+                },
+                {
+                  "name": "ReadWarning",
+                  "type": true
+                },
+                {
+                  "name": "ProjectPack",
+                  "type": true
+                },
+                {
+                  "name": "ImportProjectOptions",
+                  "type": true
+                },
+                {
+                  "name": "StoreImportResult",
+                  "type": true
+                },
+                {
+                  "name": "ProjectValidationIssue",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/cinematic-domain"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
+            }
+          ],
+          "path": "apps/cinematic-storyboard/src/lib/projectStorage.ts"
         },
         {
           "hash": "feb32d499413a05450d0c2a0b5227806501ba3bf1074ea1d1f8056a8fca36cea",
@@ -809,7 +1431,7 @@
           "path": "apps/cinematic-storyboard/src/pages/404.astro"
         },
         {
-          "hash": "b9e9b911d8d61346bace4579180dc9ddc22373e53496086f2f467f6906c63778",
+          "hash": "4ba42e78a670b9b6ebb46693ee53f4556da7e7dccfdfdd1e213908322ced33b8",
           "importNames": [
             {
               "form": "import",
@@ -837,6 +1459,27 @@
             }
           ],
           "path": "apps/cinematic-storyboard/src/pages/index.astro"
+        },
+        {
+          "hash": "eafae82b577276cc01240740c10429b5b809b9516f92840e6e49dbb3bb1ed061",
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx"
+          ],
+          "path": "apps/cinematic-storyboard/src/pages/projects/board.astro"
+        },
+        {
+          "hash": "c1f6d96ba5c70671acb863277769c9b74bc7d7eb0614667a4e5f8d3bbf5a7fdb",
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/projects/CinematicProjectHandoffPage.tsx"
+          ],
+          "path": "apps/cinematic-storyboard/src/pages/projects/handoff.astro"
+        },
+        {
+          "hash": "baa89cd8af618d54455241fb8a92cf0bfaff19a46b21ad5483345514e75afea4",
+          "importsFiles": [
+            "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
+          ],
+          "path": "apps/cinematic-storyboard/src/pages/projects/index.astro"
         },
         {
           "exports": [
@@ -1023,7 +1666,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -1478,7 +2121,7 @@
           "path": "packages/cinematic-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "cc06fcb9e1b1fa4d173f7be5d757f6dabb4277029a9234af0a05643b548fd0ce",
+          "hash": "851beeb9f00575325e3ba02dcca832e77703aa3babae0e03643100424e4d23bb",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts",
@@ -1492,7 +2135,8 @@
             "packages/cinematic-storyboard-domain/src/demo-sequence.ts",
             "packages/cinematic-storyboard-domain/src/playlist.ts",
             "packages/cinematic-storyboard-domain/src/nest.ts",
-            "packages/cinematic-storyboard-domain/src/adapters.ts"
+            "packages/cinematic-storyboard-domain/src/adapters.ts",
+            "packages/cinematic-storyboard-domain/src/project.ts"
           ],
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/adapters.ts",
@@ -1504,6 +2148,7 @@
             "packages/cinematic-storyboard-domain/src/nest.ts",
             "packages/cinematic-storyboard-domain/src/playlist.ts",
             "packages/cinematic-storyboard-domain/src/productionSignals.ts",
+            "packages/cinematic-storyboard-domain/src/project.ts",
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/templates.ts",
             "packages/cinematic-storyboard-domain/src/validate.ts",
@@ -1858,6 +2503,80 @@
           "path": "packages/cinematic-storyboard-domain/src/productionSignals.ts"
         },
         {
+          "hash": "d022e177b3ba295a1d4c1eeeb73b854067a08346da6b8d668a71b2c5a8aa6b1c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/project.ts",
+            "packages/cinematic-storyboard-domain/src/beatStatus.ts",
+            "packages/cinematic-storyboard-domain/src/productionSignals.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/beatStatus.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/productionSignals.ts",
+            "packages/cinematic-storyboard-domain/src/project.ts",
+            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/project.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "addSequenceToProject",
+            "createCinematicProject",
+            "generateCinematicProjectSequenceMarkdown",
+            "getCinematicFrameProgress",
+            "getCinematicSequenceProgressSummary",
+            "getOrderedReelSequences",
+            "getProjectSequence",
+            "removeSequenceFromProject",
+            "reorderReelSequences",
+            "setCinematicChecklistComplete",
+            "setCinematicTestCriterionComplete",
+            "updateCinematicFramePosition",
+            "updateCinematicShot"
+          ],
+          "hash": "d0dade6f8e06fe6eecd53da69b049ad5f7f3f22212650c73088c025184e4dc7a",
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/schema.ts",
+            "packages/cinematic-storyboard-domain/src/templates.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts"
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/schema.ts",
+            "packages/cinematic-storyboard-domain/src/templates.ts"
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/project.ts"
+        },
+        {
           "hash": "13ad35eb2e8c4dc127a238374f6f96c141b2006a66f9fad30834a2ce5da59a3c",
           "importNames": [
             {
@@ -2155,7 +2874,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 17,
+      "testedBy": 19,
       "unresolvedSites": 0
     },
     {
@@ -2748,15 +3467,12 @@
           "exports": [
             "MarketingProjectBoard"
           ],
-          "hash": "e976ca0735f6d22ad2a3523927bc41eaa4b3d692f700f9e5a8ee596a4d4ff895",
+          "hash": "170322cc59924c02917f6e0fdddc356ef172585b3c72c4ad612762d3076faa46",
           "importNames": [
             {
               "form": "import",
               "line": 9,
               "names": [
-                {
-                  "name": "default"
-                },
                 {
                   "name": "useCallback"
                 },
@@ -4535,7 +5251,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9e469453d79707030012d79b9072a3411d4bcd0afafbbc51a1f2463ee898c535",
+          "hash": "e4b4c33dc5f65ca4ea71a28bc5b1ab9223ed99639457c1094b7caf590237dca1",
           "importNames": [
             {
               "form": "import",
@@ -4965,7 +5681,7 @@
           "path": "package.json"
         },
         {
-          "hash": "568ed148e46f19bcbb81547bb548f028718d746ce292daed721191230dfffd26",
+          "hash": "d6c3496dd3ebb367be067a01dae5178cdfe9c1eecaeb5bd518d768ae62a4760d",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -10778,7 +11494,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 4,
+      "testedBy": 5,
       "unresolvedSites": 0
     }
   ],
@@ -11023,12 +11739,12 @@
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 16
+          "files": 25
         },
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 33
         },
         {
           "boundary": "marketing-storyboard",
@@ -11357,6 +12073,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/templates.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
@@ -12087,7 +12817,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 73,
+      "runsCount": 74,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -12104,7 +12834,7 @@
         {
           "config": "apps/cinematic-storyboard/vitest.config.ts",
           "dir": "apps/cinematic-storyboard",
-          "files": 4,
+          "files": 5,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -12140,7 +12870,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 14,
+          "files": 15,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -12224,7 +12954,7 @@
         {
           "config": "apps/cinematic-storyboard/vitest.config.ts",
           "dir": "apps/cinematic-storyboard",
-          "files": 4,
+          "files": 5,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -12263,7 +12993,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 14,
+          "files": 15,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -12804,12 +13534,12 @@
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 16
+          "files": 25
         },
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 33
         },
         {
           "boundary": "marketing-storyboard",
@@ -12989,6 +13719,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/productionSignals.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/project.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
         },
@@ -13344,7 +14081,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 71,
+      "runsCount": 72,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -13366,7 +14103,7 @@
         {
           "config": "apps/cinematic-storyboard/vitest.config.ts",
           "dir": "apps/cinematic-storyboard",
-          "files": 4,
+          "files": 5,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -13402,7 +14139,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 14,
+          "files": 15,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -13596,6 +14333,11 @@
       "to": "storyboard-core"
     },
     {
+      "from": "cinematic-storyboard",
+      "kind": "file",
+      "to": "storyboard-storage"
+    },
+    {
       "from": "cinematic-storyboard-domain",
       "kind": "file",
       "to": "storyboard-core"
@@ -13658,8 +14400,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "15e45207c83f2dfeadb772157086acf948862b8e",
-    "tracked": 362
+    "commit": "52f0184c34618ac8669ebecdf8b2879441c1f962",
+    "tracked": 373
   },
   "landings": [
     {
@@ -14156,6 +14898,16 @@
     },
     {
       "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/cinematic-storyboard/package.json",
+      "name": "@storyboard-os/storage",
+      "purl": "pkg:npm/%40storyboard-os/storage",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
       "kind": "registry",
       "manifest": "apps/cinematic-storyboard/package.json",
       "name": "astro",
@@ -14242,6 +14994,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "5.1.2",
       "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/cinematic-storyboard/package.json",
+      "name": "fake-indexeddb",
+      "purl": "pkg:npm/fake-indexeddb",
+      "range": "^6.2.9",
+      "version": "6.2.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -15099,7 +15861,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 70,
+  "testFiles": 72,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

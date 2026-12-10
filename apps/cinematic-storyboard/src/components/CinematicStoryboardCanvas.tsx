@@ -35,10 +35,15 @@ import {
     cinematicNestChildIds,
     type CinematicBeatStatusLevel,
     type SequenceHealthLevel,
+    type CinematicFrameBasicsPatch,
+    type CinematicFrameContent,
+    type CinematicSequenceProgress,
+    type CinematicProgressSummary,
 } from '@storyboard-os/cinematic-domain';
 import type { Storyboard } from '@storyboard-os/cinematic-domain';
 import { statusColors } from '@storyboard-os/core';
 import CinematicFrameInspector from './CinematicFrameInspector';
+import CinematicShotEditPanel from './projects/CinematicShotEditPanel';
 import ProductionSignalPanel from './ProductionSignalPanel';
 import ErrorBoundary from './ErrorBoundary';
 
@@ -121,17 +126,62 @@ const HEADER_HEIGHT = 48;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+export type CinematicSaveStatus =
+    | 'saving'
+    | 'saved'
+    | { kind: 'failed'; message: string; code?: string }
+    | null;
+
+interface ReelControlProps {
+    projectTitle: string;
+    sequenceCount: number;
+    open: boolean;
+    onToggle: () => void;
+}
+
 interface Props {
     storyboard: Storyboard;
+    handoffHref?: string;
+    backHref?: string;
+    backLabel?: string;
+    onFramePositionChange?: (frameId: string, position: { x: number; y: number }) => void;
+    onShotChange?: (
+        frameId: string,
+        basics: CinematicFrameBasicsPatch,
+        content: Partial<CinematicFrameContent>,
+    ) => void;
+    onProgressChange?: (
+        frameId: string,
+        type: 'checklist' | 'test',
+        index: number,
+        complete: boolean,
+    ) => void;
+    sequenceProgress?: CinematicSequenceProgress;
+    progressSummary?: CinematicProgressSummary;
+    saveStatus?: CinematicSaveStatus;
+    reelControls?: ReelControlProps;
 }
 
 // Exported as the default at the bottom of the file, wrapped in an error
 // boundary so a thrown Konva mount error renders a graceful fallback (with a
 // link to the SSG production brief) instead of blanking the page.
-function CinematicStoryboardCanvasInner({ storyboard }: Props) {
-    const handoffHref = `/sequences/${storyboard.id}/handoff`;
+function CinematicStoryboardCanvasInner({
+    storyboard,
+    handoffHref: customHandoffHref,
+    backHref,
+    backLabel,
+    onFramePositionChange,
+    onShotChange,
+    onProgressChange,
+    sequenceProgress,
+    progressSummary,
+    saveStatus,
+    reelControls,
+}: Props) {
+    const handoffHref = customHandoffHref ?? `/sequences/${storyboard.id}/handoff`;
     const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
     const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
+    const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
     const [showSignals, setShowSignals] = useState(false);
     const [scale, setScale] = useState(1);
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
@@ -141,11 +191,13 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
 
     const handleSelectFrame = useCallback((id: string | null) => {
         setSelectedFrameId(id);
+        setEditingFrameId(null);
         if (id) setSelectedConnectionId(null);
     }, []);
 
     const handleSelectConnection = useCallback((id: string | null) => {
         setSelectedConnectionId(id);
+        setEditingFrameId(null);
         if (id) setSelectedFrameId(null);
     }, []);
 
@@ -273,11 +325,27 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
                 display: 'flex', alignItems: 'center', gap: 16,
                 flexShrink: 0, zIndex: 30,
             }}>
-                <a href="/" style={{ fontSize: 11, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, textDecoration: 'none' }}>
-                    Cinematic Storyboard
+                <a href={backHref ?? '/'} style={{ fontSize: 11, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                    {backLabel ? `← ${backLabel}` : 'Cinematic Storyboard'}
                 </a>
                 <span style={{ color: '#1e293b' }}>|</span>
-                <span style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9' }}>
+                {reelControls && (
+                    <button
+                        type="button"
+                        onClick={reelControls.onToggle}
+                        aria-pressed={reelControls.open}
+                        style={{
+                            fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 4,
+                            background: reelControls.open ? 'rgba(59,130,246,0.2)' : 'rgba(71,85,105,0.2)',
+                            border: reelControls.open ? '1px solid rgba(59,130,246,0.5)' : '1px solid #1e293b',
+                            color: reelControls.open ? '#93c5fd' : '#cbd5e1',
+                            cursor: 'pointer', whiteSpace: 'nowrap',
+                        }}
+                    >
+                        Reel ({reelControls.sequenceCount})
+                    </button>
+                )}
+                <span style={{ fontSize: 14, fontWeight: 700, color: '#f1f5f9', whiteSpace: 'nowrap' }}>
                     {storyboard.title}
                 </span>
                 {storyboard.description && (
@@ -286,6 +354,12 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
                     </span>
                 )}
                 <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+                    {saveStatus && <CinematicSaveStatusChip status={saveStatus} />}
+                    {progressSummary && (progressSummary.totalChecklist > 0 || progressSummary.totalTests > 0) && (
+                        <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                            ✓ {progressSummary.doneChecklist}/{progressSummary.totalChecklist}
+                        </span>
+                    )}
                     <span style={{ fontSize: 11, color: '#94a3b8' }}>
                         {nestView.frames.length} of {storyboard.frames.length} shots · {nestView.connections.length} connections
                     </span>
@@ -357,6 +431,7 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
                         onSelectFrame={handleSelectFrame}
                         selectedConnectionId={selectedConnectionId}
                         onSelectConnection={handleSelectConnection}
+                        onFramePositionChange={onFramePositionChange}
                         onViewStateChange={v => setScale(v.scale)}
                         autoFit
                     />
@@ -365,11 +440,27 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
                     <ViewControls canvasRef={canvasRef} scale={scale} />
                 </div>
 
-                {/* Frame inspector */}
-                {selectedFrame && (
+                {/* Inline shot editor (authored project boards only) */}
+                {selectedFrame && editingFrameId === selectedFrame.id && onShotChange ? (
+                    <CinematicShotEditPanel
+                        frame={selectedFrame}
+                        onSave={(basics, content) => {
+                            onShotChange(selectedFrame.id, basics, content);
+                            setEditingFrameId(null);
+                        }}
+                        onCancel={() => setEditingFrameId(null)}
+                    />
+                ) : selectedFrame ? (
                     <CinematicFrameInspector
                         frame={selectedFrame}
                         onClose={() => setSelectedFrameId(null)}
+                        onEditShot={onShotChange ? () => setEditingFrameId(selectedFrame.id) : undefined}
+                        frameProgress={sequenceProgress?.frames[selectedFrame.id]}
+                        onProgressChange={
+                            onProgressChange
+                                ? (type, index, complete) => onProgressChange(selectedFrame.id, type, index, complete)
+                                : undefined
+                        }
                         nestedChildren={cinematicNestChildIds(nestView.index, selectedFrame.id).map(id => {
                             const child = storyboard.frames.find(f => f.id === id);
                             return child
@@ -384,7 +475,7 @@ function CinematicStoryboardCanvasInner({ storyboard }: Props) {
                                 : undefined
                         }
                     />
-                )}
+                ) : null}
 
                 {/* Connection detail panel */}
                 {selectedConnection && connFromFrame && connToFrame && (
@@ -714,11 +805,38 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose }: Connection
 // here, rendering a fallback that points at the SSG'd production brief. The
 // brief is plain HTML and works without React/Konva, so the user always has
 // a path to their data even when the interactive board can't render.
-export default function CinematicStoryboardCanvas({ storyboard }: Props) {
-    const handoffHref = `/sequences/${storyboard.id}/handoff`;
+function CinematicSaveStatusChip({ status }: { status: CinematicSaveStatus }) {
+    if (!status) return null;
+    if (status === 'saving') {
+        return (
+            <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#93c5fd', background: 'rgba(59,130,246,0.14)', border: '1px solid rgba(59,130,246,0.35)' }}>
+                Saving…
+            </span>
+        );
+    }
+    if (status === 'saved') {
+        return (
+            <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#86efac', background: 'rgba(34,197,94,0.14)', border: '1px solid rgba(34,197,94,0.35)' }}>
+                Saved
+            </span>
+        );
+    }
+    return (
+        <span
+            role="alert"
+            title={status.message}
+            style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#fca5a5', background: 'rgba(239,68,68,0.14)', border: '1px solid rgba(239,68,68,0.4)' }}
+        >
+            Save failed
+        </span>
+    );
+}
+
+export default function CinematicStoryboardCanvas(props: Props) {
+    const handoffHref = props.handoffHref ?? `/sequences/${props.storyboard.id}/handoff`;
     return (
         <ErrorBoundary handoffHref={handoffHref}>
-            <CinematicStoryboardCanvasInner storyboard={storyboard} />
+            <CinematicStoryboardCanvasInner {...props} />
         </ErrorBoundary>
     );
 }
