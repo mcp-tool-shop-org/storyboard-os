@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Production Signals (0C) ──────────────────────────────
 //
 // Answers: "What makes this sequence hard to shoot, animate, edit, or hand off?"

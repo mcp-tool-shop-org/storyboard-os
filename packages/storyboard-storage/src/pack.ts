@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── @storyboard-os/storage — pack.ts ─────────────────────────────────────────
 //
 // Lossless Project Pack (.storyboard.json) serialization and C4-guarded import.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / compileGate.ts ─────────────────────────────────────────────
 //
 // Shared schema gate for one-way compile adapters (.tres, world-forge pack).

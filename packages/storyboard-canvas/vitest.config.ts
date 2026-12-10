@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import { defineConfig } from 'vitest/config';
 
 // ci.yml sets COVERAGE_LEG to 'true' on the one leg whose reports go to
@@ -16,7 +19,13 @@ export default defineConfig({
       enabled: coverageLeg,
       provider: 'v8',
       reporter: ['text', 'lcovonly'],
-      include: ['src/**'],
+      // OpenSSF Gold assurance case: gate 100% of pure TypeScript modules
+      // (.ts — viewport, layout, visibility, a11yNav, frameText) in headless
+      // Node Vitest; declarative react-konva <Stage> JSX shells (.tsx) are
+      // excluded from headless V8 instrumentation.
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.tsx', 'src/**/*.test.ts'],
+      thresholds: { branches: 80, statements: 90 },
     },
   },
 });

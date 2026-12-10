@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / choiceFans.ts ──────────────────────────────────────────────
 //
 // C2 density: nest outgoing choice→consequence fans under the parent choice

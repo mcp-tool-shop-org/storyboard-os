@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / tokens.ts ──────────────────────────────────────────────
 //
 // Shared design-token layer. The single source of truth for cross-domain visual

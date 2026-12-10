@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Multi-Sequence Project & Reel Authoring Model ────────
 //
 // Per SECURITY.md and the Cinematic Handbook:

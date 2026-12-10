@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── handoffLoad.test.ts ─────────────────────────────────────────────────────
 //
 // F-9462df76: missing project vs handoff generation failure must be distinct.

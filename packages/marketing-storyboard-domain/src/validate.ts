@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard-domain / validate.ts ───────────────────────────────
 //
 // Marketing domain validation. Runs the generic structural check from

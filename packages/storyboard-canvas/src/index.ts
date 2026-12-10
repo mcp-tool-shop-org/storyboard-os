@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 export { default as StoryboardCanvas } from './StoryboardCanvas';
 export type { ViewportHandle } from './StoryboardCanvas';
 

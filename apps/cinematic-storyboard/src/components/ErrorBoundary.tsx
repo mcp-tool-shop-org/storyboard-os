@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / ErrorBoundary.tsx ────────────────────────────────
 //
 // React error boundary for the Konva-backed cinematic canvas.

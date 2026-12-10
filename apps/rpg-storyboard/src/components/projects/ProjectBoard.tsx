@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // Reads `?id=` from the URL at runtime, loads the project from localStorage,
 // renders the full StoryboardCanvas, and persists frame position changes back.
 //

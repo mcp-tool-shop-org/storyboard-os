@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / launchReadiness.ts ───────────────────────────────────
 //
 // Launch Readiness Signal Layer (0C)

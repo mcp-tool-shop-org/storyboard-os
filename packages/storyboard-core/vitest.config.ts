@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import { defineConfig } from 'vitest/config';
 
 // ci.yml sets COVERAGE_LEG to 'true' on the one leg whose reports go to
@@ -16,7 +19,9 @@ export default defineConfig({
       enabled: coverageLeg,
       provider: 'v8',
       reporter: ['text', 'lcovonly'],
-      include: ['src/**'],
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.test.ts'],
+      thresholds: { branches: 80, statements: 90 },
     },
   },
 });

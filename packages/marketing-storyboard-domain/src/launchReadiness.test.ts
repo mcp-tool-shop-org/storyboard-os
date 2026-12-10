@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── launchReadiness.test.ts ──────────────────────────────────────────────────
 
 import { describe, it, expect } from 'vitest';

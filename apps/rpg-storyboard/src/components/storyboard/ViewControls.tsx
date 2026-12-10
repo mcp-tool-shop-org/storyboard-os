@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── ViewControls.tsx ──────────────────────────────────────────────────────────
 //
 // Floating viewport controls overlaid in the lower-right corner of the canvas.

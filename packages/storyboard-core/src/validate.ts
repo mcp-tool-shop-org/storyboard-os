@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / validate.ts ────────────────────────────────────────────
 //
 // Generic structural validator. Checks invariants that hold for any storyboard

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / positions.ts ─────────────────────────────────────────
 //
 // Pure helpers for reconciling internal drag PositionMap with frames[].position

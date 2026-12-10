@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / AccessibleFrameList.tsx ─────────────────────────────
 //
 // HU-001: the keyboard + screen-reader access layer for the storyboard board.

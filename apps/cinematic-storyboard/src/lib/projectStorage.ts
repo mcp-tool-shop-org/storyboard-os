@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / lib/projectStorage.ts ────────────────────────────
 //
 // Browser project store for Cinematic multi-sequence & reel projects backed by

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── handoffLoad.ts ──────────────────────────────────────────────────────────
 //
 // Pure load/generate classifier for the project handoff page. Separates

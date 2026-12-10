@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / densityChip.ts ───────────────────────────────────────
 //
 // Level chip for StoryboardCanvas. Caps match @storyboard-os/core

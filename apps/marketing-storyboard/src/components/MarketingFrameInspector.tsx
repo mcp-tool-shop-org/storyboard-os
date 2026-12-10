@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / MarketingFrameInspector.tsx ───────────────────────
 //
 // Inspector panel for a selected marketing campaign frame.

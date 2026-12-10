@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / density.ts ─────────────────────────────────────────────
 //
 // Yoghourdjian et al. 2020 (arXiv:2008.07944): path-finding on node-link

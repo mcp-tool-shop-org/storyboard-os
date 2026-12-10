@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Card beat line (C2 progressive disclosure) ──────────────────────────────
 //
 // On-card = type bar + title + one implementable line + readiness badges.

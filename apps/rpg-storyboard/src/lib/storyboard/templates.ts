@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard / templates.ts ───────────────────────────────────────────
 //
 // Thin re-export. All template logic lives in @storyboard-os/rpg-domain.

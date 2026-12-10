@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Sequence nest / visible-card set ──────────────────────
 //
 // Sequence type is a group header (one nest level — Nielsen). Default canvas

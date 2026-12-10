@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / types.ts ────────────────────────────────────────────
 //
 // Generic canvas types. No domain vocabulary.

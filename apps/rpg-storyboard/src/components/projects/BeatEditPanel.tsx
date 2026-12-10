@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── BeatEditPanel.tsx ────────────────────────────────────────────────────────
 //
 // Inline edit form for a single storyboard beat (project boards only).

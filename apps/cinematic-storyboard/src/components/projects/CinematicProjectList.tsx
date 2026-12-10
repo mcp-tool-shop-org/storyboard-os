@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / CinematicProjectList.tsx ─────────────────────────
 //
 // Browser CRUD list for multi-sequence Cinematic projects & custom reels

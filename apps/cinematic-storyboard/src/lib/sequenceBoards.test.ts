@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── sequenceBoards.test.ts ───────────────────────────────────────────────────
 //
 // BC-005 smoke suite for the cinematic app (mirrors rpg-storyboard's

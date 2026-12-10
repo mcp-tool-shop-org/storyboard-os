@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── ProductionSignalPanel — reason / health rendering ───────────────────────
 //
 // Domain package is mocked so this module runs without a dist build.

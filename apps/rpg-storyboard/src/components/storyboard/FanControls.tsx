@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── FanControls.tsx ──────────────────────────────────────────────────────────
 //
 // Collapse/expand choice→consequence fans in place, plus optional type and

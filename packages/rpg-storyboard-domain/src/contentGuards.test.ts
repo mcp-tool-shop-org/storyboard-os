@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── contentGuards.test.ts — DM-002 ──────────────────────────────────────────
 //
 // The core validator does not reject a frame whose `content` is null or

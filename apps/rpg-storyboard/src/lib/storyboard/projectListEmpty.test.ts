@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // F-c761d803: empty list must not reuse first-run CTA when the store root
 // is unreadable / write path returned STORE_CORRUPT.
 import { describe, it, expect } from 'vitest';

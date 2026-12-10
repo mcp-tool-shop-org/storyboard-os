@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   hydrateProjectStore,

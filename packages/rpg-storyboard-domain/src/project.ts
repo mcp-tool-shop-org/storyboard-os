@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard-domain / project.ts ─────────────────────────────────────
 //
 // RpgStoryboardProject — a durable user-created project built from a template.

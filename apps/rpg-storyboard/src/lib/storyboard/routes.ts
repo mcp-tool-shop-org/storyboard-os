@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard / routes.ts ──────────────────────────────────────────────
 //
 // Thin adapter. Instantiates @storyboard-os/routing with the RPG app's

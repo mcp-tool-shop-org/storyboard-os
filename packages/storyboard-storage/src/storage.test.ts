@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── @storyboard-os/storage — storage.test.ts ─────────────────────────────────
 //
 // End-to-end tests for IndexedDB persistence, serialized write queue,
@@ -15,11 +18,14 @@ import {
   isHandoffDocument,
   isValidSingleBoardProject,
   isValidMultiBoardProject,
+  isQuotaError,
+  safeErrorMessage,
   softSanitizeSingleBoardProject,
   softSanitizeMultiBoardProject,
   idbWriteEnvelope,
   idbReadEnvelope,
   idbReadMeta,
+  idbDeleteDatabase,
   type StoredProjectBase,
   type ProjectStoreOptions,
 } from './index';
@@ -456,5 +462,366 @@ describe('multi-board structural validation and soft-sanitize', () => {
     expect(sanitized).not.toBeNull();
     expect(sanitized!.strippedFrameIds).toEqual(['bad']);
     expect(sanitized!.strippedConnectionIds).toEqual(['<no id>']);
+  });
+});
+
+// ─── Phase 4 — localStorage fallback, edge branches, and IDB error paths ─────
+
+describe('createProjectStore — localStorage fallback mode (indexedDB === null)', () => {
+  it('handles full CRUD, corrupt roots, quota errors, migration, NEWER_SCHEMA, and missing storage', async () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { storage, map } = makeFakeStorage();
+    const store = createProjectStore(makeStoreOptions({ indexedDB: null, storage }));
+
+    // Empty read & hydrate
+    expect(await store.hydrate()).toEqual([]);
+    expect(store.isHydrated()).toBe(true);
+    expect(store.getRawStoreBlob()).toBeNull();
+
+    // Sync save + delete + raw blob
+    const p1 = makeProject('ls-1');
+    const p2 = makeProject('ls-2');
+    expect(store.saveProject(p1)).toEqual({ ok: true });
+    expect(await store.saveProjectAsync(p2)).toEqual({ ok: true });
+    expect(store.listProjects()).toHaveLength(2);
+    expect(store.getRawStoreBlob()).toContain('ls-1');
+    expect(await store.getRawStoreBlobAsync()).toContain('ls-2');
+    expect(store.deleteProject('ls-1')).toEqual({ ok: true });
+    expect(await store.deleteProjectAsync('ls-2')).toEqual({ ok: true });
+    expect(store.listProjects()).toEqual([]);
+
+    // Legacy v0 bare array migration + corrupt sibling quarantine
+    const legacyNoProg = makeProject('ls-mig') as unknown as Record<string, unknown>;
+    delete legacyNoProg.progress;
+    map.set('rpg-sb:projects', JSON.stringify([legacyNoProg, { junk: true }]));
+    expect(store.listProjects().map((p) => p.id)).toEqual(['ls-mig']);
+    expect(store.getLastReadWarning()?.code).toBe('RECORDS_DROPPED');
+
+    // NEWER_SCHEMA read + soft-sanitize without downgrading
+    map.set(
+      'rpg-sb:projects',
+      JSON.stringify({
+        schemaVersion: 99,
+        projects: [
+          {
+            ...makeProject('ls-future'),
+            storyboard: {
+              id: 'sb-fut',
+              title: 'Fut',
+              frames: [
+                {
+                  id: 'ok',
+                  type: 'scene',
+                  title: 'Ok',
+                  position: { x: 0, y: 0 },
+                  size: { width: 100, height: 100 },
+                  content: null,
+                },
+                { id: 'drop-me', title: 'broken' },
+              ],
+              connections: [null],
+            },
+          },
+        ],
+      }),
+    );
+    const futureList = store.listProjects();
+    expect(futureList).toHaveLength(1);
+    expect(store.getLastReadWarning()?.code).toBe('NEWER_SCHEMA');
+    expect(store.getLastReadWarning()?.strippedFrameIds).toEqual(['ls-future/drop-me']);
+    expect(store.getLastReadWarning()?.strippedConnectionIds).toEqual(['ls-future/<no id>']);
+
+    // Corrupt JSON root refuses save + delete
+    map.set('rpg-sb:projects', '{not-json');
+    expect(store.listProjects()).toEqual([]);
+    expect(store.getLastReadWarning()?.code).toBe('STORE_UNREADABLE');
+    expect(store.saveProject(p1)).toMatchObject({ ok: false, code: 'STORE_CORRUPT' });
+    expect(store.deleteProject('ls-1')).toMatchObject({ ok: false, code: 'STORE_CORRUPT' });
+
+    // Unreadable non-envelope root
+    map.set('rpg-sb:projects', JSON.stringify({ nope: true }));
+    expect(store.listProjects()).toEqual([]);
+    expect(store.getLastReadWarning()?.code).toBe('STORE_UNREADABLE');
+
+    // QuotaExceededError & generic WRITE_FAILED on localStorage.setItem
+    map.clear();
+    const quotaStorage: Storage = {
+      ...storage,
+      setItem: () => {
+        throw Object.assign(new Error('full'), { name: 'NS_ERROR_DOM_QUOTA_REACHED' });
+      },
+    };
+    const qStore = createProjectStore(makeStoreOptions({ indexedDB: null, storage: quotaStorage }));
+    expect(qStore.saveProject(p1)).toMatchObject({ ok: false, code: 'QUOTA_EXCEEDED' });
+
+    const brokenStorage: Storage = {
+      ...storage,
+      setItem: () => {
+        throw new Error('private mode');
+      },
+    };
+    const bStore = createProjectStore(makeStoreOptions({ indexedDB: null, storage: brokenStorage }));
+    expect(bStore.saveProject(p1)).toMatchObject({ ok: false, code: 'WRITE_FAILED' });
+
+    // No storage available at all
+    const noStore = createProjectStore(makeStoreOptions({ indexedDB: null, storage: null }));
+    expect(noStore.listProjects()).toEqual([]);
+    expect(noStore.saveProject(p1)).toMatchObject({ ok: false, code: 'WRITE_FAILED' });
+    expect(noStore.deleteProject('x')).toMatchObject({ ok: false, code: 'WRITE_FAILED' });
+
+    spy.mockRestore();
+  });
+
+  it('exercises parseProjectPack edge cases, overwrite strategy, error helpers, and idbDeleteDatabase', async () => {
+    const idb = new IDBFactory();
+    const store = createProjectStore(makeStoreOptions({ indexedDB: idb }));
+    await store.hydrate();
+
+    // Empty / invalid JSON / non-pack / missing domain / bad schemaVersion / missing project / nested handoff
+    expect((await store.importProjectPack('')).ok).toBe(false);
+    expect((await store.importProjectPack('{bad')).ok).toBe(false);
+    expect((await store.importProjectPack(JSON.stringify({ kind: 'other' }))).ok).toBe(false);
+    expect(
+      (await store.importProjectPack(JSON.stringify({ kind: 'storyboard-project-pack' }))).ok,
+    ).toBe(false);
+    expect(
+      (
+        await store.importProjectPack(
+          JSON.stringify({ kind: 'storyboard-project-pack', domain: 'rpg', schemaVersion: -1 }),
+        )
+      ).ok,
+    ).toBe(false);
+    expect(
+      (
+        await store.importProjectPack(
+          JSON.stringify({ kind: 'storyboard-project-pack', domain: 'rpg', schemaVersion: 1 }),
+        )
+      ).ok,
+    ).toBe(false);
+    expect(
+      (
+        await store.importProjectPack(
+          JSON.stringify({
+            kind: 'storyboard-project-pack',
+            domain: 'rpg',
+            schemaVersion: 1,
+            project: { formatVersion: 1 },
+          }),
+        )
+      ).ok,
+    ).toBe(false);
+
+    // NEWER_SCHEMA pack with & without softSanitizeNewer
+    const newerPack = JSON.stringify({
+      kind: 'storyboard-project-pack',
+      domain: 'rpg',
+      schemaVersion: 5,
+      exportedAt: '2026-12-09T00:00:00.000Z',
+      project: makeProject('from-v5'),
+    });
+    const importedNewer = await store.importProjectPack(newerPack);
+    expect(importedNewer.ok).toBe(true);
+    if (importedNewer.ok) expect(importedNewer.warning?.code).toBe('NEWER_SCHEMA');
+
+    const rejectedNewer = parseProjectPack<TestProject>(newerPack, {
+      domain: 'rpg',
+      currentSchemaVersion: 1,
+      validate: () => ({ valid: true, errors: [] }),
+    });
+    expect(rejectedNewer.ok).toBe(false);
+
+    // v0 pack migration + overwrite conflict strategy
+    const v0Proj = makeProject('overwrite-me') as unknown as Record<string, unknown>;
+    delete v0Proj.progress;
+    const v0Pack = JSON.stringify({
+      kind: 'storyboard-project-pack',
+      domain: 'rpg',
+      schemaVersion: 0,
+      exportedAt: '2026-12-09T00:00:00.000Z',
+      project: v0Proj,
+    });
+    await store.saveProjectAsync(makeProject('overwrite-me', { title: 'Old' }));
+    const overwritten = await store.importProjectPack(v0Pack, { strategy: 'overwrite' });
+    expect(overwritten.ok).toBe(true);
+    if (overwritten.ok) {
+      expect(overwritten.renamed).toBe(false);
+      expect(overwritten.project.progress).toEqual({ frames: {} });
+    }
+
+    // Throwing migrate & validate inside parseProjectPack never throw out
+    expect(
+      parseProjectPack(
+        JSON.stringify({
+          kind: 'storyboard-project-pack',
+          domain: 'rpg',
+          schemaVersion: 1,
+          project: makeProject('boom'),
+        }),
+        {
+          domain: 'rpg',
+          currentSchemaVersion: 1,
+          migrate: () => {
+            throw new Error('migrate boom');
+          },
+          validate: () => ({ valid: true, errors: [] }),
+        },
+      ).ok,
+    ).toBe(false);
+    expect(
+      parseProjectPack(
+        JSON.stringify({
+          kind: 'storyboard-project-pack',
+          domain: 'rpg',
+          schemaVersion: 1,
+          project: makeProject('boom'),
+        }),
+        {
+          domain: 'rpg',
+          currentSchemaVersion: 1,
+          validate: () => {
+            throw new Error('validate boom');
+          },
+        },
+      ).ok,
+    ).toBe(false);
+
+    // Helper coverage: isQuotaError, safeErrorMessage, resetCache, idbDeleteDatabase
+    expect(isQuotaError({ code: 22 })).toBe(true);
+    expect(isQuotaError(null)).toBe(false);
+    expect(safeErrorMessage('raw string')).toBe('raw string');
+    expect(safeErrorMessage({ message: 'obj msg' })).toBe('obj msg');
+    expect(safeErrorMessage(42)).toBe('Unknown storage error');
+
+    store.resetCache();
+    expect(store.isHydrated()).toBe(false);
+    await idbDeleteDatabase(idb, 'test-sb');
+    expect(await idbReadEnvelope(idb, 'test-sb')).toBeUndefined();
+  });
+
+  it('covers pre-hydration sync reads, single-record migrate, NEWER_SCHEMA without softSanitize, IDB error/abort paths, and corrupt import refusal', async () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const idb = new IDBFactory();
+    const { storage, map } = makeFakeStorage();
+
+    // Pre-hydration peek into legacy localStorage + sync save before hydrate
+    const pre = makeProject('pre-1');
+    map.set('rpg-sb:projects', JSON.stringify({ schemaVersion: 1, projects: [pre] }));
+    const storePeek = createProjectStore(makeStoreOptions({ indexedDB: idb, storage }));
+    expect(storePeek.listProjects().map((p) => p.id)).toEqual(['pre-1']);
+
+    // Pre-hydration empty store without legacyLocalStorageKey
+    const storeNoLegacy = createProjectStore(
+      makeStoreOptions({
+        dbName: 'no-legacy-sb',
+        legacyLocalStorageKey: undefined,
+        indexedDB: new IDBFactory(),
+        storage: null,
+      }),
+    );
+    expect(storeNoLegacy.listProjects()).toEqual([]);
+    expect(storeNoLegacy.getRawStoreBlob()).toBeNull();
+    expect(storeNoLegacy.saveProject(pre)).toEqual({ ok: true });
+    await storeNoLegacy.flush();
+    expect(storeNoLegacy.getRawStoreBlob()).toContain('pre-1');
+    expect(await storeNoLegacy.getRawStoreBlobAsync()).toContain('pre-1');
+
+    // Single-record `migrate` callback (including throwing entry) + NEWER_SCHEMA without softSanitizeNewer
+    const idbMig = new IDBFactory();
+    await idbWriteEnvelope(idbMig, 'mig-sb', { schemaVersion: 0, projects: [makeProject('m1'), 'bad'] });
+    const migStore = createProjectStore(
+      makeStoreOptions({
+        dbName: 'mig-sb',
+        indexedDB: idbMig,
+        storage: null,
+        migrations: undefined,
+        migrate: (raw) => {
+          if (typeof raw === 'string') throw new Error('skip bad');
+          return raw;
+        },
+        softSanitizeNewer: undefined,
+      }),
+    );
+    expect((await migStore.hydrate()).map((p) => p.id)).toEqual(['m1']);
+    expect(migStore.getLastReadWarning()?.code).toBe('RECORDS_DROPPED');
+
+    // NEWER_SCHEMA without softSanitizeNewer falls back to validate()
+    await idbWriteEnvelope(idbMig, 'mig-sb', { schemaVersion: 7, projects: [makeProject('v7'), { bad: true }] });
+    migStore.resetCache();
+    expect((await migStore.hydrate()).map((p) => p.id)).toEqual(['v7']);
+    expect(migStore.getLastReadWarning()?.code).toBe('NEWER_SCHEMA');
+
+    // Corrupt IndexedDB root refuses deleteProjectAsync AND importProjectPack
+    await idbWriteEnvelope(idbMig, 'mig-sb', 'not-an-envelope');
+    migStore.resetCache();
+    await migStore.hydrate();
+    expect(migStore.getLastReadWarning()?.code).toBe('STORE_UNREADABLE');
+    expect(migStore.deleteProject('x')).toMatchObject({ ok: false, code: 'STORE_CORRUPT' });
+    expect(await migStore.deleteProjectAsync('x')).toMatchObject({ ok: false, code: 'STORE_CORRUPT' });
+    const refusedImport = await migStore.importProjectPack(migStore.serializeProjectPack(makeProject('imp')));
+    expect(refusedImport.ok).toBe(false);
+
+    // IndexedDB write failure (non-quota error) & blocked/error request callbacks
+    const failingWriteIdb = {
+      open: () => {
+        const req: Record<string, unknown> = {};
+        queueMicrotask(() => {
+          req.error = new Error('open failed');
+          (req.onerror as (() => void) | undefined)?.();
+        });
+        return req;
+      },
+      deleteDatabase: () => {
+        const req: Record<string, unknown> = {};
+        queueMicrotask(() => {
+          (req.onblocked as (() => void) | undefined)?.();
+        });
+        return req;
+      },
+    } as unknown as IDBFactory;
+
+    const failStore = createProjectStore(
+      makeStoreOptions({ dbName: 'fail-sb', indexedDB: failingWriteIdb, storage: null }),
+    );
+    await failStore.hydrate();
+    expect(await failStore.saveProjectAsync(makeProject('f'))).toMatchObject({
+      ok: false,
+      code: 'WRITE_FAILED',
+    });
+    await expect(idbDeleteDatabase(failingWriteIdb, 'fail-sb')).rejects.toThrow('blocked');
+
+    // Blocked open handler
+    const blockedIdb = {
+      open: () => {
+        const req: Record<string, unknown> = {};
+        queueMicrotask(() => {
+          (req.onblocked as (() => void) | undefined)?.();
+        });
+        return req;
+      },
+    } as unknown as IDBFactory;
+    const blockedStore = createProjectStore(
+      makeStoreOptions({ dbName: 'blk-sb', indexedDB: blockedIdb, storage: null }),
+    );
+    expect(await blockedStore.saveProjectAsync(makeProject('b'))).toMatchObject({
+      ok: false,
+      code: 'WRITE_FAILED',
+    });
+
+    // Multi-board soft-sanitize & validator edge branches
+    expect(isValidMultiBoardProject(null)).toBe(false);
+    expect(isValidMultiBoardProject({ id: 'x', title: 't', createdAt: 'a', updatedAt: 'b', storyboards: 'nope' })).toBe(false);
+    expect(softSanitizeSingleBoardProject(null)).toBeNull();
+    expect(softSanitizeSingleBoardProject({ id: 'x', title: 't', storyboard: 'bad' })).toBeNull();
+    expect(softSanitizeMultiBoardProject(null)).toBeNull();
+    expect(softSanitizeMultiBoardProject({ id: 'x', title: 't', storyboards: 'bad' })).toBeNull();
+    const multiCleaned = softSanitizeMultiBoardProject({
+      id: 'm',
+      title: 'M',
+      storyboards: ['not-a-board', { frames: 'not-arr', connections: 'not-arr' }],
+    });
+    expect(multiCleaned).not.toBeNull();
+    expect((multiCleaned!.project as unknown as { storyboards: unknown[] }).storyboards).toHaveLength(1);
+
+    spy.mockRestore();
   });
 });

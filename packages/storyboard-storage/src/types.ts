@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── @storyboard-os/storage — types.ts ────────────────────────────────────────
 //
 // Domain-agnostic persistence contracts shared by all Storyboard OS verticals.

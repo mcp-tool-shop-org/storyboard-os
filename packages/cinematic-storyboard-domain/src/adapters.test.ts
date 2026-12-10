@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-domain / adapters.test.ts ─────────────────────────────────────
 //
 // Compile adapters over schema-validated ProductionBrief (F-b305f566).

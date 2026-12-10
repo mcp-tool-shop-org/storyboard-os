@@ -1,10 +1,10 @@
 {
   "boundaries": [
     {
-      "dynamicReads": 1,
+      "dynamicReads": 2,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 0,
+      "dynamicWrites": 1,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -55,11 +55,18 @@
           "sequences": []
         },
         {
+          "entry": "walk",
+          "entryRule": 1,
+          "hash": "840efdbd29f8e4b2c701e934a39e64e6afe6d06a36b56e8f92963bf999ef2562",
+          "path": ".github/scripts/check-spdx.mjs",
+          "sequences": []
+        },
+        {
           "hash": "e7db3b441a5f36176f900b552b19f31d7fb975520430d82e79f50eb00159fdee",
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "ff8de19a67a53902e9217598d0b7a656bdfe4d2f232544c86bf45ade4da2312b",
+          "hash": "f88f5c898e886cb8df2b23947e8959806ca310b650c2846e07ff746e45ed3237",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -67,7 +74,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "5bf86cc5425e24ae42f5babfbc0edd1168f6f89e285f629b236b0e86ff4e3770",
+          "hash": "d8021f74ce2b3d773c1d69609cfd05e76b4509066a667bd09c2cdb413a62520d",
           "path": ".github/workflows/publish.yml"
         },
         {
@@ -171,11 +178,11 @@
           "path": "apps/cinematic-storyboard/package.json"
         },
         {
-          "hash": "a44be50bc179970219758667ac8b53ede5b274369c18c0ad552286a7032e5044",
+          "hash": "92775f24657913f9de5aa865037bc9c5a8b8698ac24207e041f81f58a0d372b6",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -199,7 +206,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "createElement"
@@ -211,7 +218,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "renderToStaticMarkup"
@@ -246,11 +253,11 @@
           "exports": [
             "CinematicFrameInspector"
           ],
-          "hash": "137843f6c5c2883d44af02ebd3268a95ea6aac90163749a3d0d8bc8db6e52730",
+          "hash": "b47581c0d3b1e17a0b5a792314b628911d3a63ce38db2bf005ab5a865db660a2",
           "importNames": [
             {
               "form": "import",
-              "line": 21,
+              "line": 24,
               "names": [
                 {
                   "name": "getCinematicBeatStatus"
@@ -306,11 +313,11 @@
           "exports": [
             "CinematicStoryboardCanvas"
           ],
-          "hash": "f116a2d6bf957e82bb9c4af9bcb60f92cd66df5e4355fa4ed6ba2f1e5132a3ea",
+          "hash": "c8f9370d83d63100d8ecfd2919eb55c63a3c6bfa02606a90a32fdacea268cb5f",
           "importNames": [
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "useState"
@@ -334,7 +341,7 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 20,
               "names": [
                 {
                   "name": "StoryboardCanvas"
@@ -358,7 +365,7 @@
             },
             {
               "form": "import",
-              "line": 23,
+              "line": 26,
               "names": [
                 {
                   "name": "getCinematicFrameBadges"
@@ -427,7 +434,7 @@
             },
             {
               "form": "import",
-              "line": 43,
+              "line": 46,
               "names": [
                 {
                   "name": "Storyboard",
@@ -440,7 +447,7 @@
             },
             {
               "form": "import",
-              "line": 44,
+              "line": 47,
               "names": [
                 {
                   "name": "statusColors"
@@ -490,11 +497,11 @@
           "path": "apps/cinematic-storyboard/src/components/CinematicStoryboardCanvas.tsx"
         },
         {
-          "hash": "b59bbfc579f42ebe5d03197a5d2ba523a938086d6a2e03bfeed0c6b35f59f851",
+          "hash": "f38b12a416bfed310df2e8ee6c0757f7186cb4378d98ee19be9f5c8ae07d2705",
           "importNames": [
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "default"
@@ -514,11 +521,11 @@
           "path": "apps/cinematic-storyboard/src/components/ErrorBoundary.tsx"
         },
         {
-          "hash": "cc2d31c10afe815474ab715a35b3fa1e93105552a2f17d4bce1484a50c7267e3",
+          "hash": "1fed638d04dcf44ab93b11c5372760d77df0cd0c3c8891968059f1ee1a10ebd3",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "describe"
@@ -539,7 +546,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "createElement"
@@ -551,7 +558,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "renderToStaticMarkup"
@@ -563,7 +570,7 @@
             },
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "ProductionSignals",
@@ -604,11 +611,11 @@
           "exports": [
             "ProductionSignalPanel"
           ],
-          "hash": "d22cd1935b270e872265dde596a5e15c6c1be2535aac238297dda45bda52a13d",
+          "hash": "99634ce87f70473f7fc3ab0c5d7b71d331fe91c48d806aebfaf52585a52cfd72",
           "importNames": [
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "useState"
@@ -620,7 +627,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "ProductionSignals",
@@ -637,7 +644,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "cinematicColors"
@@ -672,11 +679,11 @@
           "exports": [
             "CinematicProjectBoard"
           ],
-          "hash": "0b0087acc1e37153ab02c0f00541ad9f93228646cfedaa18a9945ac5402a8fc2",
+          "hash": "3c76b253a768999d86f906d20ad0e40c24fef7e501f3d51454e1f0c621d1ea71",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "useCallback"
@@ -700,7 +707,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "CINEMATIC_TEMPLATES"
@@ -789,14 +796,14 @@
             {
               "in": "CinematicProjectHandoffInner",
               "kind": "catch",
-              "line": 92
+              "line": 95
             }
           ],
-          "hash": "cca1517ab980c9c063fe303759efa9f21fa9a42dc8b45fe1334a8b86d0d46f0f",
+          "hash": "8f3e8bc8c6d3b19a1e324f7b595e137fabfe5c98382db262be61bd2f50f4b906",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "default"
@@ -820,7 +827,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "getProjectSequence"
@@ -896,14 +903,14 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 162
+              "line": 165
             }
           ],
-          "hash": "844bfb8a7f73ceaf398b14ab0cc191652d803a23d64fed385870a2b5ab0f2db7",
+          "hash": "af4cc3494c3442a617a35f99b613709fda07ecf549d047f3afb83cca82cc9700",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "default"
@@ -924,7 +931,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "CINEMATIC_TEMPLATES"
@@ -978,11 +985,11 @@
           "exports": [
             "CinematicShotEditPanel"
           ],
-          "hash": "99b1fb62029d0833fbec60f344ec49cbd6da2fbc16ed36daa32e66b85e03ce5e",
+          "hash": "327d7346e7d7982ac04aac7725b3a125aceecdf4eb696e09823e1e7afed94cb2",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "default"
@@ -997,7 +1004,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "CINEMATIC_SHOT_SIZES"
@@ -1054,16 +1061,16 @@
           "path": "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx"
         },
         {
-          "hash": "5a498a2ff3c0abb338aff60209dfe32fb591fc5ad359182c5a14910f4c2fff8f",
+          "hash": "8932466e3abb5205ebc500ad09a8463737cbca445183de0e4b90cfa38142f346",
           "noStatements": true,
           "path": "apps/cinematic-storyboard/src/env.d.ts"
         },
         {
-          "hash": "262ab2007918f3affaee5ffae531052ffdbed2a35b9b3e449c154fe4cf20873f",
+          "hash": "34bff72c3b9c93969db082ddc2b67ae1d8a8e1c28d736008c588831a1b43457c",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -1096,15 +1103,15 @@
           "exports": [
             "humanizeReason"
           ],
-          "hash": "b79ea7c2eed4c3a889fc4b925a15055af6202e9950a8c64c96373a43bbeea922",
+          "hash": "b0c4fee643526521edf6ae300b5944c31dd83f75786b891248358b4af31d0c28",
           "path": "apps/cinematic-storyboard/src/lib/humanizeReason.ts"
         },
         {
-          "hash": "522aca67664bd59f715b46c1be1e6fc98a3bb23d08fb9baabdea094201cdf4da",
+          "hash": "5bfd00f3dfc5f8627a2ee6f0393fbfc8fc34e3ff9a04cea8c95688e095640905",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -1128,7 +1135,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "IDBFactory"
@@ -1140,7 +1147,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 8,
               "names": [
                 {
                   "name": "createCinematicProject"
@@ -1164,10 +1171,13 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "exportProjectPack"
+                },
+                {
+                  "name": "idbWriteEnvelope"
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/storage",
@@ -1225,14 +1235,14 @@
             {
               "in": "triggerJsonDownload",
               "kind": "catch",
-              "line": 148
+              "line": 151
             }
           ],
-          "hash": "8238476713f46f8609d2249e6068ae6cbb271b7e879d481e218aa9c1c1ddbfe4",
+          "hash": "0a8ea58861ad01aa15cdaaf57c36b1c4a76610cca9fd1b811704d97b8053d57b",
           "importNames": [
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -1248,7 +1258,7 @@
             },
             {
               "form": "import",
-              "line": 19,
+              "line": 22,
               "names": [
                 {
                   "name": "createProjectStore"
@@ -1315,11 +1325,11 @@
           "path": "apps/cinematic-storyboard/src/lib/projectStorage.ts"
         },
         {
-          "hash": "feb32d499413a05450d0c2a0b5227806501ba3bf1074ea1d1f8056a8fca36cea",
+          "hash": "11094a75689af2959faf6a232f8b8519aee53c5d80823bbe5e3dcd576d85ab52",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -1337,7 +1347,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "CINEMATIC_TEMPLATES"
@@ -1404,11 +1414,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ca5578aa4b5f7128352dc2d2672a200b8ea690ed3618796b3b0d112cdda11e9f",
+          "hash": "17938e3f8378f8255c30efc4b7c34dbb4199c07834f7b8bfd59045076b0a04f2",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listPublishedSequences"
@@ -1431,11 +1441,11 @@
           "path": "apps/cinematic-storyboard/src/pages/404.astro"
         },
         {
-          "hash": "4ba42e78a670b9b6ebb46693ee53f4556da7e7dccfdfdd1e213908322ced33b8",
+          "hash": "405794ca6cbb9a165854cfa92930476201d7b8e2bb00b927c8bb4fc4c4c48d14",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "storyboardOsDemoReel"
@@ -1461,21 +1471,21 @@
           "path": "apps/cinematic-storyboard/src/pages/index.astro"
         },
         {
-          "hash": "eafae82b577276cc01240740c10429b5b809b9516f92840e6e49dbb3bb1ed061",
+          "hash": "651d9897019180791374f7114e87d8875e94b243d4091c1d51d9ef487ffb97d4",
           "importsFiles": [
             "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx"
           ],
           "path": "apps/cinematic-storyboard/src/pages/projects/board.astro"
         },
         {
-          "hash": "c1f6d96ba5c70671acb863277769c9b74bc7d7eb0614667a4e5f8d3bbf5a7fdb",
+          "hash": "44b3e772999e62a66f0fcb69a3533574ff1a179f5efb56874216654b5d996a87",
           "importsFiles": [
             "apps/cinematic-storyboard/src/components/projects/CinematicProjectHandoffPage.tsx"
           ],
           "path": "apps/cinematic-storyboard/src/pages/projects/handoff.astro"
         },
         {
-          "hash": "baa89cd8af618d54455241fb8a92cf0bfaff19a46b21ad5483345514e75afea4",
+          "hash": "3e6969649bd91a5578663aa78f3a06606c7458fa61c0d1a40b89fdca841a5863",
           "importsFiles": [
             "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
           ],
@@ -1485,11 +1495,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "37f83d4f633585157584c9e9c7e7c3e76459d56d20bb8bd29d09043300d695d6",
+          "hash": "e138674a4a581e6d2879b74b1bf4ba29b9af0926dbda9400de0b65b9870af9ef",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listReelStaticPaths"
@@ -1522,11 +1532,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "f16189627e61ccdbea78bc33c21d02683b0cdd7ab1de64881ad9f9cb19d0609c",
+          "hash": "c9105110d804a98986dda6fdd1d1c6fb4457df2df1bec01667f349cfd7f5ef58",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listSequenceStaticPaths"
@@ -1561,11 +1571,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "f17c05c68add8ad100d8e70724d7fce3265355ac283b04ab0cbb100de2382436",
+          "hash": "538c8f736aa860e19bdbe0431f34339efcb0c3ee4558e49fc075c17a5f26536e",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listSequenceStaticPaths"
@@ -1632,11 +1642,11 @@
           "path": "apps/cinematic-storyboard/tsconfig.json"
         },
         {
-          "hash": "8b64a7aaebe0e0ba617c587c8ea3b09884ea2e67625d4ccbf94b35afd15a37c7",
+          "hash": "306485134a13d194df050ceac05711bf3da404f64d74694ad99710dfa71327aa",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -1688,7 +1698,7 @@
           "path": "packages/cinematic-storyboard-domain/README.md"
         },
         {
-          "hash": "0ed90e2b431dd298ac522487681ab9ba2ce62ece59f594b88c45a8fdb934e3b2",
+          "hash": "d561aca43c7a7a75a766f696bd7c0842106ecf0917b965e536b7baa27ddb3d99",
           "path": "packages/cinematic-storyboard-domain/package.json"
         },
         {
@@ -1696,11 +1706,11 @@
           "path": "packages/cinematic-storyboard-domain/schema/production-brief.json"
         },
         {
-          "hash": "e7cf6717b9cb5577aea38ffa5f4129544b9191598320a4d505ee6ec44508197c",
+          "hash": "281fa51be28c129970175f5d7a8d3c38c325b09cf010a19abc18ac1c26be6acb",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "describe"
@@ -1745,7 +1755,7 @@
             "compileProductionBriefToGodotResources",
             "compileProductionBriefToSequencerShots"
           ],
-          "hash": "8f83ae3b0972c08a93bb61d4b900b638e351c87e92ae9280fd2a5898bcf3b5a4",
+          "hash": "dd70b8267a1e510f8bc5fa5955327f53c6491cbc6ad5452eb9c193374b224c9d",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/handoff.ts",
             "packages/cinematic-storyboard-domain/src/productionSignals.ts",
@@ -1754,11 +1764,11 @@
           "path": "packages/cinematic-storyboard-domain/src/adapters.ts"
         },
         {
-          "hash": "7dfab206cb8b5b2d8b6d03a0dc1d2bb0a88ab27a5f56856d3cc18e785fb9fe9a",
+          "hash": "83567191e72474db48de10af94c833244b6a3d6bc6b44b47602403691113b7a0",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -1793,18 +1803,18 @@
             "getCinematicBeatStatus",
             "getSequenceReadiness"
           ],
-          "hash": "eb22c10ae26843e0f85f92770e5fb3cb33679a24873235307ced7315144867fa",
+          "hash": "d51314dce77d0ee6358a0856326e046a0e145a0ffe10fd6065324335d454949e",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/beatStatus.ts"
         },
         {
-          "hash": "54f23c8869d5be2134687647d8246f6c0a23193870e3be749efb07cb038f9929",
+          "hash": "54daed087bd5dbf94b45ac854dbb10cd0f95b3fe4209a1cd5d8b33c13df9a988",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -1844,18 +1854,18 @@
           "exports": [
             "cardBeatLine"
           ],
-          "hash": "d9840b0f5d0f9d5ac5e9a3d54d3d4a7965f953eb0c7ef9653447c39594953fc8",
+          "hash": "c124da118348672ffd6a5d06f37cf8357f8197c4b00821baeff71825a9162e68",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/cardBeat.ts"
         },
         {
-          "hash": "69878bc7c4607257c21fa3136043958dfa51846348f830c61838d02bc25aadac",
+          "hash": "2bd1169a3e7f48a17da762294bdb39e999a91d261b36f1ca92a10001a384d0d5",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -1873,7 +1883,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -1901,11 +1911,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4191ca90ce11e03546a6d682838cc1d3035f00f9880026c1fb51cb5e57875048",
+          "hash": "6eb194317a74a45ddbab537887b5ebb43d0ae9941cfd347722b9edd333cff659",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -1948,18 +1958,18 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ea2e6634f2009182cde7ddef872d638a94754a7b190ca3fe07aa16b7a73330ea",
+          "hash": "28f825fd765aff7740aeb93b4bd4e6f6fe7bea6c26096431864b800d90b0dba7",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/demo-sequence.ts"
         },
         {
-          "hash": "605ddb365eb2decf7ba976f7e7f9aaa9bdb1307b3d188703b0306727fd89eb43",
+          "hash": "55a464adc101ce439aeb2bd7307f039457fffbf753b7ef4a2ca6652e74cc0172",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -1977,7 +1987,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 8,
               "names": [
                 {
                   "name": "statusColors"
@@ -2019,11 +2029,11 @@
             "getCinematicFrameBadges",
             "getCinematicFrameSignal"
           ],
-          "hash": "e4a55a2a5f02386e9bb30ec406ee282f32a1981d82e88d6a72c79487a992c0c4",
+          "hash": "8f3c0fafb5ea201f888b9571d06b2089c614746b078359e093efc96a2e1fdd11",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "statusColors"
@@ -2055,11 +2065,11 @@
           "path": "packages/cinematic-storyboard-domain/src/frameSignals.ts"
         },
         {
-          "hash": "fa9cedb689b448050555de98ea8579a896586a5024b3969a6f3282bac25702ba",
+          "hash": "b75642d8e61aa8f91aa08af89a1fd1185160d6b1390635337b2f58c626ea96a4",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2103,7 +2113,7 @@
             "generateProductionBrief",
             "generateProductionMarkdown"
           ],
-          "hash": "2e297803b5ad99c5950fbc2a0e9820bc8cf702e05440b4dd29e33f963b996967",
+          "hash": "1ce0dd91d1cc83e05b0109c8506d820b1d5a77f6a516c30b2f12627c46a14efc",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts",
@@ -2121,7 +2131,7 @@
           "path": "packages/cinematic-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "851beeb9f00575325e3ba02dcca832e77703aa3babae0e03643100424e4d23bb",
+          "hash": "c7784679a33fc652dbe1e8fad4012fb3a3f27f5cb4e2c99aee91a053c766d333",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts",
@@ -2165,28 +2175,28 @@
             {
               "in": "resolveRef",
               "kind": "throw",
-              "line": 37
+              "line": 40
             },
             {
               "in": "resolveRef",
               "kind": "throw",
-              "line": 43
+              "line": 46
             },
             {
               "in": "resolveRef",
               "kind": "throw",
-              "line": 48
+              "line": 51
             }
           ],
-          "hash": "0dc3df048db29a82aeae11ba0fdc8185eeea8de926069b7d23f2e1ffb9a71783",
+          "hash": "a9cc405a15136eff80fc20cfa02de8ae25d374deab070e9ec1ca99295c429466",
           "path": "packages/cinematic-storyboard-domain/src/jsonSchema.ts"
         },
         {
-          "hash": "26a36d5dfe6add5cd04a6048d528c371bcce1406784e40379672a78f8b3dff44",
+          "hash": "13d844674ac2e9d43b378a0ff331656f52b827ebaeb4f5aeb62be6030198d48e",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2204,7 +2214,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "statusLabels"
@@ -2246,11 +2256,11 @@
             "humanizeMissingReason",
             "humanizeStatus"
           ],
-          "hash": "a93448e875b2effecd450c2bb05aa977c7d7d441d643a50ce014c49c1e75ead7",
+          "hash": "3410025702b27b6389e8f771eb97c95b033705563d858db45a1226291eb8f869",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "statusLabels"
@@ -2280,11 +2290,11 @@
           "path": "packages/cinematic-storyboard-domain/src/labels.ts"
         },
         {
-          "hash": "d61052a1f4019c98879283f1e2d838ccb22569b16f7cf2b3f50fdad51fa11234",
+          "hash": "f285126d72aec405cf33e2f9ad42a1ddbc449cdc2da6ecfbd3505e73a69ef691",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "describe"
@@ -2302,7 +2312,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "DENSITY_SOFT_CAP"
@@ -2345,11 +2355,11 @@
             "indexCinematicNest",
             "visibleCinematicBoard"
           ],
-          "hash": "2eed24596f281b695af6048d1b64c88a088dc2f5b02b854edf13626db4b1ef5b",
+          "hash": "212ac00b9c20f1e30795d4404e8c3c973238406b21c41bd818801fc599ef9250",
           "importNames": [
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -2381,11 +2391,11 @@
           "path": "packages/cinematic-storyboard-domain/src/nest.ts"
         },
         {
-          "hash": "604ec1bcff3ec53a9f1ce0cf117adbf98f22ce4383b15993ec24028f1ba9c45b",
+          "hash": "7ef63787d1050a887eb3ddfca618a9e4910bd92160b151d5d493cbf106f79ffa",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "describe"
@@ -2430,7 +2440,7 @@
             "listSequenceStaticPaths",
             "serializeSequencePlaylistJson"
           ],
-          "hash": "c569892989d7c4a467ac78a26d142353ddc6f010a71c86ceda7bf09d85da18eb",
+          "hash": "6c64d2b57829adb5ae38fb233c9e95c0b67161ecd5c48dea8c12597abd057a37",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/demo-sequence.ts",
@@ -2444,11 +2454,11 @@
           "path": "packages/cinematic-storyboard-domain/src/playlist.ts"
         },
         {
-          "hash": "19186635ca3facee16e51556e760c57f7e76ddac7114af851fc1aaeaf06830cd",
+          "hash": "7d6ad145d8863ec086af7298d12316cde610f67d697eecb82170a0f622769aaf",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2491,7 +2501,7 @@
             "parseDurationRange",
             "parseDurationSeconds"
           ],
-          "hash": "bdadc02795f057c9041cc79eedeb462d6a6bc176223f435bbf79bb8ee18be3a5",
+          "hash": "2823beb67c2457fcd068dada3c605892c6a7fabbf56c11b245e8826eaf52d0a2",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts"
@@ -2503,11 +2513,11 @@
           "path": "packages/cinematic-storyboard-domain/src/productionSignals.ts"
         },
         {
-          "hash": "d022e177b3ba295a1d4c1eeeb73b854067a08346da6b8d668a71b2c5a8aa6b1c",
+          "hash": "401e55beefb16bae331a3a2347b86c7b76241babb25f95106e9b399fdf6d18a5",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2563,7 +2573,7 @@
             "updateCinematicFramePosition",
             "updateCinematicShot"
           ],
-          "hash": "d0dade6f8e06fe6eecd53da69b049ad5f7f3f22212650c73088c025184e4dc7a",
+          "hash": "6923f6b792a9f682015d64c24d4d02808a5c2a7f7293c0de19a758fa0838c8a4",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/schema.ts",
             "packages/cinematic-storyboard-domain/src/templates.ts",
@@ -2577,11 +2587,11 @@
           "path": "packages/cinematic-storyboard-domain/src/project.ts"
         },
         {
-          "hash": "13ad35eb2e8c4dc127a238374f6f96c141b2006a66f9fad30834a2ce5da59a3c",
+          "hash": "d90eee3f33c11beaea6887b87313547103ad1dba5855669c42a7db935a742615",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "StoryboardFrame",
@@ -2613,11 +2623,11 @@
           "path": "packages/cinematic-storyboard-domain/src/schema.ts"
         },
         {
-          "hash": "7107c28e85c18120d15b261a6ff3f707645c9d2f95edd1c6cf54a6f69e14a36b",
+          "hash": "13368b8e2fa72e544a793aae5e7033279331b7f4d7d8d340593b16d2d036cacb",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2664,21 +2674,21 @@
             {
               "in": "createCinematicStoryboard",
               "kind": "throw",
-              "line": 776
+              "line": 779
             }
           ],
-          "hash": "cc15a51d06d8efb2ec1b57388b20302ccf8ea8da8f401f0421d2f953826c0892",
+          "hash": "7328c5ab73697045739db55b27a404344022d4821dfd3008ee531d16cf512e8c",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/cinematic-storyboard-domain/src/templates.ts"
         },
         {
-          "hash": "0926483388edfd12a8ce9ca30a7285d12131b1347742bfeef63ba5f9c94c34de",
+          "hash": "e3f627ce599b381c5eab4e07262179806d7258e89df759150f16232b9ab1c324",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -2716,11 +2726,11 @@
           "exports": [
             "validateCinematicStoryboard"
           ],
-          "hash": "6db93aa59a6bd9d88e42c437be92cfdac4d46c2e91fa29ce62d33eca476febbd",
+          "hash": "a9a617b47440eab0ec309e0b4283c1f150829f54408173b12567a537bb982799",
           "importNames": [
             {
               "form": "import",
-              "line": 20,
+              "line": 23,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -2758,11 +2768,11 @@
           "path": "packages/cinematic-storyboard-domain/src/validate.ts"
         },
         {
-          "hash": "06e0ca1ce638308945a8e0d576eb37af6544c6c56079f014866490ff567601e6",
+          "hash": "eddd31d9c25076bb5f17dde1150e004086c5cb195b34e94e690a9892ad2a2395",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -2810,15 +2820,15 @@
             {
               "in": "serializeProductionBriefJson",
               "kind": "throw",
-              "line": 50
+              "line": 53
             },
             {
               "in": "assertValidProductionBrief",
               "kind": "throw",
-              "line": 59
+              "line": 62
             }
           ],
-          "hash": "4cc5e5b50a52128cde297294783f2cc1d5dcac17379f6b8e6ba4f1f821586589",
+          "hash": "f2448926b21388d06997147a21639d82394c1f66a56646a7deec9f5748f96fe6",
           "importsFiles": [
             "packages/cinematic-storyboard-domain/schema/production-brief.json",
             "packages/cinematic-storyboard-domain/src/jsonSchema.ts"
@@ -2830,11 +2840,11 @@
           "path": "packages/cinematic-storyboard-domain/tsconfig.json"
         },
         {
-          "hash": "bed1b14f554d5171465e64c1242db7e8d1d15e694d3aa30a90acd729e6e724b2",
+          "hash": "d9a0b6163507b95aec62d8e84768872b74fef6ac0528a297285ece5d9cddd23a",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "defineConfig"
@@ -2886,7 +2896,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "5dc58face1f39b4af3a444a7a674aa8af887bcd0241f6cb0d634fb433184ad9a",
+          "hash": "ee3961492680a5407a8db1f40a76bf5284db0f1f0f87821c40fb119b0885eb51",
           "path": "docs/architecture.md"
         },
         {
@@ -2910,7 +2920,7 @@
           "path": "docs/monorepo-migration.md"
         },
         {
-          "hash": "e3f649ffc120a11e7fc61f6f1194218dbf18138b186416fc134e941388d7b962",
+          "hash": "8725356fe6833c64528a2d0fc0b5c916a23f256f7961ca575a92b001bf5ec5af",
           "path": "docs/operator-playbook.md"
         },
         {
@@ -2958,7 +2968,7 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "987424d41fefb75ca24888461190c7aad5863d997c7eaae953f52fa896252987",
+          "hash": "3df34ff1f8ded03b433facfe2593c2ac45ca2814b9b31d1fde4a295d760028ed",
           "path": "docs/snapshot-checklist.md"
         }
       ],
@@ -3025,11 +3035,11 @@
           "path": "apps/marketing-storyboard/package.json"
         },
         {
-          "hash": "528cb2b513a1948e1fd68c71272c99548d2da8df6610718ce14135cc7dffa031",
+          "hash": "3a443be1a6e4906a9a28a3215d96919fb64b8d5bd594fbf9c5357b3fe81cc12a",
           "importNames": [
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "default"
@@ -3041,7 +3051,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "textColors"
@@ -3071,11 +3081,11 @@
           "exports": [
             "MarketingFrameInspector"
           ],
-          "hash": "a6567ae34cf578d3b45142e7dfd2074d0763d78e79eec4a7b8ffabb0b2237ad2",
+          "hash": "80bbcf238ac50ff13a30943217efc328ccb9a6bc65bc778d579f4cda3c209bc9",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "getCampaignBeatStatus"
@@ -3118,7 +3128,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 28,
               "names": [
                 {
                   "name": "statusColors"
@@ -3167,11 +3177,11 @@
           "exports": [
             "MarketingStoryboardCanvas"
           ],
-          "hash": "b2bfe04bb50dd8f927c68619f1d1f4c366f38c30ed8ab0a7e14f0435d2b21831",
+          "hash": "9f22e6dd65f4070666c67595f35fd00f484aeb6b42eec1bd14ea85d35196a8fd",
           "importNames": [
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "useState"
@@ -3195,7 +3205,7 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 20,
               "names": [
                 {
                   "name": "StoryboardCanvas"
@@ -3226,7 +3236,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 28,
               "names": [
                 {
                   "name": "getMarketingFrameBadges"
@@ -3315,7 +3325,7 @@
             },
             {
               "form": "import",
-              "line": 50,
+              "line": 53,
               "names": [
                 {
                   "name": "statusColors"
@@ -3377,11 +3387,11 @@
           "exports": [
             "MarketingBeatEditPanel"
           ],
-          "hash": "df95ba72f3291e4a4fc4dd930aeb987166a70d1041982de04ca2ecd515fd3ecc",
+          "hash": "3759edc7b24b5e03614872467f0a2b68ec6320e159aa7949b945588ff35cb4b4",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "default"
@@ -3396,7 +3406,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "FRAME_TYPE_LABELS"
@@ -3420,7 +3430,7 @@
             },
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "textColors"
@@ -3467,11 +3477,11 @@
           "exports": [
             "MarketingProjectBoard"
           ],
-          "hash": "170322cc59924c02917f6e0fdddc356ef172585b3c72c4ad612762d3076faa46",
+          "hash": "2166c7e7ae2d884df713c3a164ae8af3f3c44bcf47df2a7a5cd31512585fd951",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "useCallback"
@@ -3495,7 +3505,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "updateFramePosition"
@@ -3562,14 +3572,14 @@
             {
               "in": "MarketingProjectHandoffInner",
               "kind": "catch",
-              "line": 67
+              "line": 70
             }
           ],
-          "hash": "e8c8285b30534ab9556cea0139065ee84e42eb387d9749d1e82657cb6fa717f1",
+          "hash": "bdde5635dff4c311bf150f62698d0f68d53867fb3ef3082b3f6badc19cdda0d5",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "default"
@@ -3590,7 +3600,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "generateProjectCampaignHandoff"
@@ -3621,7 +3631,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 21,
               "names": [
                 {
                   "name": "statusColors"
@@ -3671,14 +3681,14 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 160
+              "line": 163
             }
           ],
-          "hash": "31f5c87fc4f4c0ed3560dd4647371cff60f906dcde973aa611920661d130d5e8",
+          "hash": "513c36fbc25b60ef0256013ad1b5f00ba1160999e7f37a39a5b5709c08a95f3c",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "default"
@@ -3699,7 +3709,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "MARKETING_TEMPLATES"
@@ -3728,7 +3738,7 @@
             },
             {
               "form": "import",
-              "line": 22,
+              "line": 25,
               "names": [
                 {
                   "name": "statusColors"
@@ -3771,16 +3781,16 @@
           "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectList.tsx"
         },
         {
-          "hash": "5a498a2ff3c0abb338aff60209dfe32fb591fc5ad359182c5a14910f4c2fff8f",
+          "hash": "8932466e3abb5205ebc500ad09a8463737cbca445183de0e4b90cfa38142f346",
           "noStatements": true,
           "path": "apps/marketing-storyboard/src/env.d.ts"
         },
         {
-          "hash": "5aced4a070762794bce786721589f844118f16daf8b66760045ed6cd5b7c6a57",
+          "hash": "3082d2cd3f58cfe392a7912a34c105905af7ca0081397cd3d6407c9929859ea8",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -3798,7 +3808,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "MARKETING_TEMPLATES"
@@ -3856,11 +3866,11 @@
           "exports": [
             "resolveInspectorContent"
           ],
-          "hash": "5950b74fba928830bb808dfd6e57247687d8e102b4cc6068318abab7da9ea73d",
+          "hash": "6065dce3d8d10d7b0d2f2016cf2711162cc8c4595f76a96ca3dc34fd84050ac9",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "MarketingFrameContent",
@@ -3888,11 +3898,11 @@
           "path": "apps/marketing-storyboard/src/lib/frameContent.ts"
         },
         {
-          "hash": "92c43b3ce414cb36a09e066c4af8732b0a0633725dbfe68900e52dec4bf3e0c4",
+          "hash": "e54323abc5b479858b563add2d888e531a4dc4d28e3713395d1407179bef9f31",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -3910,7 +3920,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "StoryboardFrame",
@@ -3948,11 +3958,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8e004b72adf17610f755d9299c163c2af44d37d7e75c26f1c964f87bde49f935",
+          "hash": "f9a14f098e1d901fd893a4325af843ab5f5a581d75a798899b75e5e636dd98cd",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -3970,7 +3980,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "ApprovalGateSignal",
@@ -3987,7 +3997,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "launchRpgStoryboardCampaign"
@@ -4039,11 +4049,11 @@
             "pendingGatePathDetail",
             "shouldShowLaunchBlockersPanel"
           ],
-          "hash": "a37d3f5233036a6d02f6f10b2f44e2aa27fc858d54e6435a5df34bec28ba1622",
+          "hash": "ef38d28e961014d27f51662d87801103e0f0a861a051561f009772a66b75f10e",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "getCampaignBeatStatus"
@@ -4084,11 +4094,11 @@
           "path": "apps/marketing-storyboard/src/lib/launchBlockers.ts"
         },
         {
-          "hash": "fdb49f20e58b37d2fb8666efea45a829ffb59cd1ece05f9246b19603d25f0b44",
+          "hash": "8eb0cfdbbf2fc4e97d31861b5e34c57b3a6c47621501faf1e862eacdfe0d5831",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -4112,7 +4122,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "IDBFactory"
@@ -4124,7 +4134,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 8,
               "names": [
                 {
                   "name": "createCampaignProject"
@@ -4142,7 +4152,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "exportProjectPack"
@@ -4203,14 +4213,14 @@
             {
               "in": "triggerJsonDownload",
               "kind": "catch",
-              "line": 116
+              "line": 119
             }
           ],
-          "hash": "7791f926e7f0a565d73709696bc0489cffcb8f0785798ebee802b54ea143fa34",
+          "hash": "118fee2d7b8f0c44480009e6163e0060bd56caea3bafa2e461d9d7580a598e19",
           "importNames": [
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -4226,7 +4236,7 @@
             },
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "createProjectStore"
@@ -4293,11 +4303,11 @@
           "path": "apps/marketing-storyboard/src/lib/projectStorage.ts"
         },
         {
-          "hash": "c7652c0f68e976e162c3d1512927dade2da3f750bc452b280f79a340ae57f3a3",
+          "hash": "b948970f77c61de5215c1ae49ac2ae92aa5ad23dc6060b85df7cb3f440de8b03",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listPublishedCampaigns"
@@ -4309,7 +4319,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "textColors"
@@ -4343,11 +4353,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "03b49ca3d307b1c3999bbbac65528ba264e9ae752ab4976860f30effa432458d",
+          "hash": "141a74379960faa2edcaeaf5c3e977f2689a9caeadd2a404c5e4437c535ff385",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listPublishedCampaigns"
@@ -4359,7 +4369,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "Storyboard",
@@ -4394,14 +4404,14 @@
           "failurePaths": [
             {
               "kind": "throw",
-              "line": 40
+              "line": 42
             }
           ],
-          "hash": "1eb5a335a65e7031b304d7c39af56eacc92abe306c10c146309552eec9916086",
+          "hash": "396a2d24166658c3b8ab42b4eb542b5d4fb889f708cd85ec953ae6e88c8c7aa6",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "listPublishedCampaigns"
@@ -4467,7 +4477,7 @@
             },
             {
               "form": "import",
-              "line": 22,
+              "line": 24,
               "names": [
                 {
                   "name": "statusLabels"
@@ -4501,11 +4511,11 @@
           "path": "apps/marketing-storyboard/src/pages/campaigns/[campaignId]/handoff.astro"
         },
         {
-          "hash": "0fedf2b12114d39bdd213baf1e0843b01d28a42e3550ef36a5b5a77583f7e964",
+          "hash": "1ef5f627ffb961039d30826ce3e094f2cb400640c989ad5ed703fee0cc5cdd5b",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "listPublishedCampaigns"
@@ -4517,7 +4527,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "textColors"
@@ -4548,21 +4558,21 @@
           "path": "apps/marketing-storyboard/src/pages/index.astro"
         },
         {
-          "hash": "6fa58ad990d61f3f525ad633b32f5fa79118876e585153e34530564aed21b976",
+          "hash": "4c312060ca911a651e2d641bfd82ec8d9fd8a4df303d34a7feb863d05f68c7fb",
           "importsFiles": [
             "apps/marketing-storyboard/src/components/projects/MarketingProjectBoard.tsx"
           ],
           "path": "apps/marketing-storyboard/src/pages/projects/board.astro"
         },
         {
-          "hash": "a544a2f9cc3dd50ef8a6f96670a1e80bd301b886359b0897737c9a4ecd888755",
+          "hash": "318761c3b18a2aeec554dc5c8fb49052cd5c2071cce4f2979d4e8e293ef77acc",
           "importsFiles": [
             "apps/marketing-storyboard/src/components/projects/MarketingProjectHandoffPage.tsx"
           ],
           "path": "apps/marketing-storyboard/src/pages/projects/handoff.astro"
         },
         {
-          "hash": "8e6c5f07a399ea5cd9a4ffddb4ad2743b7d6974791fafbcb882967afed969b69",
+          "hash": "7682f449e941f386bfe6469ec679c66ee9106b1fb425ab1034fe12f95b9280cc",
           "importsFiles": [
             "apps/marketing-storyboard/src/components/projects/MarketingProjectList.tsx"
           ],
@@ -4573,11 +4583,11 @@
           "path": "apps/marketing-storyboard/tsconfig.json"
         },
         {
-          "hash": "8b64a7aaebe0e0ba617c587c8ea3b09884ea2e67625d4ccbf94b35afd15a37c7",
+          "hash": "306485134a13d194df050ceac05711bf3da404f64d74694ad99710dfa71327aa",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -4639,7 +4649,7 @@
           "path": "packages/marketing-storyboard-domain/README.md"
         },
         {
-          "hash": "b0d77eb4e17219921ac8a48e8ff5b56a5ae93f596520495eaa99c9a294f37c67",
+          "hash": "3fa369fb2bda40962cc2a44500f898ff4065739a9bfda2a41d51040ed6b9c1d0",
           "path": "packages/marketing-storyboard-domain/package.json"
         },
         {
@@ -4647,11 +4657,11 @@
           "path": "packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json"
         },
         {
-          "hash": "671ddacbeb186f36a21df4814fbe7dab8c80ac23add39463ca6cdd4ec0a7e4b6",
+          "hash": "6f812f8b24e01700a4ffe7a783485cc76e1c6a6d65526fcd234a567192998fc8",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "describe"
@@ -4702,21 +4712,21 @@
             {
               "in": "requireValidCampaignHandoff",
               "kind": "throw",
-              "line": 33
+              "line": 36
             }
           ],
-          "hash": "5839b50dc5e27bdc75a2e16bfea0323c90a06f310dae97a8d97fc59cdf62c67e",
+          "hash": "3dc4bb2c84a7feea136a0b813b6560ee9ea71a4f8a455df8410b7cb27e626b97",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/handoff.ts"
           ],
           "path": "packages/marketing-storyboard-domain/src/adapters.ts"
         },
         {
-          "hash": "4940c28e7ab565ba65b9fe7d5bbd3b0024fd3801c021bc36892f1674e90376a0",
+          "hash": "4fbf84796b969ef4d4eb490484736e14740859148ca75c270443bf77ebb9c6ca",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -4751,18 +4761,18 @@
             "getCampaignBeatStatus",
             "getCampaignReadiness"
           ],
-          "hash": "a4632e29760c4e99595d505f47e83a1d487fe6391a57b600f4c9572a12781196",
+          "hash": "bb3fc1df5a74db324f35699692b25e59855d05367563d977d334810dc67b3479",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/marketing-storyboard-domain/src/beatStatus.ts"
         },
         {
-          "hash": "45b6f7c86e4b8a6a1946848415a3d45644e3c5b2ab7343a63882d7e3d0b8cfd9",
+          "hash": "0641cbcda19443ef6a0b7005ac45199939a69e26aa38b1bf77dec78f5165bfb4",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -4807,18 +4817,18 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "99ea0aead105a8c3f6eba7272d0ade54ad73319a8d5f3210d5b5ee458ca79c3a",
+          "hash": "e9feb4bc2259e3b18a8b7a8d4d1913f0c4c3b9da4c1a1095ae8e0713980b1b3c",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/marketing-storyboard-domain/src/demo-campaign.ts"
         },
         {
-          "hash": "fa0fb60cfa540456befc7045d54833c0833cc9cbfac123755c054b486c63289b",
+          "hash": "e4ea62b182e73ece888652494f4e42c32b180392409327369bbacea018dee7c7",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -4836,7 +4846,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 8,
               "names": [
                 {
                   "name": "statusColors"
@@ -4880,11 +4890,11 @@
             "getMarketingFrameSignal",
             "getSegmentPathCount"
           ],
-          "hash": "00385513f428e3a915f80b7c56760bffe479122ee3f0755f8d00b725ee513bcb",
+          "hash": "2ae79df26ddec44a9c582b1671a3c2bd3a93c7b51018f0a4e5a8dce1b1218b8a",
           "importNames": [
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "statusColors"
@@ -4917,11 +4927,11 @@
           "path": "packages/marketing-storyboard-domain/src/frameSignals.ts"
         },
         {
-          "hash": "e0f8c6f0849ef2917277c30bf16d6eea47d945cf8af4d1ffa2fa61c3ecb04291",
+          "hash": "2cd3bb88072ee215ec93ce13d27a1a61b81a78d24801502f53464de16891006f",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -4939,7 +4949,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "statusLabels"
@@ -4994,10 +5004,10 @@
             {
               "in": "generateCampaignHandoff",
               "kind": "throw",
-              "line": 557
+              "line": 560
             }
           ],
-          "hash": "2bb03cd28ebbd1d7874b558667009b600d3e9d1cf7fb3f78e8ba2c9e03b587ec",
+          "hash": "a4b64fa790e5700b1a716a2768a5be46c5b2c9a99f2af381ed6eb324c3a26976",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts",
@@ -5015,7 +5025,7 @@
           "path": "packages/marketing-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "33c71b939335a7cbf86b70e66ed5826e5bd032a5985a140edf8c4cbdf7fb10a1",
+          "hash": "19919b0e7f44110f69d9175b19ecbad80964d048d0bcae50fdac28d7c60d78f0",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts",
@@ -5046,11 +5056,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "75a459eb99d56a806d5d8e1449aaff0952f45ea6b4795c8540019c3cb2bf8160",
+          "hash": "98098d3759a7c5943131b4dfa264bf2d8aba716c2e686e6a5926f9ab71b21a04",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5068,7 +5078,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "statusLabels"
@@ -5108,11 +5118,11 @@
             "humanizeFrameType",
             "humanizeMissingReason"
           ],
-          "hash": "6711d40a4d5c858907229070b7593c30cb541ce35e137b91c4d3cb6ec638bfa1",
+          "hash": "8536dc0610d9246f0925db5fdc2a852398ef0e1011d1e796cbf3ba0f3cbda2d0",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "statusLabels"
@@ -5142,11 +5152,11 @@
           "path": "packages/marketing-storyboard-domain/src/labels.ts"
         },
         {
-          "hash": "00a3cec81ff8099844aa49ad0b2b2a66531bb87852e0b90fa1412a4b98ccefee",
+          "hash": "90837c2c980ad69e6c0e14ef392f245cd4231c01f206ee4dab580bddd3b6baca",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5189,7 +5199,7 @@
             "getCampaignLaunchReadiness",
             "getMeasurementLoopSignals"
           ],
-          "hash": "20f8b0b5460d0433d76362b7de1ee7e01a7ad98faf97f7c2e310d6ec0ed4dcd5",
+          "hash": "e889aa22d076b020a696f14ef8a44ef267d500ac4576577c3617c9f66dbea84b",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts"
@@ -5201,11 +5211,11 @@
           "path": "packages/marketing-storyboard-domain/src/launchReadiness.ts"
         },
         {
-          "hash": "b8c47c2887be2eb3fd2124dd19c5dcd4e2ea57364bee9b2b6cc002285b4985cb",
+          "hash": "0681b0df469c5c29c94e760d2863e8630fe346c06a34ef7d45d026e7011b9183",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -5223,7 +5233,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -5251,11 +5261,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "e4b4c33dc5f65ca4ea71a28bc5b1ab9223ed99639457c1094b7caf590237dca1",
+          "hash": "8409034abf94e48909e444fb191294553fb3a787ef8fcefbc09e6516623e279a",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5304,7 +5314,7 @@
             "updateFramePosition",
             "updateMarketingBeat"
           ],
-          "hash": "02900b3fab4af2d5500b9ff18935b3a0098fd182b37baaba8b7d9c84c48abfd9",
+          "hash": "a23d4e492eb1e22fcc5d22dd79e4d446fa654166dec36e60b6593e4fba542459",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts"
@@ -5312,11 +5322,11 @@
           "path": "packages/marketing-storyboard-domain/src/project.ts"
         },
         {
-          "hash": "56e8bd321bba87775a90613dffae174bc7f19c0e43dfb18618a8de14d11044e3",
+          "hash": "da7a27030fc8538446b0fc27837cafd1dba7dc1df333e781bedf60eb093a83fb",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "FrameAnnotation",
@@ -5349,7 +5359,7 @@
             },
             {
               "form": "reexport",
-              "line": 33,
+              "line": 36,
               "names": [
                 {
                   "name": "CreateStoryboardInput",
@@ -5373,11 +5383,11 @@
           "path": "packages/marketing-storyboard-domain/src/schema.ts"
         },
         {
-          "hash": "d88821e6bfbc54afd04452a2a42ad0c1f8cac19b59df3097b27bc5072c023e37",
+          "hash": "ed14cb9940011da0c74b41e12855cbb1681274cd499be17af0abb32719d46aa4",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5429,14 +5439,14 @@
             {
               "in": "createCampaignFromTemplate",
               "kind": "throw",
-              "line": 801
+              "line": 804
             }
           ],
-          "hash": "7a429f5c475bffed20a426b2bf10c077c4c85e40033fa865b494f41b80a60635",
+          "hash": "f4887de8ec87b28aed28feadb91e386c15d9832c04ef1472adf873e813ae6a96",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "CreateStoryboardInput",
@@ -5467,11 +5477,11 @@
           "path": "packages/marketing-storyboard-domain/src/templates.ts"
         },
         {
-          "hash": "8e5bc34ea2bea6311bba9664d37db96047db899c952cda11f809541bcd37cc43",
+          "hash": "b9928183999f17753cdf1a242a9e62269d2dd8989b51ef24cd6dc0bfa8dc85fa",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5509,11 +5519,11 @@
           "exports": [
             "validateMarketingStoryboard"
           ],
-          "hash": "5389c8d79bf7ec75ee24b51bea40157a63f8178252302d36885faf0f8789a898",
+          "hash": "6c57b09d678852f8417763ec00035f5ebbcf0d5c54775edc0dc0fb2eac251a53",
           "importNames": [
             {
               "form": "import",
-              "line": 16,
+              "line": 19,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -5553,11 +5563,11 @@
           "path": "packages/marketing-storyboard-domain/tsconfig.json"
         },
         {
-          "hash": "bed1b14f554d5171465e64c1242db7e8d1d15e694d3aa30a90acd729e6e724b2",
+          "hash": "d9a0b6163507b95aec62d8e84768872b74fef6ac0528a297285ece5d9cddd23a",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "defineConfig"
@@ -5617,7 +5627,7 @@
           "path": ".npmrc"
         },
         {
-          "hash": "a4406d5f76862d9d9688b31388f52f5ca391d6f189c9bc418c42aad1fa7d79c2",
+          "hash": "8803a309b20f0547655939465a1fbe83364f922cb1a38813d68af2c500b50ede",
           "path": "CHANGELOG.md"
         },
         {
@@ -5629,47 +5639,47 @@
           "path": "LICENSE"
         },
         {
-          "hash": "246a35055ef640f350cc20f2e414da3cca0cd047984d381e4954b8054a43a032",
+          "hash": "f47653bcaa16d817185a7789a203fca65ba6d5feb81040ef41a72a51b890a8f6",
           "path": "README.es.md"
         },
         {
-          "hash": "9d22052c6a6253d0ec7d543798a468e129c2437731cfb1053baddd0f0053329d",
+          "hash": "8a1246e8fe13f90a185655c2b29458ae5923ff24f882a978704d8d7eee8216f0",
           "path": "README.fr.md"
         },
         {
-          "hash": "4ca29dde18c2a48adce67581b6afa781677b398bf0de6e432b462306e235dd5c",
+          "hash": "7b98b56590030cb66d65e4ba61d740684e8fea132ea4b2486cfc83052bd8d02f",
           "path": "README.hi.md"
         },
         {
-          "hash": "32a265473093c12577e94a4741aa166c0138b5495a3be0754bf1b7e3f2d0c8e0",
+          "hash": "6f3d400ffcf539fe271a3d1a6f3c85eb1ec3135a7892e6ab321047582dfcef6e",
           "path": "README.it.md"
         },
         {
-          "hash": "b971b7a94bf3e830709bc6d7a2e0fb05e41a6cd1db6465eecb2720e90ef93706",
+          "hash": "786823ca1885ebaa3acaee2790a85bbbea7eb354a28d4083987ab08a4e722efd",
           "path": "README.ja.md"
         },
         {
-          "hash": "4263aea21ff7df266ed5af5046cb6013b73f1ac7cac51120ecca03d977a399ae",
+          "hash": "b1e85e24220c072601e73bb8f19717429238a681d43e3fd716299c51c9f99add",
           "path": "README.md"
         },
         {
-          "hash": "24b01352b5ebab6fb8cbadf296ef88c539a9d30f7836f1697897f00c63a6016e",
+          "hash": "8e94fb85fce9638f049694ba237e63391ddd52d59a25e96ee2a1a0c3aedda5ba",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "7b431881e57784eec99208c006c91220963538b809ecfe018839ec3159e44e40",
+          "hash": "9f51493fe6b2d5a3ee0436cc5a7655e4e67030f3d096eeed9a1d012b2cfc34ab",
           "path": "README.zh.md"
         },
         {
-          "hash": "d8042ed7331b7e8936006d8fd9b61e1d30ccf872eb734bb8de61a9f224ed61eb",
+          "hash": "9d9171bc82e2757c29ca0af1bd7a944917148cf262f4b3376e0c9e743060dc3d",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "f777fc0cf96f38d9e91f669369fcdced409a8076d4b8587ce8cfc4eb1a6652c9",
+          "hash": "19612fa5bcca9c1ac701a5811dcd849897a4665f5f0abb0c5d7b38d94b134075",
           "path": "SECURITY.md"
         },
         {
-          "hash": "de08ad2824f170ab8bfd4add8fa77bb8102d2964a8b0ab5121100a79f2110b54",
+          "hash": "e54ef1668f8a0696763b85fd6e89a2927a7e9868fd59e700b998e73ac5f9a64b",
           "path": "SHIP_GATE.md"
         },
         {
@@ -5677,7 +5687,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "315c277c0d220ef72f7cc88822696b7129863a2a1d73ab85edd58c59aadccd44",
+          "hash": "6065d95b53a7573ba32435763d1d28b32e46aafd9792160685d6f29f660c42a6",
           "path": "package.json"
         },
         {
@@ -5752,11 +5762,11 @@
           "path": "apps/rpg-storyboard/package.json"
         },
         {
-          "hash": "9e8c42df11cc41063391f8c76d5ed021ffbc8994870318f3f96b427d3d02cd03",
+          "hash": "fd0c54989fa30521882e765ad55c3c33799d707298ba3a10cd61c8dc1e8f16bb",
           "importNames": [
             {
               "form": "import",
-              "line": 20,
+              "line": 23,
               "names": [
                 {
                   "name": "default"
@@ -5779,11 +5789,11 @@
           "exports": [
             "StoryboardCanvas"
           ],
-          "hash": "2af268d9181076ec1c1347bd076147ace0fc0c772f3e6eb172c1ed02708f8e9f",
+          "hash": "2a51b33abbe70197373e958c591e0751ff159815a3fc543642c4af0d5a12115c",
           "importNames": [
             {
               "form": "import",
-              "line": 17,
+              "line": 20,
               "names": [
                 {
                   "name": "useState"
@@ -5807,7 +5817,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 21,
               "names": [
                 {
                   "name": "default"
@@ -5819,7 +5829,7 @@
             },
             {
               "form": "import",
-              "line": 19,
+              "line": 22,
               "names": [
                 {
                   "name": "StoryboardCanvas"
@@ -5850,7 +5860,7 @@
             },
             {
               "form": "import",
-              "line": 27,
+              "line": 30,
               "names": [
                 {
                   "name": "getFrameBadges"
@@ -5883,7 +5893,7 @@
             },
             {
               "form": "import",
-              "line": 36,
+              "line": 39,
               "names": [
                 {
                   "name": "statusColors"
@@ -5967,11 +5977,11 @@
           "exports": [
             "BeatEditPanel"
           ],
-          "hash": "b0ef55042cb06b9921129d92d37947930c9186ba32a1b6e7f829b16e9bc02f3a",
+          "hash": "b841e9c7d8ea8052c4a85bed1996c1fc12dbcc21863ff3b9a033ddbda8ca4d35",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "useState"
@@ -5983,7 +5993,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "CombatSpec",
@@ -6000,7 +6010,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "textColors"
@@ -6043,11 +6053,11 @@
           "exports": [
             "CorruptStoreRecovery"
           ],
-          "hash": "566f22aadadea820ca335372e614ffef2bed6f4457abab9f826fdfc749593a38",
+          "hash": "86f411a70689a9f3166071068151be47874aad02e48069bb4e0382c0c2708f8d",
           "importNames": [
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "default"
@@ -6078,11 +6088,11 @@
           "exports": [
             "CreateProjectForm"
           ],
-          "hash": "b148e27e4584d631e631bf767d8ab354b3f8aaa4e02314012c71f62fd9bef047",
+          "hash": "06f2ae5044596a150f8bdc3e59c729c75098fdb14558654e53e06bb0181f0e9e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -6097,7 +6107,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "StoryboardTemplateId",
@@ -6130,11 +6140,11 @@
           "exports": [
             "NewProjectPage"
           ],
-          "hash": "be6c820e373eda7ab9a5b9f36f341473c4bf07137ce3236c4bdfa3f2f8224c2f",
+          "hash": "7ef58f9806c86822af4fd78c472c9dda16cf278f7b3881c1c5d971b93137d992",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 8,
               "names": [
                 {
                   "name": "default"
@@ -6152,7 +6162,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "StoryboardTemplateId",
@@ -6165,7 +6175,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "textColors"
@@ -6201,11 +6211,11 @@
           "exports": [
             "ProjectBoard"
           ],
-          "hash": "d4b6dc887192f464bba49355ea08237e43c4f608f1446fd583f2b229de948b77",
+          "hash": "5cce868badefe6afe4700d9d6859fca1c69dfb5ee5df56f5cbcdf1b7a5470fc0",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "default"
@@ -6232,7 +6242,7 @@
             },
             {
               "form": "import",
-              "line": 29,
+              "line": 32,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -6257,7 +6267,7 @@
             },
             {
               "form": "import",
-              "line": 34,
+              "line": 37,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -6317,14 +6327,14 @@
             {
               "in": "ProjectHandoffPageInner",
               "kind": "catch",
-              "line": 164
+              "line": 167
             }
           ],
-          "hash": "7f93cfb50fb9d4cbd72bb1385465893baf0df493e6ce7b55e63a7c8df155e608",
+          "hash": "45952e0c6807769024f306bcb6f46fe8325121e27e074eb493d393dcbc3f62ff",
           "importNames": [
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "useEffect"
@@ -6342,7 +6352,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "generateProjectMarkdown"
@@ -6372,7 +6382,7 @@
             },
             {
               "form": "import",
-              "line": 25,
+              "line": 28,
               "names": [
                 {
                   "name": "statusLabels"
@@ -6426,14 +6436,14 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 141
+              "line": 144
             }
           ],
-          "hash": "a2a28789b8b3a8df75a87b337bf20158d76661594bbc25579e220b179ef0a4af",
+          "hash": "7f09a2ba2b337f8b63394de1efeaca63ac0bf9ae8a88594cd8d0c6d87b15da57",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -6454,7 +6464,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -6467,7 +6477,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "textColors"
@@ -6512,11 +6522,11 @@
           "exports": [
             "TopologyToolbar"
           ],
-          "hash": "b83338fcfadb43936e872542e556c8ca81f8566380fa7b2d7540ab85e13b7fbb",
+          "hash": "baea307f61c99e64d55138b7d8af2ad4aa0f1b8e1b33d18c8cd08c87744a2f75",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "useState"
@@ -6528,7 +6538,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "textColors"
@@ -6560,11 +6570,11 @@
           "exports": [
             "FanControls"
           ],
-          "hash": "c2af53b1013c291c8b1d07c88e2e0101cf2c64f53723baa74c1ef91126843438",
+          "hash": "b98774c54978229571f3b60bfd0a0c6893fd8ea625a74b17347beab54b5dec0d",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "ChoiceFan",
@@ -6577,7 +6587,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "BeatStatusLevel",
@@ -6590,7 +6600,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "textColors"
@@ -6627,11 +6637,11 @@
           "exports": [
             "FrameInspector"
           ],
-          "hash": "0af2dab955dcf74ff099ea00c83fbc72f3ce7b8d17a6ab6db7694f4d7c689d2a",
+          "hash": "ea39fb1891c6ce044c513d0f5a9a2e0d18fdd523281442a52ae4f753ec309b51",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "useEffect"
@@ -6646,7 +6656,7 @@
             },
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "getBeatStatus"
@@ -6676,7 +6686,7 @@
             },
             {
               "form": "import",
-              "line": 23,
+              "line": 26,
               "names": [
                 {
                   "name": "statusColors"
@@ -6729,11 +6739,11 @@
           "exports": [
             "ViewControls"
           ],
-          "hash": "4d2d9e1a581094c23d2328a1a92a7bdb01a41d05196f9fac9bf31decf5a9eb02",
+          "hash": "76045544c6f959d5341a29a6c00c1e6fc7e95de1ee570dcc46177d4ba625eccc",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "ViewportHandle",
@@ -6746,7 +6756,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "textColors"
@@ -6778,16 +6788,16 @@
           "path": "apps/rpg-storyboard/src/data/demo-project.json"
         },
         {
-          "hash": "5a498a2ff3c0abb338aff60209dfe32fb591fc5ad359182c5a14910f4c2fff8f",
+          "hash": "8932466e3abb5205ebc500ad09a8463737cbca445183de0e4b90cfa38142f346",
           "noStatements": true,
           "path": "apps/rpg-storyboard/src/env.d.ts"
         },
         {
-          "hash": "8ae5f55323f2577dfdcd06c22e4750c7692f9a970ba809a5a3b40551e48ec7f2",
+          "hash": "6f47fd8252f60e0073cfdcd3a2ad37acb0c19d46de4a39c51649054f554d3796",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "describe"
@@ -6831,23 +6841,23 @@
             {
               "in": "loadBoardView",
               "kind": "catch",
-              "line": 51
+              "line": 54
             },
             {
               "in": "saveBoardView",
               "kind": "catch",
-              "line": 65
+              "line": 68
             }
           ],
-          "hash": "c2144b40232b3d56606d6fa3ae964440137733056455b37c6e0ef7152a418a28",
+          "hash": "a7541aed208833344cd9fe821da13e7943444b0dc13e29fbbb698ee99f43b055",
           "path": "apps/rpg-storyboard/src/lib/storyboard/boardViewStorage.ts"
         },
         {
-          "hash": "438b4fc89b0b5a5d85cd70aec81483b8de2880d980f22cad5218b7ff1ee66d97",
+          "hash": "e75a9388138f147b2de3e4e612d32ba6bc057bbaba560b8d1347edfbf0c5089c",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "describe"
@@ -6865,7 +6875,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -6906,14 +6916,14 @@
             {
               "in": "loadProjectHandoff",
               "kind": "catch",
-              "line": 45
+              "line": 48
             }
           ],
-          "hash": "0565a08c99995586a23f201d4ba52bf1d8f438482a1d39995292cca5b3781225",
+          "hash": "1e6f9bf6e54fba5b6944b0fba8f978f6d546b6ede9e123a18906e8164f695fdc",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "generateProjectHandoff"
@@ -6944,11 +6954,11 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/handoffLoad.ts"
         },
         {
-          "hash": "63111734fff7381bf4efb10629d47721e3150aa429850ce3ebdd56bfac9f7ca7",
+          "hash": "d8165d5a540a3a60b25430e6ff3dc9540f0b846bb3268a3f7fe62b4005b958ae",
           "importNames": [
             {
               "form": "reexport",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "createProject"
@@ -7005,7 +7015,7 @@
             },
             {
               "form": "reexport",
-              "line": 25,
+              "line": 28,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -7082,11 +7092,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "a96428b9c8a9130bc6b39463c26ef88fbf26e7c91eccb3766afe6311a0a72e10",
+          "hash": "6f31ea9531349b860749b9be120426cbb07847af581206b899283039aa670de3",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -7119,18 +7129,18 @@
           "exports": [
             "resolveProjectsEmptyCopy"
           ],
-          "hash": "834676b3e182bffad024a8ec826bd66a483cf8e88a658f8427f82cb692da5c74",
+          "hash": "e3104a606578cf5a10a0ca4d95f6b7062ebb36dfaa740946bc8f2c9c28de8cd3",
           "importsFiles": [
             "apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts"
           ],
           "path": "apps/rpg-storyboard/src/lib/storyboard/projectListEmpty.ts"
         },
         {
-          "hash": "cfaa62fadc2c47ce63a1862187aa7ba650aca1cdd9495ba7412823622016f624",
+          "hash": "2963e3b5c5137ad0fdf6d10b1d9e7912791aaddbec389e1029b5dc2048a97eae",
           "importNames": [
             {
               "form": "import",
-              "line": 17,
+              "line": 20,
               "names": [
                 {
                   "name": "describe"
@@ -7157,7 +7167,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 21,
               "names": [
                 {
                   "name": "IDBFactory"
@@ -7169,7 +7179,7 @@
             },
             {
               "form": "import",
-              "line": 32,
+              "line": 42,
               "names": [
                 {
                   "name": "createProject"
@@ -7233,14 +7243,14 @@
             {
               "in": "triggerJsonDownload",
               "kind": "catch",
-              "line": 171
+              "line": 174
             }
           ],
-          "hash": "f15244854f64fde9823c60496772fdd5acc47073bd4dfa71ef69012208a5e5b3",
+          "hash": "01e9fb11dab45c5d0b1081dae29fd7f236d3cf36d82ceec1f01b304edf780f92",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -7259,7 +7269,7 @@
             },
             {
               "form": "import",
-              "line": 18,
+              "line": 21,
               "names": [
                 {
                   "name": "createProjectStore"
@@ -7326,11 +7336,11 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts"
         },
         {
-          "hash": "78327bfefabe975480f8b7d50e559cc1316761017518a0db1970cc94cbe9e900",
+          "hash": "b000ccf3a4376c708bcdc08cd0c76b3947b47845b7a0971ac18cc16d16b3740a",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "createStoryboardRoutes"
@@ -7353,11 +7363,11 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/routes.ts"
         },
         {
-          "hash": "e83915eea38370e9dc9a0e523c2e4d302180e27b368f5216a643a921869aa0b0",
+          "hash": "99177855cf52b9dce9d9351f4e62114b56bb51aba0acd0702452ea91240c3e58",
           "importNames": [
             {
               "form": "reexport",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "StoryboardFrameType",
@@ -7438,11 +7448,11 @@
             "getTemplatePreviewStoryboards",
             "isSsgPreviewStoryboardId"
           ],
-          "hash": "775f47800c4ddb1fb18a06c2d4b6a4bcad86b8392a6494987880d04a633b4ba5",
+          "hash": "60868a3d41e7cb6d4b55cd129303bb747ef209d405f7a4c39e78716c3d3255cb",
           "importNames": [
             {
               "form": "import",
-              "line": 15,
+              "line": 18,
               "names": [
                 {
                   "name": "STORYBOARD_TEMPLATES"
@@ -7476,11 +7486,11 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/templatePreviews.ts"
         },
         {
-          "hash": "71479d41928b45852f58b4ab5c97180b9753aee20f454b82a41b54561aee9179",
+          "hash": "20e0c2d7e859e451f3483e5d52c2f52ef4e0d25f2eb4bb661d3a128da28bce43",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -7517,11 +7527,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bec5c3ea39f8ef6676b6e06861e6dc1a35f6a153c35e01b49e791cfe5e3599d2",
+          "hash": "6e34e422f90aa20a54c268dad068fe02cab21a453c1105e7817b110abf678ada",
           "importNames": [
             {
               "form": "reexport",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "STORYBOARD_TEMPLATES"
@@ -7539,7 +7549,7 @@
             },
             {
               "form": "reexport",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "CreateStoryboardInput",
@@ -7568,11 +7578,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "dd37daa3d1899dc3d5e246dd47e208895cd24378cc3644dc4dc98551eb13cf9a",
+          "hash": "349cf8c0033d7001bb5df4fa218c17a045d228f59504650a5807d62465c4fe0f",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -7590,7 +7600,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "BoardDensity",
@@ -7625,11 +7635,11 @@
             "densityBanner",
             "topologyOpBanner"
           ],
-          "hash": "f41ea7704892598407713dca15473b390b09c5a53e9d0ebdba77716950823a34",
+          "hash": "e86a4acbaf22241368177f69243dfcfc8f014c536d82fbc77080d1bcf06b7384",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 9,
               "names": [
                 {
                   "name": "BoardDensity",
@@ -7658,11 +7668,11 @@
           "path": "apps/rpg-storyboard/src/lib/storyboard/topology.ts"
         },
         {
-          "hash": "a3bbdce402bcfd56ec7de85151ca43db36c00f8395870f0844272f9d1803297d",
+          "hash": "f5b785b1dd1e38e0ed85b010d1cfe5d5ab832a78d68726461b8366712ab8864f",
           "importNames": [
             {
               "form": "reexport",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -7677,7 +7687,7 @@
             },
             {
               "form": "reexport",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "StoryboardValidationResult",
@@ -7706,11 +7716,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "0714395bc9ea45c73516dddcfca6594f771da90e822ff4002f4c1d4545c07075",
+          "hash": "2f6ef119af65b23fb28e5da52046cc7bb1be7d17d1fd56e04649f7cea821cd5e",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "textColors"
@@ -7733,28 +7743,28 @@
           "path": "apps/rpg-storyboard/src/pages/index.astro"
         },
         {
-          "hash": "b0f4ae5bd49b84fea1985a20ae247631ecdfcd4960728e0fea5bfeb1a0fc04cc",
+          "hash": "29de1710e59e23f95983e6693fb591505545916a5583475cfeb23f20900c17b2",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectBoard.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/board.astro"
         },
         {
-          "hash": "04468643e2fca3c52cc3604bf2105565d86a9bc1aaded047de6b6293c494c95f",
+          "hash": "fa0eb32a1b9909ec27fc1272927df3995c051b17511252aef82d2b290c463017",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectHandoffPage.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/handoff.astro"
         },
         {
-          "hash": "a0ef46d58bef7d0f3bc3e129d5c585074aadd61d99bb05b05e9a5ad172925702",
+          "hash": "91b679fde379c6f9fcd7bb92632b88c22f91972631b5a209e0684f7adc4f7c7c",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/ProjectList.tsx"
           ],
           "path": "apps/rpg-storyboard/src/pages/projects/index.astro"
         },
         {
-          "hash": "efe10f3f9e754fbb02b390a2dc3de7bb11f7af3cf77ec3f7d4fc1bfd210bc70b",
+          "hash": "986e578116c824db449abb3ac53094656dadea006d772c91332a01fcf021b96c",
           "importsFiles": [
             "apps/rpg-storyboard/src/components/projects/NewProjectPage.tsx"
           ],
@@ -7764,11 +7774,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "07a3538607e95e7c4837e264265038393f713cb41af1263ba601c5985b43e9d7",
+          "hash": "50d94503d9e933f25721834ae8839c51b0d2bb8ac4bce62b08f38167ce4b2119",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "tollhouseLedgerProject"
@@ -7803,11 +7813,11 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "abf458a020003259db1ca2d76ca5ecde5f8a8a1216582850dcf8af88d2a62bb2",
+          "hash": "2b4aba6d48f09bad2da923321a172c29537adb434ad143be89ff5a1cf2f94784",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "tollhouseLedgerProject"
@@ -7845,14 +7855,14 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 30
+              "line": 32
             }
           ],
-          "hash": "59ce3c956d4654a597f37bb2c0d7d32f59895a9ab55bd352a6eeffadafc29384",
+          "hash": "09253208e6bd6b698bcd29a6b2cbed1f98e975cbb8d31fbfeb1f027a12f1cb25",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "tollhouseLedgerProject"
@@ -7864,7 +7874,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "generateHandoff"
@@ -7882,7 +7892,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "statusLabels"
@@ -7918,11 +7928,11 @@
           "path": "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/handoff.astro"
         },
         {
-          "hash": "f57e41fe2ab695977a8d0f0e51ed4afa565a12f2f45aa09688662716f672b259",
+          "hash": "4932c1a2c7e83a9844f7ac868f3269d9714ba548917bbed160eb6962fbd1a820",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "STORYBOARD_TEMPLATES"
@@ -7934,7 +7944,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "textColors"
@@ -7972,11 +7982,11 @@
           "path": "apps/rpg-storyboard/tsconfig.json"
         },
         {
-          "hash": "8b64a7aaebe0e0ba617c587c8ea3b09884ea2e67625d4ccbf94b35afd15a37c7",
+          "hash": "306485134a13d194df050ceac05711bf3da404f64d74694ad99710dfa71327aa",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -8056,7 +8066,7 @@
           "path": "packages/rpg-storyboard-domain/README.zh.md"
         },
         {
-          "hash": "e1a762f4b9bf39004728938e72150ea3e72a5488e23abee61e2543f105863bb1",
+          "hash": "2f39b0b3cdda8df66bfb42e3c0c648c2cce822679a99d86452b4c027b8e8c407",
           "path": "packages/rpg-storyboard-domain/package.json"
         },
         {
@@ -8068,11 +8078,11 @@
           "path": "packages/rpg-storyboard-domain/schema/quest-handoff.json"
         },
         {
-          "hash": "23b74ea9e7bc7e4b108d0c7fe0d447678298523c88a55207dfee2f515c77f835",
+          "hash": "c8eb220fefecba608baab5c9bb229acd96532a8473b75760bdab4adc433d5235",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -8107,18 +8117,18 @@
             "getBeatStatus",
             "getStoryboardReadiness"
           ],
-          "hash": "53011a1ff57ae73671565e43338224e628ff709b54eeafb7663806bc40a3c087",
+          "hash": "d9c6358ce79eb34baeeab7fd7bf5218f22f96b54309ec3a81871eab1199dee2c",
           "importsFiles": [
             "packages/rpg-storyboard-domain/src/schema.ts"
           ],
           "path": "packages/rpg-storyboard-domain/src/beatStatus.ts"
         },
         {
-          "hash": "8b22885580698a38eb3daf9af1584d61163d3b290fe69ce3dd8ec6b45ab5182c",
+          "hash": "aba6b7f4daa5e78da7deda120459eb2340a1a242cf0624f4ac3b4cfe306c6fa0",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "describe"
@@ -8136,7 +8146,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8182,14 +8192,14 @@
             {
               "in": "coreVisibleFrameIds",
               "kind": "catch",
-              "line": 132
+              "line": 135
             }
           ],
-          "hash": "b7da2226d3d84f6b2fa90f6bd68ca26d5eb20b43910cb5ab3fa10e903c7de48e",
+          "hash": "01ad3c7606c066061769c152cedc9723ccb58a2893d242207bdb5e1e17825f81",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "*"
@@ -8201,7 +8211,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8232,11 +8242,11 @@
           "path": "packages/rpg-storyboard-domain/src/choiceFans.ts"
         },
         {
-          "hash": "b0203fead9cf678bd52ecb16c605551f15ef6901ad8fd2c1c973ad76266367c6",
+          "hash": "6b689b792e1e2819b804bc2d7255d6b2d777a6ed1297c9b1ffcf693eed290e42",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -8270,7 +8280,7 @@
             "isEmptyCombatSpec",
             "normalizeCombatSpec"
           ],
-          "hash": "33932f09c12bb6ce05d034a177961ebbd99e5ac50e6e171996fd656b4148d914",
+          "hash": "adca2a032ee5cefe347836a4a3c3ce827ee9012ee437132d9ad4889201bcdbdf",
           "importsFiles": [
             "packages/rpg-storyboard-domain/src/schema.ts"
           ],
@@ -8285,10 +8295,10 @@
             {
               "in": "requireSchemaValidHandoff",
               "kind": "catch",
-              "line": 31
+              "line": 34
             }
           ],
-          "hash": "2091ddaa006a484ac6602bd79b19722c58b1dc0d541f47cdfb017fdeec222892",
+          "hash": "3db00cae65e56b8a86e7e38451520d940d8cbfc866e50388400b827e64e25fe3",
           "importsFiles": [
             "packages/rpg-storyboard-domain/src/handoff.ts",
             "packages/rpg-storyboard-domain/src/handoffValidate.ts"
@@ -8296,11 +8306,11 @@
           "path": "packages/rpg-storyboard-domain/src/compileGate.ts"
         },
         {
-          "hash": "eba067940d6b56767b0a9d724aaed13545b5fa139ac1eff86af12a632a8d7010",
+          "hash": "08db40ac98d4272888a5879c281f3dc6e518a985e50ca8354df8340461c7922c",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "describe"
@@ -8346,7 +8356,7 @@
           "exports": [
             "compileHandoffToTres"
           ],
-          "hash": "9d9a8409ca84957bc8f0798fa77cb148a4147ba309e3549dcabaa33c2302c57f",
+          "hash": "d077e1ce1315c141e6505662fe1805a1d449777748db8b0f1421eb489a7cba91",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
@@ -8362,11 +8372,11 @@
           "path": "packages/rpg-storyboard-domain/src/compileTres.ts"
         },
         {
-          "hash": "6c5848eace56f462c51135ec2c8b0b289c95f2b32bccfdf33a04d959e8d83f90",
+          "hash": "7149ed8d575fd53bc836588acd678bfc739afc751fe8473d7e6383c5e039e1e1",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -8413,7 +8423,7 @@
           "path": "packages/rpg-storyboard-domain/src/demo-project.json"
         },
         {
-          "hash": "65ff665c155c5d938ee6ab6b5304ee60be7e8f93490affe0e6a5f4ba1deec308",
+          "hash": "94354562a8eb55280c44106634685f2cdd04cc3319fae2f10b379fa059764790",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/demo-project.json"
@@ -8425,11 +8435,11 @@
           "path": "packages/rpg-storyboard-domain/src/demo-project.ts"
         },
         {
-          "hash": "e8fce802209c8a62f4ac983c23a6ab0c49bce88011ef928ad55af448f8856892",
+          "hash": "45bdf857bf1bf4661041fc0f3ec2b1030d7f69398c91c1f9d9f64e47acfdc40e",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -8447,7 +8457,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "statusColors"
@@ -8462,7 +8472,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8498,11 +8508,11 @@
             "getFrameBadges",
             "getFrameSignal"
           ],
-          "hash": "455fabf49c85546fa539981cb93de7a46de77906fa4cd9719c6f8a53d96edbad",
+          "hash": "10a68ef7acb35fdbe1bf66b9eaee8cef4bdbfe847714c09b05ed9fb433a3fbd8",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "statusColors"
@@ -8517,7 +8527,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 17,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8548,11 +8558,11 @@
           "path": "packages/rpg-storyboard-domain/src/frameSignals.ts"
         },
         {
-          "hash": "fa270a014c690b1180dd093a4b70c38f7e51fa332c1e1b6dab6f17494b79df8b",
+          "hash": "b0a15d34211b02e0fbf10ba728ca15528ba1d20cf534ca344b1f510dc2bd3406",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -8570,7 +8580,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8616,11 +8626,11 @@
             "generateProjectHandoff",
             "generateProjectMarkdown"
           ],
-          "hash": "b5d3b04dc8c3e68c2746f47f3aefa2fde37e0e3a80e19bf96dad78b719d19f0f",
+          "hash": "11fac431b0f43b6cb29c0f54c3d0e52c190ae0b5043360affb563d0954ef6f95",
           "importNames": [
             {
               "form": "import",
-              "line": 17,
+              "line": 20,
               "names": [
                 {
                   "name": "statusLabels"
@@ -8660,11 +8670,11 @@
           "path": "packages/rpg-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "9a5bed361a119a26c2f56677346785d6ef89f7457537426d1d9b56389ba85194",
+          "hash": "da16059e11a9769b0afcb5ed6e74721e4a361fef0c57374cf5d2d3e7b6fcef23",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -8682,7 +8692,7 @@
             },
             {
               "form": "import",
-              "line": 27,
+              "line": 30,
               "names": [
                 {
                   "name": "StoryboardConnection",
@@ -8738,25 +8748,25 @@
             {
               "in": "resolveRef",
               "kind": "throw",
-              "line": 109
+              "line": 112
             },
             {
               "in": "resolveRef",
               "kind": "throw",
-              "line": 114
+              "line": 117
             },
             {
               "in": "validateAgainst",
               "kind": "catch",
-              "line": 317
+              "line": 320
             },
             {
               "in": "assertEnvelope",
               "kind": "throw",
-              "line": 339
+              "line": 342
             }
           ],
-          "hash": "24178eb7a1f8876ada7bbba2458dd4f606417a669359c273bfd32f917d7e9ac3",
+          "hash": "d5e7f376748afbc1c8bd6f64e31984823045bcab87551da2efda3895f4b771e7",
           "importOrder": [
             "packages/rpg-storyboard-domain/schema/quest-handoff.json",
             "packages/rpg-storyboard-domain/schema/project-handoff.json"
@@ -8768,7 +8778,7 @@
           "path": "packages/rpg-storyboard-domain/src/handoffValidate.ts"
         },
         {
-          "hash": "0b512799a75ef1da6b3bc4158bd95223f8223495ddd2bb6ccbcef432c0401b61",
+          "hash": "14100c45203862e275f9cb6e595b0e02a134ede5023079ebc8f422069a82c28a",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/combatSpec.ts",
@@ -8803,11 +8813,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "13964479f82ade7b9474955d2377bc7e7dae0b0038130aa1201030a4f6840773",
+          "hash": "57f6b70d8e7799329cd9589652250765a155ae8af50b3215afc6874fd8a0d57a",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -8825,7 +8835,7 @@
             },
             {
               "form": "import",
-              "line": 22,
+              "line": 25,
               "names": [
                 {
                   "name": "DENSITY_SOFT_CAP"
@@ -8881,11 +8891,11 @@
             "updateFrameContent",
             "updateFramePosition"
           ],
-          "hash": "570fcc703914f2ee8eef551b8086bc46e0d7412ec3aea45bdb7185d5c7727a1e",
+          "hash": "0f2b30d144187b449ad3e21694e149dff2de700403a3e5c912ae1f1e9cc40e41",
           "importNames": [
             {
               "form": "import",
-              "line": 24,
+              "line": 27,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -8921,11 +8931,11 @@
           "path": "packages/rpg-storyboard-domain/src/project.ts"
         },
         {
-          "hash": "98bf6e1a70f1659d88b3d3a5e3cf0276698163df2a12da278c5bd482dbbe4800",
+          "hash": "9bc2743c434264d4279eb11c30963af2f84d042fb89f5a42ceb1de2abe8bc7c5",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -8943,7 +8953,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -8971,11 +8981,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "663c8eb27c99fbbaebdc86f8722684463d17f4c8d3f63b206db8c6fed33380df",
+          "hash": "2e3b2b205e19f9e7684874491824761188d467f0d3f6b9c706bd2f50ae3310a7",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "FrameAnnotation",
@@ -9004,7 +9014,7 @@
             },
             {
               "form": "reexport",
-              "line": 20,
+              "line": 23,
               "names": [
                 {
                   "name": "StoryboardConnectionType",
@@ -9036,11 +9046,11 @@
           "path": "packages/rpg-storyboard-domain/src/schema.ts"
         },
         {
-          "hash": "dba550720453cb2debfe0e53032cec7accf0f8c038f0b5aecfe6d3145978c6ba",
+          "hash": "adc614025bed4f9151ab08fab7f3e6d16541b6cb95d65ae78aca53889f505821",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -9058,7 +9068,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 10,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -9095,14 +9105,14 @@
             {
               "in": "createStoryboardFromTemplate",
               "kind": "throw",
-              "line": 1189
+              "line": 1192
             }
           ],
-          "hash": "922b5c95fe817566cdd393271c21e929d11ce1fd8ba3c1a8759924d13d8ecaf9",
+          "hash": "3c3f76095789dc36b83cb3bbdd079e6a78315fe54011c5e9370192c2394a2b87",
           "importNames": [
             {
               "form": "import",
-              "line": 18,
+              "line": 21,
               "names": [
                 {
                   "name": "CreateStoryboardInput",
@@ -9130,11 +9140,11 @@
           "exports": [
             "validateRpgStoryboard"
           ],
-          "hash": "bee6fe7272eecddc2a9257109c01bf40acdd3983341fc454fda1852dbf20ca5b",
+          "hash": "807058082153f70545b1c431c442e75ec361bb0fda6c134d5e897281e6dd108f",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "validateStoryboard"
@@ -9170,11 +9180,11 @@
           "path": "packages/rpg-storyboard-domain/src/validate.ts"
         },
         {
-          "hash": "94b8679e48c1ebfc7d7fe11c3407dfbe58d010b00a69eee54a848943760c6504",
+          "hash": "7eaf6608ec530bb23c086083e6365a98b1e77aef11d2bb59730bbc2a9902ff77",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "describe"
@@ -9220,7 +9230,7 @@
           "exports": [
             "compileHandoffToWorldForgePack"
           ],
-          "hash": "caacb5f3615c532741b6fe8eb0962f483e0c4d0c634d77619d3e1f78c667e2b2",
+          "hash": "d15a119edab39a4f99bbc8db2f0371660fb38bd06e59e5182bfd2d8bfe3cb43e",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
@@ -9240,11 +9250,11 @@
           "path": "packages/rpg-storyboard-domain/tsconfig.json"
         },
         {
-          "hash": "3b489b4129a6d19091a3a6b5fc49a0277dd3930c45e0081c9011711ecbcef739",
+          "hash": "9d85614ac840ebb1a21220d2d34d992c21488697354d743f8d8aa7d096980b36",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "defineConfig"
@@ -9397,11 +9407,11 @@
         },
         {
           "constantOnly": true,
-          "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "hash": "1d66991b217c38a43be209aeb5a64f83c13270f6f6dfbba4f15c5258b4946546",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "docsLoader"
@@ -9413,7 +9423,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 6,
               "names": [
                 {
                   "name": "docsSchema"
@@ -9433,19 +9443,19 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "8b2bea925e72886e4b0056a1b38974fc74a530ce1d187021b7d4fdfad0266100",
+          "hash": "bca72d9d83f307f7d37fd2ddc71debf3f2eacac452f21c9f2e9580e3ea944ee2",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "8e847479c10cb30b0094e8ae78e56069de4a98036e2996e589ee5e0393d4bb4e",
+          "hash": "9a808b8d1e4bb67445907987fe3552f4da7d61ba23969712e775a746b24de41d",
           "path": "site/src/content/docs/handbook/cinematic-playlist.md"
         },
         {
-          "hash": "acdbda81177cbc6087969d11de414cf9f922c386a361c844e04e0322f10426c8",
+          "hash": "2cfc4638536784f37235d5ce3daebe9cf2be7e596cddac9be8eca44bb5d65bbd",
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "c69bb552d122d29acbd0c62aff6ee7dbd05730da0503a6721daa6ccae7863dbf",
+          "hash": "2fa7740efb16946c6f136b9dfc573d1fe47746e868dcf8745dce057ab88a9ac0",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -9457,7 +9467,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "06ffa28ca81fd7aa67b5f72f05a49fd1100fa26f5aa79d472a79cb0a961ed39c",
+          "hash": "0165c2512641a4a856094765afca2dcd4fdfece5fa34d017c75b0f61527483b2",
           "path": "site/src/content/docs/handbook/marketing-storyboard.md"
         },
         {
@@ -9469,11 +9479,11 @@
           "path": "site/src/content/docs/handbook/usage.md"
         },
         {
-          "hash": "b1444b6325542ad34a8f563c85dcf80d6da0b85d6089d1904658ec27d6c755f9",
+          "hash": "bf5ce85a9690a7df5b1b0800c11d77dec22da60f956c3fa2fe66cecb2643678d",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "default"
@@ -9485,7 +9495,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "default"
@@ -9497,7 +9507,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "default"
@@ -9509,7 +9519,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "default"
@@ -9521,7 +9531,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "default"
@@ -9533,7 +9543,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "default"
@@ -9545,7 +9555,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "default"
@@ -9574,11 +9584,11 @@
         },
         {
           "constantOnly": true,
-          "hash": "244559699a34c4cd8cb22b9506c46e8116546fc0c68d458ad117ba0e392f9d40",
+          "hash": "102205dc77cc096543e1de42aaf549732985aafe1a7737fe47489a7a46c29580",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "SiteConfig",
@@ -9668,18 +9678,18 @@
           "path": "packages/storyboard-canvas/README.zh.md"
         },
         {
-          "hash": "7a3cf1580652ea61b792da3d52249d2404267db5ad7537cbb2924294927931f5",
+          "hash": "7c48030ae31ffecfe0a4c2971e293fc9dd7831d9d10568e2a731453eab1ded4d",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
           "exports": [
             "AccessibleFrameList"
           ],
-          "hash": "b74f624d7770106bb1e55cf37eba8e6cafe9ed065cf6ec769371f007dea9ad6c",
+          "hash": "926d5fc0b82eab2cce40c9b16fe408b6210ba8e5e9d248489ca93b3ba11cdf86",
           "importNames": [
             {
               "form": "import",
-              "line": 35,
+              "line": 38,
               "names": [
                 {
                   "name": "default"
@@ -9732,14 +9742,14 @@
             {
               "in": "measureLabelWidth",
               "kind": "catch",
-              "line": 52
+              "line": 55
             }
           ],
-          "hash": "06101d7cac03fa9ae65d8b6e2ef5960edf416f2d17eaf9a4f9b71c06eedc871a",
+          "hash": "112a56d6a135ef578d54dacb24db844fa99bae3fd307d5c308e519547419a10b",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "memo"
@@ -9754,7 +9764,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "Group"
@@ -9775,7 +9785,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "default"
@@ -9818,14 +9828,14 @@
             {
               "in": "measureBadgeTextWidth",
               "kind": "catch",
-              "line": 58
+              "line": 61
             }
           ],
-          "hash": "4c0139d649ec7ce63dfaf0051e628bdfb5cd2607aef4f34ed24c773e3f52c8af",
+          "hash": "d585da59cb3b58274ca07d5e50907b2572b570c5be32e7ecf731f76f78c1b8af",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "Group"
@@ -9843,7 +9853,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 14,
               "names": [
                 {
                   "name": "default"
@@ -9855,7 +9865,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 15,
               "names": [
                 {
                   "name": "KonvaEventObject",
@@ -9894,11 +9904,11 @@
           "path": "packages/storyboard-canvas/src/FrameCard.tsx"
         },
         {
-          "hash": "bff2bc44afcb4c2d606ac8ba3af4fd216134a05a4dd69ae2ac897027e95c3f34",
+          "hash": "234d26faa6ddc7bd7de6dd0ac85ae09e700af530a69a69dfcd6b55b1514159dd",
           "importNames": [
             {
               "form": "import",
-              "line": 27,
+              "line": 30,
               "names": [
                 {
                   "name": "default"
@@ -9928,7 +9938,7 @@
             },
             {
               "form": "import",
-              "line": 35,
+              "line": 38,
               "names": [
                 {
                   "name": "Stage"
@@ -9943,7 +9953,7 @@
             },
             {
               "form": "import",
-              "line": 36,
+              "line": 39,
               "names": [
                 {
                   "name": "default",
@@ -9996,11 +10006,11 @@
           "path": "packages/storyboard-canvas/src/StoryboardCanvas.tsx"
         },
         {
-          "hash": "515f9db730b49c197c32c4245b13d3d20649de78a06b6a7b28d88d044a6b3d95",
+          "hash": "8c126626e90b70640dce8c7cf825f13dd0d76cd693aa5f77ceded143f82b57fb",
           "importNames": [
             {
               "form": "import",
-              "line": 4,
+              "line": 7,
               "names": [
                 {
                   "name": "describe"
@@ -10039,15 +10049,15 @@
             "isNavKey",
             "nextFrameIndex"
           ],
-          "hash": "81427e299856d6ac8ff1212d1709a4aa9180323fc68f98cb42f80bf5b1db1981",
+          "hash": "afcdf6356186ec2343c82d7363058794463b26d2eb9f8393567547748b946b55",
           "path": "packages/storyboard-canvas/src/a11yNav.ts"
         },
         {
-          "hash": "9e88d349796dde90a79e8fc8b8c118b1353cd6f5ba77284c6f518974fb9f1a21",
+          "hash": "51d8bc8f0e3b128aedde20be1b091a0ef3db72b1f29ca03f1859767e9381cef8",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10065,7 +10075,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -10098,18 +10108,18 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "b0bb84c57f6189a71b454fbe77a843b21abb687848fc61ac527502f39c09a20e",
+          "hash": "619d490e024b47ef3687a76df415a33921cae378209fc3ba2657332a1cb7594e",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
           "path": "packages/storyboard-canvas/src/defaults.ts"
         },
         {
-          "hash": "f5ef10e44e6e41e788cb448e4f24b5acb67c3c25f2abcb9f4da9fedf7087e7d7",
+          "hash": "ce97dada1b8687c8264080c17b2c16468be18e640e19af50f1ff219510272c6c",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10143,15 +10153,15 @@
             "canvasDensityLevel",
             "densityChipLabel"
           ],
-          "hash": "c9ac894444a017fd99c7f311466c546962ac8a3718e40cabfb2718a5265502fd",
+          "hash": "dd60d92f427503e6fe4e1b8477162c707e1af8af71671300fbe42b090de6b782",
           "path": "packages/storyboard-canvas/src/densityChip.ts"
         },
         {
-          "hash": "186cd7b378e266f397b5025fd9e53fcbcac81bc29f62a410eb75464057a8b942",
+          "hash": "368e3a0be38e815ff86a33957014dad1b27ad7c18f0b4f6866411442995d9d68",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10193,7 +10203,7 @@
             "frameTypeLabel",
             "headerLabel"
           ],
-          "hash": "85f875b90786f56ca24461cec9c341cf10781030d3a19f1a69833f9052caff23",
+          "hash": "262f7f17103972ae002626382ce845060946edc39cce0ef8b3c1955bac35980a",
           "importOrder": [
             "packages/storyboard-canvas/src/types.ts",
             "packages/storyboard-canvas/src/defaults.ts",
@@ -10207,11 +10217,11 @@
           "path": "packages/storyboard-canvas/src/frameText.ts"
         },
         {
-          "hash": "b8edff9e9ec0b44deb69ac7a5328ee9d8a76d6200312467655bd9d68dde68404",
+          "hash": "974b586c3c7aaa0d6231bed9b3bc253a7c750d62abeb435b8a38d356adadfd4f",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10244,11 +10254,11 @@
           "exports": [
             "humanizeType"
           ],
-          "hash": "9f5d6b04a1d58276a98f7376d4f5527fb9ba0ee3939effb14ac51382ae7da9bd",
+          "hash": "d79f0084c8b28672e230f3507405f6e394a98fd26db699274b0a547dc4582863",
           "path": "packages/storyboard-canvas/src/humanizeType.ts"
         },
         {
-          "hash": "c00bad09d73a3a81e0d28a49eaa82e2ad99a38fd05994b473b03d46a88dd3530",
+          "hash": "505cb4342cacc81d72f37c3a6e5a2ebc979e7c640fe77c718026798169f840ea",
           "importOrder": [
             "packages/storyboard-canvas/src/StoryboardCanvas.tsx",
             "packages/storyboard-canvas/src/FrameCard.tsx",
@@ -10279,11 +10289,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "e82a087587312ac8d7b13dee9cdf824d5e2a109fdfa8780b695f337b3a4d0cd3",
+          "hash": "3537a760daadd5931b0c49faecb32448494cc541baa2b1cb6e804ee52ced0360",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10320,18 +10330,18 @@
             "reconcilePositions",
             "shouldAutoFit"
           ],
-          "hash": "6544730766ae7df3b835411071b772b68b0c484d236c2a44b1b0d1619f0a2917",
+          "hash": "e4e5bba30065e05fb79e7d9e8b66db0af20a2b55d1e5caa55d04e6a53413ae37",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
           "path": "packages/storyboard-canvas/src/positions.ts"
         },
         {
-          "hash": "1ee1df0d64b7f9d497c1b6cacde70fcc233b5a125c9d88eaa9c7b523e52e261d",
+          "hash": "3520ee375793305e2b811241574c7d7430a32efe64921d0bc178bdc5869d133f",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10364,19 +10374,19 @@
           "exports": [
             "typeBarLabelFill"
           ],
-          "hash": "9681d0e6080bdb044f4fbb178b1d5114cec2bf46a838c88ba0876d6ff84a5ded",
+          "hash": "406c07f40a9330031529b50f5323b580fc8099cc0e640d20074d334c5106a287",
           "path": "packages/storyboard-canvas/src/typeBarFill.ts"
         },
         {
-          "hash": "a60564774589e4be8b26c12d10f3acc1a5abf1970c5ab2aa85ed686302fa749f",
+          "hash": "03e3946e9179dc3d91fe7f210ae0c1234c2fad0e3147a087301e787b14b3e6df",
           "path": "packages/storyboard-canvas/src/types.ts"
         },
         {
-          "hash": "86d596e2f87945b72e00b660f2deb6824c3dff7049520ca142fcde3648fbb04d",
+          "hash": "cce199a0d22b5f240fc898cc73445d2fbfa06e142d57138ecef277ce01b215d5",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10418,18 +10428,18 @@
             "zoomAtPoint",
             "zoomFromCenter"
           ],
-          "hash": "bc11c478e358cf24f6599aab76a92dd6a825cbe15daee99d72cf218d6db4fcaa",
+          "hash": "f977fd2a3d3c13c6e980200297e74412551e9426b9bea0f61be878c9b78230ef",
           "importsFiles": [
             "packages/storyboard-canvas/src/defaults.ts"
           ],
           "path": "packages/storyboard-canvas/src/viewport.ts"
         },
         {
-          "hash": "c0aafe41dba9f986c803caa67f56e217f9004f4f667575b9a693ebb215b32ad4",
+          "hash": "5004a6781f5a1480f6e44ed6ffdc21267e99fbd0b35eb50db052ec6baf56e7e0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10469,7 +10479,7 @@
             "childIds",
             "toIdSet"
           ],
-          "hash": "fada36dc85c16633a0c31863a9d769d9fbd7dfd9f19f81e56ba7cbb51c40e02c",
+          "hash": "db1591f753c63df616387bd1108d62a92a4a2deb75a60da19f9c6815673b563b",
           "importsFiles": [
             "packages/storyboard-canvas/src/types.ts"
           ],
@@ -10480,11 +10490,11 @@
           "path": "packages/storyboard-canvas/tsconfig.json"
         },
         {
-          "hash": "163f77a468348f6732cb51ecd62926fa71bfd2bafac0904b5a69f94ed6530cd3",
+          "hash": "762ba10d9640187edcc5fb27d85f264b2530f69c8af831f6612aa084f8a66218",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -10574,7 +10584,7 @@
           "path": "packages/storyboard-core/README.zh.md"
         },
         {
-          "hash": "64f146bd00d866ad95a75ba490cd7f0494cca1c45bffaa9bfcf2ef7f62325707",
+          "hash": "1007516cad77d5eb2b11b1f7e90caf9fc601fdcf32a372b1b2861593299cf9d2",
           "path": "packages/storyboard-core/package.json"
         },
         {
@@ -10582,11 +10592,11 @@
           "path": "packages/storyboard-core/schema/storyboard.schema.json"
         },
         {
-          "hash": "f174ae0122aadce9acc49381389b9a3a6e792ae032827f637d179fa64f69df0a",
+          "hash": "ea0e8284c9c7eb90fb5d6548cff72f0065d92cc7e1f462f9e1525344a1156099",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10604,7 +10614,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -10632,11 +10642,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "2a97c61a88cb832eb9112c7071814e67c3938194f5d8f4634d4ae8704be1b7e3",
+          "hash": "533141b41c18b89b3d19ccdbbb61059a2a4f7c899bfed9e1b60518ac2d684030",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10669,11 +10679,11 @@
           "exports": [
             "measureBoardDensity"
           ],
-          "hash": "9579834425e6d8445e83ed8a1abbc235a8f3191c986ed6d55dbf7bfbfad46ed7",
+          "hash": "84c62a3c202a90081f94637d9968ca6fa4395e4f370b0854cfc712b1c7538451",
           "path": "packages/storyboard-core/src/density.ts"
         },
         {
-          "hash": "dd3ae913eddd1b0acb796204c7c7291a763135e3f89a5f222d80e1ca3236914c",
+          "hash": "dc56bf0064c6f6225b16882538b461ae2605bb5f5b096df0e8d5383782fa4f23",
           "importOrder": [
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/validate.ts",
@@ -10692,11 +10702,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "0e53c65258b77037c82d2d8a8875e7d452dc6079cc246521dead32b0a34eca3d",
+          "hash": "6d47e9e4ada217949aeb13ee353ecca3c61327c0f66895bd54224828c4860284",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -10733,18 +10743,18 @@
             "expandFan",
             "visibleFrames"
           ],
-          "hash": "07af3dd73d7372ab89dadc7a6357dd70688b529996d22d5381b72c491b7a7593",
+          "hash": "793c37b44626923eca80b2eae29b586172f216ef7d209663bb7f468b32eb1799",
           "importsFiles": [
             "packages/storyboard-core/src/schema.ts"
           ],
           "path": "packages/storyboard-core/src/nest.ts"
         },
         {
-          "hash": "0716f1faaec0fd1aed5a224bcbf467a40362f24367a7ec1ba37189a15846f45d",
+          "hash": "6e123488f9d8787dbf16b6d438d1a4669118c71355c04039c0eeb59be2e942fe",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "describe"
@@ -10779,15 +10789,15 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "cc6a7eede31050e40092ec4c4c59fc0596468d927f93ad2c3e9b3a940a369d38",
+          "hash": "3c8a6908a2d7d712d78b0762cc5c46a7613d4786e95aca5b78c0263442dcf171",
           "path": "packages/storyboard-core/src/schema.ts"
         },
         {
-          "hash": "666fed8b47d3a09776142c2dcf442932fa3c611e9d29ebd48bb7817fede30aab",
+          "hash": "3b43f25c2571cbea5e458aeaacc305bba6b40963060e7b401192ec61d58db919",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "describe"
@@ -10817,15 +10827,15 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "67a5cbf8bfa294d72181af6bd51ecacdba86225b5be45f65ef07193a76ce9168",
+          "hash": "9826231183f8bbea20fb1295585a0f9b47b8781fa0e713cdd0126abd4b474e43",
           "path": "packages/storyboard-core/src/tokens.ts"
         },
         {
-          "hash": "255577d86d9cc825d40099e303e488de5643af962969ce01bf41346f17a0ee87",
+          "hash": "ee620949d8fe06ed0feb659d7113cbf4e421cee90ac983d41615f5ad4fab9a0a",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "describe"
@@ -10863,7 +10873,7 @@
           "exports": [
             "validateStoryboard"
           ],
-          "hash": "515221c7a4d350dfca6f86a855b6d852cdedbbda9fec910f4d84ee827109db7c",
+          "hash": "f7c38969359d14ef62745869b2b52dd9c3399b5aefbc0a0a53fb3c92ff0e542d",
           "importsFiles": [
             "packages/storyboard-core/src/schema.ts"
           ],
@@ -10874,11 +10884,11 @@
           "path": "packages/storyboard-core/tsconfig.json"
         },
         {
-          "hash": "5b0902efbc2535bb7d3e7df0eb8bb37ab557487ba65b6a2dbb99cd9cdc8184ae",
+          "hash": "95af4fc53bc57dcb6ee020ecd8f57e19c296e4b41cc18b3f6974ea668db674f3",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -10968,11 +10978,11 @@
           "path": "packages/storyboard-routing/README.zh.md"
         },
         {
-          "hash": "82348cffe48827aaf51e13513fa6d8af124384295d6ebce59552ce2768547601",
+          "hash": "c008170e64d7566b3f4943d1364ee4b6734ec9070ed66b0ae9029cf4bd75c73d",
           "path": "packages/storyboard-routing/package.json"
         },
         {
-          "hash": "b8a60e9f1835ddeb87d40e7cba94e89fd663393b18e0a3b94b5580098d88dc2d",
+          "hash": "270ebcd827d52b954b3cfee2d776ed1d01ab835eb62105e4f47a8d6b6b47d503",
           "importsFiles": [
             "packages/storyboard-routing/src/routes.ts"
           ],
@@ -10980,11 +10990,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "fe148d655b8a6dbddfada21d656b2ea30c3a473ba9c4e50a767eb932a7ccea65",
+          "hash": "013a3dc035ffbd70d6040a20b243141c23fe8447597086d931b9e0b29e42dfb0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -11002,7 +11012,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 5,
               "names": [
                 {
                   "name": "*"
@@ -11030,11 +11040,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4367ff728d8c126dd0d3735ba0d163199aec87d4a2547966521669362f1677de",
+          "hash": "4a7def7c715f68ebc42df35f3d5dc68454d5b558da288b3b9eb8a5233a3e9af4",
           "importNames": [
             {
               "form": "import",
-              "line": 13,
+              "line": 16,
               "names": [
                 {
                   "name": "describe"
@@ -11067,7 +11077,7 @@
           "exports": [
             "createStoryboardRoutes"
           ],
-          "hash": "9e8e39c1c3ba5b896a7241c82ec40fcb047533871299ca78dc69e9584692ceb9",
+          "hash": "3cf2304a707235eacae0f8c903510d2d4958077733b4ce2739c4c5086a655529",
           "path": "packages/storyboard-routing/src/routes.ts"
         },
         {
@@ -11075,11 +11085,11 @@
           "path": "packages/storyboard-routing/tsconfig.json"
         },
         {
-          "hash": "324708195bf2110cea1a8d09924030c14b5b075069dfbdc15fb0503eb261068f",
+          "hash": "7d789247be9f26f5ae00e05933397b2306cbbc910c94294caf1131e3e9207af5",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -11131,7 +11141,7 @@
           "path": "packages/storyboard-storage/README.md"
         },
         {
-          "hash": "c8ff60e0752a6e84f1272621ce3903680b9777c5eb6923fb0032cc4aa41a0e3e",
+          "hash": "d6ea3ab2ec6b7aeba2170c5b7c5c5ed4752597777fb05cdf742d99d038821fda",
           "path": "packages/storyboard-storage/package.json"
         },
         {
@@ -11146,27 +11156,27 @@
             {
               "in": "openDb",
               "kind": "catch",
-              "line": 20
+              "line": 23
             },
             {
               "in": "withStore",
               "kind": "catch",
-              "line": 50
+              "line": 53
             },
             {
               "in": "withStore",
               "kind": "catch",
-              "line": 59
+              "line": 62
             }
           ],
-          "hash": "7475133ec1c2ed62769bbee52eb38b397a748ac085353fa7967afa7dc0d30729",
+          "hash": "7cced33e107f605336e9270e684ee7c41a309d4697d33de8fd937440261fc810",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts"
           ],
           "path": "packages/storyboard-storage/src/idb.ts"
         },
         {
-          "hash": "40e742c12823974a20183e703159f97933ee53549f8c7cd693a023824b3e4013",
+          "hash": "dd7425a24b8a0fa5a47a17d9894c5f3c5200565efcfc29383bceafc79afda4a6",
           "importOrder": [
             "packages/storyboard-storage/src/store.ts",
             "packages/storyboard-storage/src/pack.ts",
@@ -11196,20 +11206,20 @@
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 168
+              "line": 171
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 325
+              "line": 328
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 339
+              "line": 342
             }
           ],
-          "hash": "b0ddef1e8648bd8ed79e0a96c61803d4df80e8b0a58e723a293e4a55c204fdb0",
+          "hash": "750f0a3754e318b0ec54241542ca00b2ef5819316187e7406f3f27d026a66ab3",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts"
@@ -11217,11 +11227,11 @@
           "path": "packages/storyboard-storage/src/pack.ts"
         },
         {
-          "hash": "a79ae2465a04495de9b99f9fc003c64fe9609e7b208da4606220389ef3d3efcd",
+          "hash": "05b6137432472858ad16c5e2fbce0d918229bbaea3bb37e92987a824cf4c2890",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "describe"
@@ -11239,7 +11249,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "default"
@@ -11251,7 +11261,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 13,
               "names": [
                 {
                   "name": "IDBFactory"
@@ -11283,11 +11293,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "df8e5e7914f42b9a0d46c705e24a588032703ea304c2e8b4ce2f3ee2deadc5da",
+          "hash": "32323e3d01184eafd5f24dcd46f9a5a31009745fec9a486d0712bb5975fb154d",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 11,
               "names": [
                 {
                   "name": "describe"
@@ -11308,7 +11318,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 12,
               "names": [
                 {
                   "name": "IDBFactory"
@@ -11343,80 +11353,80 @@
             {
               "in": "devWarn",
               "kind": "catch",
-              "line": 99
+              "line": 102
             },
             {
               "in": "isValidProject",
               "kind": "catch",
-              "line": 107
+              "line": 110
             },
             {
               "in": "runMigrationLadder",
               "kind": "catch",
-              "line": 124
+              "line": 127
             },
             {
               "in": "readLocalStorageRaw",
               "kind": "catch",
-              "line": 269
+              "line": 272
             },
             {
               "in": "readLocalStorageRaw",
               "kind": "catch",
-              "line": 276
+              "line": 279
             },
             {
               "in": "writeLocalStorage",
               "kind": "catch",
-              "line": 325
+              "line": 328
             },
             {
               "in": "enqueueIdbWrite",
               "kind": "catch",
-              "line": 357
+              "line": 360
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 397
+              "line": 400
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 453
+              "line": 456
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 462
+              "line": 465
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 497
+              "line": 500
             },
             {
               "in": "readRawLocalStorageEntries",
               "kind": "catch",
-              "line": 573
+              "line": 576
             },
             {
               "in": "getRawStoreBlob",
               "kind": "catch",
-              "line": 674
+              "line": 677
             },
             {
               "in": "getRawStoreBlob",
               "kind": "catch",
-              "line": 684
+              "line": 687
             },
             {
               "in": "getRawStoreBlobAsync",
               "kind": "catch",
-              "line": 700
+              "line": 703
             }
           ],
-          "hash": "0c5a38f1b414534879c137a4d1afe5fd5f5cdd541b3caddf888609cd9ac412fb",
+          "hash": "b4e5f61909939e85b8c3197d3ffc7ead2738bdf01ffb8f41a591138dc8195ee9",
           "importOrder": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts",
@@ -11432,7 +11442,7 @@
           "path": "packages/storyboard-storage/src/store.ts"
         },
         {
-          "hash": "0a5dd2719056e9b69c2db92e2bb9baaa6ad3a66ab57a60a80bd8538ba4eeded0",
+          "hash": "e7accb286e6ff116e6a091c10858018f9a6f4dbd9a9623c79a14b0961e4f3c93",
           "path": "packages/storyboard-storage/src/types.ts"
         },
         {
@@ -11449,7 +11459,7 @@
             "softSanitizeSingleBoardProject",
             "softSanitizeStoredFrame"
           ],
-          "hash": "98f6a03e94642f3da43782d93d385a1c757f9382cd9b6c1261e1a36b694571fa",
+          "hash": "b1301f6d9a8c42424c5cb2f0cf275bed04b3ff26c765bd146d319f31695a7357",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts"
           ],
@@ -11460,11 +11470,11 @@
           "path": "packages/storyboard-storage/tsconfig.json"
         },
         {
-          "hash": "12b0af88a3ba9fa1290772d71283964bc1277502269078e68a7b01ad1d215e1c",
+          "hash": "69e8d720fba2a80014cb94c11392181b902b1a88a63b1a02b49fc63a5bcaa161",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -11533,6 +11543,14 @@
             "pnpm"
           ],
           "step": "Audit production dependencies"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Verify SPDX license headers"
         },
         {
           "dir": "",
@@ -11734,7 +11752,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "cinematic-storyboard",
@@ -11816,6 +11834,16 @@
         },
         {
           "job": "node-compat",
+          "path": ".github/scripts/check-spdx.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "verify",
+          "path": ".github/scripts/check-spdx.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
           "matched": true,
           "path": "apps/cinematic-storyboard/astro.config.mjs",
           "runKind": "executes",
@@ -12817,7 +12845,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 74,
+      "runsCount": 75,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -13529,7 +13557,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "cinematic-storyboard",
@@ -13587,6 +13615,11 @@
         {
           "job": "publish",
           "path": ".github/scripts/check-pack-contents.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "path": ".github/scripts/check-spdx.mjs",
           "runKind": "executes"
         },
         {
@@ -14081,7 +14114,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 72,
+      "runsCount": 73,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -14400,8 +14433,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "52f0184c34618ac8669ebecdf8b2879441c1f962",
-    "tracked": 373
+    "commit": "e5fce01239309082563b9618acc7640feac5607d",
+    "tracked": 374
   },
   "landings": [
     {
@@ -14429,6 +14462,22 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "apps",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "apps/cinematic-storyboard/src/lib/sequenceBoards.test.ts",
           "call": "readdirSync",
           "confidence": "ast",
@@ -14447,6 +14496,22 @@
         }
       ],
       "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages",
       "writers": []
     },
     {
@@ -14743,6 +14808,27 @@
     {
       "readers": [
         {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-spdx.mjs",
+          "call": "statSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -14794,56 +14880,56 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/cinematic-domain",
       "path": "packages/cinematic-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/marketing-domain",
       "path": "packages/marketing-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/canvas",
       "path": "packages/storyboard-canvas/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/core",
       "path": "packages/storyboard-core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/routing",
       "path": "packages/storyboard-routing/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "@storyboard-os/storage",
       "path": "packages/storyboard-storage/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.3"
+      "version": "1.4.0"
     },
     {
       "name": "site",

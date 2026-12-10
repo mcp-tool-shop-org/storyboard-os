@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-core / nest.ts ────────────────────────────────────────────────
 //
 // Domain-neutral one-level nest. parentFrameId groups children under a parent;

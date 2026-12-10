@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / MarketingProjectList.tsx ─────────────────────────
 //
 // Browser CRUD project list for Marketing campaigns (/projects).

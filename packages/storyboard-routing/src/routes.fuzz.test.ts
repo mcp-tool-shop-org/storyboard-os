@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { createStoryboardRoutes } from './routes';

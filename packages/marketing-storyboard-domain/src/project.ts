@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard-domain / project.ts ────────────────────────────────
 //
 // MarketingStoryboardProject — a durable user-created campaign project built

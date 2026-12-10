@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-domain / playlist.test.ts ─────────────────────────────────────
 //
 // SequencePlaylist is a thin reel of authored sequence ids. It is not an RPG

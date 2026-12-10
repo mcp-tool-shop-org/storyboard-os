@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / ProductionSignalPanel.tsx ─────────────────────────
 //
 // Answers at a glance: "What makes this sequence hard to produce?"

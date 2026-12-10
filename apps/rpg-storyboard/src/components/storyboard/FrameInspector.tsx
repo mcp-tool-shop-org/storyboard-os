@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard / FrameInspector.tsx ─────────────────────────────────────
 //
 // Inspector panel for a selected RPG frame.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-domain / labels.ts ─────────────────────────────────────────────
 //
 // Shared human-readable labels for frame types, connection types, missing-spec

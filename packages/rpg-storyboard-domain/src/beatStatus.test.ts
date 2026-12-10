@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── beatStatus.test.ts ───────────────────────────────────────────────────────
 //
 // Tests for the RPG domain readiness model.

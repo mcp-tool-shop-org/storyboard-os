@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / typeBarFill.ts ───────────────────────────────────────
 //
 // Type-bar copy sits at 10px bold on a Rect filled with style.accent at 0.85

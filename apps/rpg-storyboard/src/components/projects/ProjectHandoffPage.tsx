@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── ProjectHandoffPage.tsx ───────────────────────────────────────────────────
 //
 // Client-only React component for /projects/handoff?id=...

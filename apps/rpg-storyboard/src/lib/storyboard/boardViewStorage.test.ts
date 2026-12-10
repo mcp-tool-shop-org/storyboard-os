@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── boardViewStorage.test.ts ────────────────────────────────────────────────
 //
 // F-a49b09c9: per-board zoom/pan persists in sessionStorage across remount.

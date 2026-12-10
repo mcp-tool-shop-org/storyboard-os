@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // Empty-list copy for the Projects page.
 // First-run and STORE_UNREADABLE / STORE_CORRUPT must not share CTA wording —
 // corrupt roots refuse writes, so "Browse Templates" is a dead end.

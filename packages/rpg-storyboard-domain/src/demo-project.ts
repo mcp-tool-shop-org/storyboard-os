@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-storyboard-domain / demo-project.ts ─────────────────────────────────
 //
 // The Tollhouse Ledger — canonical demo project for the RPG storyboard vertical.

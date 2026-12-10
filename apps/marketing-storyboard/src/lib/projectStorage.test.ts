@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── marketing-storyboard / lib/projectStorage.test.ts ───────────────────────
 
 import { describe, it, expect, beforeEach, afterAll } from 'vitest';
@@ -10,11 +13,15 @@ import {
 import { exportProjectPack } from '@storyboard-os/storage';
 import {
   hydrateMarketingStore,
+  flushMarketingStore,
   listMarketingProjects,
   getMarketingProject,
   saveMarketingProjectAsync,
   deleteMarketingProjectAsync,
+  getLastMarketingReadWarning,
+  downloadRawMarketingStoreBlobAsync,
   serializeMarketingProjectPack,
+  downloadMarketingProjectPack,
   importMarketingProjectPack,
   resetMarketingStoreCache,
 } from './projectStorage';
@@ -88,6 +95,86 @@ describe('marketing projectStorage (IndexedDB + Project Packs)', () => {
     if (!res.ok) {
       expect(res.warning.code).toBe('RECORDS_DROPPED');
       expect(res.warning.message).toContain('rpg');
+    }
+  });
+
+  it('handles rename-on-conflict, structural rejection, flush, and download helpers', async () => {
+    await hydrateMarketingStore();
+    expect(getLastMarketingReadWarning()).toBeNull();
+
+    const proj = createCampaignProject({ title: 'Autumn Launch', templateId: 'product_launch' });
+    await saveMarketingProjectAsync(proj);
+    await flushMarketingStore();
+
+    // Conflict rename preserves original and creates copy.
+    const dup = await importMarketingProjectPack(serializeMarketingProjectPack(proj), {
+      generateId: () => 'mkt-copy-1',
+    });
+    expect(dup.ok).toBe(true);
+    if (dup.ok) {
+      expect(dup.renamed).toBe(true);
+      expect(dup.project.id).toBe('mkt-copy-1');
+    }
+
+    // Broken connection fails validateStoryboard on import.
+    const broken = createCampaignProject({ title: 'Broken Edge', templateId: 'product_launch' });
+    broken.storyboard.connections = [
+      { id: 'bad', fromFrameId: 'missing', toFrameId: broken.storyboard.frames[0].id, type: 'sequence' },
+    ];
+    const rejected = await importMarketingProjectPack(serializeMarketingProjectPack(broken));
+    expect(rejected.ok).toBe(false);
+
+    // Invalid project shape & corrupt store root refusal on import.
+    expect(
+      (
+        await importMarketingProjectPack(
+          JSON.stringify({
+            kind: 'storyboard-project-pack',
+            domain: 'marketing',
+            schemaVersion: 1,
+            exportedAt: '2026-12-09T00:00:00.000Z',
+            project: { id: 'bad', title: 'Bad' },
+          }),
+        )
+      ).ok,
+    ).toBe(false);
+
+    // Missing progress field normalized on import.
+    const noProg = { ...proj } as unknown as Record<string, unknown>;
+    delete noProg.progress;
+    const normalized = await importMarketingProjectPack(
+      JSON.stringify({
+        kind: 'storyboard-project-pack',
+        domain: 'marketing',
+        schemaVersion: 1,
+        exportedAt: '2026-12-09T00:00:00.000Z',
+        project: noProg,
+      }),
+      { strategy: 'overwrite' },
+    );
+    expect(normalized.ok).toBe(true);
+    if (normalized.ok) expect(normalized.project.progress).toEqual({ frames: {} });
+
+    // Download helpers fail closed without DOM and succeed with stubbed DOM.
+    expect(downloadMarketingProjectPack(proj)).toBe(false);
+    expect(await downloadRawMarketingStoreBlobAsync()).toBe(false);
+
+    const origDoc = (globalThis as Record<string, unknown>).document;
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    (globalThis as Record<string, unknown>).document = {
+      createElement: () => ({ href: '', download: '', click() {} }),
+    };
+    URL.createObjectURL = () => 'blob:mock';
+    URL.revokeObjectURL = () => {};
+    try {
+      expect(downloadMarketingProjectPack(proj)).toBe(true);
+      expect(await downloadRawMarketingStoreBlobAsync()).toBe(true);
+    } finally {
+      if (origDoc === undefined) delete (globalThis as Record<string, unknown>).document;
+      else (globalThis as Record<string, unknown>).document = origDoc;
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
     }
   });
 });

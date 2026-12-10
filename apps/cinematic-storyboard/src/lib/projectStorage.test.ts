@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── cinematic-storyboard / lib/projectStorage.test.ts ───────────────────────
 
 import { describe, it, expect, beforeEach, afterAll } from 'vitest';
@@ -9,14 +12,18 @@ import {
   setCinematicChecklistComplete,
   generateProductionBrief,
 } from '@storyboard-os/cinematic-domain';
-import { exportProjectPack } from '@storyboard-os/storage';
+import { exportProjectPack, idbWriteEnvelope } from '@storyboard-os/storage';
 import {
   hydrateCinematicStore,
+  flushCinematicStore,
   listCinematicProjects,
   getCinematicProject,
   saveCinematicProjectAsync,
   deleteCinematicProjectAsync,
+  getLastCinematicReadWarning,
+  downloadRawCinematicStoreBlobAsync,
   serializeCinematicProjectPack,
+  downloadCinematicProjectPack,
   importCinematicProjectPack,
   resetCinematicStoreCache,
 } from './projectStorage';
@@ -96,5 +103,106 @@ describe('cinematic projectStorage (multi-sequence IndexedDB + Project Packs)', 
       expect(res.warning.code).toBe('RECORDS_DROPPED');
       expect(res.warning.message).toContain('marketing');
     }
+  });
+
+  it('handles rename-on-conflict, empty/broken sequence rejection, flush, and download helpers', async () => {
+    await hydrateCinematicStore();
+    expect(getLastCinematicReadWarning()).toBeNull();
+
+    const proj = createCinematicProject({ title: 'Winter Reel', templateId: 'trailer_flow' });
+    await saveCinematicProjectAsync(proj);
+    await flushCinematicStore();
+
+    // Conflict rename preserves original.
+    const dup = await importCinematicProjectPack(serializeCinematicProjectPack(proj), {
+      generateId: () => 'cine-copy-1',
+    });
+    expect(dup.ok).toBe(true);
+    if (dup.ok) {
+      expect(dup.renamed).toBe(true);
+      expect(dup.project.id).toBe('cine-copy-1');
+    }
+
+    // Empty storyboards rejected.
+    const emptyPack = JSON.stringify({
+      kind: 'storyboard-project-pack',
+      domain: 'cinematic',
+      schemaVersion: 1,
+      exportedAt: '2026-12-09T00:00:00.000Z',
+      project: { ...proj, storyboards: [], reelSequenceIds: [] },
+    });
+    expect((await importCinematicProjectPack(emptyPack)).ok).toBe(false);
+
+    // Broken sequence edge rejected.
+    const broken = createCinematicProject({ title: 'Broken Seq', templateId: 'trailer_flow' });
+    broken.storyboards[0].connections = [
+      { id: 'bad', fromFrameId: 'ghost', toFrameId: broken.storyboards[0].frames[0].id, type: 'sequence' },
+    ];
+    expect((await importCinematicProjectPack(serializeCinematicProjectPack(broken))).ok).toBe(false);
+
+    // Invalid project shell rejected; missing progress/reelSequenceIds normalized on import.
+    expect(
+      (
+        await importCinematicProjectPack(
+          JSON.stringify({
+            kind: 'storyboard-project-pack',
+            domain: 'cinematic',
+            schemaVersion: 1,
+            exportedAt: '2026-12-09T00:00:00.000Z',
+            project: { id: 'bad', title: 'Bad' },
+          }),
+        )
+      ).ok,
+    ).toBe(false);
+
+    const noReelOrProg = { ...proj } as unknown as Record<string, unknown>;
+    delete noReelOrProg.reelSequenceIds;
+    delete noReelOrProg.progress;
+    const normalized = await importCinematicProjectPack(
+      JSON.stringify({
+        kind: 'storyboard-project-pack',
+        domain: 'cinematic',
+        schemaVersion: 1,
+        exportedAt: '2026-12-09T00:00:00.000Z',
+        project: noReelOrProg,
+      }),
+      { strategy: 'overwrite' },
+    );
+    expect(normalized.ok).toBe(true);
+    if (normalized.ok) {
+      expect(normalized.project.reelSequenceIds).toEqual([proj.storyboards[0].id]);
+      expect(normalized.project.progress).toEqual({ sequences: {} });
+    }
+    expect(getCinematicProject('does-not-exist')).toBeUndefined();
+
+    // Download helpers fail closed without DOM and succeed with stubbed DOM.
+    expect(downloadCinematicProjectPack(proj)).toBe(false);
+    expect(await downloadRawCinematicStoreBlobAsync()).toBe(false);
+
+    const origDoc = (globalThis as Record<string, unknown>).document;
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    (globalThis as Record<string, unknown>).document = {
+      createElement: () => ({ href: '', download: '', click() {} }),
+    };
+    URL.createObjectURL = () => 'blob:mock';
+    URL.revokeObjectURL = () => {};
+    try {
+      expect(downloadCinematicProjectPack(proj)).toBe(true);
+      expect(await downloadRawCinematicStoreBlobAsync()).toBe(true);
+    } finally {
+      if (origDoc === undefined) delete (globalThis as Record<string, unknown>).document;
+      else (globalThis as Record<string, unknown>).document = origDoc;
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+    }
+
+    // Corrupt IndexedDB root refuses import cleanly (and auto-hydrates if cache was reset).
+    const idb = (globalThis as Record<string, unknown>).indexedDB as IDBFactory;
+    await idbWriteEnvelope(idb, 'cinematic-sb', 'not-an-envelope');
+    resetCinematicStoreCache();
+    const refused = await importCinematicProjectPack(serializeCinematicProjectPack(proj));
+    expect(refused.ok).toBe(false);
+    expect(await downloadRawCinematicStoreBlobAsync()).toBe(false);
   });
 });

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── storyboard-canvas / frameText.ts ─────────────────────────────────────────
 //
 // Shared display-text seawall for FrameCard (Konva) and AccessibleFrameList

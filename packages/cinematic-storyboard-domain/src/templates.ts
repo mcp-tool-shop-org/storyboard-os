@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── Cinematic Domain — Templates ────────────────────────────────────────────
 //
 // Gold-SPEC worked examples (T1). Camera grammar is cinematic Sequencer

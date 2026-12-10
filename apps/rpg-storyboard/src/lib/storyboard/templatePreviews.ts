@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── templatePreviews.ts ──────────────────────────────────────────────────────
 //
 // Shared helper that generates the three RPG template preview storyboards.

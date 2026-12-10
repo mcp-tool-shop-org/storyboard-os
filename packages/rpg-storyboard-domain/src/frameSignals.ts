@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // ─── rpg-domain / frameSignals.ts ────────────────────────────────────────────
 //
 // Domain helpers that extract game-state and branch-logic signals from RPG

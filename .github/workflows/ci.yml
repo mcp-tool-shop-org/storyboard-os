@@ -73,6 +73,9 @@ jobs:
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
 
+      - name: Verify SPDX license headers
+        run: pnpm run check:spdx
+
       - name: Build packages
         run: pnpm run build:packages
 

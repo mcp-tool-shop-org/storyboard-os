@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 import type { SiteConfig } from '@mcptoolshop/site-theme';
 // Pull version from root package.json so the hero badge auto-updates on bump.
 // Vite resolves JSON imports at build time (resolveJsonModule: true in tsconfig).

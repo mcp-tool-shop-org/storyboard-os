@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
 // Lockstep: published 2020-12 envelope vs validateStoryboard (no Ajv).
 // Shape codes fail both. Graph invariants (duplicate ids, unknown refs,
 // self-loops, duplicate edges) are the runtime seawall — JSON Schema 2020-12
