@@ -18,65 +18,57 @@
 
 ---
 
-Una piattaforma per la creazione di storie visive, pensata per la narrazione interattiva: missioni, campagne, sequenze cinematografiche e la logica di produzione che le collega.
+Una piattaforma di creazione di storie visive per la realizzazione di narrazioni implementabili: missioni, campagne, sequenze cinematografiche, sceneggiature e la logica di produzione che le collega, abbinata a un componente CLI isolato dalla rete e a un server MCP v2 stdio.
 
-**Tre aree di applicazione, una piattaforma:**
+**Quattro aree di applicazione, una piattaforma:**
 
 | Area di applicazione | Dominio |
 |---|---|
-| `rpg-storyboard` | Missioni/narrazione di giochi di ruolo (RPG): strumento di creazione pronto per l'implementazione. |
-| `marketing-storyboard` | Lancio di una campagna: preparazione al lancio + percorso critico. |
-| `cinematic-storyboard` | Trailer/cutscene/video esplicativo: creazione di storyboard per la produzione. |
+| `rpg-storyboard` | Missioni/narrazione di giochi di ruolo (RPG) — creazione pronta per l'implementazione + Godot `.tres` |
+| `marketing-storyboard` | Lancio di una campagna — percorso critico Forward-DAG, rilevamento di cicli Tarjan SCC, approvazioni + attività CSV/JSON |
+| `cinematic-storyboard` | Trailer/scena/video esplicativo — storyboard di produzione, sequenze personalizzate modificabili, + Unreal Sequencer JSON |
+| `screenplay-storyboard` | Struttura della sceneggiatura — segnali di lettura a tavolino, dialoghi doppi, ottavi di pagina + Fountain 1.1 e Final Draft `.fdx` |
 
-Tutti e tre sono prodotti, non demo. Nessuno importa dati dagli altri.
+Tutti e quattro sono prodotti, non demo. Nessuno importa dati dagli altri.
 
 ---
 
 ## Cos'è Storyboard OS
 
-Una struttura organizzata per la progettazione di **narrazioni implementabili**. Ogni elemento sulla tela rappresenta una scena con:
-- Condizioni di ingresso e uscita
-- Modifiche di stato (flag, variabili, stato del mondo)
+Una struttura organizzata per la progettazione di **narrazioni implementabili**. Ogni elemento sulla tela rappresenta un momento, una ripresa o una scena con:
+- Condizioni di ingresso e uscita (o indicazioni di scena, linguaggio della telecamera, stati del cliente)
+- Modifiche di stato (flag, variabili, stato del mondo, archi di sviluppo/risoluzione)
 - Risorse necessarie per la fase di produzione
 - Criteri di test con verifiche di successo/fallimento
 - Lista di controllo per l'implementazione
 
-La struttura visualizza il flusso dello stato del gioco, non solo la sequenza della storia. Le connessioni trasmettono significato: rami di scelta, archi di conseguenze, sequenze principali, percorsi alternativi. Un progettista può leggere la struttura e capire cosa fa effettivamente il gioco.
+La struttura visualizza la logica di produzione, non solo la sequenza della storia. Le connessioni trasmettono significato specifico per il dominio: rami di scelta, archi di conseguenza, approvazioni, stacchi, collegamenti di sviluppo/risoluzione. CRUD completo della topologia (`TopologyToolbar`), 50 passaggi di Annulla/Ripeti e revisione comparativa affiancata (`PatchReviewDrawer`) sono disponibili in tutte e quattro le aree di applicazione.
 
-## Cos'è Storyboard OS e cosa non è
+## Cos'è che Storyboard OS non è
 
 - Uno strumento generico per la creazione di diagrammi o una lavagna virtuale
-- Uno strumento per gestire sessioni di gioco o assistere il Game Master
+- Uno strumento per gestire sessioni o assistere il Game Master
 - Un wiki per la creazione di mondi o un database di informazioni
-- Un editor che si limita a creare alberi di dialogo
-- Un'app per la preparazione di campagne
+- Uno strumento per la gestione di progetti o la pianificazione (nessuna data di scadenza, nessuna assegnazione di responsabilità, nessun budget)
+- Uno strumento di cablaggio automatico basato sull'intelligenza artificiale (la funzione Feature Pass C3 vieta la generazione silenziosa di grafici; gli agenti propongono 2-4 varianti comparative e l'utente conferma l'operazione nella cronologia Annulla)
 
-Se un utente potesse confondere questo con uno di questi, il prodotto si sarebbe discostato dal suo scopo.
+Se un utente potesse confondere questo con uno di questi strumenti, il prodotto si sarebbe discostato dal suo scopo.
 
 ---
 
-## Cosa fa rpg-storyboard (Fase 2)
+## Funzionalità di creazione (tutte e 4 le aree di applicazione)
 
-Dopo la Fase 2, un progettista può creare un progetto completo dall'inizio alla consegna senza uscire dal browser:
+In tutte e quattro le aree di applicazione, un autore può creare un progetto completo dall'inizio fino al prodotto finale compilato senza uscire dal browser:
 
-| Funzionalità | Cosa offre |
+| Funzionalità | Cosa si ottiene |
 |---|---|
-| **Project creation** | Crea un progetto con un nome specifico a partire da un modello; le posizioni e le modifiche sulla struttura vengono salvate in localStorage |
-| **Visual board** | Flusso delle missioni e logica dei rami dello stato del gioco affiancati su una tela Konva |
-| **Beat editing** | Modifica il titolo, il riepilogo e tutti i campi delle specifiche di implementazione direttamente sulla struttura |
-| **Progress tracking** | Spunta gli elementi della lista di controllo per l'implementazione e i criteri di test per ogni scena; lo stato viene salvato anche dopo il riavvio |
-| **Game-state signal** | Badge per ogni scena (STATO, SPEC/PARZIALE/BOZZA) senza uscire dalla struttura |
-| **Implementation readiness** | Ogni scena mostra lo stato PRONTO/PARZIALE/BOZZA/BLOCCATO + cosa manca |
-| **Project handoff** | Rigenerato dallo stato attuale del progetto: include il contenuto modificato, i progressi per ogni scena e la cronologia |
-| **Quest handoff** | Esportazione statica in formato Markdown + JSON per le anteprime dei modelli |
-| **Templates** | Tre punti di partenza per la produzione di giochi di ruolo, con sequenze di tipi di scena e motivazioni |
-| **Board operations** | Zoom, panoramica, adattamento alla struttura, ripristino, scorciatoie da tastiera: navigazione utilizzabile su laptop |
-
-La struttura è una superficie di creazione. L'ispettore delle scene è una specifica di implementazione modificabile. La consegna è un documento generato dallo stato reale del progetto, non un'istantanea statica.
-
-### Funzionalità della Fase 1 (ancora presenti)
-
-La Fase 1 ha stabilito l'area di applicazione per l'anteprima in sola lettura: rendering sulla tela, segnale dello stato del gioco, modello di preparazione all'implementazione, esportazione per la consegna delle missioni, galleria di modelli e navigazione sulla struttura. Tutte le funzionalità della Fase 1 sono preservate ed estese dalla Fase 2.
+| **Local-first projects** | Inizia con 12 modelli Gold (tre per ogni area tematica) e salva le modifiche localmente in archivi isolati per ciascuna area tematica IndexedDB. |
+| **CRUD completo della topologia e Annulla/Ripeti** | Condiviso `TopologyToolbar` per aggiungere, duplicare, collegare ed eliminare a cascata elementi/connessioni con una cronologia di 50 passaggi `Ctrl+Z` / `Ctrl+Shift+Z` e un tempo di coalescenza di trascinamento di 750 ms |
+| **Specifiche e monitoraggio dei progressi in linea** | Modificare tutti i campi delle specifiche del dominio in linea; spuntare le caselle delle liste di controllo e dei criteri di test in `project.progress` senza modificare le stringhe delle specifiche |
+| **Derived board signals** | Prontezza per RPG (`STATE`/`SPEC`), percorso critico Forward-DAG per il marketing + rilevamento di cicli Tarjan SCC (`MARKETING_DEPENDENCY_CYCLE`), segnali di produzione cinematografica + sequenze modificabili, segnali di lettura a tavolino per la sceneggiatura (`P`) |
+| **Lossless Project Packs** | Esportazione/importazione `.storyboard.json` (`schemaVersion: 1`) con supporto progressivo per l'API Chromium File System Access (`Save Pack`) e rigide barriere di importazione C3/C4 |
+| **Trasferimenti C4 portatili e compilatori Post-C4** | Rigenera Markdown in tempo reale + JSON convalidato tramite schema (`formatVersion` 1 o 3), quindi compila rigorosamente in post-C4 per Godot 4, CSV/JSON sicuro secondo gli standard OWASP, JSON per Unreal Sequencer, Fountain 1.1 o Final Draft v5. |
+| **Componente CLI isolato dalla rete e MCP v2** | Ispezionare, convalidare, verificare i segnali, confrontare, compilare e proporre 2-4 varianti comparative `.storyboard-patch.json` tramite `storyboard-os` o solo stdio `@storyboard-os/mcp`, quindi rivedere e confermare nel browser `PatchReviewDrawer` |
 
 ---
 
@@ -84,189 +76,150 @@ La Fase 1 ha stabilito l'area di applicazione per l'anteprima in sola lettura: r
 
 | Pacchetto | Cosa contiene |
 |---|---|
-| `@storyboard-os/core` | Elementi di base per storyboard generici: scena, connessione (generica per tipo), annotazione, modello, validatore strutturale. I domini gestiscono i propri vocabolari di connessione. |
-| `@storyboard-os/rpg-domain` | Contratto per la creazione di giochi di ruolo: tipi di scena, campi di contenuto, modelli, modello di preparazione, generatore per la consegna, demo della missione Tollhouse Ledger. |
-| `@storyboard-os/marketing-domain` | Contratto per l'implementazione di campagne di marketing: tipi di scena (pubblico, messaggio, punto di contatto, risorsa, approvazione, evento di lancio, misurazione), modello di preparazione al lancio, percorso critico, fasi di approvazione, cicli di misurazione, esportazione del brief della campagna, demo della campagna. |
-| `@storyboard-os/cinematic-domain` | Contratto per la produzione cinematografica: 9 tipi di scena, linguaggio della telecamera, requisiti per VFX/audio/continuità, segnali di produzione (stato, carico, complessità, scene bloccate), consegna del brief di produzione, 3 modelli, sequenza demo del trailer. |
-| `@storyboard-os/canvas` | Renderer per la tela Konva: scene, connessioni, selezione, trascinamento, badge di tipo, etichette di connessione, zoom/pan della finestra di visualizzazione. Configurazione del dominio passata. |
-| `@storyboard-os/routing` | Helper URL configurabili: generazione del percorso per la struttura e le scene. Nessuna dipendenza. |
-| `@storyboard-os/storage` | Archivio di progetti indipendente dal dominio IndexedDB, con coda di scrittura asincrona serializzata, `localStorage` meccanismo di fallback/migrazione, quarantena per i record corrotti e importazione/esportazione di pacchetti di progetti senza perdita di dati `.storyboard.json` (protetta da C4 contro i trasferimenti `formatVersion`). Nessuna dipendenza. |
+| `@storyboard-os/core` | Primitivi generici per storyboard: elementi, connessioni, CRUD del grafico di livello 0 immutabile, Tarjan SCC, ordinamento Kahn sicuro per cicli, proposte di patch comparative di Feature Pass C3, convalida strutturale. Nessuna dipendenza in fase di esecuzione. |
+| `@storyboard-os/routing` | Costruzione di URL simmetrica e analisi di percorsi senza errori (`parseBoardRoute` / `parseProjectRoute`). Nessuna dipendenza in fase di esecuzione. |
+| `@storyboard-os/storage` | Archivio di progetti indipendente dal dominio IndexedDB con coda di scrittura asincrona serializzata, fallback/migrazione `localStorage`, quarantena dei record corrotti e pacchetti di progetto `.storyboard.json` protetti contro trasferimenti (`HANDOFF_NOT_PROJECT_PACK`) e proposte di patch (`PATCH_PROPOSAL_REQUIRES_REVIEW`). Nessuna dipendenza in fase di esecuzione. |
+| `@storyboard-os/canvas` | Renderer Konva canvas: elementi, connessioni, `ViewportHandle`, `findSpawnPosition`, `boardKey` autoFit, C2 badge di anteprima, casella di elenco ARIA. Solo Konva + componenti React. |
+| `@storyboard-os/rpg-domain` | Contratto per la creazione di giochi RPG: 7 tipi di elementi, 3 modelli, modello di prontezza, trasferimento topologico (`formatVersion: 1`), Post-C4 compilatore Godot `.tres`, demo di Tollhouse Ledger. |
+| `@storyboard-os/marketing-domain` | Contratto per l'implementazione di campagne di marketing: 9 tipi di elementi, Pre-Launch Forward Projection + rilevamento di cicli Tarjan SCC, approvazioni, cicli di misurazione, `formatVersion: 1` trasferimento, Post-C4 compilatori di attività CSV/JSON OWASP-safe. |
+| `@storyboard-os/cinematic-domain` | Contratto per la produzione cinematografica: 9 tipi di riprese, linguaggio della telecamera strutturato, segnali VFX/audio/continuità, sequenze multiple modificabili, `formatVersion: 3` Production Brief, Post-C4 compilatore Unreal Sequencer JSON. |
+| `@storyboard-os/screenplay-domain` | Contratto sulla struttura della sceneggiatura: 8 tipi di fotogramma, 7 tipi di connessione drammatica, segnali per la lettura a voce alta, dialoghi doppi, tempistica della sceneggiatura, 3 modelli, `formatVersion: 1` passaggio di consegne, Post-C4 compilatori per Fountain 1.1 e Final Draft v5 (`.fdx`). |
+| `@storyboard-os/sidecar` | CLI Node isolata `>=22.13` (`storyboard-os`) con `WorkspaceSandbox` restrizioni, codici di uscita strutturati (da `0` a `3`) e 9 comandi in tutte e quattro le aree tematiche. Nessuna dipendenza esterna da npm. |
+| `@storyboard-os/mcp` | Server MCP v2 solo stdio (`storyboard-os-mcp`, Registro ufficiale MCP `io.github.mcp-tool-shop-org/storyboard-os`) che espone 9 strumenti C3-safe con 4 suggerimenti `ToolAnnotations`, risorse in sola lettura e nessun strumento di modifica dei pacchetti nel codice. |
+
+*(Lo spazio di lavoro interno `packages/storyboard-app-shell` è `"private": true` e consolida i componenti React condivisi, 50 passaggi di `useProjectHistory`, `TopologyToolbar`, `PatchReviewDrawer` e gli helper progressivi per il File System Access per le quattro app Astro.)*
 
 ## App
 
 | App | Cos'è |
 |---|---|
-| `rpg-storyboard` | Prodotto Astro per la creazione di giochi di ruolo. Contiene: configurazione della tela RPG, ispettore delle scene, pagine di consegna, galleria di modelli, configurazione del percorso, layout della pagina. |
-| `marketing-storyboard` | Storyboard Astro per l'implementazione di campagne. Contiene: configurazione della tela di marketing, struttura della campagna, ispettore delle scene, badge di preparazione al lancio, enfasi sul percorso critico, pannello dei blocchi al lancio, consegna del brief della campagna. |
-| `cinematic-storyboard` | Storyboard Astro per la produzione cinematografica. Contiene: configurazione della tela cinematografica, struttura delle sequenze, ispettore delle scene (telecamera/VFX/audio/continuità), pannello dei segnali di produzione (stato/carico/complessità), consegna del brief di produzione. |
+| `rpg-storyboard` | Astro 7, strumento per la creazione di quest per giochi di ruolo (`/projects`, `/templates`, `/storyboards/*`). |
+| `marketing-storyboard` | Astro 7, strumento per l'implementazione di campagne (`/projects`, `/campaigns/*`). |
+| `cinematic-storyboard` | Astro 7, strumento per la produzione di contenuti cinematografici e la creazione di reel personalizzati (`/projects`, `/sequences/*`, `/reels/*`). |
+| `screenplay-storyboard` | Astro 7, strumento per la strutturazione di sceneggiature, la lettura a voce alta e l'utilizzo di Fountain/FDX (`/projects`, `/templates`, `/scenes/*`). |
 
 ---
 
 ## Architettura
 
-I pacchetti formano una catena di dipendenze pulita:
+Storyboard OS isola due piani a zero emissione di dati attraverso 20 confini applicati da Atlas:
 
 ```
-apps/rpg-storyboard
-  → @storyboard-os/rpg-domain       (RPG game-authoring contract)
-  → @storyboard-os/canvas           (Konva renderer, domain-configurable)
-  → @storyboard-os/routing          (URL helpers)
-  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
+Browser plane (static Astro 7 apps, strict connect-src 'none' CSP)
+├── apps/rpg-storyboard        → rpg-domain, app-shell (private), canvas, routing, storage ('rpg-sb')
+├── apps/marketing-storyboard  → marketing-domain, app-shell (private), canvas, routing, storage ('marketing-sb')
+├── apps/cinematic-storyboard  → cinematic-domain, app-shell (private), canvas, routing, storage ('cinematic-sb')
+└── apps/screenplay-storyboard → screenplay-domain, app-shell (private), canvas, routing, storage ('screenplay-sb')
 
-apps/marketing-storyboard
-  → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
-
-apps/cinematic-storyboard
-  → @storyboard-os/cinematic-domain  (cinematic production contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
-
-@storyboard-os/rpg-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/marketing-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/cinematic-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/canvas
-  → (no platform deps — pure Konva + React)
-
-@storyboard-os/routing
-  → (no deps — pure string helpers)
-
-@storyboard-os/storage
-  → (no deps — IndexedDB + Project Pack seawall)
-
-@storyboard-os/core
-  → (no deps)
+Node local filesystem plane (zero network egress, WorkspaceSandbox)
+├── @storyboard-os/sidecar     → core, storage, all 4 domain packages (0 external npm deps)
+└── @storyboard-os/mcp         → sidecar, core, @modelcontextprotocol/server, zod (stdio-only v2)
 ```
 
-Una quarta area di applicazione creerebbe il proprio pacchetto di dominio e riutilizzerebbe `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing` e `@storyboard-os/storage` senza toccare alcun pacchetto di dominio esistente. Tre aree di applicazione hanno ora dimostrato questo modello: zero modifiche alla tela, al core o al routing.
+I pacchetti di dominio importano solo `@storyboard-os/core` e non importano mai l'uno dall'altro. La collaborazione tra Browser e CLI/MCP avviene esclusivamente tramite pacchetti di progetto locali `.storyboard.json` e proposte di patch comparative `.storyboard-patch.json`, mai tramite socket localhost.
 
-Consulta [`docs/architecture.md`](docs/architecture.md) per i dettagli completi.
+Per maggiori dettagli, consultare [`docs/architecture.md`](docs/architecture.md).
 
 ---
 
 ## Guida rapida
 
-<!-- AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages) below are manually updated.
-     Verify with: pnpm test (test count), pnpm -r build (page count).
+<!-- AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages) below are manually updated.
+     Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1524 tests)
-pnpm build      # builds all 3 apps (69 pages)
-pnpm verify     # typecheck + test + build in one command (ship gate)
+pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
+pnpm dev:marketing    # starts marketing-storyboard
+pnpm dev:cinematic    # starts cinematic-storyboard
+pnpm dev:screenplay   # starts screenplay-storyboard
+pnpm test             # runs all package + app tests (1580 tests)
+pnpm build            # builds all 4 apps (107 pages)
+pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
+```
+
+**CLI Sidecar e server MCP:**
+
+```bash
+# Inspect, validate, or compile a local .storyboard.json pack (read-only by default)
+npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json
+npx @storyboard-os/sidecar compile ./script.storyboard.json --target fdx --out ./script.fdx --allow-write
+
+# Launch the stdio-only MCP v2 server confined to a local project directory
+npx @storyboard-os/mcp --workspace ./my-storyboards
 ```
 
 Requisiti: Node ≥ 22.13, pnpm ≥ 11.
-
-L'ambito dei test viene filtrato automaticamente per includere solo i pacchetti `@storyboard-os/*` e `rpg-storyboard`; non include i workspace secondari nella directory principale.
 
 ---
 
 ## Modello di fiducia
 
-Storyboard OS è un'**applicazione per browser esclusivamente locale** (tre sezioni verticali) — nessun server, nessun account, nessuna comunicazione in rete (applicata dal browser `Content-Security-Policy: connect-src 'none'`).
+Storyboard OS opera su **due piani locali strettamente isolati** con zero emissione di dati di rete in fase di esecuzione e zero telemetria:
 
-- **Dati interessati:** dati del progetto creati (specifiche di scene/inquadrature, posizioni sulla lavagna, avanzamento della lista di controllo/test, ordinamento personalizzato delle sequenze) memorizzati localmente in database IndexedDB isolati per ciascuna sezione verticale tramite `@storyboard-os/storage` (`rpg-sb`, `marketing-sb`, `cinematic-sb`, con fallback automatico `localStorage`). Le rotte statiche SSG (Static Site Generation) per demo/modelli non accedono mai all'archiviazione del browser. L'importazione/esportazione di pacchetti di progetto lossless `.storyboard.json` viene eseguita esclusivamente sul lato client.
-- **Dati NON interessati:** nessuna credenziale, nessuna informazione di pagamento, nessun dato personale oltre a ciò che l'operatore digita nei campi di specifica modificabili o inserisce nei contenuti demo statici.
-- **Nessuna richiesta di rete in fase di esecuzione.** Ogni applicazione è un sito statico. Dopo il caricamento iniziale della pagina, non vengono effettuate chiamate di rete.
-- **Nessun telemetria.** Non vengono raccolti o trasmessi dati.
+- **Livello browser (`connect-src 'none'` CSP):** Tutte e quattro le applicazioni per area tematica sono siti HTML/JS statici che applicano rigorose intestazioni del browser `Content-Security-Policy` (`connect-src 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`). I dati del progetto vengono salvati esclusivamente in database isolati per ciascuna area tematica IndexedDB (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`, con fallback `localStorage`). Le rotte di riferimento SSG statiche non accedono mai all'archiviazione del browser. Il pacchetto di progetto lossless `.storyboard.json` e i flussi di revisione `.storyboard-patch.json` utilizzano esclusivamente selettori/download di file avviati dall'utente.
+- **Livello del file system locale di Node (`@storyboard-os/sidecar` e `@storyboard-os/mcp`):** Rigorosamente limitato a `--workspace` tramite `WorkspaceSandbox` (`fs.realpath` che blocca l'attraversamento del percorso, i collegamenti simbolici, `.git/`, `.env*`, `node_modules/` e i payload `>10 MiB`). In modalità sola lettura per impostazione predefinita (`--allow-write` e `--allow-overwrite` sono opzioni esplicite). `@storyboard-os/mcp` viene eseguito solo tramite stdio (`openWorldHint: false`) e non espone **nessuno strumento che modifica il pacchetto** nel codice (Feature Pass C3).
+- **Dati non toccati:** Nessuna credenziale, nessuna informazione di pagamento, nessun account, nessuna sincronizzazione cloud, nessuna analisi e nessuna telemetria.
 
-Consultare [`SECURITY.md`](SECURITY.md) per il modello completo di fiducia e la segnalazione di vulnerabilità.
+Per il caso completo di garanzia, la verifica della provenienza e la segnalazione delle vulnerabilità, consultare [`SECURITY.md`](SECURITY.md).
 
 ---
 
 ## Stato
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1524 tests, 69 pages, 7 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1580 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
-       pnpm -r build                   # pages built (count from Astro output)
-       ls packages/ | wc -l            # package count (7 published + 1 private app-shell)
+       pnpm build                      # pages built (count from Astro output)
+       ls packages/ | wc -l            # workspace dirs (10 published + 1 private app-shell)
        ls apps/ | wc -l                # app count
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.5.0 — Private app-shell parity, routing/canvas extensibility, Post-C4 compile adapters
-1524/1524 tests passing
-69/69 pages built
-7 published packages · 3 apps
+v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
+1580/1580 tests passing
+107/107 pages built
+10 published packages · 4 apps
 ```
 
 | Fase | Descrizione | Stato |
 |---|---|---|
-| 0A–0F | Prova di creazione di RPG: tela, pagine di scene, modelli, demo di quest | ✅ |
-| 0R | Riparazione + ri-ancoraggio: ogni fotogramma contiene le specifiche dello stato del gioco | ✅ |
-| 0M | Migrazione a monorepo: core, dominio, tela, routing estratti | ✅ |
-| 1A | Visualizzazione di rami e stati sulla tela | ✅ |
-| 1B | Prontezza all'implementazione per ogni scena | ✅ |
-| 1C | Esportazione della quest | ✅ |
-| 1D | Galleria di modelli | ✅ |
-| 1E | Operazioni sulla lavagna: zoom, panoramica, adattamento, controlli della finestra | ✅ |
-| 1F | Chiusura del rilascio: documentazione, registro delle modifiche, note sull'architettura | ✅ |
-| 2A | Creazione di progetti da modelli: persistenza localStorage | ✅ |
-| 2B | Posizioni della lavagna persistenti per progetto | ✅ |
-| 2C | Contenuti delle scene modificabili: i campi delle specifiche vengono mantenuti anche dopo il ricaricamento | ✅ |
-| 2D | Persistenza della lista di controllo/avanzamento: separata dal testo delle specifiche | ✅ |
-| 2E | Passaggio del progetto: rigenerato dallo stato del progetto salvato | ✅ |
-| 2F | Chiusura del rilascio: documentazione, registro delle modifiche, note sull'architettura | ✅ |
-| M-0A | Pacchetto di dominio di marketing: schema, segnali, modelli, convalida, demo della campagna | ✅ |
-| M-0B | Sezione verticale dell'app di marketing: lavagna della campagna Astro, ispettore dei fotogrammi, passaggio | ✅ |
-| M-0C | Livello di segnalazione della prontezza al lancio: percorso critico, gate di approvazione, cicli di misurazione | ✅ |
-| M-0D | Chiusura del marketing: documentazione, registro delle modifiche, prova dell'architettura | ✅ |
-| C-0A | Pacchetto di dominio cinematografico: schema, linguaggio della telecamera, VFX/audio, modelli, convalida, demo | ✅ |
-| C-0B | Sezione verticale dell'app cinematografica: lavagna della sequenza Astro, ispettore dei fotogrammi, breve descrizione della produzione | ✅ |
-| C-0C | Livello di segnalazione della produzione: stato, carico di VFX/audio, complessità della telecamera, inquadrature bloccate | ✅ |
-| C-0D | Chiusura cinematografica: documentazione, registro delle modifiche, prova dell'architettura | ✅ |
+| 0A–0M | Prova di creazione di quest per giochi di ruolo + estrazione del monorepo (core, dominio, canvas, routing) | ✅ |
+| 1A–1F | Visibilità di ramo/stato, modello di prontezza, passaggio di quest, galleria di modelli, controlli della finestra di visualizzazione | ✅ |
+| 2A–2F | Creazione di progetti di giochi di ruolo durevoli, modifiche inline, persistenza dei progressi, passaggio di progetti in tempo reale | ✅ |
+| M-0A–0D | Verticale di marketing: dominio della campagna, prontezza al lancio, percorso critico, gate di approvazione, esportazione del brief | ✅ |
+| C-0A–0D | Verticale cinematografico: dominio di riprese/telecamera/VFX/audio, segnali di produzione, esportazione del brief di produzione | ✅ |
 | H-1A | Rafforzamento del core: tipi di connessione generici, i domini possiedono il proprio vocabolario | ✅ |
-| v1.2.0 | Rafforzamento della salute: validatore senza eccezioni, resilienza dello store + versioning dello schema localStorage, livello di design token, accesso alla tela tramite tastiera/lettore di schermo, Astro 5 + gate di controllo delle dipendenze CI | ✅ |
-| v1.3.0 | Passaggio delle funzionalità: nove modelli d'oro + cataloghi SSG; cinematografico SequencePlaylist `/reels/demo-launch-reel`; nidificazione (`parentFrameId` + `collapsedIds`); adattatori di motore unidirezionali; passaggi JSON Schema | ✅ |
-| v1.3.1–1.3.2 | Rafforzamento della sicurezza e fuzzing: OpenSSF Scorecard + badge di superamento delle migliori pratiche (`#17826`); `fast-check` suite di fuzzing su tutti e 6 i pacchetti; correzione delle dipendenze; affidabilità della pubblicazione con versioni immutabili | ✅ |
-| v1.3.3 | Igiene della toolchain e del rilascio: migrazione a workspace pnpm 11+ (`strictPeerDependencies: true`); binding di sviluppo loopback `127.0.0.1`; `connect-src 'none'` CSP; matrice CI con Node 22/24/26; gate CI/rilascio automatizzati `shipcheck` + `front-door` | ✅ |
-| v1.4.0 | Persistenza e portabilità multi-verticale: `@storyboard-os/storage` IndexedDB spazio di archiviazione + pacchetti di progetto `.storyboard.json` senza perdita di dati (protezione per il passaggio di consegne C4); marketing e contenuti video `/projects`: interfaccia CRUD per browser + reel personalizzati; 7 pacchetti · 3 app · 69 pagine. | ✅ |
-| v1.5.0 | Consolidamento dell'app-shell e compilatori Post-C4: `@storyboard-os/app-shell` privato + deduplicazione di 3 app e parità di colori; `parseBoardRoute()` + tela `boardKey` / snap di trascinamento / badge C2 + runtime `VERSION`; adattatori di compilazione Godot `.tres`, OWASP-safe Marketing CSV/JSON e Unreal Sequencer JSON Post-C4; OpenSSF Best Practices Silver (274%) | ✅ |
+| v1.2.0 | Rafforzamento della salute: validatore senza eccezioni, resilienza dello store, token di progettazione, elenco ARIA, Astro + gate di controllo | ✅ |
+| v1.3.0–1.3.3 | 9 modelli Gold, cinematografico SequencePlaylist, nidificazione/collasso, schemi JSON, OpenSSF Passing, `fast-check` suite di test, pnpm 11, CSP rigoroso `connect-src 'none'`, `shipcheck` gate. | ✅ |
+| v1.4.0 | Persistenza e portabilità multi-verticale: `@storyboard-os/storage` IndexedDB store + `.storyboard.json` Project Packs + Marketing e Cinematic `/projects` | ✅ |
+| v1.5.0 | Parità privata `@storyboard-os/app-shell`, parser di routing simmetrico, Post-C4 adattatori di compilazione (Godot `.tres`, Marketing CSV/JSON, Unreal Sequencer JSON), OpenSSF Silver | ✅ |
+| v1.6.0 | CRUD del grafico di livello 0 e 50 passaggi di Annulla/Ripeti (`TopologyToolbar`), Marketing Forward-DAG + Tarjan SCC, reel cinematografici annullabili, **quarta area tematica della sceneggiatura** (lettura a voce alta + Fountain 1.1 e Final Draft `.fdx`), CLI **@storyboard-os/sidecar**, server stdio **@storyboard-os/mcp** v2 + Registro MCP ufficiale `server.json` e bridge browser **PatchReviewDrawer** + FSA progressivo. | ✅ |
 
 ---
 
-## Demo
-
-**The Tollhouse Ledger:** tre fazioni vogliono lo stesso registro nascosto. Il giocatore decide chi vince, chi perde e come sarà la regione in seguito. Otto scene con specifiche complete dello stato del gioco: nomi dei flag, requisiti degli asset, criteri di test di superamento/fallimento, liste di controllo dell'implementazione.
-
-Ogni fotogramma nella demo può essere implementato come quest in un motore RPG senza documentazione aggiuntiva.
-
-Route: `/storyboards/quest-01`
-
-**Cataloghi pubblicati (SSG):**
+## Demo e cataloghi pubblicati (SSG)
 
 | Area di applicazione | Demo | Modelli |
 |---|---|---|
-| RPG | `/storyboards/quest-01` | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
+| RPG | `/storyboards/quest-01` (*The Tollhouse Ledger*) | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
 | Marketing | `/campaigns/campaign-01` | `/campaigns/template-product_launch`, `template-campaign_funnel`, `template-content_to_conversion` |
-| Cinematografico | `/sequences/demo-launch-trailer` · sequenza `/reels/demo-launch-reel` | `/sequences/template-trailer-flow`, `template-cutscene-sequence`, `template-explainer-video` |
+| Cinematografico | `/sequences/demo-launch-trailer` · reel `/reels/demo-launch-reel` | `/sequences/template-trailer-flow`, `template-cutscene-sequence`, `template-explainer-video` |
+| Sceneggiatura | `/scenes/screenplay-01` (*The Harbour Ledger*) | `/scenes/template-three_act_feature`, `template-tv_pilot_cold_open`, `template-short_film_character_study` |
 
 ---
 
 ## Documentazione
 
-- [`docs/architecture.md`](docs/architecture.md) — separazione dei pacchetti, regole di dipendenza, modello della finestra della tela, limite di archiviazione del progetto, estensibilità
-- [`docs/product-brief.md`](docs/product-brief.md) — cos'è rpg-storyboard, utente di destinazione, avvisi di deriva, gate di accettazione
-- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md) — contratto di creazione di giochi RPG, ciclo di creazione completo (Fase 2), modello di prontezza, esportazione del passaggio
-- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md) — contratto di implementazione della campagna di marketing, modello di prontezza al lancio, percorso critico, esclusioni
-- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md) — storyboard di produzione cinematografica, segnali di produzione, linguaggio della telecamera, esclusioni deliberate
-- [`docs/cinematic-phase-0-closeout.md`](docs/cinematic-phase-0-closeout.md) — narrativa di base della Fase 0 cinematografica, gate di accettazione, prova
-- [`docs/marketing-phase-0-closeout.md`](docs/marketing-phase-0-closeout.md) — narrativa di base della Fase 0 di marketing, gate di accettazione, prova
-- [`docs/phase-2-closeout.md`](docs/phase-2-closeout.md) — narrativa di base della Fase 2, registro dell'integrità dell'architettura, esclusioni deliberate
-- [`docs/phase-1-closeout.md`](docs/phase-1-closeout.md) — narrativa della Fase 1 e registro dell'integrità dell'architettura
-- [`docs/phase-0-closeout.md`](docs/phase-0-closeout.md) — verdetto del dogfood della Fase 0 e backlog originale della Fase 1
-- [`docs/monorepo-migration.md`](docs/monorepo-migration.md) — registro della migrazione 0M: cosa è stato spostato, perché e l'architettura risultante
+- [`docs/architecture.md`](docs/architecture.md) — separazione dei pacchetti, isolamento a due piani, regole di dipendenza, confine di archiviazione del progetto
+- [`docs/operator-playbook.md`](docs/operator-playbook.md) — procedura di rilascio e del Registro MCP, checklist per la nuova verticale, ripristino dello store IndexedDB, comandi CLI/MCP
+- [`docs/product-brief.md`](docs/product-brief.md) — cos'è Storyboard OS, utente di riferimento, avvisi di deriva, gate di accettazione
+- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md) — contratto di creazione di giochi di ruolo, modello di prontezza, esportazione del passaggio
+- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md) — contratto di implementazione della campagna di marketing, prontezza al lancio, percorso critico
+- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md) — storyboard di produzione cinematografica, segnali di produzione, linguaggio della telecamera
+- [`docs/v1.6-execution-plan.md`](docs/v1.6-execution-plan.md) — progetto architettonico `v1.6.0` a 11 PR e tracker
+- [`SECURITY.md`](SECURITY.md) — modello di fiducia a due piani, caso di garanzia, verifica della provenienza e SBOM
 - [`CHANGELOG.md`](CHANGELOG.md) — cronologia dei rilasci
 - [Pagina di destinazione](https://mcp-tool-shop-org.github.io/storyboard-os/) · [Manuale](https://mcp-tool-shop-org.github.io/storyboard-os/handbook/)
 

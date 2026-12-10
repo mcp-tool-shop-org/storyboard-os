@@ -8,7 +8,7 @@ import rootPkg from '../../package.json' with { type: 'json' };
 
 export const config: SiteConfig = {
   title: 'Storyboard OS',
-  description: 'Visual story-structure authoring platform for interactive narrative. Design implementable beats with game-state signals, handoff export, and a clean multi-vertical architecture.',
+  description: 'Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and MCP v2 server.',
   // Empty: BaseLayout only accepts a string tile; global.css paints the board-icon.
   logoBadge: '',
   brandName: 'Storyboard OS',
@@ -18,21 +18,21 @@ export const config: SiteConfig = {
   hero: {
     badge: `Open source · v${rootPkg.version}`,
     headline: 'Story structure that ships.',
-    headlineAccent: 'Three verticals.',
-    description: 'A visual authoring platform where every frame is an implementation spec. Three verticals — RPG quest authoring, marketing campaign implementation, and cinematic production storyboarding — share one canvas, zero cross-domain imports.',
+    headlineAccent: 'Four verticals.',
+    description: 'A visual authoring platform where every frame is an implementation spec. Four verticals — RPG quest authoring, marketing campaign implementation, cinematic production storyboarding, and screenplay structure — share one canvas, 50-step Undo/Redo, zero cross-domain imports, and an air-gapped CLI sidecar & MCP v2 server.',
     primaryCta: { href: '#platform', label: 'See the platform' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
-    // AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages, 3 apps) below are
+    // AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages, 4 apps) below are
     // manually updated. To verify, run:
     //   pnpm test            # total tests
-    //   pnpm -r build        # builds all apps + counts pages
+    //   pnpm build           # builds all 4 apps + counts pages
     //   ls apps/ | wc -l     # app count
-    //   ls packages/ | wc -l # package count
+    //   ls packages/ | wc -l # workspace package count (10 published + 1 private)
     // See docs/snapshot-checklist.md for every doc location that holds these snapshots.
     previews: [
       { label: 'Install', code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\npnpm install && pnpm dev' },
-      { label: 'Verify', code: 'pnpm verify  # 1524 tests · 69 pages · 3 apps' },
-      { label: 'Packages', code: '@storyboard-os/core\n@storyboard-os/storage\n@storyboard-os/canvas\n@storyboard-os/routing\n@storyboard-os/rpg-domain\n@storyboard-os/marketing-domain\n@storyboard-os/cinematic-domain' },
+      { label: 'Verify', code: 'pnpm verify  # 1580 tests · 107 pages · 4 apps' },
+      { label: 'Packages', code: '@storyboard-os/core · routing · storage · canvas\n@storyboard-os/rpg-domain · marketing-domain\n@storyboard-os/cinematic-domain · screenplay-domain\n@storyboard-os/sidecar · mcp' },
     ],
   },
 
@@ -41,89 +41,85 @@ export const config: SiteConfig = {
       kind: 'features',
       id: 'platform',
       title: 'A platform, not a tool',
-      subtitle: 'Seven focused packages. Each owns one concern. Nothing leaks across the boundary.',
+      subtitle: 'Ten focused npm packages across two zero-egress planes. Each owns one concern. Nothing leaks across the boundary.',
       features: [
         {
           title: '@storyboard-os/core',
-          desc: 'Generic storyboard primitives with no domain vocabulary — frames, connections (generic over type), projects, templates, and structural validation. Domains own their connection vocabularies.',
+          desc: 'Generic storyboard primitives with no domain vocabulary — immutable Tier-0 graph CRUD, Tarjan SCC, cycle-safe Kahn ordering, Feature Pass C3 Contrastive Patch Proposals, and structural validation.',
         },
         {
           title: '@storyboard-os/storage',
-          desc: 'Zero-dependency IndexedDB project store with serialized async write queue, localStorage fallback/migration, corrupt-record quarantine, and lossless .storyboard.json Project Pack import/export.',
+          desc: 'Zero-dependency IndexedDB project store with serialized async write queue, localStorage fallback/migration, corrupt-record quarantine, and lossless .storyboard.json Project Packs guarded against handoffs and raw patch proposals.',
         },
         {
           title: '@storyboard-os/rpg-domain',
-          desc: 'The RPG authoring contract: 7 frame types, 13 spec fields, 3 production templates, canvas signals, a readiness model, and handoff generation. Pure TypeScript — no React, no Konva.',
+          desc: 'The RPG authoring contract: 7 frame types, 13 spec fields, 3 Gold templates, canvas signals, readiness model, topological handoff, and Post-C4 Godot 4 .tres compiler.',
         },
         {
           title: '@storyboard-os/marketing-domain',
-          desc: 'The campaign-implementation contract: 9 frame types, launch readiness model, critical path analysis, approval gates, measurement loops, and campaign brief export. Answers: can this campaign ship?',
+          desc: 'The campaign-implementation contract: 9 frame types, Pre-Launch Forward Projection + Tarjan SCC cycle detection, approval gates, measurement loops, and Post-C4 OWASP-safe CSV/JSON task compilers.',
         },
         {
           title: '@storyboard-os/cinematic-domain',
-          desc: 'The cinematic production contract: 9 frame types, camera language, VFX/audio/continuity requirements, production signals (health, burden, complexity), and production brief export. Answers: what makes this sequence hard to produce?',
+          desc: 'The cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, undoable custom reels, formatVersion 3 Production Brief, and Post-C4 Unreal Sequencer JSON compiler.',
         },
         {
-          title: '@storyboard-os/canvas',
-          desc: 'Konva rendering with a ViewportHandle API — zoom, pan, fit, center, drag. Accepts any StoryboardCanvasConfig. Has no knowledge of RPG, marketing, or cinematic vocabulary.',
+          title: '@storyboard-os/screenplay-domain',
+          desc: 'The screenplay authoring contract: 8 frame types, 7 dramatic connection types, Table-Read Readiness signals, dialogue blocks with dual dialogue, 3 Gold templates, and Post-C4 Fountain 1.1 & Final Draft v5 (.fdx) compilers.',
         },
         {
-          title: '@storyboard-os/routing',
-          desc: 'URL construction helpers with zero dependencies. One factory, three route builders. Each vertical passes its own base path — the canvas and domain work without modification.',
+          title: '@storyboard-os/canvas & @storyboard-os/routing',
+          desc: 'Domain-agnostic Konva renderer (ViewportHandle, findSpawnPosition, C2 glance badges, ARIA listbox) plus zero-dep symmetric URL routing across all four verticals.',
         },
-        // AUTOGEN-NOTE: "1524 tests" below is a manually updated snapshot.
+        {
+          title: '@storyboard-os/sidecar & @storyboard-os/mcp',
+          desc: 'Air-gapped Node CLI (0 external deps, WorkspaceSandbox, 9 commands × 4 verticals) and stdio-only MCP v2 server (9 C3-safe tools, zero pack-mutation tool, Official MCP Registry server.json).',
+        },
+        // AUTOGEN-NOTE: "1580 tests" below is a manually updated snapshot.
         // Verify with: pnpm test  (see docs/snapshot-checklist.md)
         {
-          title: '1524 tests, three verticals, zero cross-domain imports',
-          desc: 'All three verticals ship local-first IndexedDB authoring, lossless Project Packs, shared app-shell parity, and schema-gated Post-C4 compile adapters with zero cross-domain leaks.',
+          title: '1580 tests, four verticals, zero cross-domain imports',
+          desc: 'All four verticals ship local-first IndexedDB authoring, TopologyToolbar + 50-step Undo/Redo, browser PatchReviewDrawer, lossless Project Packs, and schema-gated Post-C4 compile adapters across 20 Atlas-enforced boundaries.',
         },
       ],
     },
     {
       kind: 'features',
       id: 'features',
-      title: 'Three verticals, one platform',
-      subtitle: 'rpg-storyboard for quest authoring. marketing-storyboard for campaign implementation. cinematic-storyboard for production storyboarding. All three run locally with isolated IndexedDB project stores, lossless .storyboard.json Project Pack import/export, and static SSG reference boards — zero backend, zero accounts, zero network egress.',
+      title: 'Four verticals, one platform',
+      subtitle: 'rpg-storyboard for quest authoring. marketing-storyboard for campaign implementation. cinematic-storyboard for production storyboarding. screenplay-storyboard for script structure. All four run locally with isolated IndexedDB stores, TopologyToolbar + 50-step Undo/Redo, and strict connect-src none CSP.',
       features: [
         {
-          title: 'Game-state signal on the board',
-          desc: 'STATE (blue), SPEC (green), PARTIAL (orange), DRAFT (gray), BLOCKED (red) — implementation readiness is visible on every frame without opening an inspector.',
+          title: 'Full graph topology CRUD & 50-step Undo/Redo',
+          desc: 'Add, duplicate, and cascade-delete frames and connections directly on every vertical board with shared TopologyToolbar, 750ms drag coalescing, and Ctrl+Z / Ctrl+Shift+Z history.',
         },
         {
-          title: 'Full spec depth per beat',
-          desc: 'Entry conditions, exit conditions, state changes, required assets, test criteria, implementation checklist, designer notes, player text, involved characters and factions — all editable inline on project boards.',
+          title: 'Twelve gold templates across four verticals',
+          desc: 'RPG (quest_flow, quest_branch, cutscene_beat), Marketing (product_launch, campaign_funnel, content_to_conversion), Cinematic (trailer_flow, cutscene_sequence, explainer_video), and Screenplay (three_act_feature, tv_pilot_cold_open, short_film_character_study).',
         },
         {
-          title: 'Durable projects & Project Packs (all 3 verticals)',
-          desc: 'Create projects from Gold templates, drag frames, edit specs inline, track checklist/test progress, and export/import lossless .storyboard.json Project Packs across browsers via isolated IndexedDB stores (rpg-sb, marketing-sb, cinematic-sb).',
+          title: 'Screenplay Table-Read signals & Fountain / FDX export',
+          desc: 'Spot unearned setups, 0-eighths scenes, wallpaper characters, and >20-line speeches live in the Table-Read drawer, then compile formatVersion 1 handoffs into Fountain 1.1 (.fountain) or Final Draft v5 (.fdx).',
         },
         {
-          title: 'Topological handoff export',
-          desc: "Beats ordered by Kahn's algorithm — upstream dependencies before downstream outcomes, cycle-safe. Download as Markdown for developers or JSON for engines.",
+          title: 'Air-gapped CLI Sidecar & MCP v2 server',
+          desc: 'Inspect, validate, signal-check, diff, compile, and propose 2–4 contrastive patches locally via storyboard-os or stdio-only @storyboard-os/mcp — confined to --workspace and read-only by default.',
         },
         {
-          title: 'Nine gold templates',
-          desc: 'RPG: quest_flow, quest_branch, cutscene_beat. Marketing: product_launch, campaign_funnel, content_to_conversion. Cinematic: trailer_flow, cutscene_sequence, explainer_video. Every generated frame ships with full spec depth — not a blank starting point.',
+          title: 'Feature Pass C3 Contrastive PatchReviewDrawer',
+          desc: 'Load .storyboard-patch.json proposals into any vertical board via progressive File System Access API or file input, compare Variant A/B/C diffs side-by-side with stale-digest warnings, and commit in one Ctrl+Z-reversible step.',
         },
         {
-          title: 'Progress without spec mutation (all 3 verticals)',
-          desc: 'Across RPG, marketing, and cinematic projects, checklist and test completion live in project.progress, never in the spec strings. Handoffs regenerate from live IndexedDB state — edited content plus current progress, always in sync.',
+          title: 'Schema-gated Post-C4 compile adapters',
+          desc: 'Compile validated handoff JSON into Godot 4 .tres, OWASP-safe Marketing CSV/JSON, Unreal Sequencer JSON, Fountain 1.1, and Final Draft .fdx while keeping .storyboard.json Project Packs lossless.',
         },
         {
-          title: 'Launch readiness (marketing)',
-          desc: 'Critical path to launch, approval gate signals, measurement loop closure. The board shows "BLOCKED / AT RISK / READY" derived from spec completeness — not from human-assigned status.',
+          title: 'Launch readiness & Forward-DAG cycle detection (marketing)',
+          desc: 'Pre-Launch Forward Projection and Tarjan SCC detect pre-launch dependency cycles (MARKETING_DEPENDENCY_CYCLE) while keeping closed post-launch measurement feedback loops valid.',
         },
         {
-          title: 'Campaign brief handoff (marketing)',
-          desc: 'Markdown + JSON export scoped to a campaign. Same topological sort, different domain. A campaign coordinator can read what ships, what blocks it, and what measures success.',
-        },
-        {
-          title: 'Production signals (cinematic)',
-          desc: 'Continuity risk, VFX/audio burden, camera complexity, duration rollup, and blocked shots. The board shows production health derived from spec completeness — not from human-assigned status.',
-        },
-        {
-          title: 'Production brief handoff (cinematic)',
-          desc: 'Per-shot camera language, asset requirements, VFX/audio specs, and readiness status. An editor or animator can receive a sequence they didn\'t design and understand what to build.',
+          title: 'Production signals & undoable custom reels (cinematic)',
+          desc: 'Track continuity risk, VFX/audio burden, camera complexity, and duration rollups while renaming, duplicating, reordering, and deleting reel sequences with LAST_SEQUENCE_PROTECTED safety.',
         },
       ],
     },
@@ -134,19 +130,19 @@ export const config: SiteConfig = {
       cards: [
         {
           title: 'Clone and run',
-          code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\ncd storyboard-os\npnpm install\npnpm dev  # opens at 127.0.0.1:4321',
+          code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\ncd storyboard-os\npnpm install\npnpm dev  # or dev:marketing | dev:cinematic | dev:screenplay',
         },
         {
-          title: 'Use a package',
-          code: 'npm install @storyboard-os/rpg-domain\n\n// Generate a quest board\nimport { createStoryboardFromTemplate } from \'@storyboard-os/rpg-domain\';\nconst board = createStoryboardFromTemplate(\'quest_flow\');',
+          title: 'Use the CLI sidecar or MCP server',
+          code: 'npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json\nnpx @storyboard-os/sidecar compile ./script.storyboard.json --target fountain --out ./script.fountain --allow-write\nnpx @storyboard-os/mcp --workspace ./storyboards',
         },
-        // AUTOGEN-NOTE: "1524 tests", "7 packages", "3 apps", "69 pages" below
+        // AUTOGEN-NOTE: "1580 tests", "10 packages", "4 apps", "107 pages" below
         // are manually updated snapshots. Verify with:
-        //   pnpm test; pnpm -r build; ls packages/ | wc -l; ls apps/ | wc -l
+        //   pnpm test; pnpm build; ls packages/ | wc -l; ls apps/ | wc -l
         // See docs/snapshot-checklist.md for every doc location that holds these.
         {
           title: 'Verify before ship',
-          code: '# All 1524 tests + full build in one command\npnpm verify  # 7 packages · 3 apps · 69 pages',
+          code: '# All 1580 tests + full build in one command\npnpm verify  # 10 packages · 4 apps · 107 pages',
         },
       ],
     },

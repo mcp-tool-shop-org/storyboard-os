@@ -84,7 +84,7 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "a32acbfd2ba0661c4ff0d3d86d501a02ad7d431310f4175c823e7db9f08b717b",
+          "hash": "15fc5a112a5379ee26e8ac23d8c6cb03d5ebdfdfa021150ccba51c9af1f958af",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -92,7 +92,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "a5bf04126d7b17ab3d9e7ca4888a62f08b051423a94e84b3b52ccae84a884fb2",
+          "hash": "4c83e6033b662d6c98aa85b1556afb317474555ae4d393ee92c379d330cd4f6d",
           "path": ".github/workflows/publish.yml"
         },
         {
@@ -735,7 +735,7 @@
           "exports": [
             "CinematicProjectBoard"
           ],
-          "hash": "d38d1029d1d22c4127a80e7c6dcb29d30b217b51308dd9a9c0e7a46a4bf9a399",
+          "hash": "9f5c2fdb04aea399fa666a48b808cddd985b85233f653648750e3240ab40be53",
           "importNames": [
             {
               "form": "import",
@@ -2116,7 +2116,7 @@
           "path": "packages/cinematic-storyboard-domain/README.md"
         },
         {
-          "hash": "e86e82236a9ac541981ee9165ed93699a546e8374b9c657f1720fe1230c8d410",
+          "hash": "6314d5bd70b6d106f5e5b55c9bcc764e2838b85e67adab7e060f7f52e7a59190",
           "path": "packages/cinematic-storyboard-domain/package.json"
         },
         {
@@ -3532,7 +3532,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/cinematic-storyboard-domain/src/version.ts"
         },
         {
@@ -3596,7 +3596,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "ee3961492680a5407a8db1f40a76bf5284db0f1f0f87821c40fb119b0885eb51",
+          "hash": "7a7ffc9120c06859e12c93a7370dfe199dd2ebf9545b9c0f1872819e4f93d5a8",
           "path": "docs/architecture.md"
         },
         {
@@ -3620,7 +3620,7 @@
           "path": "docs/monorepo-migration.md"
         },
         {
-          "hash": "8725356fe6833c64528a2d0fc0b5c916a23f256f7961ca575a92b001bf5ec5af",
+          "hash": "78c762c1857d67f869559985c5087891eeba737df6ed6dfc7cc7237a0b013d29",
           "path": "docs/operator-playbook.md"
         },
         {
@@ -3676,11 +3676,11 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "631d503c54d2c79dbc9d0ce0af81d7ce751de96845dca504345bf53995566497",
+          "hash": "31c0341cc7db657a75ebcd47f1e72035102960e2975a8adcd103834a4b50fd00",
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "61d104261ec03aebdb2a2225f6ea99ad373bb870c6ee0f58d6889028b98602ee",
+          "hash": "e16789d06d7a96c53528232c49cf1701d4f0b1790513b2999c8b01d20facf982",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -5682,7 +5682,7 @@
           "path": "packages/marketing-storyboard-domain/README.md"
         },
         {
-          "hash": "39a0d37cf05e898edcd11021dddb2f3068a6c1423a4a28aad8bf71fa8267a9c5",
+          "hash": "917d3d3c31fecf3b7cf56832778bedfddeb4b51b36c05113bdb26886aeef728c",
           "path": "packages/marketing-storyboard-domain/package.json"
         },
         {
@@ -6961,7 +6961,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/marketing-storyboard-domain/src/version.ts"
         },
         {
@@ -7033,11 +7033,11 @@
           "path": ".npmrc"
         },
         {
-          "hash": "1a8ccbf38eacd3a958962db9f354d90b29d50de8235fbc0eca1963e11c5055c6",
+          "hash": "6eb5a2fd109554a019249c1a6745ef05717a86421102caab3b5356dedef354ea",
           "path": "AGENTS.md"
         },
         {
-          "hash": "8f98e1ba15144dc23d57d372fc8645b41c28779e3caa10d16217070b85fbb83d",
+          "hash": "808b37bb5070d1cc0689947a630fd560d98c631a443a5028bd69cc7e30e5c9ec",
           "path": "CHANGELOG.md"
         },
         {
@@ -7057,51 +7057,51 @@
           "path": "LICENSE"
         },
         {
-          "hash": "b7aeb596063be93e8828d3ddda7db2d9811fe8f4a930b1cf895adb51dfb1274f",
+          "hash": "20a004d0531b67f912a3e112590c1a516212800e98a086c5739a6712137e92ef",
           "path": "README.es.md"
         },
         {
-          "hash": "040bb9bee3c413d7246a75a5489f5da3ade577cf03d33f1507e6f72c07e5ec8e",
+          "hash": "0e288c0b4f706491777b64ca57e3c43d99390dec9505e19a239fa5638e4e6c73",
           "path": "README.fr.md"
         },
         {
-          "hash": "cee9995ef66ee823a7419b0379630dfbb0b62e136e4c233a728a6e7f6a6ea0c7",
+          "hash": "425087f3355d75977898310339e49c15bd45e43c5d1d9c4e3abc60a529b86dd0",
           "path": "README.hi.md"
         },
         {
-          "hash": "f6a1d266c7fc0c311c69be111a37eab18840a772cbe3531ddaf258d4a9034682",
+          "hash": "1c23871b53ee3eef2280c6726050e1610db4992fba69c1196ba6cbda71793c2e",
           "path": "README.it.md"
         },
         {
-          "hash": "78b193fc4d032fa6d60cf71c13ed86734e2434cc059dce195ba910ba9b239837",
+          "hash": "4c6b0229cd8ce3b8e0a9a232e0ef9c237c4378a4026267563c4906508b0df891",
           "path": "README.ja.md"
         },
         {
-          "hash": "9019088ffca93ada06a16083b839fc12ad451f3ba00ecc79688db9a0c6913e60",
+          "hash": "0c8503de4f31015094de78af94e27a3a622d2f2c48d9557e1c487501bac4c4ba",
           "path": "README.md"
         },
         {
-          "hash": "918774815dde1ab344ed17c99614b2b7b2f3f58ef6e33946e0c8e79924249565",
+          "hash": "ad01a6efeab113ea1097303a2b31d0d6479458b38505483379d7976c4f1434cc",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "5191ccb7f57f65a957cb8a9732807eeb997f73c582498e2e1219dccaf9660411",
+          "hash": "2dd8e463945d17bd8db03fc503fdd6b32e98a7b18f55968b9fe92ab75e988a8c",
           "path": "README.zh.md"
         },
         {
-          "hash": "195f44863457216d33c6ddd32a79bc2d4e2edd4cea8b1aedb31828b5691f8dec",
+          "hash": "9302f3da4d5da04d26bdf4613ca5e50422b3a6cdb03e32f41f81b88d7eac7d2f",
           "path": "ROADMAP.md"
         },
         {
-          "hash": "2a6c3dc7df3b3ed95163098ecdde8eb4c6f739de3747af9971405a6d04d159e8",
+          "hash": "72925f23e1fff961dec2f86d79b6b903e199139890e804b314fb4b7bb8914031",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "177327bda905a917a66fa6496eb7f7ea8a6637b54084f2f27265a0af0309adc1",
+          "hash": "64e28a790656853aaca29f136ba426b479ce59bae464b79fafb5cc6eeb99cc31",
           "path": "SECURITY.md"
         },
         {
-          "hash": "e54ef1668f8a0696763b85fd6e89a2927a7e9868fd59e700b998e73ac5f9a64b",
+          "hash": "56ead491813b9dbef3ea7e21b79ac42f8a51f577e4a5e1e8af3a3da6ac7b9f12",
           "path": "SHIP_GATE.md"
         },
         {
@@ -7109,7 +7109,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "fe95218548618a9876e343af51218285d3b9b357ccc98f0b02b1da7a3d40b144",
+          "hash": "6604471dda934c267dadc220c21bfe62057ab892131040cca2258fc1b5e65b3d",
           "path": "package.json"
         },
         {
@@ -9532,7 +9532,7 @@
           "path": "packages/rpg-storyboard-domain/README.zh.md"
         },
         {
-          "hash": "f862aa23799f4018c4960bcd73cbba2ffd47aa32392eb3d569a60dc6f0e37572",
+          "hash": "a882ad2553807becb521a36a6dcd9b6e370d5b10a9f2c4120b297f5d47328a73",
           "path": "packages/rpg-storyboard-domain/package.json"
         },
         {
@@ -10792,7 +10792,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/rpg-storyboard-domain/src/version.ts"
         },
         {
@@ -12661,7 +12661,7 @@
           "path": "packages/screenplay-storyboard-domain/README.md"
         },
         {
-          "hash": "4caab226550a505919ce4ad2ad2163cf74eaa9a4b68004ea66320e148acd612a",
+          "hash": "45f7dd1fd0fa902cc278f113dce2981ba76740797f790ba0ea7471df277062ec",
           "path": "packages/screenplay-storyboard-domain/package.json"
         },
         {
@@ -13367,7 +13367,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "e7b179508a030e0d3c4dc89dd0ea763087b02697a9d2bceb72f859150e48e828",
+          "hash": "71af768d37d9b427e5bb0d1d6984823a3fc96556f9f72e30996d304527b29fa3",
           "path": "packages/screenplay-storyboard-domain/src/version.ts"
         },
         {
@@ -13431,7 +13431,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b27236fd2c004ef494d60d8b3fda8e810b5898f36d1faf26bc8b2cbb33fc722e",
+          "hash": "b7e5e1d3550e203e6cb13f32f548af238b497ad4faa4b650d5fdc58daa5a0872",
           "importNames": [
             {
               "form": "import",
@@ -13576,7 +13576,7 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "e8ffdd300cbcfb279443b8e0c66e55527429bd7372e0c3a2820d2448017a85c7",
+          "hash": "785ac04d742df1db1fc0a8d3bf10907f1bfcca58b0e93db0caae085b48e58ad7",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
@@ -13588,15 +13588,15 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "6bd35e2594d93bfea2b67673b21f1607e1c89d1927c67a826d13ff27fec9b65a",
+          "hash": "50b2a8613a08cb35440297128b52c963d8a2bf3bbb9ed2539f42c72469a71118",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "2d027db241f7d4d4339779c88fc9a279695a57dd50e0ea8d79e7524bf989b3ba",
+          "hash": "1b0a80667a330c309bad5fbf0847aac648768bf79349e36d4fd979662f88d885",
           "path": "site/src/content/docs/handbook/handoff-json.md"
         },
         {
-          "hash": "52631d78748a9f4d9b0b2a041a338e8a0e756523add7302b9e7bb6816a1b7e2d",
+          "hash": "74b1b7f21e6b899e057a38428ccdc839a562cbabd54b2afb5588599dac8416e7",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -13604,7 +13604,7 @@
           "path": "site/src/content/docs/handbook/marketing-storyboard.md"
         },
         {
-          "hash": "5598b0fed364d03a65a118547a919f35a545d0c70c61c3b77592967593a35feb",
+          "hash": "fd9e3bec7a73f69d3b2c0e1cffd44dd5c4991413d2c647bd9a3a520697732571",
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
@@ -13717,7 +13717,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "6536cc7ccde8b836b87264430868ee51a9d67f3ac2718b7522142a029330c235",
+          "hash": "7873d9de8d7e1a2f893ab5284d0e0a2ef8a334b86bb34608be3b8a32bd3b2d87",
           "importNames": [
             {
               "form": "import",
@@ -13955,7 +13955,7 @@
           "exports": [
             "PatchReviewDrawer"
           ],
-          "hash": "fb18b1e7734511c4b4047acd661ba4ae93245a75dd3b323511dcf4c38806c833",
+          "hash": "c0b0eac38ae30689dcb47321ed35fe87a7286c70990537d0ab5438728fef316b",
           "importNames": [
             {
               "form": "import",
@@ -14323,20 +14323,20 @@
             {
               "in": "pickLocalJsonFileWithFsa",
               "kind": "catch",
-              "line": 91
+              "line": 115
             },
             {
               "in": "saveLocalJsonFile",
               "kind": "catch",
-              "line": 118
+              "line": 144
             },
             {
               "in": "saveLocalJsonFile",
               "kind": "catch",
-              "line": 139
+              "line": 165
             }
           ],
-          "hash": "1daf7831c4f8ae685e8a61de898ea4444960faa8539c279d604177af50203760",
+          "hash": "bef373f40f4a099cacec1530098a6a8fe829df4f3cc107daa366e9c5efffb5aa",
           "importsFiles": [
             "packages/storyboard-app-shell/src/packFileIo.ts"
           ],
@@ -14406,7 +14406,7 @@
           "path": "packages/storyboard-app-shell/src/history.ts"
         },
         {
-          "hash": "75e1a2da3f6bd0f692e94c9ba5839d4dded2b7c975386a015448f4899033a4f2",
+          "hash": "d741bb386dd5c699a0371330c75ab879d3c53291669da8d180bdf7bd2dd561e6",
           "importOrder": [
             "packages/storyboard-app-shell/src/boardViewStorage.ts",
             "packages/storyboard-app-shell/src/packFileIo.ts",
@@ -14451,7 +14451,7 @@
           "path": "packages/storyboard-app-shell/src/packFileIo.ts"
         },
         {
-          "hash": "f22141d35a0e921092009d437dda297e37758083a24e25c5b0f0af3004249c96",
+          "hash": "6e1ee3c893c08560f4c4f0915ff1cd0890b8b266e0ec87e969027441254cabf9",
           "importNames": [
             {
               "form": "import",
@@ -14529,7 +14529,7 @@
           "exports": [
             "preparePatchReview"
           ],
-          "hash": "7c2e1ef320dd67440f2f4b29d87767e3969f8100c033a980ef9c8bdc32be3538",
+          "hash": "6066f84b8c71d1c513777a243c176438df0b1e14df45a929d65f59b85bd3b6b9",
           "importNames": [
             {
               "form": "import",
@@ -14728,7 +14728,7 @@
           "path": "packages/storyboard-canvas/README.zh.md"
         },
         {
-          "hash": "bfb8a516fd6c7ae3520f0f0f318559d7fe3f232f2d416dfc5cd0359e3f17ad1f",
+          "hash": "0033e0230ef44c6c1eadf20a2e5c77dd23c3909f82c84cf4eb7a1aa94926e92c",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
@@ -15464,7 +15464,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/storyboard-canvas/src/version.ts"
         },
         {
@@ -15670,7 +15670,7 @@
           "path": "packages/storyboard-core/README.zh.md"
         },
         {
-          "hash": "fcc7589e40407bed52bdfeb9a4db243845b44a5b82b8aa92b645e62ea642be55",
+          "hash": "fde56a2e1f892789105f403555281fdc2ad366780feca9b96e43a91075ff66e7",
           "path": "packages/storyboard-core/package.json"
         },
         {
@@ -16217,7 +16217,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/storyboard-core/src/version.ts"
         },
         {
@@ -16292,11 +16292,11 @@
           "path": "packages/storyboard-mcp/README.md"
         },
         {
-          "hash": "2cd0349a138dab5ac15fca0a88035110593f36799f1428358246d7e9c2675415",
+          "hash": "495541f80257b968c7a0197613c8f8a358bfb2fea5d9d7046fff823018017a0f",
           "path": "packages/storyboard-mcp/package.json"
         },
         {
-          "hash": "c120addd6f73587c4b0861a1c2c0d828ea7fa48304f70dd14919d25f06adad44",
+          "hash": "58a3454702623179346bd22c8bd31470157c823bb734304a95bb9dc12b8d4548",
           "path": "packages/storyboard-mcp/server.json"
         },
         {
@@ -16619,7 +16619,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "e9635560382d80537723014e0ababbcec505575499ad2ffe5cd6f3f191ca95cd",
+          "hash": "bbbc417c211688e3edd03d42e849b1fbb86ac94d881db660dacbc61c3fa828c0",
           "path": "packages/storyboard-mcp/src/version.ts"
         },
         {
@@ -16711,7 +16711,7 @@
           "path": "packages/storyboard-routing/README.zh.md"
         },
         {
-          "hash": "417d0d40b558acd64b7e3dff5a329cfb40c2bfc5ba465580838c8be00ee3bee7",
+          "hash": "d6646f4ee9b9d60ca16514d57b5a6a79f66720f54e07930761cfc9b5cab4b291",
           "path": "packages/storyboard-routing/package.json"
         },
         {
@@ -16857,7 +16857,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/storyboard-routing/src/version.ts"
         },
         {
@@ -16922,7 +16922,7 @@
           "path": "packages/storyboard-sidecar/README.md"
         },
         {
-          "hash": "cb5006dd01a4730060d8ecb5f983f061de7ab9b4627534e4877b3ba74f36c99d",
+          "hash": "448cb6af03d5b1ff5d7273371957a0f86c5a9bab03601e71110f7a42ed06e6ab",
           "path": "packages/storyboard-sidecar/package.json"
         },
         {
@@ -17783,7 +17783,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "e7b179508a030e0d3c4dc89dd0ea763087b02697a9d2bceb72f859150e48e828",
+          "hash": "71af768d37d9b427e5bb0d1d6984823a3fc96556f9f72e30996d304527b29fa3",
           "path": "packages/storyboard-sidecar/src/version.ts"
         },
         {
@@ -17857,7 +17857,7 @@
           "path": "packages/storyboard-storage/README.md"
         },
         {
-          "hash": "4864065328e6a542eaf1d8b95bb67b3a9428df3ee99fcce5ff0da6e52191a394",
+          "hash": "229b3c290c5cb39b3b71c3d71ed439043a078511e83c3fecf6fa5582f521eb1b",
           "path": "packages/storyboard-storage/package.json"
         },
         {
@@ -18185,7 +18185,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "b99107ccdb4f978ec55743f66ef1def12413c6129d7ac8fc2f60820388404c24",
+          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
           "path": "packages/storyboard-storage/src/version.ts"
         },
         {
@@ -20595,7 +20595,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 0,
+      "checksCount": 1,
       "commands": [
         {
           "dir": "",
@@ -20737,6 +20737,30 @@
           "dir": "",
           "job": "publish",
           "programs": [
+            "bash"
+          ],
+          "step": "Publish @storyboard-os/screenplay-domain"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "bash"
+          ],
+          "step": "Publish @storyboard-os/sidecar"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "bash"
+          ],
+          "step": "Publish @storyboard-os/mcp"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
             "echo",
             "jq",
             "npm",
@@ -20744,6 +20768,23 @@
             "sleep"
           ],
           "step": "Post-publish smoke verify"
+        },
+        {
+          "dir": "",
+          "job": "publish",
+          "programs": [
+            "1",
+            "2",
+            "chmod",
+            "curl",
+            "echo",
+            "grep",
+            "mktemp",
+            "sha256sum",
+            "tar",
+            "trap"
+          ],
+          "step": "Publish to Official MCP Registry"
         },
         {
           "dir": "",
@@ -20807,6 +20848,10 @@
         },
         {
           "job": "publish",
+          "path": "packages/screenplay-storyboard-domain/package.json"
+        },
+        {
+          "job": "publish",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
@@ -20815,7 +20860,15 @@
         },
         {
           "job": "publish",
+          "path": "packages/storyboard-mcp/package.json"
+        },
+        {
+          "job": "publish",
           "path": "packages/storyboard-routing/package.json"
+        },
+        {
+          "job": "publish",
+          "path": "packages/storyboard-sidecar/package.json"
         },
         {
           "job": "publish",
@@ -20892,7 +20945,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-routing",
@@ -21521,6 +21574,11 @@
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
         {
+          "job": "publish",
+          "path": "packages/storyboard-mcp/server.json",
+          "runKind": "checks"
+        },
+        {
           "built": true,
           "job": "publish",
           "path": "packages/storyboard-mcp/src/cli.ts",
@@ -21606,7 +21664,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 102,
+      "runsCount": 103,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -22286,7 +22344,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
+    "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
     "tracked": 509
   },
   "landings": [
@@ -22763,6 +22821,10 @@
           "by": ".github/scripts/check-pack-contents.mjs",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
         }
       ],
       "target": "packages/screenplay-storyboard-domain/package.json",
@@ -22954,6 +23016,10 @@
           "by": ".github/scripts/check-version-sync.mjs",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
         }
       ],
       "target": "packages/storyboard-mcp/package.json",
@@ -23023,6 +23089,10 @@
           "by": ".github/scripts/check-pack-contents.mjs",
           "call": "readFileSync",
           "confidence": "ast"
+        },
+        {
+          "by": ".github/workflows/publish.yml",
+          "confidence": "config"
         }
       ],
       "target": "packages/storyboard-sidecar/package.json",
@@ -23303,35 +23373,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/cinematic-domain",
       "path": "packages/cinematic-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/marketing-domain",
       "path": "packages/marketing-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/screenplay-domain",
       "path": "packages/screenplay-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/app-shell",
@@ -23346,42 +23416,42 @@
       "path": "packages/storyboard-canvas/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/core",
       "path": "packages/storyboard-core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/mcp",
       "path": "packages/storyboard-mcp/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/routing",
       "path": "packages/storyboard-routing/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/sidecar",
       "path": "packages/storyboard-sidecar/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "@storyboard-os/storage",
       "path": "packages/storyboard-storage/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.5.0"
+      "version": "1.6.0"
     },
     {
       "name": "site",

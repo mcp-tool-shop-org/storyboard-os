@@ -18,65 +18,57 @@
 
 ---
 
-A visual story-structure authoring platform for interactive narrative — quests, campaigns, cinematics, and the production logic that connects them.
+A visual story-structure authoring platform for implementable narrative — quests, campaigns, cinematics, screenplays, and the production logic that connects them — paired with an air-gapped CLI sidecar and stdio MCP v2 server.
 
-**Three verticals, one platform:**
+**Four verticals, one platform:**
 
 | Vertical | Domain |
 |---|---|
-| `rpg-storyboard` | RPG quest / game narrative — implementation-ready authoring |
-| `marketing-storyboard` | Campaign launch — launch readiness + critical path |
-| `cinematic-storyboard` | Trailer / cutscene / explainer — production storyboarding |
+| `rpg-storyboard` | RPG quest / game narrative — implementation-ready authoring + Godot `.tres` |
+| `marketing-storyboard` | Campaign launch — Forward-DAG critical path, Tarjan SCC cycle detection, approval gates + CSV/JSON tasks |
+| `cinematic-storyboard` | Trailer / cutscene / explainer — production storyboarding, undoable custom reels + Unreal Sequencer JSON |
+| `screenplay-storyboard` | Screenplay structure — Table-Read signals, dual dialogue, page eighths + Fountain 1.1 & Final Draft `.fdx` |
 
-All three are products, not demos. None imports from the others.
+All four are products, not demos. None imports from the others.
 
 ---
 
 ## What Storyboard OS Is
 
-A structured board for designing **implementable narrative**. Every frame on the canvas is a beat with:
-- Entry and exit conditions
-- State changes (flags, variables, world-state)
+A structured board for designing **implementable narrative**. Every frame on the canvas is a beat, shot, or scene with:
+- Entry and exit conditions (or sluglines, camera language, customer states)
+- State changes (flags, variables, world-state, setup/payoff arcs)
 - Required assets for the production pass
 - Test criteria with pass/fail checks
 - Implementation checklist
 
-The board visualizes game-state flow, not just story sequence. Connections carry meaning — choice branches, consequence arcs, sequence spines, fallback paths. A designer can read the board and understand what the game actually does.
+The board visualizes production logic, not just story sequence. Connections carry domain meaning — choice branches, consequence arcs, approval gates, match cuts, setup/payoff links. Full topology CRUD (`TopologyToolbar`), 50-step Undo/Redo, and side-by-side contrastive patch review (`PatchReviewDrawer`) ship across all four verticals.
 
 ## What Storyboard OS Is Not
 
 - A generic diagramming or whiteboard tool
 - A session runner or GM aid
 - A worldbuilding wiki or lore database
-- A dialogue-tree-only editor
-- A campaign prep app
+- A project-management or scheduling tool (no due dates, no owner assignment, no budgets)
+- An AI auto-wiring tool (Feature Pass C3 forbids silent graph generation; agents propose 2–4 contrastive variants and the human commits onto the Undo stack)
 
 If a reader could mistake this for any of those, the product has drifted.
 
 ---
 
-## What rpg-storyboard Does (Phase 2)
+## Authoring Capabilities (All 4 Verticals)
 
-After Phase 2, a designer can author a complete project from start to handoff without leaving the browser:
+Across all four verticals, an author can build a complete project from start to compiled deliverable without leaving the browser:
 
-| Capability | What they get |
+| Capability | What you get |
 |---|---|
-| **Project creation** | Create a named project from a template; board positions and edits persist in localStorage |
-| **Visual board** | Quest flow and game-state branch logic side by side on a Konva canvas |
-| **Beat editing** | Edit any beat's title, summary, and all implementation-spec fields directly on the board |
-| **Progress tracking** | Check off implementation checklist items and test criteria per beat; state survives reload |
-| **Game-state signal** | Per-frame badges (STATE, SPEC/PARTIAL/DRAFT) without leaving the board |
-| **Implementation readiness** | Each beat shows READY/PARTIAL/DRAFT/BLOCKED status + what's missing |
-| **Project handoff** | Regenerated from live project state — includes edited content, per-beat progress, provenance |
-| **Quest handoff** | Static Markdown + JSON export for template preview boards |
-| **Templates** | Three RPG production starting points with beat-type sequences and rationale |
-| **Board operations** | Zoom, pan, fit-to-board, reset, keyboard shortcuts — laptop-usable navigation |
-
-The board is an authoring surface. The beat inspector is an editable implementation spec. The handoff is a document generated from real project state — not a static snapshot.
-
-### Phase 1 capabilities (still present)
-
-Phase 1 established the read-only preview vertical: canvas rendering, game-state signal, implementation readiness model, quest handoff export, template gallery, and board navigation. All Phase 1 capabilities are preserved and extended by Phase 2.
+| **Local-first projects** | Start from 12 Gold templates (three per vertical) and save edits locally in isolated per-vertical IndexedDB stores |
+| **Full topology CRUD & Undo/Redo** | Shared `TopologyToolbar` to add, duplicate, wire, and cascade-delete frames/connections with 50-step `Ctrl+Z` / `Ctrl+Shift+Z` history and 750ms drag coalescing |
+| **Inline spec & progress tracking** | Edit all domain spec fields inline; check off checklists and test criteria in `project.progress` without mutating spec strings |
+| **Derived board signals** | RPG readiness (`STATE`/`SPEC`), Marketing Forward-DAG critical path + Tarjan SCC (`MARKETING_DEPENDENCY_CYCLE`), Cinematic production signals + undoable reels, Screenplay Table-Read signals (`P`) |
+| **Lossless Project Packs** | Export/import `.storyboard.json` (`schemaVersion: 1`) with progressive Chromium File System Access API support (`Save Pack`) and strict C3/C4 import seawalls |
+| **Portable C4 Handoffs & Post-C4 Compilers** | Regenerate live Markdown + schema-validated JSON (`formatVersion` 1 or 3), then compile strictly post-C4 to Godot 4, OWASP-safe CSV/JSON, Unreal Sequencer JSON, Fountain 1.1, or Final Draft v5 |
+| **Air-gapped CLI Sidecar & MCP v2** | Inspect, validate, signal-check, diff, compile, and propose 2–4 contrastive `.storyboard-patch.json` variants via `storyboard-os` or stdio-only `@storyboard-os/mcp`, then review and commit in browser `PatchReviewDrawer` |
 
 ---
 
@@ -84,68 +76,47 @@ Phase 1 established the read-only preview vertical: canvas rendering, game-state
 
 | Package | What it owns |
 |---|---|
-| `@storyboard-os/core` | Generic storyboard primitives: frame, connection (generic over type), annotation, template, structural validator. Domains own their connection vocabularies. |
-| `@storyboard-os/rpg-domain` | RPG game-authoring contract: frame types, content fields, templates, readiness model, handoff generator, Tollhouse Ledger demo quest. |
-| `@storyboard-os/marketing-domain` | Marketing campaign-implementation contract: frame types (audience, message, touchpoint, asset, approval, launch_event, measurement), launch readiness model, critical path, approval gates, measurement loops, campaign brief export, demo campaign. |
-| `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 frame types, camera language, VFX/audio/continuity requirements, production signals (health, burden, complexity, blocked shots), production brief handoff, 3 templates, demo trailer sequence. |
-| `@storyboard-os/canvas` | Konva canvas renderer: frames, connections, selection, drag, type badges, connection labels, zoom/pan viewport. Domain config passed in. |
-| `@storyboard-os/routing` | Configurable URL helpers: board and frame route generation. No dependencies. |
-| `@storyboard-os/storage` | Domain-agnostic IndexedDB project store with serialized async write queue, `localStorage` fallback/migration, corrupt-record quarantine, and lossless `.storyboard.json` Project Pack import/export (C4-guarded against `formatVersion` handoffs). No dependencies. |
+| `@storyboard-os/core` | Generic storyboard primitives: frames, connections, immutable Tier-0 graph CRUD, Tarjan SCC, cycle-safe Kahn ordering, Feature Pass C3 contrastive patch proposals, structural validation. Zero runtime deps. |
+| `@storyboard-os/routing` | Symmetric URL construction and zero-throw route parsing (`parseBoardRoute` / `parseProjectRoute`). Zero runtime deps. |
+| `@storyboard-os/storage` | Domain-agnostic IndexedDB project store with serialized async write queue, `localStorage` fallback/migration, corrupt-record quarantine, and `.storyboard.json` Project Packs guarded against handoffs (`HANDOFF_NOT_PROJECT_PACK`) and patch proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`). Zero runtime deps. |
+| `@storyboard-os/canvas` | Konva canvas renderer: frames, connections, `ViewportHandle`, `findSpawnPosition`, `boardKey` autoFit, C2 glance badges, ARIA listbox. Pure Konva + React peers. |
+| `@storyboard-os/rpg-domain` | RPG game-authoring contract: 7 frame types, 3 templates, readiness model, topological handoff (`formatVersion: 1`), Post-C4 Godot `.tres` compiler, Tollhouse Ledger demo quest. |
+| `@storyboard-os/marketing-domain` | Marketing campaign-implementation contract: 9 frame types, Pre-Launch Forward Projection + Tarjan SCC cycle detection, approval gates, measurement loops, `formatVersion: 1` handoff, Post-C4 OWASP-safe CSV/JSON task compilers. |
+| `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, multi-sequence undoable reels, `formatVersion: 3` Production Brief, Post-C4 Unreal Sequencer JSON compiler. |
+| `@storyboard-os/screenplay-domain` | Screenplay structure contract: 8 frame types, 7 dramatic connection types, Table-Read signals, dual dialogue, script timing, 3 templates, `formatVersion: 1` handoff, Post-C4 Fountain 1.1 & Final Draft v5 (`.fdx`) compilers. |
+| `@storyboard-os/sidecar` | Air-gapped Node `>=22.13` CLI (`storyboard-os`) with `WorkspaceSandbox` confinement, structured exit codes (`0` through `3`), and 9 commands across all four verticals. Zero external npm deps. |
+| `@storyboard-os/mcp` | Stdio-only MCP v2 server (`storyboard-os-mcp`, Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os`) exposing 9 C3-safe tools with 4-hint `ToolAnnotations`, read-only resources, and zero pack-mutation tool in code. |
+
+*(Internal workspace `packages/storyboard-app-shell` is `"private": true` and consolidates shared React chrome, 50-step `useProjectHistory`, `TopologyToolbar`, `PatchReviewDrawer`, and progressive File System Access helpers for the four Astro apps.)*
 
 ## Apps
 
 | App | What it is |
 |---|---|
-| `rpg-storyboard` | Astro RPG game-authoring product. Owns: RPG canvas config, frame inspector, handoff pages, template gallery, route setup, page layout. |
-| `marketing-storyboard` | Astro campaign-implementation storyboard. Owns: marketing canvas config, campaign board, frame inspector, launch readiness badge, critical path emphasis, launch blockers panel, campaign brief handoff. |
-| `cinematic-storyboard` | Astro cinematic production storyboard. Owns: cinematic canvas config, sequence board, frame inspector (camera/VFX/audio/continuity), production signal panel (health/burden/complexity), production brief handoff. |
+| `rpg-storyboard` | Astro 7 RPG quest-authoring vertical (`/projects`, `/templates`, `/storyboards/*`). |
+| `marketing-storyboard` | Astro 7 campaign-implementation vertical (`/projects`, `/campaigns/*`). |
+| `cinematic-storyboard` | Astro 7 cinematic production & custom reel vertical (`/projects`, `/sequences/*`, `/reels/*`). |
+| `screenplay-storyboard` | Astro 7 screenplay structure, Table-Read & Fountain/FDX vertical (`/projects`, `/templates`, `/scenes/*`). |
 
 ---
 
 ## Architecture
 
-The packages form a clean dependency chain:
+Storyboard OS isolates two zero-egress planes across 20 Atlas-enforced boundaries:
 
 ```
-apps/rpg-storyboard
-  → @storyboard-os/rpg-domain       (RPG game-authoring contract)
-  → @storyboard-os/canvas           (Konva renderer, domain-configurable)
-  → @storyboard-os/routing          (URL helpers)
-  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
+Browser plane (static Astro 7 apps, strict connect-src 'none' CSP)
+├── apps/rpg-storyboard        → rpg-domain, app-shell (private), canvas, routing, storage ('rpg-sb')
+├── apps/marketing-storyboard  → marketing-domain, app-shell (private), canvas, routing, storage ('marketing-sb')
+├── apps/cinematic-storyboard  → cinematic-domain, app-shell (private), canvas, routing, storage ('cinematic-sb')
+└── apps/screenplay-storyboard → screenplay-domain, app-shell (private), canvas, routing, storage ('screenplay-sb')
 
-apps/marketing-storyboard
-  → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
-
-apps/cinematic-storyboard
-  → @storyboard-os/cinematic-domain  (cinematic production contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
-
-@storyboard-os/rpg-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/marketing-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/cinematic-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/canvas
-  → (no platform deps — pure Konva + React)
-
-@storyboard-os/routing
-  → (no deps — pure string helpers)
-
-@storyboard-os/storage
-  → (no deps — IndexedDB + Project Pack seawall)
-
-@storyboard-os/core
-  → (no deps)
+Node local filesystem plane (zero network egress, WorkspaceSandbox)
+├── @storyboard-os/sidecar     → core, storage, all 4 domain packages (0 external npm deps)
+└── @storyboard-os/mcp         → sidecar, core, @modelcontextprotocol/server, zod (stdio-only v2)
 ```
 
-A fourth vertical would create its own domain package and reuse `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing`, and `@storyboard-os/storage` without touching any existing domain package. Three verticals have now proven this pattern: zero changes to canvas, core, or routing.
+Domain packages import `@storyboard-os/core` only and never import from each other. Browser ↔ CLI/MCP collaboration happens strictly via local `.storyboard.json` Project Packs and `.storyboard-patch.json` Contrastive Patch Proposals — never via localhost sockets.
 
 See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
@@ -153,120 +124,102 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages) below are manually updated.
-     Verify with: pnpm test (test count), pnpm -r build (page count).
+<!-- AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages) below are manually updated.
+     Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1524 tests)
-pnpm build      # builds all 3 apps (69 pages)
-pnpm verify     # typecheck + test + build in one command (ship gate)
+pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
+pnpm dev:marketing    # starts marketing-storyboard
+pnpm dev:cinematic    # starts cinematic-storyboard
+pnpm dev:screenplay   # starts screenplay-storyboard
+pnpm test             # runs all package + app tests (1580 tests)
+pnpm build            # builds all 4 apps (107 pages)
+pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
+```
+
+**CLI Sidecar & MCP Server:**
+
+```bash
+# Inspect, validate, or compile a local .storyboard.json pack (read-only by default)
+npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json
+npx @storyboard-os/sidecar compile ./script.storyboard.json --target fdx --out ./script.fdx --allow-write
+
+# Launch the stdio-only MCP v2 server confined to a local project directory
+npx @storyboard-os/mcp --workspace ./my-storyboards
 ```
 
 Requirements: Node ≥ 22.13, pnpm ≥ 11.
-
-Test scope is automatically filtered to `@storyboard-os/*` packages and `rpg-storyboard` — it does not pick up sibling workspaces in the parent directory.
 
 ---
 
 ## Trust Model
 
-Storyboard OS is a **local-only browser application** (three verticals) — no server, no accounts, no network egress (enforced by browser `Content-Security-Policy: connect-src 'none'`).
+Storyboard OS operates across **two strictly isolated local planes** with zero runtime network egress and zero telemetry:
 
-- **Data touched:** Authored project data (beat/shot specs, board positions, checklist/test progress, custom reel ordering) persisted locally in isolated per-vertical IndexedDB databases via `@storyboard-os/storage` (`rpg-sb`, `marketing-sb`, `cinematic-sb`, with automatic `localStorage` fallback). Static SSG demo/template routes never touch browser storage. Lossless `.storyboard.json` Project Pack import/export runs strictly client-side.
-- **Data NOT touched:** No credentials, no payment info, no personal data beyond what the operator types into editable spec fields or authors into static demo content.
-- **No network requests at runtime.** Each app is a static site. After the initial page load, zero network calls are made.
-- **No telemetry.** Nothing is collected or transmitted.
+- **Browser plane (`connect-src 'none'` CSP):** All four vertical apps are static HTML/JS sites enforcing strict browser `Content-Security-Policy` headers (`connect-src 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`). Authored project data persists strictly in isolated per-vertical IndexedDB databases (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`, with `localStorage` fallback). Static SSG reference routes never touch browser storage. Lossless `.storyboard.json` Project Pack and `.storyboard-patch.json` review flows use explicit user-initiated file pickers/downloads only.
+- **Node local filesystem plane (`@storyboard-os/sidecar` & `@storyboard-os/mcp`):** Confined strictly to `--workspace` via `WorkspaceSandbox` (`fs.realpath` blocking path traversal, symlinks, `.git/`, `.env*`, `node_modules/`, and `>10 MiB` payloads). Read-only by default (`--allow-write` and `--allow-overwrite` are explicit opt-ins). `@storyboard-os/mcp` runs over stdio only (`openWorldHint: false`) and exposes **zero pack-mutating tool** in code (Feature Pass C3).
+- **Data NOT touched:** No credentials, no payment info, no accounts, no cloud sync, no analytics, and no telemetry.
 
-See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability reporting.
+See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verification, and vulnerability reporting.
 
 ---
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1524 tests, 69 pages, 7 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1580 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
-       pnpm -r build                   # pages built (count from Astro output)
-       ls packages/ | wc -l            # package count (7 published + 1 private app-shell)
+       pnpm build                      # pages built (count from Astro output)
+       ls packages/ | wc -l            # workspace dirs (10 published + 1 private app-shell)
        ls apps/ | wc -l                # app count
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.5.0 — Private app-shell parity, routing/canvas extensibility, Post-C4 compile adapters
-1524/1524 tests passing
-69/69 pages built
-7 published packages · 3 apps
+v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
+1580/1580 tests passing
+107/107 pages built
+10 published packages · 4 apps
 ```
 
 | Phase | Description | Status |
 |---|---|---|
-| 0A–0F | RPG authoring proof — canvas, beat pages, templates, demo quest | ✅ |
-| 0R | Repair + re-anchor — every frame carries game-state spec | ✅ |
-| 0M | Monorepo migration — core, domain, canvas, routing extracted | ✅ |
-| 1A | Branch + state visibility on the canvas | ✅ |
-| 1B | Implementation readiness per beat | ✅ |
-| 1C | Quest handoff export | ✅ |
-| 1D | Template gallery | ✅ |
-| 1E | Board operations — zoom, pan, fit, viewport controls | ✅ |
-| 1F | Release closeout — docs, changelog, architecture notes | ✅ |
-| 2A | Project creation from templates — localStorage persistence | ✅ |
-| 2B | Persistent board positions per project | ✅ |
-| 2C | Editable beat content — spec fields persist across reload | ✅ |
-| 2D | Checklist / progress persistence — separate from spec text | ✅ |
-| 2E | Project handoff — regenerated from saved project state | ✅ |
-| 2F | Release closeout — docs, changelog, architecture notes | ✅ |
-| M-0A | Marketing domain package — schema, signals, templates, validation, demo campaign | ✅ |
-| M-0B | Marketing app vertical — Astro campaign board, frame inspector, handoff | ✅ |
-| M-0C | Launch readiness signal layer — critical path, approval gates, measurement loops | ✅ |
-| M-0D | Marketing closeout — docs, changelog, architecture proof | ✅ |
-| C-0A | Cinematic domain package — schema, camera language, VFX/audio, templates, validation, demo | ✅ |
-| C-0B | Cinematic app vertical — Astro sequence board, frame inspector, production brief | ✅ |
-| C-0C | Production signal layer — health, VFX/audio burden, camera complexity, blocked shots | ✅ |
-| C-0D | Cinematic closeout — docs, changelog, architecture proof | ✅ |
+| 0A–0M | RPG authoring proof + monorepo extraction (core, domain, canvas, routing) | ✅ |
+| 1A–1F | Branch/state visibility, readiness model, quest handoff, template gallery, viewport controls | ✅ |
+| 2A–2F | RPG durable project authoring, inline beat edits, progress persistence, live project handoff | ✅ |
+| M-0A–0D | Marketing vertical — campaign domain, launch readiness, critical path, approval gates, brief export | ✅ |
+| C-0A–0D | Cinematic vertical — shot/camera/VFX/audio domain, production signals, production brief export | ✅ |
 | H-1A | Core Hardening — generic connection types, domains own their vocabulary | ✅ |
-| v1.2.0 | Health hardening — validator no-throw, store resilience + localStorage schema versioning, design-token layer, keyboard/screen-reader canvas access, astro 5 + CI dependency-audit gate | ✅ |
-| v1.3.0 | Feature Pass — nine gold templates + SSG catalogs; cinematic SequencePlaylist `/reels/demo-launch-reel`; nest (`parentFrameId` + `collapsedIds`); one-way engine adapters; JSON Schema handoffs | ✅ |
-| v1.3.1–1.3.2 | Security & fuzz hardening — OpenSSF Scorecard + Best Practices Passing badge (`#17826`); `fast-check` fuzz suites across all 6 packages; dependency remediation; immutable-release publish reliability | ✅ |
-| v1.3.3 | Toolchain & release hygiene — pnpm 11+ workspace migration (`strictPeerDependencies: true`); loopback `127.0.0.1` dev binding; `connect-src 'none'` CSP; Node 22/24/26 CI matrix; automated `shipcheck` + `front-door` CI/release gates | ✅ |
-| v1.4.0 | Multi-vertical persistence & portability — `@storyboard-os/storage` IndexedDB store + lossless `.storyboard.json` Project Packs (C4 handoff guard); Marketing & Cinematic `/projects` browser CRUD + custom reels; 7 packages · 3 apps · 69 pages | ✅ |
-| v1.5.0 | App-shell consolidation & Post-C4 compilers — private `@storyboard-os/app-shell` + 3-app deduplication & color parity; `parseBoardRoute()` + canvas `boardKey` / drag-snap / C2 badges + runtime `VERSION`; Godot `.tres`, OWASP-safe Marketing CSV/JSON, and Unreal Sequencer JSON Post-C4 compile adapters; OpenSSF Best Practices Silver (274%) | ✅ |
+| v1.2.0 | Health hardening — validator no-throw, store resilience, design tokens, ARIA listbox, Astro + audit gate | ✅ |
+| v1.3.0–1.3.3 | 9 gold templates, cinematic SequencePlaylist, nest/collapse, JSON Schemas, OpenSSF Passing, `fast-check` fuzz suites, pnpm 11, strict `connect-src 'none'` CSP, `shipcheck` gates | ✅ |
+| v1.4.0 | Multi-vertical persistence & portability — `@storyboard-os/storage` IndexedDB store + `.storyboard.json` Project Packs + Marketing & Cinematic `/projects` | ✅ |
+| v1.5.0 | Private `@storyboard-os/app-shell` parity, symmetric routing parser, Post-C4 compile adapters (Godot `.tres`, Marketing CSV/JSON, Unreal Sequencer JSON), OpenSSF Silver | ✅ |
+| v1.6.0 | Tier-0 graph CRUD & 50-step Undo/Redo (`TopologyToolbar`), Marketing Forward-DAG + Tarjan SCC, undoable Cinematic reels, **Screenplay fourth vertical** (Table-Read + Fountain 1.1 & Final Draft `.fdx`), **@storyboard-os/sidecar** CLI, **@storyboard-os/mcp** v2 stdio server + Official MCP Registry `server.json`, and browser **PatchReviewDrawer** + progressive FSA bridge | ✅ |
 
 ---
 
-## Demo
-
-**The Tollhouse Ledger** — three factions want the same hidden ledger. The player decides who wins, who loses, and what the region looks like next. Eight beats with complete game-state spec: flag names, asset requirements, pass/fail test criteria, implementation checklists.
-
-Every frame in the demo is implementable as a quest in an RPG engine without supplementary documentation.
-
-Route: `/storyboards/quest-01`
-
-**Published catalogs (SSG):**
+## Demo & Published Catalogs (SSG)
 
 | Vertical | Demo | Templates |
 |---|---|---|
-| RPG | `/storyboards/quest-01` | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
+| RPG | `/storyboards/quest-01` (*The Tollhouse Ledger*) | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
 | Marketing | `/campaigns/campaign-01` | `/campaigns/template-product_launch`, `template-campaign_funnel`, `template-content_to_conversion` |
 | Cinematic | `/sequences/demo-launch-trailer` · reel `/reels/demo-launch-reel` | `/sequences/template-trailer-flow`, `template-cutscene-sequence`, `template-explainer-video` |
+| Screenplay | `/scenes/screenplay-01` (*The Harbour Ledger*) | `/scenes/template-three_act_feature`, `template-tv_pilot_cold_open`, `template-short_film_character_study` |
 
 ---
 
 ## Docs
 
-- [`docs/architecture.md`](docs/architecture.md) — package separation, dependency rules, canvas viewport model, project storage boundary, extensibility
-- [`docs/product-brief.md`](docs/product-brief.md) — what rpg-storyboard is, target user, drift warnings, acceptance gates
-- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md) — RPG game-authoring contract, full authoring loop (Phase 2), readiness model, handoff export
-- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md) — Marketing campaign-implementation contract, launch readiness model, critical path, exclusions
-- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md) — Cinematic production storyboard, production signals, camera language, deliberate exclusions
-- [`docs/cinematic-phase-0-closeout.md`](docs/cinematic-phase-0-closeout.md) — Cinematic Phase 0 spine narrative, acceptance gates, proof
-- [`docs/marketing-phase-0-closeout.md`](docs/marketing-phase-0-closeout.md) — Marketing Phase 0 spine narrative, acceptance gates, proof
-- [`docs/phase-2-closeout.md`](docs/phase-2-closeout.md) — Phase 2 spine narrative, architecture integrity record, deliberate exclusions
-- [`docs/phase-1-closeout.md`](docs/phase-1-closeout.md) — Phase 1 spine narrative and architecture integrity record
-- [`docs/phase-0-closeout.md`](docs/phase-0-closeout.md) — Phase 0 dogfood verdict and original Phase 1 backlog
-- [`docs/monorepo-migration.md`](docs/monorepo-migration.md) — 0M migration log: what moved, why, and the resulting architecture
+- [`docs/architecture.md`](docs/architecture.md) — package separation, two-plane isolation, dependency rules, project storage boundary
+- [`docs/operator-playbook.md`](docs/operator-playbook.md) — release & MCP Registry runbook, new vertical checklist, IndexedDB store recovery, CLI/MCP commands
+- [`docs/product-brief.md`](docs/product-brief.md) — what Storyboard OS is, target user, drift warnings, acceptance gates
+- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md) — RPG game-authoring contract, readiness model, handoff export
+- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md) — Marketing campaign-implementation contract, launch readiness, critical path
+- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md) — Cinematic production storyboard, production signals, camera language
+- [`docs/v1.6-execution-plan.md`](docs/v1.6-execution-plan.md) — durable `v1.6.0` 11-PR architectural blueprint & tracker
+- [`SECURITY.md`](SECURITY.md) — two-plane trust model, Assurance Case, provenance & SBOM verification
 - [`CHANGELOG.md`](CHANGELOG.md) — release history
 - [Landing page](https://mcp-tool-shop-org.github.io/storyboard-os/) · [Handbook](https://mcp-tool-shop-org.github.io/storyboard-os/handbook/)
 

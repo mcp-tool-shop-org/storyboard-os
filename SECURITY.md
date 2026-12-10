@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| `1.4.x` (current) | Yes |
-| `1.0.x` – `1.3.x` | Security fixes ship on the latest `1.x` minor line |
+| `1.6.x` (current) | Yes |
+| `1.0.x` – `1.5.x` | Security fixes ship on the latest `1.x` minor line |
 
 ## Reporting a Vulnerability
 
@@ -37,7 +37,10 @@ We publicly credit security researchers and reporters by name or handle in the G
 
 ## Trust Model
 
-Storyboard OS is a **local-only browser application** shipped as three verticals — `rpg-storyboard`, `marketing-storyboard`, and `cinematic-storyboard`. Shared posture: no server, no accounts, no network egress (enforced by browser `Content-Security-Policy: connect-src 'none'`), no telemetry.
+Storyboard OS operates across **two strictly isolated local planes** with zero network egress and zero telemetry:
+
+1. **Browser plane (`connect-src 'none'` CSP):** four static vertical apps — `rpg-storyboard`, `marketing-storyboard`, `cinematic-storyboard`, and `screenplay-storyboard`. No server, no accounts, no network calls after initial page load.
+2. **Node local filesystem plane (`@storyboard-os/sidecar` & `@storyboard-os/mcp`):** local CLI (`storyboard-os`) and stdio-only MCP v2 server (`storyboard-os-mcp`) confined strictly to `--workspace` via `WorkspaceSandbox` (`fs.realpath` confinement), read-only by default (`--allow-write` opt-in), with **zero pack-mutating MCP tool** in code (Feature Pass C3). Browser ↔ CLI/MCP collaboration happens strictly through local `.storyboard.json` Project Packs and `.storyboard-patch.json` Contrastive Patch Proposals (progressive `FileSystemFileHandle` or `<input type="file">`), never through localhost sockets.
 
 **Isolated per-vertical browser persistence (`@storyboard-os/storage`):**
 
@@ -46,13 +49,14 @@ Storyboard OS is a **local-only browser application** shipped as three verticals
 | **rpg-storyboard** | IndexedDB `rpg-sb` (one-time non-destructive migration from `localStorage` key `rpg-sb:projects`) | `/storyboards/*`, `/templates` | Quest titles, beat specs, board positions, checklist/test progress, designer notes, player-visible text |
 | **marketing-storyboard** | IndexedDB `marketing-sb` (fallback key `marketing-sb:projects`) | `/campaigns/*` | Campaign titles, beat specs, audience/channel/approval/metrics fields, board positions, checklist/test progress |
 | **cinematic-storyboard** | IndexedDB `cinematic-sb` (fallback key `cinematic-sb:projects`) | `/sequences/*`, `/reels/demo-launch-reel` | Multi-sequence projects (`storyboards[]`), ordered custom reel playlist (`reelSequenceIds`), structured camera/VFX/audio/continuity shot specs, board positions, checklist/test progress |
+| **screenplay-storyboard** | IndexedDB `screenplay-sb` (fallback key `screenplay-sb:projects`) | `/scenes/*`, `/templates` | Screenplay titles, sluglines, scene action, dialogue blocks (including dual dialogue), page eighths, setup/payoff links, board positions, checklist/test progress |
 
 Each vertical stores projects in its own isolated IndexedDB database and validates its domain tag on Project Pack (`.storyboard.json`) import. Static SSG demo and template routes never read or write browser storage.
 
-- **Data NOT touched (all verticals):** No credentials, no authentication tokens, no payment information, no personal information beyond what an operator types into editable project fields or authors into static demo content. No project data is ever uploaded.
-- **Network requests:** None at runtime, in any vertical. Each app is served as static HTML/JS with `<meta http-equiv="Content-Security-Policy" ... connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'>`. After the initial page load, zero network calls are made.
-- **Permissions required:** Browser `IndexedDB` (with automatic `localStorage` fallback when IndexedDB is unavailable) to persist user-authored projects under `/projects`. Static reference routes require no storage permissions. No camera, microphone, location, or background file-system access in any vertical (Project Pack import/export uses explicit user-initiated browser file pickers/downloads only).
-- **No telemetry:** Nothing is collected or transmitted by any vertical. No analytics, no error reporting, no usage tracking.
+- **Data NOT touched (both planes):** No credentials, no authentication tokens, no payment information, no personal information beyond what an operator types into editable project fields or authors into local files. No project data is ever uploaded.
+- **Network requests:** None at runtime in any browser vertical (`<meta http-equiv="Content-Security-Policy" ... connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'>` on all 33 `.astro` pages) and none in `@storyboard-os/sidecar` or `@storyboard-os/mcp` (stdio transport only, `openWorldHint: false`).
+- **Permissions required:** Browser `IndexedDB` (with automatic `localStorage` fallback) to persist user-authored projects under `/projects`; optional user-initiated `showOpenFilePicker` / `showSaveFilePicker` (Chromium secure contexts) or `<input type="file">` / Blob download for `.storyboard.json` and `.storyboard-patch.json` files. CLI and MCP processes access only files inside `--workspace` (read-only by default; writes require explicit `--allow-write`, overwrites require `--allow-overwrite`).
+- **No telemetry:** Nothing is collected or transmitted by any vertical, CLI command, or MCP server tool.
 
 ---
 
@@ -62,17 +66,18 @@ The table below maps Storyboard OS's primary security claims and trust boundarie
 
 | Security Claim | Threat / Trust Boundary | Implemented Controls | Automated Verification Evidence |
 |---|---|---|---|
-| **Zero runtime network egress** | Untrusted authored data exfiltrated via fetch/XHR/beacons or third-party scripts | Static HTML/JS output; zero telemetry SDKs; `<meta http-equiv="Content-Security-Policy">` with `connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'` on all 24 vertical `.astro` pages; GitHub Pages TLS 1.2+ / HSTS | `pnpm build` across all 3 apps; static `check:site-dist` verification; CodeQL JS/TS analysis on every PR and `main` |
-| **XSS resistance on authored & imported content** | Malicious strings planted via same-origin browser storage or crafted `.storyboard.json` Project Packs | All spec fields render strictly as React/Konva plain text (zero `dangerouslySetInnerHTML` / raw HTML injection); all Project Pack imports pass through `@storyboard-os/storage` + `@storyboard-os/core` + per-domain validation seawalls before hydration | 1,478 Vitest tests across 72 files; CodeQL JS/TS + Actions static analysis; enforced V8 coverage (`>= 80%` branches / `>= 90%` statements on all 7 packages; `>= 80%` branches on all 3 app libraries) |
-| **C4 authority boundary integrity** | Confusion or silent coercion between one-way downstream handoff JSONs (`formatVersion: 1 \| 3`) and lossless Project Packs (`schemaVersion: 1`), or cross-vertical pack injection | `parseProjectPack()` validates `kind === "storyboard-project-pack"`, `schemaVersion === 1`, exact vertical `domain`, and explicitly rejects downstream `formatVersion` handoffs with structured `HANDOFF_NOT_PROJECT_PACK` `ReadWarning` | Dedicated Project Pack unit tests + `packages/storyboard-storage/src/storage.fuzz.test.ts` (`fast-check`) + all 3 apps' `projectStorage.test.ts` |
-| **Parser crash, ReDoS & browser store resilience** | Crafted/truncated JSON, corrupt IndexedDB records, `QuotaExceededError`, or future schema versions crashing the UI or corrupting sibling projects | No-throw validators across all packages; polynomial-time filename sanitization; corrupt-record quarantine; `STORE_CORRUPT` write refusal; `NEWER_SCHEMA` soft-sanitize; non-destructive one-time RPG `localStorage` migration | 7-package `fast-check` property-based fuzz suites (`*.fuzz.test.ts`); `fake-indexeddb` integration & failure-injection tests (`storage.test.ts`); CodeQL ReDoS queries |
-| **Supply-chain & release integrity** | Compromised dependencies, unauthorized npm publish, tampered release tarballs, or untracked third-party code | Zero runtime dependencies in `@storyboard-os/core`, `routing`, and `storage`; SHA-pinned GitHub Actions; Dependabot; unsuppressed `pnpm audit --prod --audit-level=high`; `pnpm peers check`; per-file SPDX headers (`pnpm run check:spdx`); passwordless GitHub Actions OIDC Trusted Publishing with SLSA v1 provenance and CycloneDX SBOMs | CI (`ci.yml`) + release (`publish.yml`) running pinned `@mcptoolshop/shipcheck@1.0.10` (`audit`, `manifest`, `pack`, `secrets`, `security-docs`, `ci`), `pack:smoke`, `atlas check`, and post-publish npm smoke verification |
+| **Zero runtime network egress (both planes)** | Untrusted authored data exfiltrated via fetch/XHR/beacons, localhost bridges, or MCP network calls | Static HTML/JS output; zero telemetry SDKs; `<meta http-equiv="Content-Security-Policy">` (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`) on all 33 vertical `.astro` pages; stdio-only MCP v2 server (`openWorldHint: false`); GitHub Pages TLS 1.2+ / HSTS | `pnpm build` across all 4 apps (107 pages); `check:site-dist`; `packages/storyboard-mcp/src/server.test.ts`; CodeQL JS/TS analysis on every PR and `main` |
+| **XSS & markup-injection resistance** | Malicious strings planted via browser storage, crafted `.storyboard.json` packs, or compiled `.fountain`/`.fdx`/`.csv`/`.tres` artifacts | Plain-text React/Konva rendering (zero raw HTML injection); OWASP Spreadsheet Formula Injection neutralization in Marketing CSV; XML 1.0 illegal control-char & surrogate stripping with zero `<!DOCTYPE>` in Final Draft `.fdx`; linear-time Fountain delimiter escaper; validation seawalls before hydration | 1,580 Vitest tests across 95 files; `compile.fuzz.test.ts` + domain `*.fuzz.test.ts`; CodeQL JS/TS + Actions static analysis; enforced V8 coverage (`>= 80%` branches / `>= 90%` statements on all 11 packages; `>= 80%` branches on all 4 app libraries) |
+| **C3 & C4 authority boundaries** | Silent AI board auto-wiring, confusion between one-way Handoff JSONs (`formatVersion: 1 \| 3`), Contrastive Patch Proposals (`.storyboard-patch.json`), and lossless Project Packs (`schemaVersion: 1`), or cross-vertical pack injection | `parseProjectPack()` rejects handoffs (`HANDOFF_NOT_PROJECT_PACK`), patch proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`), and domain mismatches; Post-C4 compile gates reject Project Packs (`COMPILE_WRONG_ARTIFACT_KIND`); `@storyboard-os/mcp` exposes zero pack-mutating tool in code; `PatchReviewDrawer` requires explicit human choice of `2..4` variants onto the 50-step Undo stack | `packages/storyboard-storage/src/storage.test.ts` + `storage.fuzz.test.ts`; `packages/storyboard-core/src/graph.fuzz.test.ts`; `packages/storyboard-app-shell/src/patchReview.test.ts`; `packages/storyboard-mcp/src/server.test.ts`; all 4 apps' `projectStorage.test.ts` |
+| **Local CLI/MCP filesystem confinement** | Path traversal (`../`), symlink escape, NUL byte injection, accidental reads/writes to `.git/`, `.env*`, or `node_modules/`, oversized JSON DoS, or secret leakage in stderr logs | `WorkspaceSandbox` resolves canonical paths via `fs.realpath`, blocks traversal/symlink escapes and sensitive directories/files, enforces a 10 MiB payload cap, defaults read-only (`--allow-write` & `--allow-overwrite` opt-in), redacts token/key patterns on stderr, and masks stack traces unless `--debug` | `packages/storyboard-sidecar/src/sidecar.test.ts` + `confinement-and-c3.fuzz.test.ts` (`fast-check`); `packages/storyboard-mcp/src/server.test.ts` |
+| **Parser crash, ReDoS & browser store resilience** | Crafted/truncated JSON, corrupt IndexedDB records, `QuotaExceededError`, or future schema versions crashing the UI or corrupting sibling projects | No-throw validators across all packages; linear-time sanitizers; corrupt-record quarantine; `STORE_CORRUPT` write refusal; `NEWER_SCHEMA` soft-sanitize; non-destructive one-time RPG `localStorage` migration | 10-package `fast-check` property-based fuzz suites; `fake-indexeddb` integration & failure-injection tests; CodeQL ReDoS queries |
+| **Supply-chain & release integrity** | Compromised dependencies, unauthorized npm/MCP publish, tampered release tarballs, or untracked third-party code | Zero runtime dependencies in `@storyboard-os/core`, `routing`, `storage`, `sidecar`, and all 4 domain packages; SHA-pinned GitHub Actions; Dependabot; unsuppressed `pnpm audit --audit-level=moderate`; `pnpm peers check`; per-file SPDX headers (`pnpm run check:spdx`); `check-version-sync.mjs`; GitHub Actions OIDC Trusted Publishing with SLSA v1 provenance, CycloneDX SBOMs, and SHA256-verified `mcp-publisher` | CI (`ci.yml`) + release (`publish.yml`) running pinned `@mcptoolshop/shipcheck@1.0.10` (`audit`, `manifest`, `pack`, `secrets`, `security-docs`, `ci`), `pack:smoke`, `atlas check` (20 boundaries), `front-door verify`, and post-publish npm smoke verification |
 
 ---
 
 ## Verifying Releases, Provenance & SBOM
 
-All 7 `@storyboard-os/*` packages (`v1.4.0+`) are published exclusively from `.github/workflows/publish.yml` via **GitHub Actions OIDC Trusted Publishing** with cryptographic **SLSA v1 provenance attestations** and an attached **CycloneDX SBOM** (`storyboard-os.cdx.json`) on every GitHub Release.
+All 10 `@storyboard-os/*` packages (`v1.6.0+`) are published exclusively from `.github/workflows/publish.yml` via **GitHub Actions OIDC Trusted Publishing** with cryptographic **SLSA v1 provenance attestations**, an attached **CycloneDX SBOM** (`storyboard-os.cdx.json`) on every GitHub Release, and an OIDC-authenticated Official MCP Registry publication (`io.github.mcp-tool-shop-org/storyboard-os`).
 
 ### 1. Verify npm cryptographic provenance signatures
 
@@ -85,7 +90,7 @@ npm audit signatures
 Inspect a package's OIDC publisher identity and SLSA provenance predicate directly on npm:
 
 ```bash
-npm view @storyboard-os/core@1.4.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
+npm view @storyboard-os/core@1.6.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
 ```
 
 Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and `predicateType: "https://slsa.dev/provenance/v1"`.
@@ -95,13 +100,13 @@ Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and
 Download `storyboard-os.cdx.json` from the matching [GitHub Release](https://github.com/mcp-tool-shop-org/storyboard-os/releases) (or via GitHub CLI):
 
 ```bash
-gh release download v1.4.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
+gh release download v1.6.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
 ```
 
 ### 3. Reproduce a release build from the signed git tag
 
 ```bash
-git clone --branch v1.4.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
+git clone --branch v1.6.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
 cd storyboard-os
 pnpm install --frozen-lockfile
 pnpm run verify
@@ -111,12 +116,13 @@ pnpm run verify
 
 ## Scope
 
-Attack surface common to all three verticals:
+Attack surface across all four browser verticals and the local Node CLI/MCP plane:
 
-- **XSS via authored content:** Spec fields (beat specs, campaign briefs, shot descriptions, dialogue, notes) are plain text. If rendered as HTML without sanitization, malicious content could execute. All spec content is rendered as text, not HTML, in all three apps. An attacker with script access on the same origin could plant hostile strings in IndexedDB / `localStorage` or upload a crafted `.storyboard.json` Project Pack; all inputs pass through `@storyboard-os/storage` + `@storyboard-os/core` validation seawalls and render strictly as plain text.
-- **C4 Authority Boundary (Project Pack vs. Handoff):** Project Pack imports (`.storyboard.json`, `schemaVersion: 1`) explicitly reject downstream `formatVersion` handoff artifacts (`formatVersion: 1` RPG/Marketing, `formatVersion: 3` Cinematic) with a structured `HANDOFF_NOT_PROJECT_PACK` warning and reject cross-vertical packs (`domain` mismatch).
-- **Dependency vulnerabilities:** Standard npm supply-chain risk across shared packages (`@storyboard-os/core`, `canvas`, `routing`, `storage`, `rpg-domain`, `marketing-domain`, `cinematic-domain`) and the three app shells. Dependabot, CodeQL, and unsuppressed `pnpm audit --prod --audit-level=high` monitor every PR.
-- **Browser store tampering & resilience:** Each vertical's isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`) validates records on read (`WriteResult` / `ReadWarning`), drops malformed records without wiping sibling projects, refuses writes to corrupt store roots (`STORE_CORRUPT`), handles `QuotaExceededError`, and preserves `NEWER_SCHEMA` stores without downgrading. RPG retains legacy `localStorage['rpg-sb:projects']` untouched on one-time IndexedDB migration for rollback safety. Recovery steps: [`docs/operator-playbook.md`](docs/operator-playbook.md) §5.
+- **XSS via authored content:** Spec fields (beat specs, campaign briefs, shot descriptions, screenplay dialogue, notes) are plain text. All spec content renders strictly as plain text in all four apps; imported `.storyboard.json` Project Packs and `.storyboard-patch.json` proposals pass through `@storyboard-os/storage` + `@storyboard-os/core` + domain validation seawalls before hydration.
+- **C3 & C4 Authority Boundaries:** Project Pack imports (`.storyboard.json`, `schemaVersion: 1`) explicitly reject downstream `formatVersion` handoff artifacts (`HANDOFF_NOT_PROJECT_PACK`), Contrastive Patch Proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`), and cross-vertical packs (`domain` mismatch). `@storyboard-os/mcp` exposes no tool that mutates a Project Pack on disk.
+- **Local CLI/MCP filesystem confinement:** `storyboard-os` (`@storyboard-os/sidecar`) and `storyboard-os-mcp` (`@storyboard-os/mcp`) run inside `WorkspaceSandbox`, rejecting escapes outside `--workspace`, symlink traversal, sensitive dotfiles/directories (`.git/`, `.env*`, `node_modules/`), and payloads over 10 MiB.
+- **Dependency vulnerabilities:** Standard npm supply-chain risk across the 10 published `@storyboard-os/*` packages, private `@storyboard-os/app-shell`, and four Astro app shells. Dependabot, CodeQL, and unsuppressed `pnpm audit --audit-level=moderate` monitor every PR.
+- **Browser store tampering & resilience:** Each vertical's isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`) validates records on read (`WriteResult` / `ReadWarning`), drops malformed records without wiping sibling projects, refuses writes to corrupt store roots (`STORE_CORRUPT`), handles `QuotaExceededError`, and preserves `NEWER_SCHEMA` stores without downgrading. RPG retains legacy `localStorage['rpg-sb:projects']` untouched on one-time IndexedDB migration for rollback safety. Recovery steps: [`docs/operator-playbook.md`](docs/operator-playbook.md) §5.
 
 ## Per-vertical considerations
 
@@ -158,6 +164,14 @@ The RPG schema generally carries game-design content rather than personal or cop
 - If the project storyboard references licensed IP (e.g., a contracted licensed property), keep the repository private until release
 - `.gitignore` exported `.storyboard.json` Project Packs or browser store dumps when they contain unpublished quest IP
 
+### Screenplay vertical
+
+The screenplay schema accepts free-text dramatic content (`slugline`, `actionLines`, `dialogueBlocks`, `subtext`, `setupPayoffNotes`) that often represents **copyrighted scripts, unproduced screenplays, or NDA-bound studio material**:
+
+- Keep screenplay `.storyboard.json` Project Packs, `.storyboard-patch.json` proposals, and compiled `.fountain` / `.fdx` files in a **private** repository or encrypted local directory while in development
+- `.gitignore` exported packs and script artifacts in shared repositories
+- When running `@storyboard-os/sidecar` or `@storyboard-os/mcp`, point `--workspace` at an isolated project folder containing only the packs you intend to inspect — never at your home directory or a repository containing unrelated secrets
+
 ### All verticals
 
-Across every vertical, the application **never uploads** anything — every concern above is about what an operator chooses to commit, share, or publish. Defaults are private: user-authored projects stay isolated in each vertical's browser IndexedDB store (`rpg-sb`, `marketing-sb`, `cinematic-sb`); static SSG demo and template routes never touch browser storage; zero network egress. The recommendations here exist because exported handoff briefs and `.storyboard.json` Project Packs are easy to forget about once they leave the browser.
+Across every vertical, the application **never uploads** anything — every concern above is about what an operator chooses to commit, share, or publish. Defaults are private: user-authored projects stay isolated in each vertical's browser IndexedDB store (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`); static SSG demo and template routes never touch browser storage; zero network egress. The recommendations here exist because exported handoff briefs, compiled scripts, and `.storyboard.json` Project Packs are easy to forget about once they leave the browser.

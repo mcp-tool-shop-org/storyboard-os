@@ -119,49 +119,97 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 18,
+      "changed": 55,
       "moved": 0,
-      "parts": 7,
+      "parts": 16,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-app-shell/src/patchReview.test.ts.",
+        "sentence": "Publish to npm now also checks packages/storyboard-mcp/server.json.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-app-shell/src/patchReview.test.ts"
+          ".github/workflows/publish.yml",
+          "packages/storyboard-mcp/server.json"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/patchReview.test.ts.",
+        "kind": "landing",
+        "sentence": "packages/screenplay-storyboard-domain/package.json is now also read by .github/workflows/publish.yml.",
         "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/storyboard-app-shell/src/patchReview.test.ts"
+          "packages/screenplay-storyboard-domain/package.json",
+          ".github/workflows/publish.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-mcp/package.json is now also read by .github/workflows/publish.yml.",
+        "subjects": [
+          "packages/storyboard-mcp/package.json",
+          ".github/workflows/publish.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-sidecar/package.json is now also read by .github/workflows/publish.yml.",
+        "subjects": [
+          "packages/storyboard-sidecar/package.json",
+          ".github/workflows/publish.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 18 changed content, across 7 parts.",
+        "sentence": "55 files changed content, across 16 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8abb53ecd4f9fbdbe0c6ab4a8f705a3efd875ae1",
-      "generatedAt": "2026-12-10T12:13:16.867Z"
+      "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
+      "generatedAt": "2026-12-10T12:23:57.473Z"
     },
     "unchanged": false
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
+      "b": "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx",
+      "either": 6,
+      "partLabels": [
+        "marketing-storyboard",
+        "rpg-storyboard"
+      ],
+      "parts": [
+        "marketing-storyboard",
+        "rpg-storyboard"
+      ],
+      "relation": "none",
+      "shared": 5
+    },
+    {
+      "a": "apps/rpg-storyboard/src/components/projects/ProjectList.tsx",
+      "b": "apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts",
+      "either": 7,
+      "partLabels": [
+        "rpg-storyboard",
+        "rpg-storyboard"
+      ],
+      "parts": [
+        "rpg-storyboard",
+        "rpg-storyboard"
+      ],
+      "relation": "inside",
+      "shared": 4
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
+  "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
   "defaultBranch": "main",
   "derived": "20 parts, mostly TypeScript (298 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
@@ -397,8 +445,10 @@
         "packages/storyboard-sidecar/src/index.ts",
         "packages/storyboard-storage/src/index.ts"
       ],
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "packages/storyboard-mcp/server.json"
+      ],
+      "checksCount": 1,
       "checksMore": 0,
       "file": ".github/workflows/publish.yml",
       "id": ".github/workflows/publish.yml",
@@ -469,7 +519,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-routing",
@@ -893,7 +943,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T12:23:57.473Z",
+  "generatedAt": "2026-12-10T13:21:34.453Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "24 reads go to a path their caller passes, not to this repository.",

@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Storyboard OS',
-      description: 'Visual story-structure platform with three shipped verticals — rpg, marketing, and cinematic.',
+      description: 'Visual story-structure platform with four shipped verticals — rpg, marketing, cinematic, and screenplay — plus an air-gapped CLI sidecar and MCP v2 server.',
       logo: {
         src: './src/assets/mark.png',
         alt: 'Storyboard OS',

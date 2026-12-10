@@ -4,21 +4,20 @@ This document outlines the 12-month public roadmap for **Storyboard OS** followi
 
 ---
 
-## Shipped Baseline (`v1.5.0` — December 2026)
+## Shipped Baseline (`v1.6.0` — December 2026)
 
-- **Multi-vertical persistence, shared app-shell & Post-C4 compile parity:** All three verticals (`rpg-storyboard`, `marketing-storyboard`, `cinematic-storyboard`) share the private Tier-1.5 `@storyboard-os/app-shell` (`ErrorBoundary`, `ViewControls`, `CorruptStoreRecovery`, `boardViewStorage`, VP-009 1280px drawer collapse, VP-014 `SO` + Handbook chrome), isolated IndexedDB stores (`rpg-sb`, `marketing-sb`, `cinematic-sb`), lossless `.storyboard.json` Project Packs, automated legend-vs-canvas color-parity tests, and schema-gated Post-C4 downstream compile adapters (Godot 4 `.tres`, OWASP-safe Marketing CSV/JSON, Unreal Sequencer Import Manifest JSON).
-- **7 published `@storyboard-os/*` packages:** Published via GitHub Actions OIDC Trusted Publishing with SLSA v1 provenance, CycloneDX SBOMs, runtime `VERSION` exports (`check:versions`), symmetric `parseBoardRoute()`, canvas `boardKey` swap `autoFit`, and additive C2 badge extensions.
-- **OpenSSF Best Practices Silver (274% — 100% Passing / 100% Silver / 74% Gold):** 1,524 tests across 80 files with enforced V8 coverage thresholds (`>= 80%` branches / `>= 90%` statements), per-file SPDX headers (`check:spdx`), `check:docs-commands`, root `AGENTS.md`, `pnpm audit --audit-level=moderate` (0 vulnerabilities), CodeQL, and `shipcheck`.
+- **Four shipped verticals with full topology CRUD & 50-step Undo/Redo:** `rpg-storyboard`, `marketing-storyboard`, `cinematic-storyboard`, and **`screenplay-storyboard`** (4 Astro 7 static apps, 107 built pages, 12 Gold templates, isolated per-vertical IndexedDB stores `rpg-sb` / `marketing-sb` / `cinematic-sb` / `screenplay-sb`, lossless `.storyboard.json` Project Packs, shared `TopologyToolbar`, 50-step structural-sharing `useProjectHistory`, Forward-DAG critical path + Tarjan SCC `MARKETING_DEPENDENCY_CYCLE`, and undoable Cinematic Reel sequence CRUD).
+- **Post-C4 downstream compile adapters across all 4 verticals:** Godot 4 `.tres` (RPG), OWASP-safe task CSV/JSON (Marketing), Unreal Sequencer Import Manifest JSON (Cinematic), and Fountain 1.1 `.fountain` + Final Draft XML v5 `.fdx` (Screenplay).
+- **Air-gapped Agent Sidecar CLI (`@storyboard-os/sidecar`), MCP v2 Server (`@storyboard-os/mcp`), and Contrastive `PatchReviewDrawer`:** Zero-dependency `storyboard-os` CLI (`WorkspaceSandbox`, 9 commands × 4 verticals), stdio-only `@storyboard-os/mcp` (`@modelcontextprotocol/server@2.5.0` + `zod@4.6.7`, 9 C3-safe tools, zero pack-mutating tool, Official MCP Registry `server.json`), and browser-side contrastive `.storyboard-patch.json` review (`PatchReviewDrawer` + progressive `FileSystemFileHandle` open/save) preserving strict `connect-src 'none'` CSP.
+- **10 published `@storyboard-os/*` packages & OpenSSF Silver (278%):** 1,580 tests across 95 files (15/15 test workspaces passing enforced V8 coverage thresholds), 20 Atlas boundaries, per-file SPDX headers (`check:spdx`), `check:docs-commands` (7 byte-identical JSON Schema triplets), `pnpm audit --audit-level=moderate` (0 vulnerabilities), CodeQL, and all 6 `shipcheck@1.0.10` gates (including `[cli]` and `[mcp]`).
 
 ---
 
-## Near-Term (Q1–Q2 2027 — `v1.6.x`)
+## Completed `v1.6.0` Waves (Archived in `docs/v1.6-execution-plan.md`)
 
-Detailed cross-session architecture and 11-PR wave tracker: [`docs/v1.6-execution-plan.md`](docs/v1.6-execution-plan.md).
-
-- **Wave 1 (Track 6A) — Tier-0 graph primitives, 50-step Undo/Redo & cross-vertical `TopologyToolbar`:** Pure immutable graph mutation & Tarjan SCC / cycle-safe Kahn primitives in `@storyboard-os/core`, 50-step structural-sharing `useProjectHistory` + shared `TopologyToolbar` in `@storyboard-os/app-shell`, Marketing Pre-Launch Forward Projection (`MARKETING_DEPENDENCY_CYCLE`), and Cinematic active-sequence + undoable Reel sequence CRUD.
-- **Wave 2 (Track 6B) — Fourth vertical (`@storyboard-os/screenplay-domain` + `apps/screenplay-storyboard`):** 8 screenplay frame types, 7 connection types, table-read readiness signals, 3 Gold templates, isolated `screenplay-sb` IndexedDB store, `/scenes/*` SSG routes, `formatVersion: 1` C4 handoff schema, and Post-C4 Fountain (`.fountain`) + Final Draft XML (`.fdx`) compile adapters.
-- **Wave 3 (Track 6C) — Air-gapped Agent Sidecar CLI (`@storyboard-os/sidecar`), MCP v2 Server (`@storyboard-os/mcp`), and Contrastive `PatchReviewDrawer`:** Zero-egress browser collaboration across all 4 verticals using `.storyboard.json` Project Packs and Feature Pass C3 `.storyboard-patch.json` Contrastive Patch Proposals (`2..4` variants, human commit onto the Undo stack).
+- **Wave 1 (Track 6A — shipped in `v1.6.0`):** Tier-0 graph primitives & C3 patch proposal schema (`#80`), 50-step `useProjectHistory` + shared `TopologyToolbar` (`#81`), RPG & Marketing topology CRUD + Forward-DAG/Tarjan SCC (`#82`), Cinematic active-sequence + undoable Reel CRUD (`#83`).
+- **Wave 2 (Track 6B — shipped in `v1.6.0`):** `@storyboard-os/screenplay-domain` (`#84`), Post-C4 Fountain 1.1 & Final Draft v5 compilers (`#85`), Astro 7 `apps/screenplay-storyboard` vertical (`#86`).
+- **Wave 3 (Track 6C — shipped in `v1.6.0`):** `@storyboard-os/sidecar` CLI (`#87`), `@storyboard-os/mcp` v2 stdio server & `server.json` (`#88`), Browser `PatchReviewDrawer`, `PATCH_PROPOSAL_REQUIRES_REVIEW` seawall, and progressive FSA bridge (`#89`).
 
 ---
 

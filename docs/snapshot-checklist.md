@@ -10,14 +10,13 @@ When you change anything that affects these numbers — adding a test, adding a 
 # All from repo root.
 pnpm test                       # total test count (sum across packages + apps)
 pnpm -r build                   # full build; Astro logs page count per app
-ls packages | wc -l             # package count (currently 7: core, routing, storage,
-                                #   canvas, rpg-domain, marketing-domain, cinematic-domain)
-ls apps | wc -l                 # app count (currently 3: rpg-storyboard,
-                                #   marketing-storyboard, cinematic-storyboard)
+ls packages | wc -l             # workspace package dir count (10 published + 1 private app-shell = 11)
+ls apps | wc -l                 # app count (currently 4: rpg-storyboard,
+                                #   marketing-storyboard, cinematic-storyboard, screenplay-storyboard)
 node -p "require('./package.json').version"   # root version
 ```
 
-Tip: page count is "all `dist/**/*.html` files across the 3 app builds." `find apps -path '*/dist/*.html' | wc -l` after `pnpm build` is a quick check.
+Tip: page count is "all `dist/**/*.html` files across the 4 app builds." `find apps -path '*/dist/*.html' | wc -l` after `pnpm build` is a quick check (currently **107** pages: 42 RPG + 13 Marketing + 14 Cinematic + 38 Screenplay).
 
 ## Where the snapshots live
 
@@ -28,10 +27,10 @@ The list is grouped by file. For each location, the table shows what string to g
 | Section | Grep | Values |
 |---|---|---|
 | Quick Start code block | `pnpm test       # runs all package` | test count |
-| Quick Start code block | `pnpm build      # builds all 3 apps` | page count, app count |
-| Status block | `1524/1524 tests passing` | test count |
-| Status block | `69/69 pages built` | page count |
-| Status block | `7 published packages · 3 apps` | package count, app count |
+| Quick Start code block | `pnpm build      # builds all 4 apps` | page count, app count |
+| Status block | `1580/1580 tests passing` | test count |
+| Status block | `107/107 pages built` | page count |
+| Status block | `10 published packages · 4 apps` | package count, app count |
 
 The AUTOGEN-NOTE HTML comments above each location remind you to update; they also document the verify commands inline.
 
@@ -49,9 +48,9 @@ CHANGELOG entries are **historical** by design — they record the snapshot **at
 | Section | Grep | Values |
 |---|---|---|
 | `hero.badge` | `Open source · v` (now sourced from root `package.json`) | version |
-| `hero.previews` → Verify card | `1524 tests · 69 pages · 3 apps` | test count, page count, app count |
-| `sections[0].features[last]` → title | `1524 tests, three verticals` | test count |
-| `sections[2].cards` → Verify before ship | `1524 tests + full build` and `7 packages · 3 apps · 69 pages` | all four |
+| `hero.previews` → Verify card | `1580 tests · 107 pages · 4 apps` | test count, page count, app count |
+| `sections[0].features[last]` → title | `1580 tests, four verticals` | test count |
+| `sections[2].cards` → Verify before ship | `1580 tests + full build` and `10 packages · 4 apps · 107 pages` | all four |
 
 The version badge auto-reads from root `package.json` via a JSON import at build time — bump `package.json` `version` and the hero badge follows automatically. Other snapshots in this file still require manual updates; AUTOGEN-NOTE comments above each block document the verify commands.
 
@@ -59,7 +58,7 @@ The version badge auto-reads from root `package.json` via a JSON import at build
 
 | Section | Grep | Values |
 |---|---|---|
-| "Verify the build" prose | `Runs all 1524 tests + builds all 69 pages` | test count, page count |
+| "Verify the build" prose | `Runs all 1580 tests + builds all 107 pages` | test count, page count |
 
 ### Phase closeout docs — `docs/*-closeout.md`
 

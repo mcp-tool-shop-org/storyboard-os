@@ -1,0 +1,100 @@
+---
+title: Sidecar CLI & MCP Server
+description: Air-gapped collaboration between local agents/scripts and the zero-egress browser apps via @storyboard-os/sidecar, @storyboard-os/mcp, and PatchReviewDrawer.
+sidebar:
+  order: 7
+---
+
+Storyboard OS keeps its browser apps strictly **zero-egress** (`Content-Security-Policy: connect-src 'none'`). Rather than opening localhost HTTP bridges or cloud endpoints, local automation and AI coding assistants work on the **Node local filesystem plane** (`@storyboard-os/sidecar` and `@storyboard-os/mcp`) and exchange files with the browser through `.storyboard.json` Project Packs and Feature Pass C3 `.storyboard-patch.json` Contrastive Patch Proposals.
+
+## `@storyboard-os/sidecar` CLI (`storyboard-os`)
+
+Zero external npm dependencies (Node `>=22.13` built-ins only). Every file path is confined to `--workspace` (default: current working directory) via `WorkspaceSandbox` (`fs.realpath` blocking `../`, symlink escapes, NUL bytes, `.git/`, `.env*`, `node_modules/`, and payloads over `10 MiB`).
+
+### Read-only commands (safe by default)
+
+```bash
+# Inspect pack metadata, domain, frame/connection counts, and canonical digest
+npx @storyboard-os/sidecar inspect ./quest.storyboard.json --json
+
+# Run structural + domain validation across any of the 4 verticals
+npx @storyboard-os/sidecar validate ./quest.storyboard.json --json
+
+# Compute readiness, launch readiness, production signals, or table-read signals
+npx @storyboard-os/sidecar signals ./script.storyboard.json --json
+
+# Structural diff between two .storyboard.json packs
+npx @storyboard-os/sidecar diff ./before.storyboard.json ./after.storyboard.json --json
+```
+
+### Opt-in write commands (`--allow-write` & `--allow-overwrite`)
+
+Writes are refused unless `--allow-write` is explicitly passed; replacing an existing file additionally requires `--allow-overwrite`.
+
+```bash
+# Initialize a new .storyboard.json Project Pack from any of the 12 Gold templates
+npx @storyboard-os/sidecar init --domain screenplay --template three_act_feature \
+  --title "Harbour Ledger" --out ./harbour.storyboard.json --allow-write
+
+# Emit portable C4 Handoff JSON or Markdown
+npx @storyboard-os/sidecar handoff ./harbour.storyboard.json --format json \
+  --out ./harbour.handoff.json --allow-write
+
+# Compile Post-C4 artifacts (godot-tres | marketing-csv | marketing-tasks | unreal-sequencer | fountain | fdx)
+npx @storyboard-os/sidecar compile ./harbour.storyboard.json --target fdx \
+  --out ./harbour.fdx --allow-write
+
+# Validate and emit a Feature Pass C3 .storyboard-patch.json (2..4 distinct variants)
+npx @storyboard-os/sidecar patch propose ./harbour.storyboard.json \
+  --variants ./candidates.json --out ./harbour.storyboard-patch.json --allow-write
+
+# Explicit human CLI application of a single chosen variant (never exposed to MCP)
+npx @storyboard-os/sidecar patch apply ./harbour.storyboard.json \
+  --patch ./harbour.storyboard-patch.json --variant var-b \
+  --out ./harbour.next.storyboard.json --allow-write
+```
+
+### Exit codes & stream hygiene
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Success (`--json` emits pure JSON on stdout; redacted diagnostics on stderr) |
+| `1` | Domain, validation, C3 contrastive, or C4 schema error |
+| `2` | Usage, CLI argument, or `WorkspaceSandbox` confinement error |
+| `3` | Unexpected internal error (stack trace masked unless `--debug`) |
+
+---
+
+## `@storyboard-os/mcp` Server v2 (`storyboard-os-mcp`)
+
+Built on `@modelcontextprotocol/server` + `zod` over **stdio transport only** (`openWorldHint: false`, zero network egress). Published to npm as `@storyboard-os/mcp` and registered in the Official MCP Registry as **`io.github.mcp-tool-shop-org/storyboard-os`**.
+
+```bash
+# Read-only mode (default) confined to ./my-storyboards
+npx @storyboard-os/mcp --workspace ./my-storyboards
+
+# Allow writing handoffs, compiled artifacts, new packs, and .storyboard-patch.json proposals
+npx @storyboard-os/mcp --workspace ./my-storyboards --allow-write
+```
+
+### Tools & resources (Feature Pass C3 enforced in code)
+
+Every tool declares `inputSchema`, `outputSchema` (`structuredContent`), and non-contradictory 4-hint `ToolAnnotations`:
+
+- **Read-only tools:** `storyboard_inspect`, `storyboard_validate`, `storyboard_signals`, `storyboard_diff`, `storyboard_list_templates`
+- **Export & proposal tools (write only when `--allow-write` is enabled):** `storyboard_handoff`, `storyboard_compile`, `storyboard_init_pack`, `storyboard_propose_patch`
+- **Read-only resources:** `storyboard://templates` and `storyboard://schemas/{artifact}`
+- **Intentionally absent:** There is **no** pack-mutating `apply_patch` tool in `@storyboard-os/mcp`. An AI agent can inspect packs, run diagnostics, and propose 2–4 distinct structural alternatives as `.storyboard-patch.json` — only the human author commits a variant.
+
+---
+
+## Browser round-trip (`PatchReviewDrawer` & File System Access)
+
+1. Export or save your project from any vertical `/projects/board` using **Save Pack** (uses Chromium's progressive `showSaveFilePicker` handle retention in secure contexts and falls back cleanly to Blob downloads elsewhere).
+2. Run `storyboard-os` or connect your MCP client to `@storyboard-os/mcp --workspace <folder>` to inspect signals or generate a `.storyboard-patch.json` proposal with 2–4 contrastive variants.
+3. Click **Review Patch** on the board toolbar to open **`PatchReviewDrawer`**:
+   - Loads `.storyboard-patch.json` via `showOpenFilePicker` or `<input type="file">` with zero network calls.
+   - Verifies domain, Cinematic `targetStoryboardId` (when targeting a sequence), and `basePackDigest` (displaying a staleness banner if the board changed since simulation).
+   - Displays Variant A / B / C / D side-by-side with rationale, trade-offs, live re-simulated frame/connection diffs, and post-patch density.
+   - Clicking **Accept & Commit to Undo Stack** commits the chosen variant as a **single** step on `useProjectHistory` so one `Ctrl+Z` reverts the entire patch cleanly.
+4. Dropping a `.storyboard-patch.json` into **Import Pack** is explicitly blocked with `PATCH_PROPOSAL_REQUIRES_REVIEW` so proposals can never overwrite a project without side-by-side review.

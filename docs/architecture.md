@@ -6,34 +6,37 @@ Each package owns one concern and does not import from packages above it.
 
 The split between **domain-neutral infrastructure** and **domain-specific authoring contract** is intentional and load-bearing. The platform can grow without each new vertical inheriting RPG vocabulary. The RPG vertical can evolve without being trapped inside generic library code.
 
-Three verticals have now proven this architecture: RPG, marketing, and cinematic all shipped without modifying canvas, core, or routing. Core Hardening 1A then extracted generic connection types — cinematic proved that domains need their own connection vocabularies, and core now supports this without casts.
+Four verticals have now proven this architecture: RPG, marketing, cinematic, and screenplay all shipped with zero cross-domain imports, reusing `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing`, `@storyboard-os/storage`, and private `@storyboard-os/app-shell`. Alongside the browser plane, `@storyboard-os/sidecar` and `@storyboard-os/mcp` form an isolated Node local-filesystem plane bridged only via `.storyboard.json` Project Packs and `.storyboard-patch.json` Contrastive Patch Proposals.
 
 ---
 
 ## Package Map
 
 ```
-apps/rpg-storyboard
-  ├── @storyboard-os/rpg-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/canvas
-  ├── @storyboard-os/routing
-  └── @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
+Browser plane (static Astro 7 apps, strict connect-src 'none' CSP)
+├── apps/rpg-storyboard        → rpg-domain, app-shell (private), canvas, routing, storage ('rpg-sb')
+├── apps/marketing-storyboard  → marketing-domain, app-shell (private), canvas, routing, storage ('marketing-sb')
+├── apps/cinematic-storyboard  → cinematic-domain, app-shell (private), canvas, routing, storage ('cinematic-sb')
+└── apps/screenplay-storyboard → screenplay-domain, app-shell (private), canvas, routing, storage ('screenplay-sb')
 
-apps/marketing-storyboard
-  ├── @storyboard-os/marketing-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/canvas
-  └── @storyboard-os/storage          (IndexedDB 'marketing-sb' + Project Pack)
+Node local filesystem plane (zero network egress, WorkspaceSandbox)
+├── @storyboard-os/sidecar     → core, storage, all 4 domain packages (0 external npm deps)
+└── @storyboard-os/mcp         → sidecar, core, @modelcontextprotocol/server, zod (stdio-only v2 server)
 
-apps/cinematic-storyboard
-  ├── @storyboard-os/cinematic-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/canvas
-  └── @storyboard-os/storage          (IndexedDB 'cinematic-sb' + Project Pack)
+Tier 1 (published)
+├── @storyboard-os/rpg-domain        → @storyboard-os/core
+├── @storyboard-os/marketing-domain  → @storyboard-os/core
+├── @storyboard-os/cinematic-domain  → @storyboard-os/core
+├── @storyboard-os/screenplay-domain → @storyboard-os/core
+└── @storyboard-os/canvas            → react, react-konva, konva peers only
+
+Tier 0 (published, zero runtime deps)
+├── @storyboard-os/core              → (no deps)
+├── @storyboard-os/routing           → (no deps)
+└── @storyboard-os/storage           → (no deps)
 ```
 
-Nothing in `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing`, or `@storyboard-os/storage` imports from `@storyboard-os/rpg-domain`, `@storyboard-os/marketing-domain`, `@storyboard-os/cinematic-domain`, or any app. The domains and apps import from the platform; the platform does not import from any domain. The three domain packages do not import from each other.
+Nothing in Tier 0 or `@storyboard-os/canvas` imports from any domain or app. Domain packages never import from each other. Node CLI/MCP packages never import `canvas`, `routing`, `app-shell`, `react`, or `konva`, and browser apps never import Node CLI/MCP packages. All 20 workspace boundaries are enforced continuously by `atlas/boundaries.yaml`.
 
 ---
 

@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "cinematic-storyboard",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -89,18 +89,20 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "rpg-storyboard"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "marketing-storyboard",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -140,18 +142,20 @@
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "marketing-storyboard"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0.40678,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "rpg-storyboard",
-      "qualifyingSourceCommits": 9,
+      "qualifyingSourceCommits": 10,
       "rebaseline": null
     },
     {
@@ -186,7 +190,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "screenplay-storyboard",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -242,7 +246,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "storyboard-app-shell",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -367,7 +371,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "storyboard-storage",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     }
   ],
@@ -545,8 +549,8 @@
         "path": "apps/cinematic-storyboard/src/components/CinematicFrameInspector.tsx"
       },
       {
-        "commits": 10,
-        "lines": 584,
+        "commits": 11,
+        "lines": 588,
         "path": "apps/cinematic-storyboard/src/components/CinematicStoryboardCanvas.tsx"
       },
       {
@@ -565,8 +569,8 @@
         "path": "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx"
       },
       {
-        "commits": 4,
-        "lines": 831,
+        "commits": 5,
+        "lines": 878,
         "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx"
       },
       {
@@ -575,8 +579,8 @@
         "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectHandoffPage.tsx"
       },
       {
-        "commits": 3,
-        "lines": 440,
+        "commits": 4,
+        "lines": 442,
         "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
       },
       {
@@ -685,8 +689,8 @@
         "path": "apps/marketing-storyboard/src/components/MarketingFrameInspector.tsx"
       },
       {
-        "commits": 12,
-        "lines": 1145,
+        "commits": 13,
+        "lines": 1149,
         "path": "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx"
       },
       {
@@ -695,8 +699,8 @@
         "path": "apps/marketing-storyboard/src/components/projects/MarketingBeatEditPanel.tsx"
       },
       {
-        "commits": 4,
-        "lines": 376,
+        "commits": 5,
+        "lines": 448,
         "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectBoard.tsx"
       },
       {
@@ -705,8 +709,8 @@
         "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectHandoffPage.tsx"
       },
       {
-        "commits": 3,
-        "lines": 503,
+        "commits": 4,
+        "lines": 505,
         "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectList.tsx"
       },
       {
@@ -810,8 +814,8 @@
         "path": "apps/rpg-storyboard/src/components/ErrorBoundary.tsx"
       },
       {
-        "commits": 12,
-        "lines": 905,
+        "commits": 13,
+        "lines": 909,
         "path": "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx"
       },
       {
@@ -835,8 +839,8 @@
         "path": "apps/rpg-storyboard/src/components/projects/NewProjectPage.tsx"
       },
       {
-        "commits": 10,
-        "lines": 469,
+        "commits": 11,
+        "lines": 544,
         "path": "apps/rpg-storyboard/src/components/projects/ProjectBoard.tsx"
       },
       {
@@ -845,8 +849,8 @@
         "path": "apps/rpg-storyboard/src/components/projects/ProjectHandoffPage.tsx"
       },
       {
-        "commits": 10,
-        "lines": 595,
+        "commits": 11,
+        "lines": 597,
         "path": "apps/rpg-storyboard/src/components/projects/ProjectList.tsx"
       },
       {
@@ -1025,8 +1029,8 @@
         "path": "apps/screenplay-storyboard/src/components/ScreenplayFrameInspector.tsx"
       },
       {
-        "commits": 1,
-        "lines": 521,
+        "commits": 2,
+        "lines": 525,
         "path": "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx"
       },
       {
@@ -1040,8 +1044,8 @@
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 307,
+        "commits": 2,
+        "lines": 379,
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx"
       },
       {
@@ -1050,8 +1054,8 @@
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectHandoffPage.tsx"
       },
       {
-        "commits": 1,
-        "lines": 330,
+        "commits": 2,
+        "lines": 334,
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectList.tsx"
       },
       {
@@ -1145,8 +1149,8 @@
         "path": "apps/screenplay-storyboard/vitest.config.ts"
       },
       {
-        "commits": 26,
-        "lines": 864,
+        "commits": 27,
+        "lines": 893,
         "path": "atlas/README.md"
       },
       {
@@ -1155,18 +1159,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 26,
-        "lines": 4168,
+        "commits": 27,
+        "lines": 4282,
         "path": "atlas/page.json"
       },
       {
-        "commits": 26,
-        "lines": 10616,
+        "commits": 27,
+        "lines": 10802,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 26,
-        "lines": 33559,
+        "commits": 27,
+        "lines": 34030,
         "path": "atlas/structure.json"
       },
       {
@@ -1255,8 +1259,8 @@
         "path": "docs/snapshot-checklist.md"
       },
       {
-        "commits": 9,
-        "lines": 130,
+        "commits": 10,
+        "lines": 132,
         "path": "docs/v1.6-execution-plan.md"
       },
       {
@@ -1956,7 +1960,12 @@
       },
       {
         "commits": 1,
-        "lines": 453,
+        "lines": 344,
+        "path": "packages/storyboard-app-shell/src/PatchReviewDrawer.tsx"
+      },
+      {
+        "commits": 2,
+        "lines": 493,
         "path": "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
       },
       {
@@ -1981,6 +1990,11 @@
       },
       {
         "commits": 1,
+        "lines": 177,
+        "path": "packages/storyboard-app-shell/src/fsaBridge.ts"
+      },
+      {
+        "commits": 1,
         "lines": 127,
         "path": "packages/storyboard-app-shell/src/history.test.ts"
       },
@@ -1990,14 +2004,24 @@
         "path": "packages/storyboard-app-shell/src/history.ts"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 3,
+        "lines": 89,
         "path": "packages/storyboard-app-shell/src/index.ts"
       },
       {
         "commits": 1,
         "lines": 55,
         "path": "packages/storyboard-app-shell/src/packFileIo.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 263,
+        "path": "packages/storyboard-app-shell/src/patchReview.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 185,
+        "path": "packages/storyboard-app-shell/src/patchReview.ts"
       },
       {
         "commits": 1,
@@ -2550,8 +2574,8 @@
         "path": "packages/storyboard-storage/src/index.ts"
       },
       {
-        "commits": 3,
-        "lines": 373,
+        "commits": 4,
+        "lines": 389,
         "path": "packages/storyboard-storage/src/pack.ts"
       },
       {
@@ -2560,8 +2584,8 @@
         "path": "packages/storyboard-storage/src/storage.fuzz.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 827,
+        "commits": 3,
+        "lines": 850,
         "path": "packages/storyboard-storage/src/storage.test.ts"
       },
       {
@@ -2570,8 +2594,8 @@
         "path": "packages/storyboard-storage/src/store.ts"
       },
       {
-        "commits": 2,
-        "lines": 228,
+        "commits": 3,
+        "lines": 231,
         "path": "packages/storyboard-storage/src/types.ts"
       },
       {
@@ -2750,9 +2774,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T12:23:57.473Z",
+  "generatedAt": "2026-12-10T13:21:34.453Z",
   "generatedFrom": {
-    "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5"
+    "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3296,45 +3320,59 @@
       "strength": 0.75
     },
     {
+      "a": "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
+      "b": "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
+      "a": "apps/rpg-storyboard/src/components/projects/ProjectList.tsx",
+      "b": "apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 24,
-      "shared": 24,
+      "either": 25,
+      "shared": 25,
       "strength": 1
     },
     {
@@ -3481,16 +3519,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T07:18:58-05:00",
+    "headDate": "2026-12-10T07:36:40-05:00",
     "inScopeFiles": 514,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 63,
+    "qualifyingCommits": 64,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T12:18:58.000Z",
+    "since": "2026-06-13T12:36:40.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

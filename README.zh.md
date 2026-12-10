@@ -18,256 +18,209 @@
 
 ---
 
-这是一个用于创作交互式叙事作品的视觉化故事结构搭建平台，可以用于设计任务、战役、过场动画，以及连接这些元素的制作逻辑。
+一个用于创建可实现的叙事故事结构的视觉化平台——包括任务、战役、过场动画、剧本以及连接它们的制作逻辑——并配有一个隔离的命令行界面（CLI）侧边栏和标准输入/输出（stdio）消息传递控制协议（MCP）v2服务器。
 
-**三大业务领域，统一平台：**
+**四大领域，一个平台：**
 
-| 垂直的 | 领域；域名 |
+| 领域 | 领域 |
 |---|---|
-| `rpg-storyboard` | 角色扮演游戏任务/游戏剧情——可直接用于实施的创作工具 |
-| `marketing-storyboard` | 活动启动——启动准备情况 + 关键路径 |
-| `cinematic-storyboard` | 预告片/过场动画/解说视频——制作分镜脚本 |
+| `rpg-storyboard` | RPG 任务/游戏叙事——可直接用于实施的创作工具 + Godot `.tres` |
+| `marketing-storyboard` | 战役启动——前向有向无环图（DAG）关键路径、Tarjan 强连通分量（SCC）循环检测、审批关卡 + CSV/JSON 任务 |
+| `cinematic-storyboard` | 预告片/过场动画/解说视频——制作分镜，可撤销的自定义片段 + Unreal Sequencer JSON |
+| `screenplay-storyboard` | 剧本结构——剧本排练信号、双重对话、页面八分法 + Fountain 1.1 和 Final Draft `.fdx` |
 
-这三款产品都是正式版，而不是演示版。它们之间也没有互相导入或引用。
+这四项都是产品，而不是演示。它们之间不会互相导入。
 
 ---
 
-## 什么是故事板操作系统？
+## 什么是 Storyboard OS
 
-一个结构化的设计板，用于设计**可实现的叙事流程**。画布上的每个框架都代表一个环节，包含以下内容：
-- 进入和退出条件
-- 状态变化（标志、变量、世界状态）
-- 制作阶段所需的资源
-- 测试标准，包括通过/失败的检查
-- 实现清单
+一个用于设计**可实现的叙事**的结构化工作区。画布上的每个帧都是一个情节、镜头或场景，具有：
+- 进入和退出条件（或场景标题、镜头语言、客户状态）
+- 状态变化（标志、变量、世界状态、铺垫/回报弧线）
+- 制作阶段所需的素材
+- 带有通过/失败检查的测试标准
+- 实施检查清单
 
-该图表展示的是游戏状态的流程，而不仅仅是故事的顺序。连接线具有意义——它们代表着分支选择、结果走向、流程主线以及备选路径。设计师可以通过查看该图表，了解游戏实际运作的方式。
+该工作区可视化制作逻辑，而不仅仅是故事顺序。连接承载领域意义——选择分支、后果弧线、审批关卡、匹配剪辑、铺垫/回报链接。所有四个领域都支持完整的拓扑结构 CRUD（创建、读取、更新、删除）（`TopologyToolbar`）、50 步撤销/重做功能，以及并排对比的补丁审查（`PatchReviewDrawer`）。
 
-## 故事板操作系统并非以下这些
+## Storyboard OS 不是什么
 
-- 一种通用的流程图或白板工具
-- 一种会话引导工具或游戏主持人辅助工具
-- 一种世界观构建维基或背景资料数据库
-- 一种仅用于编辑对话树的工具
-- 一种战役准备应用程序
+- 通用的绘图或白板工具
+- 会话运行器或游戏主持人辅助工具
+- 世界构建维基或背景资料数据库
+- 项目管理或日程安排工具（没有截止日期、没有负责人分配、没有预算）
+- AI 自动连接工具（功能通行证 C3 禁止静默生成图形；代理会提出 2-4 个对比变体，然后由人工提交到撤销堆栈）
 
-如果读者会将这款产品误认为是上述任何一种，那就说明这款产品已经偏离了最初的设计方向。
-
----
-
-## RPG故事板（第二阶段）的作用是什么？
-
-在完成第二阶段后，设计师可以在浏览器中完成整个项目，从开始到交付，无需切换其他软件：
-
-| 能力；胜任能力 | 他们能得到什么。 |
-|---|---|
-| **Project creation** | 从模板创建一个命名项目；棋盘位置和编辑内容将保存在 localStorage 中。 |
-| **Visual board** | 在 Konva 画布上，任务流程和游戏状态分支逻辑并排显示。 |
-| **Beat editing** | 可以直接在板子上编辑任何节拍的标题、摘要以及所有实现规范字段。 |
-| **Progress tracking** | 按照每个阶段的进度，逐项检查并完成实施清单中的各项内容和测试标准；确保状态在重新加载时得以保留。 |
-| **Game-state signal** | 无需离开工作区，即可为每个帧添加徽章（状态、规范/部分/草稿）。 |
-| **Implementation readiness** | 每个进度条显示“准备就绪/部分完成/草稿/已阻止”状态，并标明缺少的项目。 |
-| **Project handoff** | 从实际项目状态中重新生成——包括已编辑的内容、每个节拍的进度以及来源信息。 |
-| **Quest handoff** | 用于模板预览板的静态 Markdown + JSON 导出功能。 |
-| **Templates** | 三种角色扮演游戏（RPG）的创作起点，包括节奏感强的场景设计及其背后的考量。 |
-| **Board operations** | 缩放、平移、自动适应屏幕、重置、键盘快捷键——适用于笔记本电脑的导航功能。 |
-
-该面板是一个内容创作界面。节拍检查器是一个可编辑的实现规范。交接文档是从实际项目状态生成的，而不是静态快照。
-
-### 第一阶段的功能（目前仍然存在）
-
-第一阶段确立了只读预览功能，包括：画布渲染、游戏状态信号、实现准备模型、任务交接导出、模板库和面板导航。第二阶段将保留并扩展第一阶段的所有功能。
+如果读者可能会将此误认为是上述任何一种，则该产品已经偏离了方向。
 
 ---
 
-## 包裹；套餐
+## 创作功能（所有 4 个领域）
 
-| 包裹；套装；方案 | 它拥有什么。 |
+在所有四个领域中，创作者都可以从头开始构建一个完整的项目，直到编译成可交付的成果，而无需离开浏览器：
+
+| 功能 | 您将获得什么 |
 |---|---|
-| `@storyboard-os/core` | 通用的故事板基本元素：帧、连接（不区分类型）、注释、模板、结构验证器。各个领域拥有各自的连接词汇。 |
-| `@storyboard-os/rpg-domain` | 角色扮演游戏创作合同：框架类型、内容字段、模板、准备模型、交付生成器、收费站账本演示任务。 |
-| `@storyboard-os/marketing-domain` | 营销活动实施合同：框架类型（受众、信息、接触点、素材、审批、启动活动、衡量指标）、启动准备模型、关键路径、审批流程、衡量循环、活动简报导出、演示活动。 |
-| `@storyboard-os/cinematic-domain` | 电影制作合同：包含 9 种镜头类型、摄影语言、视觉特效/音频/连续性要求、制作信号（包括进度、工作量、复杂程度、无法拍摄的镜头）、制作简报交接、3 种模板、演示预告片片段。 |
-| `@storyboard-os/canvas` | Konva 画布渲染器：框架、连接、选择、拖动、类型标签、连接标签、缩放/平移视口。已传递领域配置。 |
-| `@storyboard-os/routing` | 可配置的 URL 辅助函数：用于生成“board”（面板）和“frame”（框架）的路由。无需任何依赖。 |
-| `@storyboard-os/storage` | 与领域无关的 IndexedDB 项目存储，具有序列化的异步写入队列、`localStorage` 备用/迁移机制、损坏记录隔离以及无损 `.storyboard.json` 项目包导入/导出功能（通过 C4 机制防止 `formatVersion` 导致的错误）。不依赖任何外部库。 |
+| **Local-first projects** | 从 12 个黄金模板（每个垂直方向 3 个）开始，并将编辑内容本地保存到各个垂直方向的独立 IndexedDB 存储中。 |
+| **完整的拓扑结构 CRUD 和撤销/重做功能** | 共享 `TopologyToolbar`，用于添加、复制、连接和级联删除帧/连接，具有 50 步 `Ctrl+Z` / `Ctrl+Shift+Z` 历史记录和 750 毫秒的拖动合并功能 |
+| **内联规范和进度跟踪** | 内联编辑所有领域规范字段；在 `project.progress` 中勾选检查清单和测试标准，而无需更改规范字符串 |
+| **Derived board signals** | RPG 准备就绪（`STATE`/`SPEC`）、营销前向 DAG 关键路径 + Tarjan SCC（`MARKETING_DEPENDENCY_CYCLE`）、电影制作信号 + 可撤销片段、剧本排练信号（`P`） |
+| **Lossless Project Packs** | 导出/导入 `.storyboard.json`（`schemaVersion: 1`），并支持渐进式 Chromium 文件系统访问 API（`Save Pack`）和严格的 C3/C4 导入安全措施 |
+| **可移植的 C4 交接和 Post-C4 编译器** | 重新生成实时 Markdown 和模式验证的 JSON（`formatVersion` 1 或 3），然后严格按 Post-C4 编译为 Godot 4、OWASP 安全的 CSV/JSON、Unreal Sequencer JSON、Fountain 1.1 或 Final Draft v5 |
+| **隔离的 CLI 侧边栏和 MCP v2** | 检查、验证、信号检查、差异比较、编译，并通过 `storyboard-os` 或仅通过标准输入/输出 `@storyboard-os/mcp` 提出 2-4 个对比 `.storyboard-patch.json` 变体，然后在浏览器中进行审查和提交 `PatchReviewDrawer` |
+
+---
+
+## 软件包
+
+| 软件包 | 它包含的内容 |
+|---|---|
+| `@storyboard-os/core` | 通用分镜图基本元素：帧、连接、不可变的 Tier-0 图形 CRUD、Tarjan SCC、循环安全 Kahn 排序、功能通行证 C3 对比补丁提案、结构验证。零运行时依赖。 |
+| `@storyboard-os/routing` | 对称的 URL 构造和零异常路由解析（`parseBoardRoute` / `parseProjectRoute`）。零运行时依赖。 |
+| `@storyboard-os/storage` | 领域无关的 IndexedDB 项目存储，具有序列化的异步写入队列、`localStorage` 备用/迁移、损坏记录隔离区，以及 `.storyboard.json` 项目包，以防止交接（`HANDOFF_NOT_PROJECT_PACK`）和补丁提案（`PATCH_PROPOSAL_REQUIRES_REVIEW`）。零运行时依赖。 |
+| `@storyboard-os/canvas` | Konva 画布渲染器：帧、连接、`ViewportHandle`、`findSpawnPosition`、`boardKey` autoFit、C2 快速查看徽章、ARIA 列表框。纯 Konva + React 对等组件。 |
+| `@storyboard-os/rpg-domain` | RPG 游戏创作协议：7 种帧类型、3 种模板、准备就绪模型、拓扑结构交接（`formatVersion: 1`）、Post-C4 Godot `.tres` 编译器、Tollhouse Ledger 演示任务。 |
+| `@storyboard-os/marketing-domain` | 营销活动实施协议：9 种帧类型、预启动前向投影 + Tarjan SCC 循环检测、审批关卡、衡量循环、`formatVersion: 1` 交接、Post-C4 OWASP 安全的 CSV/JSON 任务编译器。 |
+| `@storyboard-os/cinematic-domain` | 电影制作协议：9 种镜头类型、结构化的镜头语言、VFX/音频/连续性信号、多序列可撤销片段、`formatVersion: 3` 制作简报、Post-C4 Unreal Sequencer JSON 编译器。 |
+| `@storyboard-os/screenplay-domain` | 剧本结构契约：8 种框架类型、7 种戏剧连接类型、排练信号、双重对话、剧本时间、3 个模板、`formatVersion: 1` 数据传递、Post-C4 Fountain 1.1 和 Final Draft v5（`.fdx`）编译器。 |
+| `@storyboard-os/sidecar` | 与外部网络隔离的 Node `>=22.13` CLI（`storyboard-os`），具有 `WorkspaceSandbox` 隔离、结构化的退出代码（`0` 到 `3`）以及所有四个垂直方向的 9 个命令。零外部 npm 依赖。 |
+| `@storyboard-os/mcp` | 仅通过标准输入/输出的 MCP v2 服务器（`storyboard-os-mcp`，官方 MCP 注册表 `io.github.mcp-tool-shop-org/storyboard-os`），提供 9 个 C3 安全的工具，具有 4 个提示 `ToolAnnotations`、只读资源，并且代码中没有可以更改包的工具。 |
+
+*（内部工作区 `packages/storyboard-app-shell` 是 `"private": true`，它将共享的 React 浏览器、50 步 `useProjectHistory`、`TopologyToolbar`、`PatchReviewDrawer` 和渐进式文件系统访问助手合并到四个 Astro 应用程序中。）*
 
 ## 应用程序
 
-| 应用程序。 | 它是什么。 |
+| 应用程序 | 它是什么 |
 |---|---|
-| `rpg-storyboard` | 一款用于创作角色扮演游戏（RPG）的游戏创作工具。它包含以下功能：RPG 场景配置、帧检查器、素材管理页面、模板库、流程设置、页面布局。 |
-| `marketing-storyboard` | Astro 活动实施流程图。包含：营销画布配置、活动看板、框架检查器、发布准备状态指示、关键路径强调、发布障碍面板、活动简报交接。 |
-| `cinematic-storyboard` | 《星际》电影制作的故事板。包含：电影画面配置、场景流程图、镜头检查器（用于检查相机、特效、音频和连续性）、制作信号面板（显示制作进度、工作量和复杂程度）以及制作简报交接。 |
+| `rpg-storyboard` | Astro 7 RPG 任务创作模块（`/projects`、`/templates`、`/storyboards/*`）。 |
+| `marketing-storyboard` | Astro 7 剧情活动实施模块（`/projects`、`/campaigns/*`）。 |
+| `cinematic-storyboard` | Astro 7 电影制作和自定义片段模块（`/projects`、`/sequences/*`、`/reels/*`）。 |
+| `screenplay-storyboard` | Astro 7 剧本结构、剧本排练和 Fountain/FDX 模块（`/projects`、`/templates`、`/scenes/*`）。 |
 
 ---
 
 ## 架构
 
-这些软件包构成了一个清晰的依赖关系链：
+Storyboard OS 将两个零出口平面隔离在 20 个由 Atlas 强制执行的边界中：
 
 ```
-apps/rpg-storyboard
-  → @storyboard-os/rpg-domain       (RPG game-authoring contract)
-  → @storyboard-os/canvas           (Konva renderer, domain-configurable)
-  → @storyboard-os/routing          (URL helpers)
-  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
+Browser plane (static Astro 7 apps, strict connect-src 'none' CSP)
+├── apps/rpg-storyboard        → rpg-domain, app-shell (private), canvas, routing, storage ('rpg-sb')
+├── apps/marketing-storyboard  → marketing-domain, app-shell (private), canvas, routing, storage ('marketing-sb')
+├── apps/cinematic-storyboard  → cinematic-domain, app-shell (private), canvas, routing, storage ('cinematic-sb')
+└── apps/screenplay-storyboard → screenplay-domain, app-shell (private), canvas, routing, storage ('screenplay-sb')
 
-apps/marketing-storyboard
-  → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
-
-apps/cinematic-storyboard
-  → @storyboard-os/cinematic-domain  (cinematic production contract)
-  → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
-
-@storyboard-os/rpg-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/marketing-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/cinematic-domain
-  → @storyboard-os/core              (generic primitives)
-
-@storyboard-os/canvas
-  → (no platform deps — pure Konva + React)
-
-@storyboard-os/routing
-  → (no deps — pure string helpers)
-
-@storyboard-os/storage
-  → (no deps — IndexedDB + Project Pack seawall)
-
-@storyboard-os/core
-  → (no deps)
+Node local filesystem plane (zero network egress, WorkspaceSandbox)
+├── @storyboard-os/sidecar     → core, storage, all 4 domain packages (0 external npm deps)
+└── @storyboard-os/mcp         → sidecar, core, @modelcontextprotocol/server, zod (stdio-only v2)
 ```
 
-增加第四个垂直模块将创建它自己的领域包，并重复使用 `@storyboard-os/core`、`@storyboard-os/canvas`、`@storyboard-os/routing` 和 `@storyboard-os/storage`，而不会影响任何现有的领域包。目前，已有三个垂直模块证明了这种模式：对画布、核心或路由不进行任何更改。
+领域包仅导入 `@storyboard-os/core`，并且不会相互导入。浏览器 ↔ CLI/MCP 协作严格通过本地 `.storyboard.json` 项目包和 `.storyboard-patch.json` 对比补丁提案进行，绝不会通过本地套接字进行。
 
-请参阅[`docs/architecture.md`](docs/architecture.md)以获取完整信息。
+有关完整详细信息，请参阅 [`docs/architecture.md`](docs/architecture.md)。
 
 ---
 
 ## 快速入门
 
-<!-- AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages) below are manually updated.
-     Verify with: pnpm test (test count), pnpm -r build (page count).
+<!-- AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages) below are manually updated.
+     Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
-pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1524 tests)
-pnpm build      # builds all 3 apps (69 pages)
-pnpm verify     # typecheck + test + build in one command (ship gate)
+pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
+pnpm dev:marketing    # starts marketing-storyboard
+pnpm dev:cinematic    # starts cinematic-storyboard
+pnpm dev:screenplay   # starts screenplay-storyboard
+pnpm test             # runs all package + app tests (1580 tests)
+pnpm build            # builds all 4 apps (107 pages)
+pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
 
-要求：Node 版本 ≥ 22.13，pnpm 版本 ≥ 11。
+**CLI 辅助进程和 MCP 服务器：**
 
-测试范围会自动筛选为 `@storyboard-os/*` 个软件包和 `rpg-storyboard` 个软件包——它不会选取父目录中的同级工作区。
+```bash
+# Inspect, validate, or compile a local .storyboard.json pack (read-only by default)
+npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json
+npx @storyboard-os/sidecar compile ./script.storyboard.json --target fdx --out ./script.fdx --allow-write
+
+# Launch the stdio-only MCP v2 server confined to a local project directory
+npx @storyboard-os/mcp --workspace ./my-storyboards
+```
+
+要求：Node ≥ 22.13，pnpm ≥ 11。
 
 ---
 
 ## 信任模型
 
-Storyboard OS 是一款**仅本地运行的浏览器应用程序**（三个垂直模块）——无需服务器、无需账户、无需网络连接（由浏览器 `Content-Security-Policy: connect-src 'none'` 强制执行）。
+Storyboard OS 在**两个严格隔离的本地平面**上运行，运行时网络出口为零，遥测数据为零：
 
-- **涉及的数据：** 已编写的项目数据（关卡/镜头规范、版面位置、检查清单/测试进度、自定义片段排序），通过 `@storyboard-os/storage` 以隔离的垂直模块 IndexedDB 数据库的形式存储在本地（`rpg-sb`、`marketing-sb`、`cinematic-sb`，并具有自动 `localStorage` 备用机制）。静态 SSG 演示/模板路由绝不会访问浏览器存储。无损 `.storyboard.json` 项目包导入/导出完全在客户端执行。
-- **不涉及的数据：** 无凭据、无支付信息、除操作员在可编辑规范字段中输入或在静态演示内容中编写之外的任何个人数据。
-- **运行时无网络请求。** 每个应用程序都是一个静态网站。初始页面加载后，不会进行任何网络调用。
-- **无遥测数据。** 不收集或传输任何数据。
+- **浏览器平面（`connect-src 'none'` CSP）：** 所有四个垂直方向的应用程序都是静态 HTML/JS 站点，强制执行严格的浏览器 `Content-Security-Policy` 标头（`connect-src 'none'`、`object-src 'none'`、`base-uri 'self'`、`form-action 'self'`）。授权的项目数据严格保存在各个垂直方向的独立 IndexedDB 数据库中（`rpg-sb`、`marketing-sb`、`cinematic-sb`、`screenplay-sb`，具有 `localStorage` 备用方案）。静态 SSG 引用路由绝不会触及浏览器存储。无损 `.storyboard.json` 项目包和 `.storyboard-patch.json` 审核流程仅使用明确的用户发起的的文件选择器/下载。
+- **Node 本地文件系统平面（`@storyboard-os/sidecar` 和 `@storyboard-os/mcp`）：** 严格限制在 `--workspace` 中，通过 `WorkspaceSandbox`（`fs.realpath` 阻止路径遍历、符号链接、`.git/`、`.env*`、`node_modules/` 和 `>10 MiB` 有效负载）。默认情况下为只读（`--allow-write` 和 `--allow-overwrite` 是明确的选择）。`@storyboard-os/mcp` 仅通过 stdio（`openWorldHint: false`）运行，并且代码中不包含任何会改变数据包的工具（功能通过 C3）。
+- **不涉及的数据：** 没有凭据、没有支付信息、没有帐户、没有云同步、没有分析，也没有遥测。
 
-有关完整的信任模型和漏洞报告，请参阅 [`SECURITY.md`](SECURITY.md)。
+有关完整的保证案例、来源验证和漏洞报告，请参阅 [`SECURITY.md`](SECURITY.md)。
 
 ---
 
 ## 状态
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1524 tests, 69 pages, 7 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1580 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
-       pnpm -r build                   # pages built (count from Astro output)
-       ls packages/ | wc -l            # package count (7 published + 1 private app-shell)
+       pnpm build                      # pages built (count from Astro output)
+       ls packages/ | wc -l            # workspace dirs (10 published + 1 private app-shell)
        ls apps/ | wc -l                # app count
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.5.0 — Private app-shell parity, routing/canvas extensibility, Post-C4 compile adapters
-1524/1524 tests passing
-69/69 pages built
-7 published packages · 3 apps
+v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
+1580/1580 tests passing
+107/107 pages built
+10 published packages · 4 apps
 ```
 
 | 阶段 | 描述 | 状态 |
 |---|---|---|
-| 0A–0F | RPG 创作概念验证——画布、关卡页面、模板、演示任务 | ✅ |
-| 0R | 修复 + 重新锚定——每个帧都包含游戏状态规范 | ✅ |
-| 0M | 单仓库迁移——核心、领域、画布、路由已提取 | ✅ |
-| 1A | 画布上的分支 + 状态可见性 | ✅ |
-| 1B | 每个关卡的实施准备情况 | ✅ |
-| 1C | 任务交付导出 | ✅ |
-| 1D | 模板库 | ✅ |
-| 1E | 版面操作——缩放、平移、适应、视口控制 | ✅ |
-| 1F | 发布收尾——文档、变更日志、架构说明 | ✅ |
-| 2A | 从模板创建项目——localStorage 持久化 | ✅ |
-| 2B | 每个项目的持久版面位置 | ✅ |
-| 2C | 可编辑的关卡内容——规范字段在重新加载后保持不变 | ✅ |
-| 2D | 检查清单/进度持久化——与规范文本分离 | ✅ |
-| 2E | 项目交付——从已保存的项目状态重新生成 | ✅ |
-| 2F | 发布收尾——文档、变更日志、架构说明 | ✅ |
-| M-0A | 营销领域包——模式、信号、模板、验证、演示活动 | ✅ |
-| M-0B | 营销应用程序垂直模块——Astro 活动版面、帧检查器、交付 | ✅ |
-| M-0C | 发布准备信号层——关键路径、审批关卡、衡量循环 | ✅ |
-| M-0D | 营销收尾——文档、变更日志、架构概念验证 | ✅ |
-| C-0A | 电影领域包——模式、摄像机语言、VFX/音频、模板、验证、演示 | ✅ |
-| C-0B | 电影应用程序垂直模块——Astro 序列版面、帧检查器、制作简报 | ✅ |
-| C-0C | 制作信号层——健康状况、VFX/音频负担、摄像机复杂性、受阻镜头 | ✅ |
-| C-0D | 电影收尾——文档、变更日志、架构概念验证 | ✅ |
-| H-1A | 核心强化——通用连接类型、领域拥有自己的词汇 | ✅ |
-| v1.2.0 | 健康强化——验证器无异常、存储弹性 + localStorage 模式版本控制、设计令牌层、键盘/屏幕阅读器画布访问、Astro 5 + CI 依赖审计关卡 | ✅ |
-| v1.3.0 | 功能通过——九个黄金模板 + SSG 目录；电影 SequencePlaylist `/reels/demo-launch-reel`；嵌套（`parentFrameId` + `collapsedIds`）；单向引擎适配器；JSON Schema 交付 | ✅ |
-| v1.3.1–1.3.2 | 安全性和模糊测试强化——OpenSSF Scorecard + 最佳实践通过徽章（`#17826`）；所有 6 个包的 `fast-check` 模糊测试套件；依赖项修复；不可变发布发布可靠性 | ✅ |
-| v1.3.3 | 工具链和发布规范——pnpm 11+ 工作区迁移（`strictPeerDependencies: true`）；loopback `127.0.0.1` 开发绑定；`connect-src 'none'` CSP；Node 22/24/26 CI 矩阵；自动 `shipcheck` + `front-door` CI/发布关卡 | ✅ |
-| v1.4.0 | 多垂直模块持久化和可移植性——`@storyboard-os/storage` IndexedDB 存储 + 无损 `.storyboard.json` 项目包（C4 交付保护）；营销和电影 `/projects` 浏览器 CRUD + 自定义片段；7 个包 · 3 个应用程序 · 69 个页面 | ✅ |
-| v1.5.0 | 应用程序外壳整合和 Post-C4 编译器——私有 `@storyboard-os/app-shell` + 3 个应用程序的去重和颜色一致性；`parseBoardRoute()` + 画布 `boardKey` / 拖放对齐 / C2 徽章 + 运行时 `VERSION`；Godot `.tres`、OWASP 安全的营销 CSV/JSON 以及 Unreal Sequencer JSON Post-C4 编译适配器；OpenSSF 最佳实践银奖（274%） | ✅ |
+| 0A–0M | RPG 创作证明 + 单仓库提取（核心、领域、画布、路由） | ✅ |
+| 1A–1F | 分支/状态可见性、就绪模型、任务交接、模板库、视口控件 | ✅ |
+| 2A–2F | RPG 永久项目创作、内联节拍编辑、进度持久化、实时项目交接 | ✅ |
+| M-0A–0D | 营销模块 — 营销领域、发布准备、关键路径、审批关卡、简报导出 | ✅ |
+| C-0A–0D | 电影模块 — 镜头/相机/VFX/音频领域、制作信号、制作简报导出 | ✅ |
+| H-1A | 核心强化 — 通用连接类型，领域拥有自己的词汇 | ✅ |
+| v1.2.0 | 健康强化 — 验证器无抛出、存储弹性、设计令牌、ARIA 列表框、Astro + 审计关卡 | ✅ |
+| v1.3.0–1.3.3 | 9 个黄金模板、电影化 SequencePlaylist、嵌套/折叠、JSON 模式、OpenSSF 传递、`fast-check` 模糊测试套件、pnpm 11、严格的 `connect-src 'none'` CSP、`shipcheck` 网关。 | ✅ |
+| v1.4.0 | 多垂直持久性和可移植性 — `@storyboard-os/storage` IndexedDB 存储 + `.storyboard.json` 项目包 + 营销和电影 `/projects` | ✅ |
+| v1.5.0 | 私有 `@storyboard-os/app-shell` 奇偶校验、对称路由解析器、Post-C4 编译适配器（Godot `.tres`、营销 CSV/JSON、Unreal Sequencer JSON）、OpenSSF 银牌 | ✅ |
+| v1.6.0 | 0 级图表 CRUD 和 50 步撤销/重做（`TopologyToolbar`）、营销前向 DAG + Tarjan SCC、可撤销的电影片段、**剧本第四个垂直方向**（排练 + Fountain 1.1 和 Final Draft `.fdx`）、**@storyboard-os/sidecar** CLI、**@storyboard-os/mcp** v2 stdio 服务器 + 官方 MCP 注册表 `server.json`，以及浏览器 **PatchReviewDrawer** + 渐进式 FSA 桥接。 | ✅ |
 
 ---
 
-## 演示
+## 演示和已发布目录（SSG）
 
-**收费站账本**——三个派系都想要同一个隐藏的账本。玩家决定谁赢，谁输，以及该地区接下来会是什么样子。八个关卡，包含完整的游戏状态规范：旗帜名称、资源需求、通过/失败测试标准、实施检查清单。
-
-演示中的每个帧都可以实现为 RPG 引擎中的一个任务，无需补充文档。
-
-路由：`/storyboards/quest-01`
-
-**已发布目录（SSG）：**
-
-| 垂直的 | 演示 | 模板 |
+| 领域 | 演示 | 模板 |
 |---|---|---|
-| RPG | `/storyboards/quest-01` | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
+| RPG | `/storyboards/quest-01`（*The Tollhouse Ledger*） | `/storyboards/template-quest-flow`, `template-quest-branch`, `template-cutscene-beat` |
 | 营销 | `/campaigns/campaign-01` | `/campaigns/template-product_launch`, `template-campaign_funnel`, `template-content_to_conversion` |
 | 电影 | `/sequences/demo-launch-trailer` · 片段 `/reels/demo-launch-reel` | `/sequences/template-trailer-flow`, `template-cutscene-sequence`, `template-explainer-video` |
+| 剧本 | `/scenes/screenplay-01`（*The Harbour Ledger*） | `/scenes/template-three_act_feature`, `template-tv_pilot_cold_open`, `template-short_film_character_study` |
 
 ---
 
 ## 文档
 
-- [`docs/architecture.md`](docs/architecture.md)——包分离、依赖规则、画布视口模型、项目存储边界、可扩展性
-- [`docs/product-brief.md`](docs/product-brief.md)——RPG 故事板是什么、目标用户、漂移警告、验收关卡
-- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md)——RPG 游戏创作协议、完整的创作循环（阶段 2）、准备模型、交付导出
-- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md)——营销活动实施协议、发布准备模型、关键路径、排除项
-- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md)——电影制作故事板、制作信号、摄像机语言、明确的排除项
-- [`docs/cinematic-phase-0-closeout.md`](docs/cinematic-phase-0-closeout.md)——电影阶段 0 故事主线、验收关卡、概念验证
-- [`docs/marketing-phase-0-closeout.md`](docs/marketing-phase-0-closeout.md)——营销阶段 0 故事主线、验收关卡、概念验证
-- [`docs/phase-2-closeout.md`](docs/phase-2-closeout.md)——阶段 2 故事主线、架构完整性记录、明确的排除项
-- [`docs/phase-1-closeout.md`](docs/phase-1-closeout.md)——阶段 1 故事主线和架构完整性记录
-- [`docs/phase-0-closeout.md`](docs/phase-0-closeout.md)——阶段 0 内部测试结果和原始阶段 1 待办事项列表
-- [`docs/monorepo-migration.md`](docs/monorepo-migration.md)——0M 迁移日志：哪些内容已迁移、原因以及最终的架构
-- [`CHANGELOG.md`](CHANGELOG.md)——发布历史
+- [`docs/architecture.md`](docs/architecture.md) — 包分离、双平面隔离、依赖规则、项目存储边界
+- [`docs/operator-playbook.md`](docs/operator-playbook.md) — 发布和 MCP 注册表运行手册、新垂直模块检查清单、IndexedDB 存储恢复、CLI/MCP 命令
+- [`docs/product-brief.md`](docs/product-brief.md) — Storyboard OS 是什么、目标用户、漂移警告、验收关卡
+- [`docs/rpg-storyboard.md`](docs/rpg-storyboard.md) — RPG 游戏创作合同、就绪模型、交接导出
+- [`docs/marketing-storyboard.md`](docs/marketing-storyboard.md) — 营销活动实施合同、发布准备、关键路径
+- [`docs/cinematic-storyboard.md`](docs/cinematic-storyboard.md) — 电影制作分镜，制作信号，相机语言
+- [`docs/v1.6-execution-plan.md`](docs/v1.6-execution-plan.md) — 永久 `v1.6.0` 11-PR 架构蓝图和跟踪器
+- [`SECURITY.md`](SECURITY.md) — 双平面信任模型、保证案例、来源和 SBOM 验证
+- [`CHANGELOG.md`](CHANGELOG.md) — 发布历史
 - [登录页面](https://mcp-tool-shop-org.github.io/storyboard-os/) · [手册](https://mcp-tool-shop-org.github.io/storyboard-os/handbook/)
 
 ---
