@@ -146,6 +146,9 @@ export {
   createCinematicProject,
   addSequenceToProject,
   removeSequenceFromProject,
+  deleteCinematicSequence,
+  renameCinematicSequence,
+  duplicateCinematicSequence,
   reorderReelSequences,
   getProjectSequence,
   getOrderedReelSequences,
@@ -156,6 +159,14 @@ export {
   setCinematicChecklistComplete,
   setCinematicTestCriterionComplete,
   generateCinematicProjectSequenceMarkdown,
+  CINEMATIC_CONNECTION_TYPES,
+  defaultCinematicShotContent,
+  addCinematicShot,
+  duplicateCinematicShot,
+  removeCinematicShot,
+  addCinematicConnection,
+  updateCinematicConnection,
+  removeCinematicConnection,
 } from './project';
 export type {
   CinematicFrameProgress,
@@ -167,6 +178,15 @@ export type {
   AddSequenceInput,
   CinematicFrameBasicsPatch,
   CinematicShotPatch,
+  CinematicTopologyFailReason,
+  CinematicTopologyOk,
+  CinematicTopologyFail,
+  CinematicTopologyResult,
+  AddCinematicShotInput,
+  AddCinematicConnectionInput,
+  CinematicConnectionPatch,
+  ReelMutationErrorCode,
+  ReelMutationResult,
 } from './project';
 
 export { gateProductionBrief } from './compileGate';

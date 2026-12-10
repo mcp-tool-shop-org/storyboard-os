@@ -25,9 +25,13 @@ import {
 import {
     BrandMark,
     ErrorBoundary,
+    TopologyToolbar,
     ViewControls,
     createBoardViewStorage,
     useCompactViewport,
+    type TopologyBannerMessage,
+    type TopologyOption,
+    type TopologyUndoControls,
 } from '@storyboard-os/app-shell';
 import {
     getCinematicFrameBadges,
@@ -38,19 +42,22 @@ import {
     STATUS_LABELS,
     FRAME_TYPE_LABELS,
     CINEMATIC_FRAME_TYPES,
+    CINEMATIC_CONNECTION_TYPES,
     CONNECTION_TYPE_LABELS as DOMAIN_CONNECTION_TYPE_LABELS,
     visibleCinematicBoard,
     collapsedChildBadgeText,
     cinematicNestChildIds,
     type CinematicBeatStatusLevel,
     type SequenceHealthLevel,
+    type CinematicFrameType,
+    type CinematicConnectionType,
     type CinematicFrameBasicsPatch,
     type CinematicFrameContent,
     type CinematicSequenceProgress,
     type CinematicProgressSummary,
 } from '@storyboard-os/cinematic-domain';
 import type { Storyboard } from '@storyboard-os/cinematic-domain';
-import { statusColors, surfaces, textColors } from '@storyboard-os/core';
+import { statusColors, surfaces, textColors, type BoardDensity } from '@storyboard-os/core';
 import {
     CINEMATIC_CANVAS_CONFIG,
     CINEMATIC_CONNECTION_COLORS,
@@ -107,6 +114,12 @@ interface ReelControlProps {
     onToggle: () => void;
 }
 
+const CINEMATIC_FRAME_TYPE_OPTIONS: ReadonlyArray<TopologyOption<CinematicFrameType>> =
+    CINEMATIC_FRAME_TYPES.map(value => ({ value, label: FRAME_TYPE_LABELS[value] }));
+
+const CINEMATIC_CONNECTION_TYPE_OPTIONS: ReadonlyArray<TopologyOption<CinematicConnectionType>> =
+    CINEMATIC_CONNECTION_TYPES.map(value => ({ value, label: CONNECTION_TYPE_LABELS[value] ?? value }));
+
 interface Props {
     storyboard: Storyboard;
     handoffHref?: string;
@@ -128,6 +141,26 @@ interface Props {
     progressSummary?: CinematicProgressSummary;
     saveStatus?: CinematicSaveStatus;
     reelControls?: ReelControlProps;
+    topology?: {
+        addDisabled?: boolean;
+        density?: BoardDensity;
+        banner?: TopologyBannerMessage | null;
+        undo?: TopologyUndoControls;
+        onAddFrame: (type: CinematicFrameType, selectedFrameId?: string | null) => boolean;
+        onDuplicateFrame?: (frameId: string) => boolean;
+        onRemoveFrame: (frameId: string) => boolean;
+        onAddConnection: (input: {
+            fromFrameId: string;
+            toFrameId: string;
+            type: CinematicConnectionType;
+            label?: string;
+        }) => boolean;
+        onUpdateConnection: (
+            connectionId: string,
+            patch: { type?: CinematicConnectionType; label?: string | null },
+        ) => boolean;
+        onRemoveConnection: (connectionId: string) => boolean;
+    };
 }
 
 // Exported as the default at the bottom of the file, wrapped in an error
@@ -145,11 +178,15 @@ function CinematicStoryboardCanvasInner({
     progressSummary,
     saveStatus,
     reelControls,
+    topology,
 }: Props) {
     const handoffHref = customHandoffHref ?? `/sequences/${storyboard.id}/handoff`;
     const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
     const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
     const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
+    const [connectArmed, setConnectArmed] = useState(false);
+    const [connectFromId, setConnectFromId] = useState<string | null>(null);
+    const [connectToId, setConnectToId] = useState<string | null>(null);
     const [showSignals, setShowSignals] = useState(false);
     const [scale, setScale] = useState(1);
     const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
@@ -159,10 +196,18 @@ function CinematicStoryboardCanvasInner({
     const canvasRef = useRef<ViewportHandle | null>(null);
 
     const handleSelectFrame = useCallback((id: string | null) => {
+        if (connectArmed && id) {
+            if (!connectFromId) {
+                setConnectFromId(id);
+            } else if (id !== connectFromId) {
+                setConnectToId(id);
+            }
+            return;
+        }
         setSelectedFrameId(id);
         setEditingFrameId(null);
         if (id) setSelectedConnectionId(null);
-    }, []);
+    }, [connectArmed, connectFromId]);
 
     const handleSelectConnection = useCallback((id: string | null) => {
         setSelectedConnectionId(id);
@@ -428,6 +473,57 @@ function CinematicStoryboardCanvasInner({
 
                     {/* Viewport controls */}
                     <ViewControls canvasRef={canvasRef} scale={scale} />
+
+                    {/* Authoring topology toolbar (project boards only, active sequence scoped) */}
+                    {topology && (
+                        <TopologyToolbar
+                            frameTypeOptions={CINEMATIC_FRAME_TYPE_OPTIONS}
+                            connectionTypeOptions={CINEMATIC_CONNECTION_TYPE_OPTIONS}
+                            defaultFrameType="shot"
+                            defaultConnectionType="sequence"
+                            itemNoun="shot"
+                            frames={storyboard.frames.map(f => ({ id: f.id, title: f.title }))}
+                            selectedFrameId={selectedFrameId}
+                            selectedConnectionId={selectedConnectionId}
+                            addDisabled={Boolean(topology.addDisabled)}
+                            density={topology.density}
+                            banner={topology.banner ?? null}
+                            undo={topology.undo}
+                            connectArmed={connectArmed}
+                            connectFromId={connectFromId}
+                            connectToId={connectToId}
+                            onArmConnect={armed => {
+                                setConnectArmed(armed);
+                                if (!armed) {
+                                    setConnectFromId(null);
+                                    setConnectToId(null);
+                                }
+                            }}
+                            onConnectFromChange={setConnectFromId}
+                            onConnectToChange={setConnectToId}
+                            onAddFrame={type => topology.onAddFrame(type, selectedFrameId)}
+                            onDuplicateSelected={
+                                topology.onDuplicateFrame && selectedFrameId
+                                    ? () => { topology.onDuplicateFrame?.(selectedFrameId); }
+                                    : undefined
+                            }
+                            onAddConnection={topology.onAddConnection}
+                            onDeleteSelected={() => {
+                                if (selectedConnectionId) {
+                                    if (topology.onRemoveConnection(selectedConnectionId)) {
+                                        setSelectedConnectionId(null);
+                                    }
+                                    return;
+                                }
+                                if (selectedFrameId) {
+                                    if (topology.onRemoveFrame(selectedFrameId)) {
+                                        setSelectedFrameId(null);
+                                        setEditingFrameId(null);
+                                    }
+                                }
+                            }}
+                        />
+                    )}
                 </div>
 
                 {/* Inline shot editor (authored project boards only) */}
@@ -474,6 +570,15 @@ function CinematicStoryboardCanvasInner({
                         fromTitle={connFromFrame.title}
                         toTitle={connToFrame.title}
                         onClose={() => setSelectedConnectionId(null)}
+                        onDelete={
+                            topology
+                                ? () => {
+                                    if (topology.onRemoveConnection(selectedConnection.id)) {
+                                        setSelectedConnectionId(null);
+                                    }
+                                }
+                                : undefined
+                        }
                     />
                 )}
 
@@ -623,9 +728,10 @@ interface ConnectionPanelProps {
     fromTitle: string;
     toTitle: string;
     onClose: () => void;
+    onDelete?: () => void;
 }
 
-function ConnectionPanel({ connection, fromTitle, toTitle, onClose }: ConnectionPanelProps) {
+function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: ConnectionPanelProps) {
     const typeLabel = CONNECTION_TYPE_LABELS[connection.type] ?? connection.type.toUpperCase();
     const accentColor = CONNECTION_TYPE_COLORS[connection.type] ?? '#475569';
     const explanation = CONNECTION_EXPLANATIONS[connection.type] ?? null;
@@ -734,6 +840,25 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose }: Connection
                             {connection.label}
                         </p>
                     </div>
+                )}
+
+                {onDelete && (
+                    <button
+                        type="button"
+                        onClick={onDelete}
+                        style={{
+                            background: 'rgba(239,68,68,0.14)',
+                            border: '1px solid rgba(239,68,68,0.4)',
+                            borderRadius: 6,
+                            color: '#FCA5A5',
+                            fontSize: 12,
+                            fontWeight: 700,
+                            padding: '6px 10px',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        Delete connection
+                    </button>
                 )}
             </div>
         </aside>
