@@ -2,6 +2,32 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-09
+
+### App-Shell Consolidation, Platform Hardening & Post-C4 Compile Adapters (PRs 5.1–5.5)
+
+Tests: **1,470 → 1,524** across 80 files (11/11 workspaces passing enforced V8 coverage thresholds). OpenSSF Best Practices: **Silver earned (274% — 100% Passing / 100% Silver / 74% Gold)**. Dependabot alerts: **0**.
+
+### Added
+
+- **Private `@storyboard-os/app-shell` (`packages/storyboard-app-shell`, `"private": true`, Tier 1.5):**
+  - Consolidated duplicated React chrome (`ErrorBoundary`, `ViewControls`, `CorruptStoreRecovery`, `BrandMark` VP-014 `SO` + Handbook link, passive `topologyToolbarSlot`) and pure browser utilities (`createBoardViewStorage`, `triggerJsonDownload`, `formatRawStoreBackupFilename`, `colorParity`, `responsiveLayout` VP-009 `<=1280px` drawer mutual exclusion) while keeping the public npm SDK at exactly **7 published packages**.
+  - Rewired all three vertical apps (`rpg-storyboard`, `marketing-storyboard`, `cinematic-storyboard`) onto `@storyboard-os/app-shell` and `@storyboard-os/routing`, deleting duplicated local `ErrorBoundary.tsx` / `ViewControls` / `triggerJsonDownload` copies, bringing `CorruptStoreRecovery` and `boardViewStorage` to Marketing and Cinematic, and locking single-source canvas configs with automated `colorParity.test.ts` suites.
+- **Platform Extensibility & Canvas/Routing Hardening (`F-CI-204`, `F-CI-205`, `F-CI-206`, `F-CI-207`, `F-CI-209`):**
+  - `@storyboard-os/routing`: symmetric zero-throw `parseBoardRoute()` and `parseProjectRoute()` (standalone and on `createStoryboardRoutes`) with `fast-check` round-trip and traversal fuzzing.
+  - `@storyboard-os/canvas`: per-node `Konva.Group` drag reconciliation (no global `useStrictMode`), `boardKey` + `didBoardSwap()` in-place board-swap `autoFit`, and additive `CanvasBadge` / `CanvasFrameStyle` extensions under C2 (`<=12`-char card clamping + `ariaLabel` announcements).
+  - Runtime `VERSION` exports across all 7 published `@storyboard-os/*` packages, verified automatically by `pnpm run check:versions`.
+- **Schema-Gated Post-C4 Downstream Compile Adapters:**
+  - `@storyboard-os/core`: domain-neutral `CompileGateErrorCode`, `CompileGateIssue`, `CompileFidelityReport`, `CompileResult<T>`, `parseCompileInput()`, and `detectWrongArtifactKind()` (`COMPILE_WRONG_ARTIFACT_KIND` rejecting `.storyboard.json` Project Packs and raw Storyboard graphs).
+  - `@storyboard-os/rpg-domain`: no-throw `gateRpgHandoff()` and `compileRpgToGodotTres()` with hardened Godot 4 `.tres` escaping (`\r`, `\t`, NUL stripping).
+  - `@storyboard-os/marketing-domain`: no-throw `gateCampaignHandoff()`, `compileCampaignToTasksJson()` (`MarketingTaskManifest`), and `compileCampaignToCsv()` (RFC 4180 CRLF CSV with OWASP Spreadsheet Formula Injection neutralization).
+  - `@storyboard-os/cinematic-domain`: no-throw `gateProductionBrief()` (`formatVersion: 3` strict) and `compileToUnrealSequencerJson()` (`UnrealSequencerManifest` with contiguous integer frame/tick timing and fidelity notices).
+  - Added secondary Post-C4 compile adapter download buttons to all three `/projects/handoff` pages strictly consuming the serialized C4 Handoff JSON.
+- **Supply-Chain, Agent & Docs Governance:**
+  - Upgraded transitive `css-what` to `8.1.0` via `pnpm-workspace.yaml` top-level `overrides:` (closing Dependabot alerts #87, #88, #89) and tightened CI/publish audits to `pnpm audit --audit-level=moderate`.
+  - Added root `AGENTS.md` (clearing `site-theme front-door verify` with zero findings) and `.github/scripts/check-docs-commands.mjs` verifying documented `pnpm` commands, private-package install guards, and byte-identical JSON Schema triplets.
+  - Published OpenSSF Silver governance bundle (`GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, upgraded `CONTRIBUTING.md` with DCO 1.1 & test policy, `ROADMAP.md`, and `SECURITY.md` Assurance Case) and filed 4 `good first issue` tickets for OpenSSF Gold `[small_tasks]`.
+
 ## [1.4.0] - 2026-12-09
 
 ### Multi-Vertical Persistence & Portability Parity (Phases 3A–3D)

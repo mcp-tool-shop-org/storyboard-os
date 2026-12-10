@@ -5,8 +5,8 @@
 
 **Repo:** mcp-tool-shop-org/storyboard-os  
 **Date:** 2026-12-09  
-**Type tags:** `[npm]` (seven `@storyboard-os/*` packages) · browser-static apps · docs site  
-**Release line scored:** 1.4.0 (Phases 1–4 hardening, multi-vertical parity & OpenSSF Silver/Gold readiness)
+**Type tags:** `[npm]` (seven `@storyboard-os/*` packages + private `@storyboard-os/app-shell`) · browser-static apps · docs site  
+**Release line scored:** 1.5.0 (OpenSSF Silver 274% earned + app-shell parity & Post-C4 compile adapters)
 
 ## Pre-Remediation Assessment
 

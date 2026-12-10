@@ -29,9 +29,9 @@ The list is grouped by file. For each location, the table shows what string to g
 |---|---|---|
 | Quick Start code block | `pnpm test       # runs all package` | test count |
 | Quick Start code block | `pnpm build      # builds all 3 apps` | page count, app count |
-| Status block | `1470/1470 tests passing` | test count |
+| Status block | `1524/1524 tests passing` | test count |
 | Status block | `69/69 pages built` | page count |
-| Status block | `7 packages · 3 apps` | package count, app count |
+| Status block | `7 published packages · 3 apps` | package count, app count |
 
 The AUTOGEN-NOTE HTML comments above each location remind you to update; they also document the verify commands inline.
 
@@ -49,9 +49,9 @@ CHANGELOG entries are **historical** by design — they record the snapshot **at
 | Section | Grep | Values |
 |---|---|---|
 | `hero.badge` | `Open source · v` (now sourced from root `package.json`) | version |
-| `hero.previews` → Verify card | `1470 tests · 69 pages · 3 apps` | test count, page count, app count |
-| `sections[0].features[last]` → title | `1470 tests, three verticals` | test count |
-| `sections[2].cards` → Verify before ship | `1470 tests + full build` and `7 packages · 3 apps · 69 pages` | all four |
+| `hero.previews` → Verify card | `1524 tests · 69 pages · 3 apps` | test count, page count, app count |
+| `sections[0].features[last]` → title | `1524 tests, three verticals` | test count |
+| `sections[2].cards` → Verify before ship | `1524 tests + full build` and `7 packages · 3 apps · 69 pages` | all four |
 
 The version badge auto-reads from root `package.json` via a JSON import at build time — bump `package.json` `version` and the hero badge follows automatically. Other snapshots in this file still require manual updates; AUTOGEN-NOTE comments above each block document the verify commands.
 
@@ -59,7 +59,7 @@ The version badge auto-reads from root `package.json` via a JSON import at build
 
 | Section | Grep | Values |
 |---|---|---|
-| "Verify the build" prose | `Runs all 1470 tests + builds all 69 pages` | test count, page count |
+| "Verify the build" prose | `Runs all 1524 tests + builds all 69 pages` | test count, page count |
 
 ### Phase closeout docs — `docs/*-closeout.md`
 
