@@ -1,6 +1,6 @@
 {
   "name": "@storyboard-os/mcp",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "mcpName": "io.github.mcp-tool-shop-org/storyboard-os",
   "description": "Air-gapped stdio MCP v2 server for Storyboard OS — inspect, validate, signals, diff, handoff, compile, and C3 contrastive patch proposals across all 4 verticals.",
   "license": "MIT",

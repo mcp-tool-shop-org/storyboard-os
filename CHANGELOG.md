@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-10
+
+### Full Topology Authoring, Screenplay 4th Vertical, Air-Gapped Sidecar CLI & MCP v2 Server (Waves 1–4, PRs #80–#89 + Release)
+
+Tests: **1,524 → 1,580** across 95 files (15/15 test workspaces passing enforced V8 coverage thresholds). Pages: **69 → 107** across **4** Astro 7 apps. Packages: **7 → 10** published `@storyboard-os/*` packages (+ private `@storyboard-os/app-shell`). Atlas boundaries: **16 → 20**. Dependabot alerts: **0**.
+
+### Added
+
+- **Wave 1 — Core Graph Primitives, 50-Step Undo/Redo & Cross-Vertical `TopologyToolbar` (`#80`–`#83`):**
+  - `@storyboard-os/core`: 9 pure, immutable Tier-0 graph primitives (`addFrame`, `removeFrameCascade` with `LAST_FRAME_PROTECTED`, `duplicateFrame` with zero auto-edges per C3, `addConnection`, `updateConnection`, `removeConnection`, `setFrameParent`, `findStronglyConnectedComponents` Tarjan SCC, `topologicalOrderCycleSafe`) plus Feature Pass C3 Contrastive Patch Proposal schema (`storyboard-patch.schema.json` triplet, `validatePatchProposalStructure`, `applyPatchOperations`, `canonicalBoardDigest`, `C3_NON_CONTRASTIVE_PROPOSAL`, `C2_CARD_PROSE_VIOLATION`) and `graph.fuzz.test.ts`.
+  - `@storyboard-os/canvas` & `@storyboard-os/app-shell`: mount/`boardKey`-locked `autoFit`, pure `findSpawnPosition`, 50-step structural-sharing `history.ts` + `useProjectHistory.tsx` (750ms drag coalescing, FIFO persistence ordering, editable-target keyboard guard), and shared `TopologyToolbar.tsx`.
+  - `@storyboard-os/rpg-domain`, `@storyboard-os/marketing-domain`, `@storyboard-os/cinematic-domain` & vertical apps: full add/duplicate/delete frame & connection CRUD, Pre-Launch Forward Projection + Tarjan SCC `MARKETING_DEPENDENCY_CYCLE` (`criticalPath.fuzz.test.ts`), and undoable Cinematic Reel sequence CRUD (`LAST_SEQUENCE_PROTECTED`).
+- **Wave 2 — Fourth Vertical: Screenplay (`@storyboard-os/screenplay-domain` + `apps/screenplay-storyboard`, `#84`–`#86`):**
+  - New Tier-1 zero-dep domain package `@storyboard-os/screenplay-domain`: 8 frame types (`cold_open`, `act_break`, `sequence`, `scene`, `beat`, `dialogue_exchange`, `montage`, `set_piece`), 7 connection types (`sequence`, `setup_payoff`, `flashback`, `parallel`, `montage`, `callback`, `act_turn`), Table-Read Readiness signals, 3 Gold templates (`three_act_feature`, `tv_pilot_cold_open`, `short_film_character_study`) + `harbourLedgerDemoScreenplay`, `formatVersion: 1` `ScreenplayHandoff` schema triplet, and Post-C4 Fountain 1.1 (`.fountain`) + Final Draft XML v5 (`.fdx`) compile adapters (`compile.fuzz.test.ts`).
+  - New Astro 7 vertical app `apps/screenplay-storyboard` (38 built pages): isolated IndexedDB `screenplay-sb`, `/scenes/*` read-only SSG routes, `/projects` durable authoring with `TopologyToolbar`, `P`-key Table-Read Signals drawer, dual-dialogue inspector, `.fountain`/`.fdx` downloads, and strict `connect-src 'none'` CSP.
+- **Wave 3 — Air-Gapped Sidecar CLI, MCP v2 Server & Contrastive Browser Patch Review (`#87`–`#89`):**
+  - `@storyboard-os/sidecar`: zero-dependency Node `>=22.13` CLI (`storyboard-os`), `WorkspaceSandbox` (`fs.realpath` confinement blocking traversal, symlinks, `.git/`, `.env*`, `node_modules/`, `>10 MiB`), structured `StoryboardCliError` + exit codes `0|1|2|3`, and 9 commands (`inspect`, `validate`, `signals`, `diff`, `handoff`, `compile`, `init`, `patch propose`, `patch apply`) across all 4 verticals (`confinement-and-c3.fuzz.test.ts`).
+  - `@storyboard-os/mcp`: stdio-only MCP v2 server (`storyboard-os-mcp` on `@modelcontextprotocol/server@2.5.0` + `zod@4.6.7`) exposing 9 C3-safe tools (4-hint `ToolAnnotations`, `structuredContent`, zero pack-mutating tool in code), `storyboard://templates` & `storyboard://schemas/{artifact}` resources, Official MCP Registry `server.json` (`2025-12-11` schema), and `check-version-sync.mjs`.
+  - `@storyboard-os/storage` & `@storyboard-os/app-shell` & all 4 apps: `PATCH_PROPOSAL_REQUIRES_REVIEW` import seawall, side-by-side contrastive `PatchReviewDrawer.tsx` (`basePackDigest` staleness warning, Cinematic `targetStoryboardId` verification, single-step `history.commit` so one `Ctrl+Z` reverts cleanly), and progressive `FileSystemFileHandle` open/save (`fsaBridge.ts`) preserving `connect-src 'none'` CSP.
+- **Wave 4 — Docs, Governance, Translations & 10-Package Release Pipeline:**
+  - Updated `SHIP_GATE.md` (flipped `[cli]` and `[mcp]` rows to checked), `SECURITY.md` (two-plane Assurance Case), `SCORECARD.md`, `AGENTS.md`, `ROADMAP.md`, `docs/operator-playbook.md`, `docs/architecture.md`, `docs/snapshot-checklist.md`, Starlight Handbook (added Screenplay & Sidecar/MCP guides), `site/src/site-config.ts`, `README.md` + 7 translated `README.*.md` locales, and `.github/workflows/publish.yml` (10 packages in topological tier order + Official MCP Registry OIDC publish via SHA256-pinned `mcp-publisher v1.8.23`).
+
 ## [1.5.0] - 2026-12-09
 
 ### App-Shell Consolidation, Platform Hardening & Post-C4 Compile Adapters (PRs 5.1–5.5)

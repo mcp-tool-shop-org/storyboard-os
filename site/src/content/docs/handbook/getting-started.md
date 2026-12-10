@@ -25,8 +25,9 @@ pnpm install
 | **RPG** (durable projects + SSG demos) | `pnpm dev` | [http://127.0.0.1:4321](http://127.0.0.1:4321) |
 | **Marketing** (durable projects + SSG demos) | `pnpm dev:marketing` | Astro prints the loopback URL on start |
 | **Cinematic** (durable multi-sequence/reels + SSG demos) | `pnpm dev:cinematic` | Astro prints the loopback URL on start |
+| **Screenplay** (durable scripts + Fountain/FDX + SSG demos) | `pnpm dev:screenplay` | Astro prints the loopback URL on start |
 
-Only one `pnpm dev*` process is needed for the vertical you are trying. All three verticals persist authored projects locally in isolated IndexedDB stores (`rpg-sb`, `marketing-sb`, `cinematic-sb`) with lossless `.storyboard.json` Project Pack import/export, while reference demo/template routes remain zero-storage SSG boards.
+Only one `pnpm dev*` process is needed for the vertical you are trying. All four verticals persist authored projects locally in isolated IndexedDB stores (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`) with shared `TopologyToolbar` + 50-step Undo/Redo, browser `PatchReviewDrawer`, and lossless `.storyboard.json` Project Pack import/export, while reference demo/template routes remain zero-storage SSG boards.
 
 ## Verify the build
 
@@ -34,11 +35,11 @@ Only one `pnpm dev*` process is needed for the vertical you are trying. All thre
 pnpm verify
 ```
 
-<!-- AUTOGEN-NOTE: Snapshot values (1524 tests, 69 pages) below are manually updated.
-     Verify with: pnpm test (test count), pnpm -r build (page count).
+<!-- AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages) below are manually updated.
+     Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every doc location that holds these snapshots. -->
 
-Runs all 1524 tests + builds all 69 pages across all three apps. This is the gate before any commit.
+Runs all 1580 tests + builds all 107 pages across all four apps. This is the gate before any commit.
 
 ---
 
@@ -58,9 +59,17 @@ Runs all 1524 tests + builds all 69 pages across all three apps. This is the gat
 
 ---
 
+## First run — screenplay (`/projects` & `/scenes`)
+
+1. Start the app: `pnpm dev:screenplay`.
+2. Open **`/projects`** to create a script from one of the three Gold templates (`three_act_feature`, `tv_pilot_cold_open`, `short_film_character_study`), edit sluglines and dual dialogue inline, open the **Table-Read Signals** drawer (`P`), use `TopologyToolbar` + 50-step Undo/Redo, and compile live **Fountain 1.1 (`.fountain`)** or **Final Draft v5 (`.fdx`)** files at `/projects/handoff?id=...`.
+3. For static SSG reference routes (zero browser storage): open **`/scenes/screenplay-01`** ("The Harbour Ledger"), `/scenes/template-three_act_feature`, `/scenes/template-tv_pilot_cold_open`, `/scenes/template-short_film_character_study`, or `/templates`. Full authoring loop: [Screenplay structure](./screenplay-storyboard/).
+
+---
+
 ## Navigate the board
 
-The Konva stage takes pointer gestures. The **board list** (top-left of the canvas, ARIA listbox) is the accessible equivalent of that stage — keyboard and screen-reader users operate the same selection path the mouse uses. `AccessibleFrameList` ships on all three apps (RPG, marketing, cinematic). Connection rows join the **same** listbox when the board is wired; there is not a second surface.
+The Konva stage takes pointer gestures. The **board list** (top-left of the canvas, ARIA listbox) is the accessible equivalent of that stage — keyboard and screen-reader users operate the same selection path the mouse uses. `AccessibleFrameList` ships on all four apps (RPG, marketing, cinematic, screenplay). Connection rows join the **same** listbox when the board is wired; there is not a second surface.
 
 | Action | Gesture / Key |
 |---|---|
@@ -70,6 +79,7 @@ The Konva stage takes pointer gestures. The **board list** (top-left of the canv
 | Fit to screen | `F` |
 | Reset to 100% | `0` |
 | Zoom in/out | `+` / `-` |
+| Undo / Redo (on `/projects/board`) | `Ctrl+Z` / `Ctrl+Shift+Z` (or `Ctrl+Y`) |
 | Deselect | `Escape` |
 | Move through frames and connections | `Arrow Up` / `Arrow Down` |
 | Activate focused frame or connection | `Enter` or `Space` |
@@ -110,7 +120,7 @@ Click any frame, then **Edit Beat ✎**. The inline form exposes all spec fields
 - Possible outcomes, required assets, test criteria
 - Implementation checklist
 
-Hit **Save** — the panel closes, the board updates, and IndexedDB persists automatically via `@storyboard-os/storage` (all three verticals under `/projects`).
+Hit **Save** — the panel closes, the board updates, and IndexedDB persists automatically via `@storyboard-os/storage` (all four verticals under `/projects`).
 
 ### 5. Navigate the board
 

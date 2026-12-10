@@ -1,21 +1,23 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit 642e4c1 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 6777ae2 by Atlas 1.28.0.
 
 ## What this is
 
 20 parts, mostly TypeScript (298 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.
 
-## What changed since 2026-12-10 (8abb53e)
+## What changed since 2026-12-10 (642e4c1)
 
-- CI now also runs packages/storyboard-app-shell/src/patchReview.test.ts.
-- Publish to npm now also runs packages/storyboard-app-shell/src/patchReview.test.ts.
-- 4 files added and 18 changed content, across 7 parts.
+- Publish to npm now also checks packages/storyboard-mcp/server.json.
+- packages/screenplay-storyboard-domain/package.json is now also read by .github/workflows/publish.yml.
+- packages/storyboard-mcp/package.json is now also read by .github/workflows/publish.yml.
+- packages/storyboard-sidecar/package.json is now also read by .github/workflows/publish.yml.
+- 55 files changed content, across 16 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 16 paths; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs and 160 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 10 more.
-2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 157 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 10 more.
+2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 157 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 10 more; checks packages/storyboard-mcp/server.json.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. Runs no file this map can see.
 5. **storyboard-os-mcp** (a command people run). Runs packages/storyboard-mcp/src/cli.ts.
@@ -32,7 +34,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 157 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 10 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
+**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 157 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 10 more, checks packages/storyboard-mcp/server.json, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
 
 **Deploy site to GitHub Pages** runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -55,7 +57,10 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx** and **apps/rpg-storyboard/src/components/StoryboardCanvas.tsx** changed together in 5 of 6 commits, though neither part imports the other.
+- **apps/rpg-storyboard/src/components/projects/ProjectList.tsx** and **apps/rpg-storyboard/src/lib/storyboard/projectStorage.ts** changed together in 4 of 7 commits, inside the rpg-storyboard part.
+
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 

@@ -3,7 +3,7 @@
   "name": "io.github.mcp-tool-shop-org/storyboard-os",
   "title": "Storyboard OS MCP Server",
   "description": "Local stdio MCP server for Storyboard OS packs, validation, handoffs, compiles, and C3 patches.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "repository": {
     "url": "https://github.com/mcp-tool-shop-org/storyboard-os",
     "source": "github",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@storyboard-os/mcp",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "transport": {
         "type": "stdio"
       },

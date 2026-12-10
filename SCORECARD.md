@@ -4,9 +4,9 @@
 > [`SHIP_GATE.md`](SHIP_GATE.md) — this file does not invent shipcheck totals.
 
 **Repo:** mcp-tool-shop-org/storyboard-os  
-**Date:** 2026-12-09  
-**Type tags:** `[npm]` (seven `@storyboard-os/*` packages + private `@storyboard-os/app-shell`) · browser-static apps · docs site  
-**Release line scored:** 1.5.0 (OpenSSF Silver 274% earned + app-shell parity & Post-C4 compile adapters)
+**Date:** 2026-12-10  
+**Type tags:** `[npm]` (ten `@storyboard-os/*` packages + private `@storyboard-os/app-shell`) · `[cli]` (`@storyboard-os/sidecar`) · `[mcp]` (`@storyboard-os/mcp`) · 4 browser-static apps · docs site  
+**Release line scored:** 1.6.0 (Full topology CRUD & 50-step Undo/Redo + Screenplay 4th vertical + Air-gapped Sidecar CLI / MCP v2 / Contrastive `PatchReviewDrawer`; OpenSSF Silver 278%)
 
 ## Pre-Remediation Assessment
 
@@ -51,21 +51,21 @@ Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 ### OpenSSF Gold Technical Assurance Case (Phase 4)
 
 - **`test_branch_coverage80` & `test_statement_coverage90`:** Every workspace `vitest.config.ts` enforces hard V8 coverage thresholds when `COVERAGE_LEG=true` in CI (`Test + Build` on `main` and PRs):
-  - All 7 `@storyboard-os/*` packages enforce **`branches >= 80%`** and **`statements >= 90%`** across 100% of pure TypeScript modules (`src/**/*.ts`).
-  - All 3 Astro app shells (`apps/*/src/lib/**/*.ts`) enforce **`branches >= 80%`** across all TypeScript library modules.
+  - All 11 `@storyboard-os/*` packages (10 published + private `@storyboard-os/app-shell`) enforce **`branches >= 80%`** and **`statements >= 90%`** across 100% of pure TypeScript modules (`src/**/*.ts`).
+  - All 4 Astro app shells (`apps/*/src/lib/**/*.ts`) enforce **`branches >= 80%`** across all TypeScript library modules.
   - **Documented UI exclusion set:** Declarative Konva `<Stage>` React components (`**/*.tsx`) and static Astro page templates (`**/*.astro`) are excluded from headless Node V8 instrumentation because `react-konva` mounts an HTML5 2D canvas scene graph rather than a DOM tree; those views are type-checked via `astro check` and compiled statically on every CI run.
 - **`license_per_file` & `copyright_per_file`:** Every `.ts`, `.tsx`, and `.astro` source file under `packages/`, `apps/`, and `site/src/` carries `SPDX-License-Identifier: MIT` and `Copyright (c) 2026 mcp-tool-shop`, enforced on every commit and release by `pnpm run check:spdx` (`.github/scripts/check-spdx.mjs`).
-- **`hardened_site`, `crypto_tls12`, `build_reproducible`:** GitHub Pages enforces TLS 1.2+ / HSTS; all 24 vertical `.astro` pages enforce strict browser CSP (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`); releases attach CycloneDX SBOMs and pass `shipcheck pack` + `check-pack-contents.mjs` + `--provenance`.
+- **`hardened_site`, `crypto_tls12`, `build_reproducible`:** GitHub Pages enforces TLS 1.2+ / HSTS; all 33 vertical `.astro` pages enforce strict browser CSP (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`); releases attach CycloneDX SBOMs and pass `shipcheck pack` + `check-pack-contents.mjs` + `--provenance`.
 
 ### OpenSSF Silver Governance & Assurance Bundle (Phase 4B)
 
 - **`[governance]`, `[roles_responsibilities]`, `[access_continuity]`, `[bus_factor]`:** Documented in [`GOVERNANCE.md`](GOVERNANCE.md), including the solo-studio decision model, role table, 7-day encrypted credential lockbox / succession plan satisfying `[access_continuity]` (MUST), and documented solo-studio `[bus_factor]` (SHOULD) mitigations.
 - **`[contribution_requirements]`, `[dco]`, `[coding_standards]`, `[coding_standards_enforced]`, `[test_policy_mandated]`, `[tests_documented_added]`, `[regression_tests_added50]`:** Documented in [`CONTRIBUTING.md`](CONTRIBUTING.md) with DCO 1.1 `Signed-off-by` sign-off, strict TypeScript/SPDX/no-throw/CSP standards enforced via `pnpm run verify`, and mandatory feature + `>= 50%` bug-fix regression test policy.
 - **`[code_of_conduct]` & `[documentation_roadmap]`:** Standard Contributor Covenant v2.1 in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) and 12-month technical + governance roadmap (with explicit non-goals) in [`ROADMAP.md`](ROADMAP.md).
-- **`[assurance_case]`, `[vulnerability_response_process]`, `[vulnerability_report_credit]`, `[signed_releases]`, `[build_repeatable]`:** Documented in [`SECURITY.md`](SECURITY.md) with `<= 14d` initial triage / `<= 60d` fix SLAs, explicit reporter credit, a structured threat-to-evidence Assurance Case, and `npm audit signatures` + CycloneDX SBOM verification commands.
-- **OIDC Trusted Publishing live across all 7 packages:** Verified on `v1.4.0` (`publish.yml` + `npm-publish` environment, `GitHub Actions <npm-oidc-no-reply@github.com>`, SLSA v1 provenance on all 7 `@storyboard-os/*@1.4.0` packages).
+- **`[assurance_case]`, `[vulnerability_response_process]`, `[vulnerability_report_credit]`, `[signed_releases]`, `[build_repeatable]`:** Documented in [`SECURITY.md`](SECURITY.md) with `<= 14d` initial triage / `<= 60d` fix SLAs, explicit reporter credit, a structured threat-to-evidence Assurance Case covering both the browser plane and Node CLI/MCP plane, and `npm audit signatures` + CycloneDX SBOM verification commands.
+- **OIDC Trusted Publishing across `@storyboard-os/*`:** Verified live on `v1.4.0`–`v1.5.0` (`publish.yml` + `npm-publish` environment, `GitHub Actions <npm-oidc-no-reply@github.com>`, SLSA v1 provenance) and extended in `v1.6.0` to all 10 publishable packages plus Official MCP Registry publication (`io.github.mcp-tool-shop-org/storyboard-os`).
 
 ### Still open (OpenSSF Gold multi-maintainer criteria)
 
 - Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`, `contributors_unassociated >= 2`, `two_person_review >= 50%`) required specifically for OpenSSF **Gold** (300%).
-- CLI/MCP/desktop/vscode rows remain `SKIP` (browser-static product).
+- Desktop and VS Code extension rows remain `SKIP` (browser-static apps + Node CLI/MCP packages); `[cli]` and `[mcp]` rows flipped to checked in `v1.6.0`.

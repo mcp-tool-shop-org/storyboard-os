@@ -1,8 +1,8 @@
 {
   "name": "storyboard-os",
   "private": true,
-  "version": "1.5.0",
-  "description": "Visual story-structure platform. rpg-storyboard, marketing-storyboard, and cinematic-storyboard are the three shipped verticals.",
+  "version": "1.6.0",
+  "description": "Visual story-structure platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and MCP v2 server.",
   "scripts": {
     "dev": "pnpm --filter rpg-storyboard dev",
     "dev:marketing": "pnpm --filter marketing-storyboard dev",
