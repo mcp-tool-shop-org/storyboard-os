@@ -68,6 +68,10 @@ boundaries:
     globs:
       - packages/storyboard-routing/**
     role: code
+  - name: storyboard-sidecar
+    globs:
+      - packages/storyboard-sidecar/**
+    role: code
   - name: storyboard-storage
     globs:
       - packages/storyboard-storage/**

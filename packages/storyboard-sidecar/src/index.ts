@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
+// ─── @storyboard-os/sidecar ──────────────────────────────────────────────────
+
+export { VERSION } from './version';
+
+export {
+  EXIT_CODES,
+  StoryboardCliError,
+  toCliError,
+} from './errors';
+export type { ExitCode, SerializedCliError } from './errors';
+
+export {
+  redactSecrets,
+  parseLogLevel,
+  SidecarLogger,
+} from './logger';
+export type { LogLevel } from './logger';
+
+export {
+  MAX_PAYLOAD_BYTES,
+  WorkspaceSandbox,
+} from './sandbox';
+export type { SandboxWriteOptions } from './sandbox';
+
+export {
+  SIDECAR_DOMAINS,
+  assertDomain,
+  listAllTemplates,
+  extractPackContext,
+  runInspect,
+  runValidate,
+  runSignals,
+  runDiff,
+  runHandoff,
+  runCompile,
+  runInit,
+  runPatchPropose,
+  runPatchApply,
+} from './commands';
+export type {
+  SidecarDomain,
+  CompileTarget,
+  LoadedPackContext,
+  InspectResult,
+  ValidateResult,
+  SignalsResult,
+  DiffResult,
+  HandoffCommandResult,
+  CompileCommandResult,
+  InitCommandResult,
+  PatchVariantInput,
+  PatchProposeResult,
+  PatchApplyResult,
+} from './commands';
+
+export { runCli } from './runner';
+export type { CliRunResult } from './runner';

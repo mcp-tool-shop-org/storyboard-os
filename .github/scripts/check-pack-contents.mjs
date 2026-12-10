@@ -23,6 +23,7 @@ const PACKAGES = [
   'packages/marketing-storyboard-domain',
   'packages/cinematic-storyboard-domain',
   'packages/screenplay-storyboard-domain',
+  'packages/storyboard-sidecar',
 ];
 
 const REQUIRED = [

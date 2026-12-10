@@ -1,0 +1,379 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+
+// ─── storyboard-sidecar / runner.ts ──────────────────────────────────────────
+//
+// Zero-dependency CLI dispatcher using Node's built-in `node:util` `parseArgs`.
+// Pure stdout/stderr capture interface so tests can exercise every subcommand,
+// flag, exit code (`0 | 1 | 2 | 3`), and error mask in-process cleanly.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { parseArgs } from 'node:util';
+import { VERSION } from './version';
+import { EXIT_CODES, StoryboardCliError, toCliError, type ExitCode } from './errors';
+import { SidecarLogger, parseLogLevel } from './logger';
+import { WorkspaceSandbox } from './sandbox';
+import {
+  assertDomain,
+  listAllTemplates,
+  runCompile,
+  runDiff,
+  runHandoff,
+  runInit,
+  runInspect,
+  runPatchApply,
+  runPatchPropose,
+  runSignals,
+  runValidate,
+  type CompileTarget,
+  type PatchVariantInput,
+} from './commands';
+
+export interface CliRunResult {
+  readonly exitCode: ExitCode;
+  readonly stdout: string;
+  readonly stderr: string;
+}
+
+const HELP_TEXT = `storyboard-os v${VERSION} — Local Air-Gapped Storyboard OS Sidecar CLI
+
+Usage:
+  storyboard-os <command> [args] [options]
+
+Commands:
+  inspect <pack>                                Inspect project pack metadata, density, and digest
+  validate <pack>                               Run domain validation (exit 1 if invalid)
+  signals <pack>                                Compute domain readiness / launch / production / table-read signals
+  diff <packA> <packB>                          Compare frames, connections, and digests across two packs
+  handoff <pack> [--format json|markdown]       Export C4 Handoff JSON or Markdown brief
+  compile <handoff> --domain <d> --target <t>   Compile C4 Handoff JSON to engine/script output
+  init --domain <d> --template <t> --title <s> --out <file> --allow-write
+                                                Create a new .storyboard.json Project Pack from a Gold template
+  patch propose <pack> --variants <file> [--out <patch> --allow-write]
+                                                Simulate and create a C3 Contrastive Patch Proposal (2..4 variants)
+  patch apply <pack> <patch> --variant <id> [--out <pack> --allow-write]
+                                                Verify basePackDigest and apply a chosen variant
+
+Global Options:
+  --workspace <dir>         Confine all filesystem I/O inside <dir> (default: cwd)
+  --json                    Emit pure machine-readable JSON on stdout
+  --allow-write             Permit writing output files inside --workspace (read-only by default)
+  --allow-overwrite         Permit replacing existing files when --allow-write is set
+  --log-level <level>       silent | normal | verbose | debug (writes to stderr only)
+  --debug                   Include stack traces on unexpected errors
+  --seq <id>                Select sequence ID for Cinematic multi-sequence packs
+  --strict                  Fail compilation if any beat is BLOCKED
+  --force                   Override basePackDigest check on patch apply
+  --version, -v             Print version and exit 0
+  --help, -h                Print help and exit 0
+`;
+
+function requirePositional(positionals: readonly string[], idx: number, name: string): string {
+  const val = positionals[idx];
+  if (!val || val.trim().length === 0) {
+    throw new StoryboardCliError({
+      code: 'CLI_MISSING_ARGUMENT',
+      message: `Missing required argument <${name}>.`,
+      hint: 'Run `storyboard-os --help` for usage.',
+      exitCode: EXIT_CODES.USAGE_OR_POLICY,
+    });
+  }
+  return val;
+}
+
+function requireOption(value: string | undefined, flag: string): string {
+  if (!value || value.trim().length === 0) {
+    throw new StoryboardCliError({
+      code: 'CLI_MISSING_OPTION',
+      message: `Missing required option ${flag}.`,
+      hint: 'Run `storyboard-os --help` for usage.',
+      exitCode: EXIT_CODES.USAGE_OR_POLICY,
+    });
+  }
+  return value;
+}
+
+export function runCli(argv: readonly string[], cwd: string = process.cwd()): CliRunResult {
+  const stdoutChunks: string[] = [];
+  const stderrChunks: string[] = [];
+  let jsonMode = false;
+  let debugMode = false;
+
+  try {
+    const parsed = parseArgs({
+      args: [...argv],
+      allowPositionals: true,
+      strict: true,
+      options: {
+        help: { type: 'boolean', short: 'h', default: false },
+        version: { type: 'boolean', short: 'v', default: false },
+        json: { type: 'boolean', default: false },
+        workspace: { type: 'string' },
+        'allow-write': { type: 'boolean', default: false },
+        'allow-overwrite': { type: 'boolean', default: false },
+        'log-level': { type: 'string' },
+        debug: { type: 'boolean', default: false },
+        domain: { type: 'string' },
+        template: { type: 'string' },
+        title: { type: 'string' },
+        description: { type: 'string' },
+        target: { type: 'string' },
+        format: { type: 'string' },
+        seq: { type: 'string' },
+        out: { type: 'string' },
+        variants: { type: 'string' },
+        variant: { type: 'string' },
+        note: { type: 'string' },
+        strict: { type: 'boolean', default: false },
+        force: { type: 'boolean', default: false },
+      },
+    });
+
+    const opts = parsed.values;
+    jsonMode = Boolean(opts.json);
+    debugMode = Boolean(opts.debug || opts['log-level'] === 'debug');
+    const logLevel = parseLogLevel(opts['log-level'] ?? (debugMode ? 'debug' : 'normal'));
+    const logger = new SidecarLogger(logLevel, line => stderrChunks.push(line));
+
+    if (opts.version) {
+      stdoutChunks.push(jsonMode ? JSON.stringify({ version: VERSION }) : VERSION);
+      return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+    }
+
+    const pos = parsed.positionals;
+    if (opts.help || pos.length === 0) {
+      stdoutChunks.push(
+        jsonMode ? JSON.stringify({ version: VERSION, templates: listAllTemplates() }) : HELP_TEXT.trimEnd(),
+      );
+      return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+    }
+
+    const sandbox = new WorkspaceSandbox(opts.workspace ?? cwd);
+    const writeOpts = {
+      allowWrite: Boolean(opts['allow-write']),
+      allowOverwrite: Boolean(opts['allow-overwrite']),
+    };
+
+    const cmd = pos[0];
+    logger.verbose(`Running command "${cmd}" in workspace ${sandbox.rootReal}`);
+
+    switch (cmd) {
+      case 'inspect': {
+        const file = requirePositional(pos, 1, 'pack');
+        const res = runInspect(sandbox, file, opts.seq);
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify(res, null, 2)
+            : `${res.title} (${res.domain}) — ${res.frameCount} frames, ${res.connectionCount} connections, density=${res.density.level}, digest=${res.digest}`,
+        );
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'validate': {
+        const file = requirePositional(pos, 1, 'pack');
+        const res = runValidate(sandbox, file, opts.seq);
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify(res, null, 2)
+            : res.valid
+              ? `VALID (${res.domain}): ${res.storyboardId} — 0 errors`
+              : `INVALID (${res.domain}): ${res.errorCount} error(s)\n${res.errors.map(e => `  - [${e.code}] ${e.message}`).join('\n')}`,
+        );
+        return {
+          exitCode: res.valid ? EXIT_CODES.OK : EXIT_CODES.VALIDATION_ERROR,
+          stdout: `${stdoutChunks.join('\n')}\n`,
+          stderr: stderrChunks.join('\n'),
+        };
+      }
+
+      case 'signals': {
+        const file = requirePositional(pos, 1, 'pack');
+        const res = runSignals(sandbox, file, opts.seq);
+        stdoutChunks.push(JSON.stringify(res, null, 2));
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'diff': {
+        const fileA = requirePositional(pos, 1, 'packA');
+        const fileB = requirePositional(pos, 2, 'packB');
+        const res = runDiff(sandbox, fileA, fileB, opts.seq);
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify(res, null, 2)
+            : res.identical
+              ? `IDENTICAL (${res.digestBefore})`
+              : `DIFF (${res.domain}): +${res.addedFrameIds.length}/-${res.removedFrameIds.length}/~${res.modifiedFrameIds.length} frames, +${res.addedConnectionIds.length}/-${res.removedConnectionIds.length}/~${res.modifiedConnectionIds.length} connections`,
+        );
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'handoff': {
+        const file = requirePositional(pos, 1, 'pack');
+        const fmt = opts.format === 'markdown' ? 'markdown' : 'json';
+        const res = runHandoff(sandbox, file, {
+          format: fmt,
+          sequenceId: opts.seq,
+          outPath: opts.out,
+          write: writeOpts,
+        });
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify({
+                domain: res.domain,
+                format: res.format,
+                formatVersion: res.formatVersion,
+                ...(res.writtenPath ? { writtenPath: res.writtenPath } : { content: res.content }),
+              }, null, 2)
+            : res.writtenPath
+              ? `Wrote ${res.domain} handoff (${res.format}) to ${res.writtenPath}`
+              : res.content,
+        );
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'compile': {
+        const file = requirePositional(pos, 1, 'handoff');
+        const domain = assertDomain(requireOption(opts.domain, '--domain'));
+        const target = requireOption(opts.target, '--target') as CompileTarget;
+        const res = runCompile(sandbox, file, {
+          domain,
+          target,
+          strict: Boolean(opts.strict),
+          outPath: opts.out,
+          write: writeOpts,
+        });
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify({
+                domain: res.domain,
+                target: res.target,
+                ...(res.fidelity !== undefined ? { fidelity: res.fidelity } : {}),
+                ...(res.writtenPath ? { writtenPath: res.writtenPath } : { content: res.content }),
+              }, null, 2)
+            : res.writtenPath
+              ? `Compiled ${res.domain} → ${res.target} at ${res.writtenPath}`
+              : res.content,
+        );
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'init': {
+        const domain = assertDomain(requireOption(opts.domain, '--domain'));
+        const templateId = requireOption(opts.template, '--template');
+        const title = requireOption(opts.title, '--title');
+        const outPath = requireOption(opts.out, '--out');
+        const res = runInit(sandbox, {
+          domain,
+          templateId,
+          title,
+          description: opts.description,
+          outPath,
+          write: writeOpts,
+        });
+        stdoutChunks.push(
+          jsonMode
+            ? JSON.stringify(res, null, 2)
+            : `Initialized ${res.domain} project "${res.title}" (${res.templateId}) at ${res.writtenPath}`,
+        );
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
+      case 'patch': {
+        const sub = requirePositional(pos, 1, 'propose|apply');
+        if (sub === 'propose') {
+          const packFile = requirePositional(pos, 2, 'pack');
+          const variantsFile = requireOption(opts.variants, '--variants');
+          const rawVariants = sandbox.readJsonFile(variantsFile);
+          const variants = Array.isArray(rawVariants)
+            ? (rawVariants as PatchVariantInput[])
+            : (rawVariants && typeof rawVariants === 'object' && Array.isArray((rawVariants as { variants?: unknown }).variants))
+              ? ((rawVariants as { variants: PatchVariantInput[] }).variants)
+              : [];
+          const res = runPatchPropose(sandbox, packFile, {
+            variants,
+            authorNote: opts.note,
+            sequenceId: opts.seq,
+            outPath: opts.out,
+            write: writeOpts,
+          });
+          stdoutChunks.push(
+            jsonMode || !res.writtenPath
+              ? JSON.stringify(res.writtenPath ? { writtenPath: res.writtenPath, proposal: res.proposal } : res.proposal, null, 2)
+              : `Wrote C3 contrastive patch proposal (${res.proposal.variants.length} variants) to ${res.writtenPath}`,
+          );
+          return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+        }
+
+        if (sub === 'apply') {
+          const packFile = requirePositional(pos, 2, 'pack');
+          const patchFile = requirePositional(pos, 3, 'patch');
+          const variantId = requireOption(opts.variant, '--variant');
+          const res = runPatchApply(sandbox, packFile, patchFile, {
+            variantId,
+            force: Boolean(opts.force),
+            outPath: opts.out,
+            write: writeOpts,
+          });
+          stdoutChunks.push(
+            jsonMode
+              ? JSON.stringify({
+                  domain: res.domain,
+                  variantId: res.variantId,
+                  digestBefore: res.digestBefore,
+                  digestAfter: res.digestAfter,
+                  valid: res.valid,
+                  ...(res.writtenPath ? { writtenPath: res.writtenPath } : { pack: res.pack }),
+                }, null, 2)
+              : res.writtenPath
+                ? `Applied variant "${res.variantId}" (${res.digestBefore} → ${res.digestAfter}) to ${res.writtenPath}`
+                : JSON.stringify(res.pack, null, 2),
+          );
+          return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+        }
+
+        throw new StoryboardCliError({
+          code: 'CLI_UNKNOWN_SUBCOMMAND',
+          message: `Unknown patch subcommand "${sub}".`,
+          hint: 'Use `storyboard-os patch propose` or `storyboard-os patch apply`.',
+          exitCode: EXIT_CODES.USAGE_OR_POLICY,
+        });
+      }
+
+      default:
+        throw new StoryboardCliError({
+          code: 'CLI_UNKNOWN_COMMAND',
+          message: `Unknown command "${cmd}".`,
+          hint: 'Run `storyboard-os --help` to see all 9 commands.',
+          exitCode: EXIT_CODES.USAGE_OR_POLICY,
+        });
+    }
+  } catch (err) {
+    // Convert node:util parseArgs TypeError (unknown option) cleanly into exit code 2
+    const cliErr =
+      err instanceof TypeError && err.message.toLowerCase().includes('option')
+        ? new StoryboardCliError({
+            code: 'CLI_INVALID_OPTION',
+            message: err.message,
+            hint: 'Run `storyboard-os --help` for valid options.',
+            exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            cause: err,
+          })
+        : toCliError(err);
+
+    const payload = cliErr.toJSON(debugMode);
+    if (jsonMode) {
+      stdoutChunks.push(JSON.stringify({ ok: false, error: payload }, null, 2));
+    } else {
+      stderrChunks.push(`Error [${payload.code}]: ${payload.message}`);
+      stderrChunks.push(`Hint: ${payload.hint}`);
+      if (debugMode && payload.stack) stderrChunks.push(payload.stack);
+    }
+
+    return {
+      exitCode: cliErr.exitCode,
+      stdout: stdoutChunks.length > 0 ? `${stdoutChunks.join('\n')}\n` : '',
+      stderr: stderrChunks.length > 0 ? `${stderrChunks.join('\n')}\n` : '',
+    };
+  }
+}
