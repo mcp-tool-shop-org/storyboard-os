@@ -31,7 +31,8 @@ export type ReadWarningCode =
   | 'STORE_UNREADABLE'
   | 'RECORDS_DROPPED'
   | 'NEWER_SCHEMA'
-  | 'HANDOFF_NOT_PROJECT_PACK';
+  | 'HANDOFF_NOT_PROJECT_PACK'
+  | 'PATCH_PROPOSAL_REQUIRES_REVIEW';
 
 /**
  * Non-throwing diagnostic surfaced when reads skip corrupt records, encounter a

@@ -64,3 +64,25 @@ export type {
   TopologyUndoControls,
   TopologyToolbarProps,
 } from './TopologyToolbar';
+
+export { preparePatchReview } from './patchReview';
+export type {
+  SimulatedPatchVariant,
+  PatchReviewPreparationResult,
+} from './patchReview';
+
+export {
+  isFileSystemAccessSupported,
+  pickLocalJsonFileWithFsa,
+  saveLocalJsonFile,
+} from './fsaBridge';
+export type {
+  FileSystemWritableLike,
+  FileSystemFileHandleLike,
+  FsaWindowLike,
+  OpenLocalJsonResult,
+  SaveLocalJsonResult,
+} from './fsaBridge';
+
+export { PatchReviewDrawer } from './PatchReviewDrawer';
+export type { PatchReviewDrawerProps } from './PatchReviewDrawer';

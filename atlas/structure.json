@@ -331,7 +331,7 @@
           "exports": [
             "CinematicStoryboardCanvas"
           ],
-          "hash": "9950764ea7285b549050da0c4cda49b15cd7a4031c9271163787849de93c49b3",
+          "hash": "fe3c582a0291651a56c4701f6435f6a17053fb1a6043a0a11020e1f910483cac",
           "importNames": [
             {
               "form": "import",
@@ -735,7 +735,7 @@
           "exports": [
             "CinematicProjectBoard"
           ],
-          "hash": "91064a6865d280f871a1adfb539167b9e33f9e172d2ca14ebdcad0fcc86d4fb8",
+          "hash": "d38d1029d1d22c4127a80e7c6dcb29d30b217b51308dd9a9c0e7a46a4bf9a399",
           "importNames": [
             {
               "form": "import",
@@ -884,13 +884,35 @@
               "line": 43,
               "names": [
                 {
+                  "name": "projectPackFilename"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 44,
+              "names": [
+                {
                   "name": "CorruptStoreRecovery"
                 },
                 {
                   "name": "ErrorBoundary"
                 },
                 {
+                  "name": "PatchReviewDrawer"
+                },
+                {
+                  "name": "saveLocalJsonFile"
+                },
+                {
                   "name": "useProjectHistory"
+                },
+                {
+                  "name": "FileSystemFileHandleLike",
+                  "type": true
                 },
                 {
                   "name": "TopologyBannerMessage",
@@ -906,6 +928,7 @@
             "packages/cinematic-storyboard-domain/src/index.ts",
             "packages/storyboard-core/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/cinematic-storyboard/src/lib/projectStorage.ts",
             "apps/cinematic-storyboard/src/components/CinematicStoryboardCanvas.tsx"
@@ -916,7 +939,8 @@
             "packages/cinematic-storyboard-domain/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
-            "packages/storyboard-core/src/index.ts"
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
           ],
           "packages": [
             {
@@ -934,6 +958,10 @@
             {
               "manifest": "apps/cinematic-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/cinematic-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
             },
             {
               "manifest": "apps/cinematic-storyboard/package.json",
@@ -1076,10 +1104,10 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 165
+              "line": 167
             }
           ],
-          "hash": "401787c5e4d33861794fbbdc94a953d6dbbce1e41358770f38c687732176adca",
+          "hash": "46ca518c617a697ea07831958179a79d441461d21a86dd4883c5c7afab9d9a5a",
           "importNames": [
             {
               "form": "import",
@@ -3652,7 +3680,7 @@
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "43aa7e81aafee89551b5b6248eacc81c4f6646a6524af0593ca68c28b309fd56",
+          "hash": "61d104261ec03aebdb2a2225f6ea99ad373bb870c6ee0f58d6889028b98602ee",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -3818,7 +3846,7 @@
           "exports": [
             "MarketingStoryboardCanvas"
           ],
-          "hash": "b1bbcc88d4c9f8cecf24267959f9e4b45917e3590c1624e0a6b1a14d88903407",
+          "hash": "e0e4e097bd41af2e82aa5517c62eb30a51fda83f5e23c86a8c567c206b7c2175",
           "importNames": [
             {
               "form": "import",
@@ -4160,7 +4188,7 @@
           "exports": [
             "MarketingProjectBoard"
           ],
-          "hash": "d0b41e862aea4bbe32d9e43c16321aa2cad24fb30846bc5c8704c43a8b5be4e8",
+          "hash": "39c369754b884cd5578e5da3643568fe00fc8600376f1ad2a85d547604d3d01f",
           "importNames": [
             {
               "form": "import",
@@ -4281,13 +4309,35 @@
               "line": 34,
               "names": [
                 {
+                  "name": "projectPackFilename"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 35,
+              "names": [
+                {
                   "name": "CorruptStoreRecovery"
                 },
                 {
                   "name": "ErrorBoundary"
                 },
                 {
+                  "name": "PatchReviewDrawer"
+                },
+                {
+                  "name": "saveLocalJsonFile"
+                },
+                {
                   "name": "useProjectHistory"
+                },
+                {
+                  "name": "FileSystemFileHandleLike",
+                  "type": true
                 },
                 {
                   "name": "TopologyBannerMessage",
@@ -4303,6 +4353,7 @@
             "packages/marketing-storyboard-domain/src/index.ts",
             "packages/storyboard-core/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/marketing-storyboard/src/lib/projectStorage.ts",
             "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx"
@@ -4313,7 +4364,8 @@
             "packages/marketing-storyboard-domain/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
-            "packages/storyboard-core/src/index.ts"
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
           ],
           "packages": [
             {
@@ -4331,6 +4383,10 @@
             {
               "manifest": "apps/marketing-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
             },
             {
               "manifest": "apps/marketing-storyboard/package.json",
@@ -4478,10 +4534,10 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 163
+              "line": 165
             }
           ],
-          "hash": "566dbfa4a1b8ecdf9fbec81d4193f1bf1c373298a34ced0ce4b8f729395fa3c9",
+          "hash": "6bf6386372d7503a8f735c3bcadfab4e805de3054a169d5d38fbc954f32ce926",
           "importNames": [
             {
               "form": "import",
@@ -7131,7 +7187,7 @@
           "exports": [
             "StoryboardCanvas"
           ],
-          "hash": "cfa49582d7dedfbf5c17c865d13b92e7e02c08a17cfdd52456742dca1a169d0c",
+          "hash": "262c517b79aa62fbaed5175f8d7ec87e5460cc3bdd60642c1296a4f7cd3018af",
           "importNames": [
             {
               "form": "import",
@@ -7584,7 +7640,7 @@
           "exports": [
             "ProjectBoard"
           ],
-          "hash": "071ccceeeeafd962b486735ddcc3cecf607510a4d620c813b388c1604eb6944a",
+          "hash": "49806aad55e7064ceeaa8d6df7bd0f8dec53533b4b4e025c9cdf3e04596baa69",
           "importNames": [
             {
               "form": "import",
@@ -7615,7 +7671,7 @@
             },
             {
               "form": "import",
-              "line": 33,
+              "line": 34,
               "names": [
                 {
                   "name": "RpgStoryboardProject",
@@ -7640,7 +7696,7 @@
             },
             {
               "form": "import",
-              "line": 38,
+              "line": 39,
               "names": [
                 {
                   "name": "measureBoardDensity"
@@ -7655,7 +7711,7 @@
             },
             {
               "form": "import",
-              "line": 39,
+              "line": 40,
               "names": [
                 {
                   "name": "findSpawnPosition"
@@ -7667,13 +7723,35 @@
             },
             {
               "form": "import",
-              "line": 40,
+              "line": 41,
+              "names": [
+                {
+                  "name": "projectPackFilename"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 42,
               "names": [
                 {
                   "name": "ErrorBoundary"
                 },
                 {
+                  "name": "PatchReviewDrawer"
+                },
+                {
+                  "name": "saveLocalJsonFile"
+                },
+                {
                   "name": "useProjectHistory"
+                },
+                {
+                  "name": "FileSystemFileHandleLike",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/app-shell",
@@ -7690,6 +7768,7 @@
             "apps/rpg-storyboard/src/components/StoryboardCanvas.tsx",
             "packages/storyboard-core/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/rpg-storyboard/src/components/projects/CorruptStoreRecovery.tsx"
           ],
@@ -7703,7 +7782,8 @@
             "packages/rpg-storyboard-domain/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
-            "packages/storyboard-core/src/index.ts"
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
           ],
           "packages": [
             {
@@ -7721,6 +7801,10 @@
             {
               "manifest": "apps/rpg-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/rpg-domain"
+            },
+            {
+              "manifest": "apps/rpg-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
             },
             {
               "manifest": "apps/rpg-storyboard/package.json",
@@ -7870,10 +7954,10 @@
             {
               "in": "handleFileSelected",
               "kind": "catch",
-              "line": 144
+              "line": 146
             }
           ],
-          "hash": "1eb7b952d7d3d9384a5eef7473409f05681909d116333f839e2ad49b8ce2de64",
+          "hash": "87837a75fc779dc7cceb14bf0232dda6ca8f8e237c4fcd2bbe7311bda31c2eb8",
           "importNames": [
             {
               "form": "import",
@@ -10962,7 +11046,7 @@
           "exports": [
             "ScreenplayStoryboardCanvas"
           ],
-          "hash": "70f5dbf82eb1bfb180d43ded32eb9f8f70e995d99074503b24c8d95b4e7585db",
+          "hash": "3c573d9702f0ac4ad4060121f6ce899306ecc97a89ee5119afeaa729f83623b6",
           "importNames": [
             {
               "form": "import",
@@ -11322,7 +11406,7 @@
           "exports": [
             "ScreenplayProjectBoard"
           ],
-          "hash": "702ddfd414e83cd6a5eb64b3ae14ddeebcc3229548be1a39ebd19f20cc63d394",
+          "hash": "df2df45369cb17abc8a0c91d0f5ac87004e9d0d40abbe457b70df3f794afc631",
           "importNames": [
             {
               "form": "import",
@@ -11443,13 +11527,35 @@
               "line": 26,
               "names": [
                 {
+                  "name": "projectPackFilename"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 27,
+              "names": [
+                {
                   "name": "CorruptStoreRecovery"
                 },
                 {
                   "name": "ErrorBoundary"
                 },
                 {
+                  "name": "PatchReviewDrawer"
+                },
+                {
+                  "name": "saveLocalJsonFile"
+                },
+                {
                   "name": "useProjectHistory"
+                },
+                {
+                  "name": "FileSystemFileHandleLike",
+                  "type": true
                 },
                 {
                   "name": "TopologyBannerMessage",
@@ -11465,6 +11571,7 @@
             "packages/screenplay-storyboard-domain/src/index.ts",
             "packages/storyboard-core/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "apps/screenplay-storyboard/src/lib/projectStorage.ts",
             "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx"
@@ -11475,7 +11582,8 @@
             "packages/screenplay-storyboard-domain/src/index.ts",
             "packages/storyboard-app-shell/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
-            "packages/storyboard-core/src/index.ts"
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
           ],
           "packages": [
             {
@@ -11493,6 +11601,10 @@
             {
               "manifest": "apps/screenplay-storyboard/package.json",
               "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
             },
             {
               "manifest": "apps/screenplay-storyboard/package.json",
@@ -11630,10 +11742,10 @@
             {
               "in": "handleImport",
               "kind": "catch",
-              "line": 94
+              "line": 96
             }
           ],
-          "hash": "aa0c16d9a8b9d68f72dc2d13d2fd801e04f25d8d2e97e46a16d3f108c7eb43d0",
+          "hash": "ec33271795768efb7bed11ede40a7d91bb50b98488236ebeb4ce4ac49bf2e771",
           "importNames": [
             {
               "form": "import",
@@ -13841,9 +13953,80 @@
         },
         {
           "exports": [
+            "PatchReviewDrawer"
+          ],
+          "hash": "fb18b1e7734511c4b4047acd661ba4ae93245a75dd3b323511dcf4c38806c833",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "statusColors"
+                },
+                {
+                  "name": "textColors"
+                },
+                {
+                  "name": "AnyStoryboardConnection",
+                  "type": true
+                },
+                {
+                  "name": "AnyStoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-app-shell/src/patchReview.ts",
+            "packages/storyboard-app-shell/src/fsaBridge.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/fsaBridge.ts",
+            "packages/storyboard-app-shell/src/patchReview.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/PatchReviewDrawer.tsx"
+        },
+        {
+          "exports": [
             "TopologyToolbar"
           ],
-          "hash": "f7717b9c5e433534dffeeaaa5a57dec44e3837bcb6320837f663a43fdb1b67e1",
+          "hash": "44a5932ff7229a132ef479abc6e6b3ff30b30ed17679d47ac85847a7fe8feeac",
           "importNames": [
             {
               "form": "import",
@@ -14131,6 +14314,35 @@
           "path": "packages/storyboard-app-shell/src/colorParity.ts"
         },
         {
+          "exports": [
+            "isFileSystemAccessSupported",
+            "pickLocalJsonFileWithFsa",
+            "saveLocalJsonFile"
+          ],
+          "failurePaths": [
+            {
+              "in": "pickLocalJsonFileWithFsa",
+              "kind": "catch",
+              "line": 91
+            },
+            {
+              "in": "saveLocalJsonFile",
+              "kind": "catch",
+              "line": 118
+            },
+            {
+              "in": "saveLocalJsonFile",
+              "kind": "catch",
+              "line": 139
+            }
+          ],
+          "hash": "1daf7831c4f8ae685e8a61de898ea4444960faa8539c279d604177af50203760",
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/packFileIo.ts"
+          ],
+          "path": "packages/storyboard-app-shell/src/fsaBridge.ts"
+        },
+        {
           "hash": "3f65898c9cd1ceddb1baef8b5ae9a9b0bddc8054b69ee4918016c28adc60ebc6",
           "importNames": [
             {
@@ -14194,7 +14406,7 @@
           "path": "packages/storyboard-app-shell/src/history.ts"
         },
         {
-          "hash": "333f1d8f93c1ccebe85e9f6bc4601cd8ca33a947d8dc2aab3ee72d353060b6f1",
+          "hash": "75e1a2da3f6bd0f692e94c9ba5839d4dded2b7c975386a015448f4899033a4f2",
           "importOrder": [
             "packages/storyboard-app-shell/src/boardViewStorage.ts",
             "packages/storyboard-app-shell/src/packFileIo.ts",
@@ -14206,18 +14418,24 @@
             "packages/storyboard-app-shell/src/BrandMark.tsx",
             "packages/storyboard-app-shell/src/history.ts",
             "packages/storyboard-app-shell/src/useProjectHistory.tsx",
-            "packages/storyboard-app-shell/src/TopologyToolbar.tsx"
+            "packages/storyboard-app-shell/src/TopologyToolbar.tsx",
+            "packages/storyboard-app-shell/src/patchReview.ts",
+            "packages/storyboard-app-shell/src/fsaBridge.ts",
+            "packages/storyboard-app-shell/src/PatchReviewDrawer.tsx"
           ],
           "importsFiles": [
             "packages/storyboard-app-shell/src/BrandMark.tsx",
             "packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx",
             "packages/storyboard-app-shell/src/ErrorBoundary.tsx",
+            "packages/storyboard-app-shell/src/PatchReviewDrawer.tsx",
             "packages/storyboard-app-shell/src/TopologyToolbar.tsx",
             "packages/storyboard-app-shell/src/ViewControls.tsx",
             "packages/storyboard-app-shell/src/boardViewStorage.ts",
             "packages/storyboard-app-shell/src/colorParity.ts",
+            "packages/storyboard-app-shell/src/fsaBridge.ts",
             "packages/storyboard-app-shell/src/history.ts",
             "packages/storyboard-app-shell/src/packFileIo.ts",
+            "packages/storyboard-app-shell/src/patchReview.ts",
             "packages/storyboard-app-shell/src/responsiveLayout.ts",
             "packages/storyboard-app-shell/src/useProjectHistory.tsx"
           ],
@@ -14231,6 +14449,148 @@
           ],
           "hash": "4f55fd9bd0801d08a4a79e479ea375a147a2689beb820489e7a4640bca87cf0d",
           "path": "packages/storyboard-app-shell/src/packFileIo.ts"
+        },
+        {
+          "hash": "f22141d35a0e921092009d437dda297e37758083a24e25c5b0f0af3004249c96",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "PATCH_PROPOSAL_KIND"
+                },
+                {
+                  "name": "PATCH_PROPOSAL_SCHEMA_VERSION"
+                },
+                {
+                  "name": "canonicalBoardDigest"
+                },
+                {
+                  "name": "AnyStoryboardConnection",
+                  "type": true
+                },
+                {
+                  "name": "AnyStoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-app-shell/src/patchReview.ts",
+            "packages/storyboard-app-shell/src/fsaBridge.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/fsaBridge.ts",
+            "packages/storyboard-app-shell/src/patchReview.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/patchReview.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "preparePatchReview"
+          ],
+          "hash": "7c2e1ef320dd67440f2f4b29d87767e3969f8100c033a980ef9c8bdc32be3538",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "applyPatchOperations"
+                },
+                {
+                  "name": "canonicalBoardDigest"
+                },
+                {
+                  "name": "measureBoardDensity"
+                },
+                {
+                  "name": "validatePatchProposalStructure"
+                },
+                {
+                  "name": "AnyStoryboardConnection",
+                  "type": true
+                },
+                {
+                  "name": "AnyStoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
+                },
+                {
+                  "name": "PatchProposalIssue",
+                  "type": true
+                },
+                {
+                  "name": "PatchVariant",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardPatchProposal",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/patchReview.ts"
         },
         {
           "exports": [
@@ -14318,7 +14678,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 11,
+      "testedBy": 12,
       "unresolvedSites": 0
     },
     {
@@ -15909,7 +16269,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 54,
+      "testedBy": 55,
       "unresolvedSites": 0
     },
     {
@@ -17569,15 +17929,15 @@
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 329
+              "line": 343
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 343
+              "line": 357
             }
           ],
-          "hash": "ceaf61584dd355dd6aa1213521c3a002b8007849f9945fc68f295756c08de801",
+          "hash": "3b50ad3bdd7b91a83f74ccb93b24b59c00c3c88d6e7e14ab076cdac314b92166",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts"
@@ -17651,7 +18011,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "32323e3d01184eafd5f24dcd46f9a5a31009745fec9a486d0712bb5975fb154d",
+          "hash": "f812cef847553959889aa47a90608d09f585efe4cd19422aa43e6a7ebb152165",
           "importNames": [
             {
               "form": "import",
@@ -17800,7 +18160,7 @@
           "path": "packages/storyboard-storage/src/store.ts"
         },
         {
-          "hash": "e7accb286e6ff116e6a091c10858018f9a6f4dbd9a9623c79a14b0961e4f3c93",
+          "hash": "e7ab6eafdc47a2ba8d0c3532b59f4bb5dc1a8e6ecd40ee57ac48e01d1106efbd",
           "path": "packages/storyboard-storage/src/types.ts"
         },
         {
@@ -18182,7 +18542,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 15
+          "files": 19
         },
         {
           "boundary": "storyboard-canvas",
@@ -19132,6 +19492,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/patchReview.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/patchReview.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
@@ -19620,7 +19994,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 103,
+      "runsCount": 104,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -19733,7 +20107,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 3,
+          "files": 4,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -19921,7 +20295,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 3,
+          "files": 4,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -20503,7 +20877,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 15
+          "files": 19
         },
         {
           "boundary": "storyboard-canvas",
@@ -20997,6 +21371,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/patchReview.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
@@ -21225,7 +21606,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 101,
+      "runsCount": 102,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -21343,7 +21724,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 3,
+          "files": 4,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -21905,8 +22286,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8abb53ecd4f9fbdbe0c6ab4a8f705a3efd875ae1",
-    "tracked": 505
+    "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
+    "tracked": 509
   },
   "landings": [
     {
@@ -24638,7 +25019,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 94,
+  "testFiles": 95,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

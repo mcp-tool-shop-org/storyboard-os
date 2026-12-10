@@ -46,6 +46,8 @@ function readWarningTitle(warning: ReadWarning): string {
       return `${warning.dropped} saved ${warning.dropped === 1 ? 'project' : 'projects'} skipped`;
     case 'HANDOFF_NOT_PROJECT_PACK':
       return 'Handoff export cannot be imported as a Project Pack';
+    case 'PATCH_PROPOSAL_REQUIRES_REVIEW':
+      return 'Patch proposal must be reviewed on the project board';
     default: {
       const _exhaustive: never = warning.code;
       void _exhaustive;

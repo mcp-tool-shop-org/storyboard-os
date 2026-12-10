@@ -200,6 +200,8 @@ interface Props {
             patch: { type?: MarketingConnectionType; label?: string | null },
         ) => boolean;
         onRemoveConnection: (connectionId: string) => boolean;
+        onOpenPatchReview?: () => void;
+        onSavePackToDisk?: () => void;
     };
 }
 
@@ -503,6 +505,8 @@ function MarketingStoryboardCanvasInner({
                                     }
                                 }
                             }}
+                            onOpenPatchReview={topology.onOpenPatchReview}
+                            onSavePackToDisk={topology.onSavePackToDisk}
                         />
                     )}
                 </div>

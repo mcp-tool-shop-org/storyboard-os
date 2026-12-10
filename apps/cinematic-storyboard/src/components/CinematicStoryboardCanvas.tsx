@@ -160,6 +160,8 @@ interface Props {
             patch: { type?: CinematicConnectionType; label?: string | null },
         ) => boolean;
         onRemoveConnection: (connectionId: string) => boolean;
+        onOpenPatchReview?: () => void;
+        onSavePackToDisk?: () => void;
     };
 }
 
@@ -522,6 +524,8 @@ function CinematicStoryboardCanvasInner({
                                     }
                                 }
                             }}
+                            onOpenPatchReview={topology.onOpenPatchReview}
+                            onSavePackToDisk={topology.onSavePackToDisk}
                         />
                     )}
                 </div>

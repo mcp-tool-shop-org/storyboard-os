@@ -371,6 +371,29 @@ describe('Project Pack export/import & C4 Handoff boundary', () => {
     expect(store.listProjects()).toEqual([]);
   });
 
+  it('rejects C3 Contrastive Patch Proposals with PATCH_PROPOSAL_REQUIRES_REVIEW', async () => {
+    const idb = new IDBFactory();
+    const store = createProjectStore(makeStoreOptions({ indexedDB: idb }));
+    await store.hydrate();
+
+    const patchProposal = JSON.stringify({
+      kind: 'storyboard-patch-proposal',
+      schemaVersion: 1,
+      domain: 'rpg',
+      projectId: 'p1',
+      basePackDigest: '0123456789abcdef',
+      variants: [],
+    });
+
+    const result = await store.importProjectPack(patchProposal);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.warning.code).toBe('PATCH_PROPOSAL_REQUIRES_REVIEW');
+      expect(result.warning.message).toContain('Review Patch');
+    }
+    expect(store.listProjects()).toEqual([]);
+  });
+
   it('rejects Cinematic ProductionBrief JSON (formatVersion: 3) with HANDOFF_NOT_PROJECT_PACK', () => {
     const cinematicBrief = JSON.stringify({
       formatVersion: 3,

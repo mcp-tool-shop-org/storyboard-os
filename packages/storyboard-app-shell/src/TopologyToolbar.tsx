@@ -64,6 +64,10 @@ export interface TopologyToolbarProps<
     label?: string;
   }) => boolean;
   readonly onDeleteSelected: () => void;
+  /** Optional Feature Pass C3 patch review drawer opener. */
+  readonly onOpenPatchReview?: () => void;
+  /** Optional progressive File System Access / Blob pack saver. */
+  readonly onSavePackToDisk?: () => void;
 }
 
 const SELECT: React.CSSProperties = {
@@ -132,6 +136,8 @@ export function TopologyToolbar<
   onDuplicateSelected,
   onAddConnection,
   onDeleteSelected,
+  onOpenPatchReview,
+  onSavePackToDisk,
 }: TopologyToolbarProps<TFrameType, TConnType>) {
   const [frameType, setFrameType] = useState<TFrameType>(
     defaultFrameType ?? frameTypeOptions[0]?.value,
@@ -324,6 +330,40 @@ export function TopologyToolbar<
             >
               ↷ {undo.redoDepth > 0 ? undo.redoDepth : ''}
             </button>
+          </span>
+        )}
+
+        {(onOpenPatchReview || onSavePackToDisk) && (
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              marginLeft: 2,
+              paddingLeft: 6,
+              borderLeft: '1px solid rgba(255,255,255,0.08)',
+            }}
+          >
+            {onOpenPatchReview && (
+              <button
+                type="button"
+                onClick={onOpenPatchReview}
+                title="Open a .storyboard-patch.json contrastive proposal for side-by-side review"
+                style={BTN}
+              >
+                Review Patch
+              </button>
+            )}
+            {onSavePackToDisk && (
+              <button
+                type="button"
+                onClick={onSavePackToDisk}
+                title="Save .storyboard.json Project Pack to disk (uses File System Access handle when available)"
+                style={BTN}
+              >
+                Save Pack
+              </button>
+            )}
           </span>
         )}
 

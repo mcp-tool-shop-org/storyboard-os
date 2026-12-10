@@ -31,10 +31,14 @@ import {
 } from '@storyboard-os/marketing-domain';
 import { measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
+import { projectPackFilename } from '@storyboard-os/storage';
 import {
   CorruptStoreRecovery,
   ErrorBoundary,
+  PatchReviewDrawer,
+  saveLocalJsonFile,
   useProjectHistory,
+  type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
 import {
@@ -43,6 +47,7 @@ import {
   getMarketingProject,
   saveMarketingProjectAsync,
   getLastMarketingReadWarning,
+  serializeMarketingProjectPack,
 } from '../../lib/projectStorage';
 import MarketingStoryboardCanvas, { type MarketingSaveStatus } from '../MarketingStoryboardCanvas';
 
@@ -52,6 +57,8 @@ function MarketingProjectBoardInner() {
   const [storeUnreadable, setStoreUnreadable] = useState(false);
   const [saveStatus, setSaveStatus] = useState<MarketingSaveStatus>(null);
   const [topoBanner, setTopoBanner] = useState<TopologyBannerMessage | null>(null);
+  const [showPatchDrawer, setShowPatchDrawer] = useState(false);
+  const fileHandleRef = useRef<FileSystemFileHandleLike | null>(null);
 
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
@@ -199,6 +206,23 @@ function MarketingProjectBoardInner() {
     return applyTopology(removeMarketingConnection(current, connectionId));
   }, [applyTopology, projectRef]);
 
+  const handleSavePackToDisk = useCallback(() => {
+    const current = projectRef.current;
+    if (!current) return;
+    const json = serializeMarketingProjectPack(current);
+    void saveLocalJsonFile(projectPackFilename(current.title, `marketing-${current.id}`), json, {
+      existingHandle: fileHandleRef.current,
+    }).then(res => {
+      if (res.handle) fileHandleRef.current = res.handle;
+      if (res.ok) {
+        setTopoBanner({
+          text: res.mode === 'fsa-handle' ? 'Saved pack to linked local file.' : 'Exported .storyboard.json pack.',
+          tone: 'info',
+        });
+      }
+    });
+  }, [projectRef]);
+
   const progressSummary = useMemo(
     () => (project ? getProjectProgress(project) : undefined),
     [project],
@@ -229,6 +253,8 @@ function MarketingProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
+      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onSavePackToDisk: handleSavePackToDisk,
     };
   }, [
     density,
@@ -245,6 +271,7 @@ function MarketingProjectBoardInner() {
     handleAddConnection,
     handleUpdateConnection,
     handleRemoveConnection,
+    handleSavePackToDisk,
   ]);
 
   if (loading) {
@@ -265,19 +292,38 @@ function MarketingProjectBoardInner() {
   }
 
   return (
-    <MarketingStoryboardCanvas
-      storyboard={project.storyboard}
-      handoffHref={`/projects/handoff?id=${project.id}`}
-      backHref="/projects"
-      backLabel="Projects"
-      onFramePositionChange={handlePositionChange}
-      onBeatChange={handleBeatChange}
-      onProgressChange={handleProgressChange}
-      projectProgress={project.progress}
-      progressSummary={progressSummary}
-      saveStatus={saveStatus}
-      topology={topology}
-    />
+    <>
+      <MarketingStoryboardCanvas
+        storyboard={project.storyboard}
+        handoffHref={`/projects/handoff?id=${project.id}`}
+        backHref="/projects"
+        backLabel="Projects"
+        onFramePositionChange={handlePositionChange}
+        onBeatChange={handleBeatChange}
+        onProgressChange={handleProgressChange}
+        projectProgress={project.progress}
+        progressSummary={progressSummary}
+        saveStatus={saveStatus}
+        topology={topology}
+      />
+      {showPatchDrawer && (
+        <PatchReviewDrawer
+          domain="marketing"
+          currentBoard={project.storyboard}
+          onAcceptVariant={(nextBoard, variantId) => {
+            const current = projectRef.current;
+            if (!current) return;
+            commit({
+              ...current,
+              updatedAt: new Date().toISOString(),
+              storyboard: nextBoard,
+            });
+            setTopoBanner({ text: `Committed contrastive variant "${variantId}" (Ctrl+Z to undo).`, tone: 'info' });
+          }}
+          onClose={() => setShowPatchDrawer(false)}
+        />
+      )}
+    </>
   );
 }
 

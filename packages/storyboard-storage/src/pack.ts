@@ -181,7 +181,21 @@ export function parseProjectPack<TProject extends StoredProjectBase>(
     }
   }
 
-  // 1. C4 authority boundary: reject downstream Handoff JSON explicitly.
+  // 1a. Feature Pass C3 boundary: reject Contrastive Patch Proposals at Pack import.
+  if (isRecord(parsed) && parsed.kind === 'storyboard-patch-proposal') {
+    return {
+      ok: false,
+      warning: {
+        code: 'PATCH_PROPOSAL_REQUIRES_REVIEW',
+        message:
+          'This file is a .storyboard-patch.json Contrastive Patch Proposal, not a full Project Pack. ' +
+          'Open the project board and use "Review Patch" to compare variants side-by-side and commit one onto the Undo stack.',
+        dropped: 1,
+      },
+    };
+  }
+
+  // 1b. C4 authority boundary: reject downstream Handoff JSON explicitly.
   const handoffCheck = isHandoffDocument(parsed);
   if (handoffCheck.isHandoff) {
     const versionTag = handoffCheck.formatVersion ? ` (formatVersion: ${handoffCheck.formatVersion})` : '';

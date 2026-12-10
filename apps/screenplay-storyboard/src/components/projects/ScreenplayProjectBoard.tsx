@@ -23,10 +23,14 @@ import {
 } from '@storyboard-os/screenplay-domain';
 import { measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
+import { projectPackFilename } from '@storyboard-os/storage';
 import {
   CorruptStoreRecovery,
   ErrorBoundary,
+  PatchReviewDrawer,
+  saveLocalJsonFile,
   useProjectHistory,
+  type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
 import {
@@ -35,6 +39,7 @@ import {
   getScreenplayProject,
   hydrateScreenplayStore,
   saveScreenplayProjectAsync,
+  serializeScreenplayProjectPack,
 } from '../../lib/projectStorage';
 import ScreenplayStoryboardCanvas, { type ScreenplaySaveStatus } from '../ScreenplayStoryboardCanvas';
 
@@ -44,6 +49,8 @@ function ScreenplayProjectBoardInner() {
   const [storeUnreadable, setStoreUnreadable] = useState(false);
   const [saveStatus, setSaveStatus] = useState<ScreenplaySaveStatus>(null);
   const [topoBanner, setTopoBanner] = useState<TopologyBannerMessage | null>(null);
+  const [showPatchDrawer, setShowPatchDrawer] = useState(false);
+  const fileHandleRef = useRef<FileSystemFileHandleLike | null>(null);
 
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
@@ -191,6 +198,23 @@ function ScreenplayProjectBoardInner() {
     return applyTopology(removeScreenplayConnection(cur, connectionId));
   }, [applyTopology, projectRef]);
 
+  const handleSavePackToDisk = useCallback(() => {
+    const cur = projectRef.current;
+    if (!cur) return;
+    const json = serializeScreenplayProjectPack(cur);
+    void saveLocalJsonFile(projectPackFilename(cur.title, `screenplay-${cur.id}`), json, {
+      existingHandle: fileHandleRef.current,
+    }).then(res => {
+      if (res.handle) fileHandleRef.current = res.handle;
+      if (res.ok) {
+        setTopoBanner({
+          text: res.mode === 'fsa-handle' ? 'Saved script pack to linked local file.' : 'Exported .storyboard.json script pack.',
+          tone: 'info',
+        });
+      }
+    });
+  }, [projectRef]);
+
   const progressSummary = useMemo(
     () => (project ? getScreenplayProjectProgress(project) : undefined),
     [project],
@@ -221,6 +245,8 @@ function ScreenplayProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
+      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onSavePackToDisk: handleSavePackToDisk,
     };
   }, [
     density,
@@ -237,6 +263,7 @@ function ScreenplayProjectBoardInner() {
     handleAddConnection,
     handleUpdateConnection,
     handleRemoveConnection,
+    handleSavePackToDisk,
   ]);
 
   if (loading) {
@@ -257,19 +284,38 @@ function ScreenplayProjectBoardInner() {
   }
 
   return (
-    <ScreenplayStoryboardCanvas
-      storyboard={project.storyboard}
-      handoffHref={`/projects/handoff?id=${encodeURIComponent(project.id)}`}
-      backHref="/projects"
-      backLabel="Projects"
-      onFramePositionChange={handlePositionChange}
-      onBeatChange={handleBeatChange}
-      onProgressChange={handleProgressChange}
-      projectProgress={project.progress}
-      progressSummary={progressSummary}
-      saveStatus={saveStatus}
-      topology={topology}
-    />
+    <>
+      <ScreenplayStoryboardCanvas
+        storyboard={project.storyboard}
+        handoffHref={`/projects/handoff?id=${encodeURIComponent(project.id)}`}
+        backHref="/projects"
+        backLabel="Projects"
+        onFramePositionChange={handlePositionChange}
+        onBeatChange={handleBeatChange}
+        onProgressChange={handleProgressChange}
+        projectProgress={project.progress}
+        progressSummary={progressSummary}
+        saveStatus={saveStatus}
+        topology={topology}
+      />
+      {showPatchDrawer && (
+        <PatchReviewDrawer
+          domain="screenplay"
+          currentBoard={project.storyboard}
+          onAcceptVariant={(nextBoard, variantId) => {
+            const cur = projectRef.current;
+            if (!cur) return;
+            commit({
+              ...cur,
+              updatedAt: new Date().toISOString(),
+              storyboard: nextBoard,
+            });
+            setTopoBanner({ text: `Committed contrastive variant "${variantId}" (Ctrl+Z to undo).`, tone: 'info' });
+          }}
+          onClose={() => setShowPatchDrawer(false)}
+        />
+      )}
+    </>
   );
 }
 
