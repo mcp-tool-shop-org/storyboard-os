@@ -1,0 +1,94 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+import {
+  formatPageEighths,
+  humanizeFrameType,
+  listPublishedScreenplays,
+  type Storyboard,
+  type StoryboardFrame,
+} from '@storyboard-os/screenplay-domain';
+import { sceneBoardHref, sceneHandoffHref } from '../../../../lib/routes';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { sceneId: string; frameId: string }; props: { storyboard: Storyboard; frame: StoryboardFrame } }> = [];
+  for (const storyboard of listPublishedScreenplays()) {
+    for (const frame of storyboard.frames) {
+      paths.push({
+        params: { sceneId: storyboard.id, frameId: frame.id },
+        props: { storyboard, frame },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props { storyboard: Storyboard; frame: StoryboardFrame; }
+const { storyboard, frame } = Astro.props;
+const c = frame.content;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:" />
+  <title>{frame.title} — {storyboard.title}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0b1120; color: #f1f5f9; font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.6; }
+    .page { max-width: 740px; margin: 0 auto; padding: 48px 24px; }
+    nav { display: flex; gap: 14px; margin-bottom: 24px; }
+    nav a { color: #F59E0B; text-decoration: none; font-size: 13px; font-weight: 700; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .meta { font-size: 12px; color: #94a3b8; margin-bottom: 18px; }
+    .slug { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #fef08a; background: rgba(245,158,11,0.12); padding: 8px 10px; border-radius: 5px; margin-bottom: 18px; }
+    .box { padding: 14px; border-radius: 8px; background: #0f1825; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 14px; }
+    .box h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <a href={sceneBoardHref(storyboard.id)}>← Board</a>
+      <a href={sceneHandoffHref(storyboard.id)}>Table-Read &amp; Compile</a>
+    </nav>
+    <h1>{frame.title}</h1>
+    <div class="meta">
+      {humanizeFrameType(frame.type)}
+      {c.act ? ` · Act ${c.act}` : ''}
+      {c.pageEighths ? ` · ${formatPageEighths(c.pageEighths)}p` : ''}
+    </div>
+
+    {c.slugline && <div class="slug">{c.slugline}</div>}
+
+    <div class="box">
+      <h2>Dramatic Spine</h2>
+      {c.dramaticGoal && <p><strong>Goal:</strong> {c.dramaticGoal}</p>}
+      {c.conflict && <p><strong>Conflict:</strong> {c.conflict}</p>}
+      {c.turn && <p><strong>Turn:</strong> {c.turn}</p>}
+    </div>
+
+    {Array.isArray(c.actionLines) && c.actionLines.length > 0 && (
+      <div class="box">
+        <h2>Action</h2>
+        {c.actionLines.map(line => <p>{line}</p>)}
+      </div>
+    )}
+
+    {Array.isArray(c.dialogueBlocks) && c.dialogueBlocks.length > 0 && (
+      <div class="box">
+        <h2>Dialogue</h2>
+        {c.dialogueBlocks.map(b => (
+          <div style="margin-bottom: 10px;">
+            <strong>{b.speaker}{b.dual ? ' ^ (DUAL)' : ''}</strong>
+            {b.parenthetical && <div style="font-style: italic; color: #94a3b8;">({b.parenthetical})</div>}
+            {b.lines.map(l => <div>{l}</div>)}
+          </div>
+        ))}
+      </div>
+    )}
+  </main>
+</body>
+</html>

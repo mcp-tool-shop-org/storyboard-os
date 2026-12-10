@@ -113,6 +113,7 @@ jobs:
             apps/cinematic-storyboard/coverage/lcov.info
             apps/marketing-storyboard/coverage/lcov.info
             apps/rpg-storyboard/coverage/lcov.info
+            apps/screenplay-storyboard/coverage/lcov.info
             packages/storyboard-routing/coverage/lcov.info
             packages/storyboard-storage/coverage/lcov.info
             packages/storyboard-core/coverage/lcov.info
@@ -135,6 +136,7 @@ jobs:
             apps/cinematic-storyboard/junit.xml
             apps/marketing-storyboard/junit.xml
             apps/rpg-storyboard/junit.xml
+            apps/screenplay-storyboard/junit.xml
             packages/storyboard-routing/junit.xml
             packages/storyboard-storage/junit.xml
             packages/storyboard-core/junit.xml

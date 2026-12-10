@@ -80,7 +80,7 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "5e9af793e724d8bc60ae4307aece3789ed27516e0ba0a948d872d7dc3d449aef",
+          "hash": "cf05d19cff25ae12a8d0357605979719150e2963528c1c9ee10821f4e7ecb19e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -3648,7 +3648,7 @@
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "5a2a22786e6f5f84e8547b52b0f0d031710bbc2e1eedb95947f0aa917ba0fb0c",
+          "hash": "eb5d59be37a74b00461c0737074364fbd00678ea50a01f17cda87f8ad5dea471",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -7049,11 +7049,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "d03287c99bbd70b3e9f3247dfb1ac17968dfc7602d342d5b7f51cdfd99692f72",
+          "hash": "8727ee959606f677c1dc8869829d7de96d5f2b26d1e4a163f4354ad16d3be38a",
           "path": "package.json"
         },
         {
-          "hash": "87e3e61cce27c190abcea8696e442395de8a1955bcd8c4a4f0600e88dd42c0ac",
+          "hash": "95650a63ef5b482fec76ac5510a2d887e0a04bb733756efe2d5f0012ecf71d74",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -10830,6 +10830,1707 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "811fbfee59439aa6e26747d02fee79931e71ddd4321d557d10d29d79f6c7e6f3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/react",
+              "specifier": "@astrojs/react",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40astrojs/react"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/astro.config.mjs"
+        },
+        {
+          "hash": "d880077bcdd824b3a54eb99498a0ead5dbb400f78fcaf00fb95c0b58faeda406",
+          "path": "apps/screenplay-storyboard/package.json"
+        },
+        {
+          "exports": [
+            "ScreenplayFrameInspector"
+          ],
+          "hash": "665435798f3781ee6a260f102637ac370c1c56b59e5ccafb6eaf53dc341590f2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "BEAT_STATUS_LABELS"
+                },
+                {
+                  "name": "formatPageEighths"
+                },
+                {
+                  "name": "getScreenplayBeatStatus"
+                },
+                {
+                  "name": "humanizeAnnotationType"
+                },
+                {
+                  "name": "humanizeFrameType"
+                },
+                {
+                  "name": "humanizeMissingReason"
+                },
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "ScreenplayFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameProgress",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/ScreenplayFrameInspector.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayStoryboardCanvas"
+          ],
+          "hash": "70f5dbf82eb1bfb180d43ded32eb9f8f70e995d99074503b24c8d95b4e7585db",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "StoryboardCanvas"
+                },
+                {
+                  "name": "CanvasFrame",
+                  "type": true
+                },
+                {
+                  "name": "ViewportHandle",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/canvas",
+              "specifier": "@storyboard-os/canvas",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "BrandMark"
+                },
+                {
+                  "name": "ErrorBoundary"
+                },
+                {
+                  "name": "TopologyToolbar"
+                },
+                {
+                  "name": "ViewControls"
+                },
+                {
+                  "name": "createBoardViewStorage"
+                },
+                {
+                  "name": "isEditableKeyboardTarget"
+                },
+                {
+                  "name": "TopologyBannerMessage",
+                  "type": true
+                },
+                {
+                  "name": "TopologyOption",
+                  "type": true
+                },
+                {
+                  "name": "TopologyUndoControls",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "CONNECTION_TYPE_LABELS"
+                },
+                {
+                  "name": "FRAME_TYPE_LABELS"
+                },
+                {
+                  "name": "SCREENPLAY_CONNECTION_TYPES"
+                },
+                {
+                  "name": "SCREENPLAY_FRAME_TYPES"
+                },
+                {
+                  "name": "TABLE_READ_LEVEL_LABELS"
+                },
+                {
+                  "name": "getScreenplayFrameBadges"
+                },
+                {
+                  "name": "getScreenplayFrameSignal"
+                },
+                {
+                  "name": "getScreenplayReadiness"
+                },
+                {
+                  "name": "getScreenplayTableReadSignals"
+                },
+                {
+                  "name": "humanizeConnectionType"
+                },
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "ScreenplayConnectionType",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameType",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayProgressSummary",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayProjectProgress",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 41,
+              "names": [
+                {
+                  "name": "textColors"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/screenplayCanvasConfig.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "apps/screenplay-storyboard/src/components/ScreenplayFrameInspector.tsx",
+            "apps/screenplay-storyboard/src/components/ScreenplayTableReadDrawer.tsx",
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/ScreenplayFrameInspector.tsx",
+            "apps/screenplay-storyboard/src/components/ScreenplayTableReadDrawer.tsx",
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx",
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "apps/screenplay-storyboard/src/lib/screenplayCanvasConfig.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/canvas"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayTableReadDrawer"
+          ],
+          "hash": "d649296363dece2867a63b3934062eabefe824bed9c3d884dca7cf126900934e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "TABLE_READ_LEVEL_LABELS"
+                },
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "ScreenplayTableReadSignals",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/ScreenplayTableReadDrawer.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayBeatEditPanel"
+          ],
+          "hash": "8e80905cd213ab52d5604b4d57c01e8c4b52a570aaff66ba96bc32903fe4ad3a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "ScreenplayActNumber",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayDialogueBlock",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayProjectBoard"
+          ],
+          "hash": "702ddfd414e83cd6a5eb64b3ae14ddeebcc3229548be1a39ebd19f20cc63d394",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "addScreenplayConnection"
+                },
+                {
+                  "name": "addScreenplayFrame"
+                },
+                {
+                  "name": "duplicateScreenplayFrame"
+                },
+                {
+                  "name": "getScreenplayProjectProgress"
+                },
+                {
+                  "name": "removeScreenplayConnection"
+                },
+                {
+                  "name": "removeScreenplayFrame"
+                },
+                {
+                  "name": "setScreenplayChecklistComplete"
+                },
+                {
+                  "name": "setScreenplayTestCriterionComplete"
+                },
+                {
+                  "name": "updateScreenplayBeat"
+                },
+                {
+                  "name": "updateScreenplayConnection"
+                },
+                {
+                  "name": "updateScreenplayFramePosition"
+                },
+                {
+                  "name": "ScreenplayConnectionType",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayFrameType",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayTopologyResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 24,
+              "names": [
+                {
+                  "name": "measureBoardDensity"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 25,
+              "names": [
+                {
+                  "name": "findSpawnPosition"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/canvas",
+              "specifier": "@storyboard-os/canvas",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 26,
+              "names": [
+                {
+                  "name": "CorruptStoreRecovery"
+                },
+                {
+                  "name": "ErrorBoundary"
+                },
+                {
+                  "name": "useProjectHistory"
+                },
+                {
+                  "name": "TopologyBannerMessage",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts",
+            "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx",
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/canvas"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayProjectHandoffPage"
+          ],
+          "hash": "a86f54d955daa87ece70e4995c43cca6383f9008612ac527edee9f33412dad9c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "TABLE_READ_LEVEL_LABELS"
+                },
+                {
+                  "name": "compileScreenplayToFdx"
+                },
+                {
+                  "name": "compileScreenplayToFountain"
+                },
+                {
+                  "name": "generateProjectScreenplayHandoff"
+                },
+                {
+                  "name": "generateProjectScreenplayMarkdown"
+                },
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "serializeScreenplayHandoffJson"
+                },
+                {
+                  "name": "ScreenplayStoryboardProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "BrandMark"
+                },
+                {
+                  "name": "CorruptStoreRecovery"
+                },
+                {
+                  "name": "ErrorBoundary"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectHandoffPage.tsx"
+        },
+        {
+          "exports": [
+            "ScreenplayProjectList"
+          ],
+          "failurePaths": [
+            {
+              "in": "handleImport",
+              "kind": "catch",
+              "line": 94
+            }
+          ],
+          "hash": "aa0c16d9a8b9d68f72dc2d13d2fd801e04f25d8d2e97e46a16d3f108c7eb43d0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "SCREENPLAY_TEMPLATES"
+                },
+                {
+                  "name": "TABLE_READ_LEVEL_LABELS"
+                },
+                {
+                  "name": "createScreenplayProject"
+                },
+                {
+                  "name": "getScreenplayTableReadSignals"
+                },
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "ScreenplayStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "ScreenplayTemplateId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "BrandMark"
+                },
+                {
+                  "name": "CorruptStoreRecovery"
+                },
+                {
+                  "name": "ErrorBoundary"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectList.tsx"
+        },
+        {
+          "hash": "9c99fb90827608bef8cf18024c852b3bc9b0312607174980ea682d18ee345023",
+          "noStatements": true,
+          "path": "apps/screenplay-storyboard/src/env.d.ts"
+        },
+        {
+          "hash": "cb90575e3422c30444815afebf444115894d9ce6a21013baed57e393a125e178",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "verifyLegendCanvasParity"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "screenplayColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/screenplayCanvasConfig.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/screenplayCanvasConfig.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/colorParity.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "05020d69be10c3e51411635e9b589b5349038b00fd105cb2f52a1fdf0b7acca9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [],
+              "purl": "pkg:npm/fake-indexeddb",
+              "sideEffect": true,
+              "specifier": "fake-indexeddb/auto",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "createScreenplayProject"
+                },
+                {
+                  "name": "generateProjectScreenplayHandoff"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/projectStorage.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/projectStorage.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "deleteScreenplayProjectAsync",
+            "downloadRawScreenplayStoreBlobAsync",
+            "downloadScreenplayProjectPack",
+            "flushScreenplayStore",
+            "getLastScreenplayReadWarning",
+            "getScreenplayProject",
+            "hydrateScreenplayStore",
+            "importScreenplayProjectPack",
+            "listScreenplayProjects",
+            "resetScreenplayStoreCache",
+            "saveScreenplayProjectAsync",
+            "serializeScreenplayProjectPack"
+          ],
+          "hash": "8d2c1dccf5c53f750349348f95e3ca3d11c2c7ff280fee780bac5a12f83a3e96",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "validateStoryboard"
+                },
+                {
+                  "name": "ScreenplayStoryboardProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "triggerJsonDownload"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/app-shell",
+              "specifier": "@storyboard-os/app-shell",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "createProjectStore"
+                },
+                {
+                  "name": "isRecord"
+                },
+                {
+                  "name": "isValidSingleBoardProject"
+                },
+                {
+                  "name": "parseProjectPack"
+                },
+                {
+                  "name": "projectPackFilename"
+                },
+                {
+                  "name": "softSanitizeSingleBoardProject"
+                },
+                {
+                  "name": "ImportProjectOptions",
+                  "type": true
+                },
+                {
+                  "name": "ProjectPack",
+                  "type": true
+                },
+                {
+                  "name": "ProjectValidationIssue",
+                  "type": true
+                },
+                {
+                  "name": "ReadWarning",
+                  "type": true
+                },
+                {
+                  "name": "StoreImportResult",
+                  "type": true
+                },
+                {
+                  "name": "WriteResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/app-shell"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/projectStorage.ts"
+        },
+        {
+          "exports": [
+            "sceneBoardHref",
+            "sceneFrameHref",
+            "sceneHandoffHref"
+          ],
+          "hash": "c8dfd3d50d0a6b35f352cfe0d9b5ba7291d28cdcb311a38679828c4b7b10df63",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "createStoryboardRoutes"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/routing",
+              "specifier": "@storyboard-os/routing",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-routing/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/routing"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/routes.ts"
+        },
+        {
+          "hash": "a8ec4a320bd68789a9926ae0ae7f169c60ecc73da8ac3cf5fa4e120e7d40c534",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "compileScreenplayToFdx"
+                },
+                {
+                  "name": "compileScreenplayToFountain"
+                },
+                {
+                  "name": "generateScreenplayHandoff"
+                },
+                {
+                  "name": "listPublishedScreenplays"
+                },
+                {
+                  "name": "validateScreenplayStoryboard"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/screenplayBoards.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "dcd0c57a42feec236afb9a9fd02f5e7282fa5c41719a78520aada3b9d8aa7290",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "DEFAULT_FRAME_STYLE"
+                },
+                {
+                  "name": "CanvasConnectionStyle",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardCanvasConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/canvas",
+              "specifier": "@storyboard-os/canvas",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "statusColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "screenplayColors"
+                },
+                {
+                  "name": "ScreenplayConnectionType",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-canvas/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/canvas"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/lib/screenplayCanvasConfig.ts"
+        },
+        {
+          "hash": "00bb9cf1af66503bf9231af13d5aac4b414d79366b4f54f2d1f693bf44abf730",
+          "noStatements": true,
+          "path": "apps/screenplay-storyboard/src/pages/404.astro"
+        },
+        {
+          "hash": "0c4f8c67eac5ba4f44c69bcea5cb10b08a096b11a0490fa2f174e9fc68b8ce05",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "listPublishedScreenplays"
+                },
+                {
+                  "name": "getScreenplayTableReadSignals"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "surfaces"
+                },
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/index.astro"
+        },
+        {
+          "hash": "ac51b5b24fb74821396fdd140e5a65150be8391b703db00f60e9ebc75cc92dde",
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx"
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/projects/board.astro"
+        },
+        {
+          "hash": "bad9ef3e10e51ff6cc502d46bae2ff4e82eda63850cb51f52430fe191025415d",
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectHandoffPage.tsx"
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/projects/handoff.astro"
+        },
+        {
+          "hash": "4def56867fa0b1d71401f98afacad36c3c4e86a642509b2fe269c347f1a22726",
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectList.tsx"
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/projects/index.astro"
+        },
+        {
+          "exports": [
+            "getStaticPaths"
+          ],
+          "hash": "929e968390ab4f2660363123cbb826358063fd8931c3f227257da120672dd905",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "listPublishedScreenplays"
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/components/ScreenplayStoryboardCanvas.tsx",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/scenes/[sceneId].astro"
+        },
+        {
+          "exports": [
+            "getStaticPaths"
+          ],
+          "hash": "48cc762a5043f906e43f838ac365660b81f39e270c16d6363669d0d09126d99f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "formatPageEighths"
+                },
+                {
+                  "name": "humanizeFrameType"
+                },
+                {
+                  "name": "listPublishedScreenplays"
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/scenes/[sceneId]/frames/[frameId].astro"
+        },
+        {
+          "exports": [
+            "getStaticPaths"
+          ],
+          "hash": "d38d2be28940ec62f4aadbbb8f61f292dc5f3f04a20098efe8e93cfcec35250d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "TABLE_READ_LEVEL_LABELS"
+                },
+                {
+                  "name": "compileScreenplayToFdx"
+                },
+                {
+                  "name": "compileScreenplayToFountain"
+                },
+                {
+                  "name": "generateScreenplayHandoff"
+                },
+                {
+                  "name": "generateScreenplayMarkdown"
+                },
+                {
+                  "name": "listPublishedScreenplays"
+                },
+                {
+                  "name": "serializeScreenplayHandoffJson"
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/scenes/[sceneId]/handoff.astro"
+        },
+        {
+          "hash": "7d4558e7d17aeb832cbf1a14922582c222dfcd3cb3612fc89dea340da7000dc0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "SCREENPLAY_TEMPLATES"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+              "specifier": "@storyboard-os/screenplay-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "surfaces"
+                },
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/screenplay-storyboard/src/lib/routes.ts"
+          ],
+          "importsFiles": [
+            "apps/screenplay-storyboard/src/lib/routes.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/screenplay-domain"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/src/pages/templates.astro"
+        },
+        {
+          "hash": "478dde4bae41385329f01fd64700bd228065ccb07735e44f2009cda912fd3d31",
+          "path": "apps/screenplay-storyboard/tsconfig.json"
+        },
+        {
+          "hash": "8223e99489b4cee8f2b569a447f517fd85e08cc83a84bbd29bff7d720c1f4ea4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "apps/screenplay-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/screenplay-storyboard/vitest.config.ts"
+        }
+      ],
+      "globs": [
+        "apps/screenplay-storyboard/**"
+      ],
+      "importConfidence": "full",
+      "name": "screenplay-storyboard",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
+      "role": "site",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 3,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [
         "packages/screenplay-storyboard-domain/src/index.ts"
       ],
@@ -11602,7 +13303,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 3,
+      "testedBy": 6,
       "unresolvedSites": 0
     },
     {
@@ -12613,7 +14314,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 9,
+      "testedBy": 11,
       "unresolvedSites": 0
     },
     {
@@ -13555,7 +15256,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -14204,7 +15905,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 53,
+      "testedBy": 54,
       "unresolvedSites": 0
     },
     {
@@ -14442,7 +16143,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -14531,20 +16232,20 @@
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 171
+              "line": 172
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 328
+              "line": 329
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 342
+              "line": 343
             }
           ],
-          "hash": "750f0a3754e318b0ec54241542ca00b2ef5819316187e7406f3f27d026a66ab3",
+          "hash": "ceaf61584dd355dd6aa1213521c3a002b8007849f9945fc68f295756c08de801",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts"
@@ -14834,7 +16535,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 5,
+      "testedBy": 6,
       "unresolvedSites": 0
     }
   ],
@@ -15132,6 +16833,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard",
+          "depth": 0,
+          "files": 24
+        },
+        {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
           "files": 18
@@ -15312,6 +17018,36 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "apps/screenplay-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "apps/screenplay-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "node-compat",
+          "matched": true,
+          "path": "apps/screenplay-storyboard/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "apps/screenplay-storyboard/src/",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/adapters.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
@@ -16442,7 +18178,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 93,
+      "runsCount": 95,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -16490,6 +18226,18 @@
           "through": [
             "pnpm test",
             "pnpm test (apps/rpg-storyboard)"
+          ]
+        },
+        {
+          "config": "apps/screenplay-storyboard/vitest.config.ts",
+          "dir": "apps/screenplay-storyboard",
+          "files": 3,
+          "job": "verify",
+          "runner": "vitest",
+          "step": "Run tests",
+          "through": [
+            "pnpm test",
+            "pnpm test (apps/screenplay-storyboard)"
           ]
         },
         {
@@ -16637,6 +18385,19 @@
             "pnpm run verify",
             "pnpm test",
             "pnpm test (apps/rpg-storyboard)"
+          ]
+        },
+        {
+          "config": "apps/screenplay-storyboard/vitest.config.ts",
+          "dir": "apps/screenplay-storyboard",
+          "files": 3,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (apps/screenplay-storyboard)"
           ]
         },
         {
@@ -17238,6 +18999,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard",
+          "depth": 0,
+          "files": 24
+        },
+        {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
           "files": 18
@@ -17339,6 +19105,21 @@
           "path": "apps/rpg-storyboard/src/",
           "runKind": "executes",
           "via": ".github/scripts/publish-package.sh → astro preview"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "apps/screenplay-storyboard/astro.config.mjs",
+          "runKind": "executes",
+          "via": "astro build"
+        },
+        {
+          "directory": true,
+          "job": "publish",
+          "matched": true,
+          "path": "apps/screenplay-storyboard/src/",
+          "runKind": "executes",
+          "via": "astro build"
         },
         {
           "job": "publish",
@@ -17892,7 +19673,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 91,
+      "runsCount": 93,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -17945,6 +19726,18 @@
           "through": [
             "pnpm test",
             "pnpm test (apps/rpg-storyboard)"
+          ]
+        },
+        {
+          "config": "apps/screenplay-storyboard/vitest.config.ts",
+          "dir": "apps/screenplay-storyboard",
+          "files": 3,
+          "job": "publish",
+          "runner": "vitest",
+          "step": "Verify build before publish (trust-but-verify)",
+          "through": [
+            "pnpm test",
+            "pnpm test (apps/screenplay-storyboard)"
           ]
         },
         {
@@ -18248,6 +20041,36 @@
       "to": "storyboard-core"
     },
     {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "screenplay-storyboard-domain"
+    },
+    {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "storyboard-app-shell"
+    },
+    {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "storyboard-canvas"
+    },
+    {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "storyboard-core"
+    },
+    {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "storyboard-routing"
+    },
+    {
+      "from": "screenplay-storyboard",
+      "kind": "file",
+      "to": "storyboard-storage"
+    },
+    {
       "from": "screenplay-storyboard-domain",
       "kind": "file",
       "to": "storyboard-core"
@@ -18265,8 +20088,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35",
-    "tracked": 450
+    "commit": "2b808d583572738e4fdb62c4619af3c613201418",
+    "tracked": 477
   },
   "landings": [
     {
@@ -18332,6 +20155,24 @@
         }
       ],
       "target": "apps/cinematic-storyboard/src",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "apps/screenplay-storyboard/src/lib/screenplayBoards.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "apps/screenplay-storyboard/src/lib/screenplayBoards.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "apps/screenplay-storyboard/src/pages",
       "writers": []
     },
     {
@@ -19075,6 +20916,14 @@
       "version": "0.1.0"
     },
     {
+      "name": "screenplay-storyboard",
+      "path": "apps/screenplay-storyboard/package.json",
+      "private": true,
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.1.0"
+    },
+    {
       "name": "storyboard-os",
       "path": "package.json",
       "private": true,
@@ -19721,6 +21570,196 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "apps/rpg-storyboard/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@astrojs/react",
+      "purl": "pkg:npm/%40astrojs/react",
+      "range": "^7.1.9",
+      "version": "7.1.9",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/app-shell",
+      "purl": "pkg:npm/%40storyboard-os/app-shell",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/canvas",
+      "purl": "pkg:npm/%40storyboard-os/canvas",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/core",
+      "purl": "pkg:npm/%40storyboard-os/core",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/routing",
+      "purl": "pkg:npm/%40storyboard-os/routing",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/screenplay-domain",
+      "purl": "pkg:npm/%40storyboard-os/screenplay-domain",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@storyboard-os/storage",
+      "purl": "pkg:npm/%40storyboard-os/storage",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.8",
+      "version": "7.4.11",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "konva",
+      "purl": "pkg:npm/konva",
+      "range": "^10.12.0",
+      "version": "10.13.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "react",
+      "purl": "pkg:npm/react",
+      "range": "^19.3.1",
+      "version": "19.3.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "react-dom",
+      "purl": "pkg:npm/react-dom",
+      "range": "^19.3.1",
+      "version": "19.3.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "react-konva",
+      "purl": "pkg:npm/react-konva",
+      "range": "^19.3.2",
+      "version": "19.3.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@astrojs/check",
+      "purl": "pkg:npm/%40astrojs/check",
+      "range": "^0.9.9",
+      "version": "0.9.10",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@types/react",
+      "purl": "pkg:npm/%40types/react",
+      "range": "^19.3.3",
+      "version": "19.3.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@types/react-dom",
+      "purl": "pkg:npm/%40types/react-dom",
+      "range": "^19.3.0",
+      "version": "19.3.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "fake-indexeddb",
+      "purl": "pkg:npm/fake-indexeddb",
+      "range": "^6.2.9",
+      "version": "6.2.9",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.0.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/screenplay-storyboard/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
       "range": "^5.1.2",
@@ -20392,12 +22431,13 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 88,
+  "testFiles": 91,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",
     "apps/marketing-storyboard",
     "apps/rpg-storyboard",
+    "apps/screenplay-storyboard",
     "packages/cinematic-storyboard-domain",
     "packages/marketing-storyboard-domain",
     "packages/rpg-storyboard-domain",
