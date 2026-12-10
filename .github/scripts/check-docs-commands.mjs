@@ -26,6 +26,7 @@ const PNPM_BUILTINS = new Set([
 
 const SCHEMA_TRIPLETS = [
   ['packages/storyboard-core/schema/storyboard.schema.json', 'docs/schemas/storyboard.schema.json', 'site/public/schemas/storyboard.schema.json'],
+  ['packages/storyboard-core/schema/storyboard-patch.schema.json', 'docs/schemas/storyboard-patch.schema.json', 'site/public/schemas/storyboard-patch.schema.json'],
   ['packages/rpg-storyboard-domain/schema/quest-handoff.json', 'docs/schemas/quest-handoff.json', 'site/public/schemas/quest-handoff.json'],
   ['packages/rpg-storyboard-domain/schema/project-handoff.json', 'docs/schemas/project-handoff.json', 'site/public/schemas/project-handoff.json'],
   ['packages/marketing-storyboard-domain/schema/campaign-handoff.schema.json', 'docs/schemas/campaign-handoff.schema.json', 'site/public/schemas/campaign-handoff.schema.json'],

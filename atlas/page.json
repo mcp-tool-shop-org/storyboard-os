@@ -106,35 +106,84 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 9,
       "assigned": 0,
-      "changed": 33,
+      "changed": 3,
       "moved": 0,
-      "parts": 10,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "packages/storyboard-core/src/graph.test.ts",
+          "packages/storyboard-core/src/patchProposal.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "packages/storyboard-core/src/graph.test.ts",
+          "packages/storyboard-core/src/patchProposal.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "docs/schemas/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          "docs/schemas/storyboard-patch.schema.json",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-core/schema/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
+        "subjects": [
+          "packages/storyboard-core/schema/storyboard-patch.schema.json",
+          ".github/scripts/check-docs-commands.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now also read by docs/v1.6-execution-plan.md.",
+        "subjects": [
+          "site/",
+          "docs/v1.6-execution-plan.md"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 1 more new writer or reader of a place.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 33 files changed content.",
+        "sentence": "9 files added and 3 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3afefbddbcb036dad3d4e9542cd817b619c1421a",
-      "generatedAt": "2026-12-10T03:28:29.310Z"
+      "commit": "18228142793a5cee8626a43dd779f7bfe587609c",
+      "generatedAt": "2026-12-10T03:43:23.268Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "18228142793a5cee8626a43dd779f7bfe587609c",
+  "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly TypeScript (233 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.",
+  "derived": "16 parts, mostly TypeScript (238 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -209,7 +258,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 15
+          "files": 20
         },
         {
           "boundary": "storyboard-routing",
@@ -289,7 +338,10 @@
         "packages/storyboard-core/src/compileTypes.test.ts",
         "packages/storyboard-core/src/core.fuzz.test.ts",
         "packages/storyboard-core/src/density.test.ts",
+        "packages/storyboard-core/src/graph.fuzz.test.ts",
+        "packages/storyboard-core/src/graph.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
+        "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
@@ -300,8 +352,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 76,
-      "runsMore": 133,
+      "runsCount": 79,
+      "runsMore": 136,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -380,7 +432,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 15
+          "files": 20
         },
         {
           "boundary": "storyboard-routing",
@@ -460,7 +512,10 @@
         "packages/storyboard-core/src/compileTypes.test.ts",
         "packages/storyboard-core/src/core.fuzz.test.ts",
         "packages/storyboard-core/src/density.test.ts",
+        "packages/storyboard-core/src/graph.fuzz.test.ts",
+        "packages/storyboard-core/src/graph.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
+        "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
@@ -469,8 +524,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 74,
-      "runsMore": 130,
+      "runsCount": 77,
+      "runsMore": 133,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -657,10 +712,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T03:43:23.268Z",
+  "generatedAt": "2026-12-10T10:13:59.142Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
-    "15 reads go to a path their caller passes, not to this repository.",
+    "18 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -696,14 +751,14 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 80,
+  "testFiles": 83,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 17,
     "rpg-storyboard-domain": 16,
     "storyboard-app-shell": 8,
     "storyboard-canvas": 13,
-    "storyboard-core": 43,
+    "storyboard-core": 46,
     "storyboard-routing": 2,
     "storyboard-storage": 5
   },

@@ -18,7 +18,7 @@
           "exports": [
             "scanMarkdownContent"
           ],
-          "hash": "da91441eb35d9c45ab169a88b605e372fce896e29b01e4397f0fd75b0fb68524",
+          "hash": "a42dd4faec0c4b7aa12f47d4846568d6dc5d78ea8bb9ecc4ff59c35e1c2ebffc",
           "path": ".github/scripts/check-docs-commands.mjs",
           "sequences": []
         },
@@ -3414,12 +3414,20 @@
           "path": "docs/schemas/quest-handoff.json"
         },
         {
+          "hash": "ce93cd2358612934b1067bc9b679c2bd5b2f8539fc33145e1a2f36327051a378",
+          "path": "docs/schemas/storyboard-patch.schema.json"
+        },
+        {
           "hash": "eae1cc5e0f8bdd9ffec8700ec5425eb479cc1603f3e799a4ff51f5a8673f9898",
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
           "hash": "631d503c54d2c79dbc9d0ce0af81d7ce751de96845dca504345bf53995566497",
           "path": "docs/snapshot-checklist.md"
+        },
+        {
+          "hash": "8d9f714887b4d92562dcbef84ba29f6939a25d571d5d13eba411f27914130df0",
+          "path": "docs/v1.6-execution-plan.md"
         }
       ],
       "globs": [
@@ -6495,7 +6503,7 @@
           "path": "README.zh.md"
         },
         {
-          "hash": "30102cbf4325d1f4002d094d0ac96f9d1c2780b1b9eb652b00c055e66cc79824",
+          "hash": "195f44863457216d33c6ddd32a79bc2d4e2edd4cea8b1aedb31828b5691f8dec",
           "path": "ROADMAP.md"
         },
         {
@@ -10381,6 +10389,10 @@
           "path": "site/public/schemas/quest-handoff.json"
         },
         {
+          "hash": "ce93cd2358612934b1067bc9b679c2bd5b2f8539fc33145e1a2f36327051a378",
+          "path": "site/public/schemas/storyboard-patch.schema.json"
+        },
+        {
           "hash": "eae1cc5e0f8bdd9ffec8700ec5425eb479cc1603f3e799a4ff51f5a8673f9898",
           "path": "site/public/schemas/storyboard.schema.json"
         },
@@ -12105,6 +12117,10 @@
           "path": "packages/storyboard-core/package.json"
         },
         {
+          "hash": "ce93cd2358612934b1067bc9b679c2bd5b2f8539fc33145e1a2f36327051a378",
+          "path": "packages/storyboard-core/schema/storyboard-patch.schema.json"
+        },
+        {
           "hash": "eae1cc5e0f8bdd9ffec8700ec5425eb479cc1603f3e799a4ff51f5a8673f9898",
           "path": "packages/storyboard-core/schema/storyboard.schema.json"
         },
@@ -12251,7 +12267,130 @@
           "path": "packages/storyboard-core/src/density.ts"
         },
         {
-          "hash": "9e7b420c46042740b61dea45e3e196ea1e4576620f089d3c6888598a1a1577f5",
+          "hash": "d78a5992cfb4b40a93915688e537b81ff7e5acd9e86ce4b28c634ab64e883c46",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/validate.ts",
+            "packages/storyboard-core/src/nest.ts",
+            "packages/storyboard-core/src/graph.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/graph.ts",
+            "packages/storyboard-core/src/nest.ts",
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/validate.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "5930017f5f170a7b37bb5bf42a8f4eb24bc4b4854b17ae54938daa21a5958f0e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/validate.ts",
+            "packages/storyboard-core/src/graph.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/graph.ts",
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/validate.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-core/src/graph.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "addConnection",
+            "addFrame",
+            "duplicateFrame",
+            "findStronglyConnectedComponents",
+            "removeConnection",
+            "removeFrameCascade",
+            "setFrameParent",
+            "topologicalOrderCycleSafe",
+            "updateConnection"
+          ],
+          "hash": "4228fb221375a8c0ddfca4f719dfbc322034c9bd50dada7645ab597c96cf2aff",
+          "importOrder": [
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/nest.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/nest.ts",
+            "packages/storyboard-core/src/schema.ts"
+          ],
+          "path": "packages/storyboard-core/src/graph.ts"
+        },
+        {
+          "hash": "35630f5b804d3da9247e5a75317d115f7a5aed9c3521f35a27dab8dbcb1c5613",
           "importOrder": [
             "packages/storyboard-core/src/version.ts",
             "packages/storyboard-core/src/schema.ts",
@@ -12259,12 +12398,16 @@
             "packages/storyboard-core/src/density.ts",
             "packages/storyboard-core/src/nest.ts",
             "packages/storyboard-core/src/tokens.ts",
-            "packages/storyboard-core/src/compileTypes.ts"
+            "packages/storyboard-core/src/compileTypes.ts",
+            "packages/storyboard-core/src/graph.ts",
+            "packages/storyboard-core/src/patchProposal.ts"
           ],
           "importsFiles": [
             "packages/storyboard-core/src/compileTypes.ts",
             "packages/storyboard-core/src/density.ts",
+            "packages/storyboard-core/src/graph.ts",
             "packages/storyboard-core/src/nest.ts",
+            "packages/storyboard-core/src/patchProposal.ts",
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/tokens.ts",
             "packages/storyboard-core/src/validate.ts",
@@ -12320,6 +12463,70 @@
             "packages/storyboard-core/src/schema.ts"
           ],
           "path": "packages/storyboard-core/src/nest.ts"
+        },
+        {
+          "hash": "75ab1b2a6e0e0763e27a029adfaa58cf467f15c2472c1c9a200de55235a50bff",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/patchProposal.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/patchProposal.ts",
+            "packages/storyboard-core/src/schema.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-core/src/patchProposal.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "applyPatchOperations",
+            "canonicalBoardDigest",
+            "checkC2CardText",
+            "validatePatchProposalStructure"
+          ],
+          "failurePaths": [
+            {
+              "in": "validatePatchProposalStructure",
+              "kind": "catch",
+              "line": 242
+            }
+          ],
+          "hash": "4216485e5c6b5ea438db10a035c24baf4c46d61954c74e681818bb10f514b8f5",
+          "importOrder": [
+            "packages/storyboard-core/src/schema.ts",
+            "packages/storyboard-core/src/graph.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/graph.ts",
+            "packages/storyboard-core/src/schema.ts"
+          ],
+          "path": "packages/storyboard-core/src/patchProposal.ts"
         },
         {
           "hash": "6e123488f9d8787dbf16b6d438d1a4669118c71355c04039c0eeb59be2e942fe",
@@ -12493,19 +12700,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 1,
+          "reads": 4,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 1,
+      "outsideReads": 4,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 43,
+      "testedBy": 46,
       "unresolvedSites": 0
     },
     {
@@ -13450,7 +13657,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 15
+          "files": 20
         },
         {
           "boundary": "storyboard-routing",
@@ -14436,6 +14643,34 @@
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
         {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
           "built": true,
           "job": "node-compat",
           "path": "packages/storyboard-core/src/index.ts",
@@ -14458,6 +14693,20 @@
           "job": "verify",
           "matched": true,
           "path": "packages/storyboard-core/src/nest.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/patchProposal.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-core/src/patchProposal.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
@@ -14614,7 +14863,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 84,
+      "runsCount": 87,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -14727,7 +14976,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 7,
+          "files": 10,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -14867,7 +15116,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 7,
+          "files": 10,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -15397,7 +15646,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 15
+          "files": 20
         },
         {
           "boundary": "storyboard-routing",
@@ -15898,6 +16147,20 @@
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
         {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-core/src/graph.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
           "built": true,
           "job": "publish",
           "path": "packages/storyboard-core/src/index.ts",
@@ -15907,6 +16170,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/storyboard-core/src/nest.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-core/src/patchProposal.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
@@ -15972,7 +16242,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 82,
+      "runsCount": 85,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -16090,7 +16360,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 7,
+          "files": 10,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -16328,8 +16598,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "18228142793a5cee8626a43dd779f7bfe587609c",
-    "tracked": 411
+    "commit": "afb5bd446186abf1846bb539868cf86a6537fbd8",
+    "tracked": 420
   },
   "landings": [
     {
@@ -16460,6 +16730,17 @@
         }
       ],
       "target": "docs/schemas/quest-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/storyboard-patch.schema.json",
       "writers": []
     },
     {
@@ -16769,6 +17050,17 @@
           "by": ".github/scripts/check-docs-commands.mjs",
           "call": "literal",
           "confidence": "ast"
+        }
+      ],
+      "target": "packages/storyboard-core/schema/storyboard-patch.schema.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
         },
         {
           "by": "packages/storyboard-core/src/schema.lockstep.test.ts",
@@ -16874,6 +17166,11 @@
           "by": "CONTRIBUTING.md",
           "call": "--filter",
           "confidence": "text"
+        },
+        {
+          "by": "docs/v1.6-execution-plan.md",
+          "call": "--filter",
+          "confidence": "text"
         }
       ],
       "target": "site",
@@ -16937,6 +17234,17 @@
         }
       ],
       "target": "site/public/schemas/quest-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/public/schemas/storyboard-patch.schema.json",
       "writers": []
     },
     {
@@ -18295,7 +18603,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 80,
+  "testFiles": 83,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

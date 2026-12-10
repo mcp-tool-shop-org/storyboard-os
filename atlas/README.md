@@ -1,25 +1,31 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit 1822814 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit afb5bd4 by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (233 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
+16 parts, mostly TypeScript (238 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (3afefbd)
+## What changed since 2026-12-10 (1822814)
 
-Nothing structural changed since 2026-12-10; 33 files changed content.
+- CI now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.
+- Publish to npm now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.
+- docs/schemas/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.
+- packages/storyboard-core/schema/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.
+- site/ is now also read by docs/v1.6-execution-plan.md.
+- And 1 more new writer or reader of a place.
+- 9 files added and 3 changed content, across 5 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 16 paths; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs and 133 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
-2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 130 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
+1. **CI.** On a pull request to main; on a push to main touching 16 paths; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs and 136 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
+2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 133 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
-1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 12 files in marketing-storyboard-domain, and 68 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
+1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 12 files in marketing-storyboard-domain, and 71 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -28,7 +34,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 130 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
+**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 133 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
 
 **Deploy site to GitHub Pages** runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -88,7 +94,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 1 write and 7 reads use paths built at run time and are not named here.
-- 15 reads go to a path their caller passes, not to this repository.
+- 18 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
