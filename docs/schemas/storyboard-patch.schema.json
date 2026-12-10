@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://storyboard-os.dev/schemas/core/storyboard-patch.schema.json",
+  "title": "StoryboardPatchProposal",
+  "description": "Feature Pass C3 contrastive patch proposal envelope carrying 2..4 distinct structural alternatives for human review and commit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schemaVersion",
+    "domain",
+    "projectId",
+    "basePackDigest",
+    "baseUpdatedAt",
+    "createdAt",
+    "variants"
+  ],
+  "properties": {
+    "$schema": { "type": "string", "minLength": 1 },
+    "kind": { "const": "storyboard-patch-proposal" },
+    "schemaVersion": { "const": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "projectId": { "type": "string", "minLength": 1 },
+    "targetStoryboardId": { "type": "string", "minLength": 1 },
+    "basePackDigest": { "type": "string", "minLength": 8 },
+    "baseUpdatedAt": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "minLength": 1 },
+    "authorNote": { "type": "string" },
+    "variants": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variantId", "label", "rationale", "tradeOffs", "operations"],
+        "properties": {
+          "variantId": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "rationale": { "type": "string", "minLength": 1 },
+          "tradeOffs": { "type": "string", "minLength": 1 },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "add_frame",
+                    "remove_frame",
+                    "duplicate_frame",
+                    "update_frame_meta",
+                    "update_frame_content",
+                    "add_connection",
+                    "update_connection",
+                    "remove_connection",
+                    "set_frame_parent"
+                  ]
+                }
+              }
+            }
+          },
+          "simulation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "valid",
+              "resultBoardDigest",
+              "deltaFrames",
+              "deltaConnections",
+              "densityLevelAfter"
+            ],
+            "properties": {
+              "valid": { "type": "boolean" },
+              "resultBoardDigest": { "type": "string", "minLength": 8 },
+              "deltaFrames": { "type": "integer" },
+              "deltaConnections": { "type": "integer" },
+              "densityLevelAfter": { "type": "string", "enum": ["ok", "warn", "over"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

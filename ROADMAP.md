@@ -14,9 +14,11 @@ This document outlines the 12-month public roadmap for **Storyboard OS** followi
 
 ## Near-Term (Q1–Q2 2027 — `v1.6.x`)
 
-- **Interactive `TopologyToolbar` graph CRUD & Undo/Redo across Marketing and Cinematic:** Pair Marketing cycle-safe graph mutators (`addCampaignFrame`, `removeCampaignFrame`, `connectCampaignFrames`) and Cinematic shot-graph / multi-sequence CRUD with an in-memory `Ctrl+Z` undo/redo stack mounted into `@storyboard-os/app-shell`'s `topologyToolbarSlot`.
-- **Handbook versioning & fourth-vertical reference starter:** Version handbook routes (`/handbook/v1/`) ahead of any future `v2.0` schema changes and validate fourth-vertical onboarding using `docs/operator-playbook.md`.
-- **Additional community Post-C4 compile adapters:** Explore OpenTimelineIO (`.otio`) on Cinematic `formatVersion: 3` and Ink / Yarn Spinner on RPG `formatVersion: 1` strictly downstream of the C4 schema gates.
+Detailed cross-session architecture and 11-PR wave tracker: [`docs/v1.6-execution-plan.md`](docs/v1.6-execution-plan.md).
+
+- **Wave 1 (Track 6A) — Tier-0 graph primitives, 50-step Undo/Redo & cross-vertical `TopologyToolbar`:** Pure immutable graph mutation & Tarjan SCC / cycle-safe Kahn primitives in `@storyboard-os/core`, 50-step structural-sharing `useProjectHistory` + shared `TopologyToolbar` in `@storyboard-os/app-shell`, Marketing Pre-Launch Forward Projection (`MARKETING_DEPENDENCY_CYCLE`), and Cinematic active-sequence + undoable Reel sequence CRUD.
+- **Wave 2 (Track 6B) — Fourth vertical (`@storyboard-os/screenplay-domain` + `apps/screenplay-storyboard`):** 8 screenplay frame types, 7 connection types, table-read readiness signals, 3 Gold templates, isolated `screenplay-sb` IndexedDB store, `/scenes/*` SSG routes, `formatVersion: 1` C4 handoff schema, and Post-C4 Fountain (`.fountain`) + Final Draft XML (`.fdx`) compile adapters.
+- **Wave 3 (Track 6C) — Air-gapped Agent Sidecar CLI (`@storyboard-os/sidecar`), MCP v2 Server (`@storyboard-os/mcp`), and Contrastive `PatchReviewDrawer`:** Zero-egress browser collaboration across all 4 verticals using `.storyboard.json` Project Packs and Feature Pass C3 `.storyboard-patch.json` Contrastive Patch Proposals (`2..4` variants, human commit onto the Undo stack).
 
 ---
 
