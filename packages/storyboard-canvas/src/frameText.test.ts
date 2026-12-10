@@ -267,35 +267,42 @@ describe('clampBadgeText, resolveFrameBadges, and ariaLabel (F-CI-209)', () => {
     expect(clampBadgeText('  SHORT  ', 1)).toBe('SHORT');
     expect(clampBadgeText('   ')).toBe('');
     expect(clampBadgeText(null)).toBe('');
+    expect(clampBadgeText(undefined)).toBe('');
+    expect(clampBadgeText({})).toBe('');
+    expect(() => clampBadgeText('\ud83d')).not.toThrow();
+    expect(clampBadgeText('🚀'.repeat(13)).endsWith('…')).toBe(true);
+    expect(clampBadgeText('🚀'.repeat(13)).length).toBe(12);
     expect(MAX_BADGE_TEXT_LENGTH).toBe(12);
   });
 
-  it('merges defaultBadges and frame badges with id-based override deduplication', () => {
-    const defaults = [
-      { id: 'cat', text: 'DEFAULT', color: '#94a3b8', category: 'custom' as const },
-      { text: 'UNTAGGED', color: '#3b82f6' },
-    ];
-    const frameBadges = [
-      { id: 'cat', text: 'OVERRIDE', color: '#22c55e', variant: 'solid' as const },
-      { text: 'EXTRA', color: '#f97316', bg: '#1f0e00', variant: 'outline' as const },
-    ];
+  it('merges defaultBadges and frame badges with id-based override deduplication without mutating inputs', () => {
+    const defaults = Object.freeze([
+      Object.freeze({ id: 'cat', text: 'DEFAULT', color: '#94a3b8', category: 'custom' as const }),
+      Object.freeze({ text: 'UNTAGGED', color: '#3b82f6' }),
+    ]);
+    const frameBadges = Object.freeze([
+      Object.freeze({ id: 'cat', text: 'OVERRIDE', color: '#22c55e', variant: 'solid' as const }),
+      Object.freeze({ text: 'EXTRA', color: '#f97316', bg: '#1f0e00', variant: 'outline' as const }),
+    ]);
     expect(resolveFrameBadges(frameBadges, defaults).map(b => b.text)).toEqual([
       'UNTAGGED',
       'OVERRIDE',
       'EXTRA',
     ]);
+    expect(defaults.map(b => b.text)).toEqual(['DEFAULT', 'UNTAGGED']);
+    expect(frameBadges.map(b => b.text)).toEqual(['OVERRIDE', 'EXTRA']);
     expect(resolveFrameBadges(undefined, defaults).map(b => b.text)).toEqual(['DEFAULT', 'UNTAGGED']);
     expect(resolveFrameBadges(frameBadges, undefined).map(b => b.text)).toEqual(['OVERRIDE', 'EXTRA']);
   });
 
-  it('announces badge.ariaLabel in accessibleFrameName when provided', () => {
+  it('announces badge.ariaLabel in accessibleFrameName when provided and falls back when blank', () => {
     expect(
       accessibleFrameName({
         title: 'Opening Shot',
         type: 'shot',
         badges: [
           { text: 'CAM_WIDE_ANAMORPHIC', color: '#06b6d4', ariaLabel: 'Wide Anamorphic 35mm Camera' },
-          { text: 'VFX', color: '#a855f7' },
+          { text: 'VFX', color: '#a855f7', ariaLabel: '   ' },
         ],
       }),
     ).toBe('Opening Shot — FRAME — Wide Anamorphic 35mm Camera, VFX');
