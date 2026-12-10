@@ -175,6 +175,41 @@ export function reconcilePositions(
   };
 }
 
+export interface AutoFitSwapState {
+  readonly boardKey?: string;
+  readonly frameIds: ReadonlyArray<string>;
+}
+
+/**
+ * Pure detector for in-place storyboard swaps (F-CI-206).
+ *
+ * - Returns `false` on the initial mount (`prev === null`).
+ * - When `boardKey` is supplied on either side and differs from `prev.boardKey`,
+ *   returns `true` so callers switching sequences or loading imported packs
+ *   without unmounting `StoryboardCanvas` get a clean re-fit and position reset.
+ * - When `boardKey` is omitted on both sides, returns `true` only when both
+ *   frame-ID sets are non-empty and 100% disjoint (zero overlapping IDs), so
+ *   single-frame drags, edits, additions, deletions, and fan collapses never
+ *   hijack the user's camera.
+ */
+export function didBoardSwap(
+  prev: AutoFitSwapState | null,
+  next: AutoFitSwapState,
+): boolean {
+  if (prev === null) return false;
+  if (prev.boardKey !== undefined || next.boardKey !== undefined) {
+    return prev.boardKey !== next.boardKey;
+  }
+  if (prev.frameIds.length === 0 || next.frameIds.length === 0) {
+    return false;
+  }
+  const prevSet = new Set(prev.frameIds);
+  for (const id of next.frameIds) {
+    if (prevSet.has(id)) return false;
+  }
+  return true;
+}
+
 /**
  * Whether the autoFit effect should run a (re)fit.
  * Waits for a measured container and at least one frame so an empty first

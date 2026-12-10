@@ -39,9 +39,22 @@ export function cardBeatLine(summary: unknown): string {
   return sentence ? sentence[0].trim() : trimmed;
 }
 
+/** C2 visual chip character budget on Konva cards (F-CI-209). */
+export const MAX_BADGE_TEXT_LENGTH = 12;
+
+/** Clamp on-card badge label to <=12 chars with '…' so chips stay glanceable (C2). */
+export function clampBadgeText(text: unknown, maxLen = MAX_BADGE_TEXT_LENGTH): string {
+  if (typeof text !== 'string') return '';
+  const trimmed = text.trim();
+  if (trimmed.length === 0) return '';
+  const limit = Number.isFinite(maxLen) && maxLen >= 2 ? Math.floor(maxLen) : MAX_BADGE_TEXT_LENGTH;
+  if (trimmed.length <= limit) return trimmed;
+  return `${trimmed.slice(0, limit - 1)}…`;
+}
+
 /** Badges whose `text` is a non-empty string — skip the rest (F-13e44dcf). */
 export function badgesWithText(
-  badges: CanvasBadge[] | undefined,
+  badges: readonly CanvasBadge[] | undefined,
 ): CanvasBadge[] {
   if (!Array.isArray(badges) || badges.length === 0) return [];
   return badges.filter(
@@ -51,6 +64,26 @@ export function badgesWithText(
       typeof b.text === 'string' &&
       b.text.length > 0,
   );
+}
+
+/**
+ * Merge optional style `defaultBadges` with frame-level `badges` (F-CI-209).
+ * When both specify a matching `id`, the frame-level badge replaces the default.
+ */
+export function resolveFrameBadges(
+  frameBadges: readonly CanvasBadge[] | undefined,
+  defaultBadges?: readonly CanvasBadge[],
+): CanvasBadge[] {
+  const validDefaults = badgesWithText(defaultBadges);
+  const validFrame = badgesWithText(frameBadges);
+  if (validDefaults.length === 0) return validFrame;
+  if (validFrame.length === 0) return validDefaults;
+
+  const frameIds = new Set(
+    validFrame.map(b => b.id).filter((id): id is string => typeof id === 'string' && id.length > 0),
+  );
+  const keptDefaults = validDefaults.filter(b => !b.id || !frameIds.has(b.id));
+  return [...keptDefaults, ...validFrame];
 }
 
 /**
@@ -80,7 +113,7 @@ export function accessibleFrameName(
   const type = frameTypeLabel(frame.type, typeLabelFor);
   if (type) parts.push(type);
   const badgeText = badgesWithText(frame.badges)
-    .map(b => b.text)
+    .map(b => (typeof b.ariaLabel === 'string' && b.ariaLabel.trim() ? b.ariaLabel.trim() : b.text))
     .join(', ');
   if (badgeText) parts.push(badgeText);
   return parts.join(' — ');

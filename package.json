@@ -18,10 +18,11 @@
     "check": "pnpm run check:packages && pnpm run check:apps",
     "pack:smoke": "node .github/scripts/check-pack-contents.mjs",
     "check:spdx": "node .github/scripts/check-spdx.mjs",
+    "check:versions": "node .github/scripts/check-versions.mjs",
     "check:docs-commands": "node .github/scripts/check-docs-commands.mjs",
     "check:site-dist": "node .github/scripts/check-site-dist.mjs",
     "sbom": "cyclonedx-npm --ignore-npm-errors --omit dev --output-format JSON --output-file storyboard-os.cdx.json",
-    "verify": "pnpm run check:spdx && pnpm run check:docs-commands && pnpm run build:packages && pnpm run pack:smoke && pnpm run check && pnpm test && pnpm build"
+    "verify": "pnpm run check:spdx && pnpm run check:docs-commands && pnpm run build:packages && pnpm run check:versions && pnpm run pack:smoke && pnpm run check && pnpm test && pnpm build"
   },
   "engines": {
     "node": ">=22.13.0",

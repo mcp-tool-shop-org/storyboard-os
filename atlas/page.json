@@ -100,76 +100,56 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 9,
       "assigned": 0,
-      "changed": 5,
+      "changed": 21,
       "moved": 0,
-      "parts": 2,
+      "parts": 9,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `AGENTS.md`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs .github/scripts/check-docs-commands.mjs.",
+        "sentence": "CI now also runs .github/scripts/check-versions.mjs.",
         "subjects": [
           ".github/workflows/ci.yml",
-          ".github/scripts/check-docs-commands.mjs"
+          ".github/scripts/check-versions.mjs"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Publish to npm now also runs .github/scripts/check-docs-commands.mjs.",
+        "sentence": "Publish to npm now also runs .github/scripts/check-versions.mjs.",
         "subjects": [
           ".github/workflows/publish.yml",
-          ".github/scripts/check-docs-commands.mjs"
+          ".github/scripts/check-versions.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "apps/ is now also read by .github/scripts/check-docs-commands.mjs.",
+        "sentence": "packages/ is now also read by .github/scripts/check-versions.mjs.",
         "subjects": [
-          "apps/",
-          ".github/scripts/check-docs-commands.mjs"
+          "packages/",
+          ".github/scripts/check-versions.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "docs/ is now read by .github/scripts/check-docs-commands.mjs.",
+        "sentence": "packages/* is now read by .github/scripts/check-versions.mjs.",
         "subjects": [
-          "docs/",
-          ".github/scripts/check-docs-commands.mjs"
+          "packages/*",
+          ".github/scripts/check-versions.mjs"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "docs/schemas/campaign-handoff.schema.json is now read by .github/scripts/check-docs-commands.mjs.",
-        "subjects": [
-          "docs/schemas/campaign-handoff.schema.json",
-          ".github/scripts/check-docs-commands.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 19 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 5 changed content, across 2 parts.",
+        "sentence": "9 files added and 21 changed content, across 9 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
-      "generatedAt": "2026-12-10T01:28:08.504Z"
+      "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91",
+      "generatedAt": "2026-12-10T02:47:04.326Z"
     },
     "unchanged": false
   },
@@ -178,9 +158,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7fae969b4e35c8d765040c9e6692a6322ab7bf91",
+  "commit": "25c8d210473732bd78215f3cb0e211868400af99",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (8), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
+  "derived": "15 parts, mostly TypeScript (212 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -204,7 +184,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "cinematic-storyboard",
@@ -214,7 +194,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "marketing-storyboard",
@@ -224,7 +204,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "rpg-storyboard",
@@ -234,7 +214,7 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "site",
@@ -244,22 +224,22 @@
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 12
+          "files": 13
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
@@ -267,6 +247,7 @@
         ".github/scripts/check-pack-contents.mjs",
         ".github/scripts/check-site-dist.mjs",
         ".github/scripts/check-spdx.mjs",
+        ".github/scripts/check-versions.mjs",
         "apps/cinematic-storyboard/astro.config.mjs",
         "apps/cinematic-storyboard/src/",
         "apps/marketing-storyboard/astro.config.mjs",
@@ -333,8 +314,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 69,
-      "runsMore": 126,
+      "runsCount": 70,
+      "runsMore": 127,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -367,7 +348,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "cinematic-storyboard",
@@ -377,7 +358,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "marketing-storyboard",
@@ -387,7 +368,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 23
+          "files": 24
         },
         {
           "boundary": "rpg-storyboard",
@@ -397,33 +378,34 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "storyboard-canvas",
           "depth": 0,
-          "files": 24
+          "files": 25
         },
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 12
+          "files": 13
         },
         {
           "boundary": "storyboard-routing",
           "depth": 0,
-          "files": 4
+          "files": 6
         },
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
         ".github/scripts/check-docs-commands.mjs",
         ".github/scripts/check-pack-contents.mjs",
         ".github/scripts/check-spdx.mjs",
+        ".github/scripts/check-versions.mjs",
         ".github/scripts/publish-package.sh",
         "apps/cinematic-storyboard/astro.config.mjs",
         "apps/cinematic-storyboard/src/",
@@ -489,8 +471,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 67,
-      "runsMore": 123,
+      "runsCount": 68,
+      "runsMore": 124,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -667,7 +649,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T02:47:04.326Z",
+  "generatedAt": "2026-12-10T02:58:19.074Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "15 reads go to a path their caller passes, not to this repository.",

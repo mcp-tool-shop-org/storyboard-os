@@ -15,6 +15,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { createStoryboardRoutes } from './routes';
+import { parseBoardRoute, parseProjectRoute } from './parseBoardRoute';
+import { VERSION } from './version';
 
 describe('createStoryboardRoutes — base path normalization', () => {
   it('keeps a clean base path verbatim', () => {
@@ -159,5 +161,108 @@ describe('createStoryboardRoutes — multiple configs do not share state', () =>
     const screenplay = createStoryboardRoutes({ storyboardBasePath: '/scenes' });
     expect(rpg.boardRoute('quest-01')).toBe('/storyboards/quest-01');
     expect(screenplay.boardRoute('act-1')).toBe('/scenes/act-1');
+  });
+});
+
+describe('VERSION export (F-CI-207)', () => {
+  it('exports a non-empty semver string', () => {
+    expect(VERSION).toMatch(/^\d+\.\d+\.\d+/);
+  });
+});
+
+describe('parseBoardRoute & parseProjectRoute (F-CI-204)', () => {
+  const rpg = createStoryboardRoutes({ storyboardBasePath: '/storyboards' });
+  const marketing = createStoryboardRoutes({
+    storyboardBasePath: '/campaigns',
+    siteBasePath: '/storyboard-os',
+  });
+
+  it('parses canonical board, frame, and project routes symmetrically', () => {
+    expect(rpg.parseBoardRoute(rpg.boardRoute('quest-01'))).toEqual({ boardId: 'quest-01' });
+    expect(rpg.parseBoardRoute(rpg.frameRoute('quest-01', 'hook-1'))).toEqual({
+      boardId: 'quest-01',
+      frameId: 'hook-1',
+    });
+    expect(rpg.parseProjectRoute(rpg.projectRoute('tollhouse-ledger'))).toEqual({
+      projectId: 'tollhouse-ledger',
+    });
+  });
+
+  it('handles Unicode IDs, trailing slashes, query strings, hashes, and full https URLs', () => {
+    expect(parseBoardRoute('/storyboards/%E7%89%A9%E8%AA%9E/')).toEqual({ boardId: '物語' });
+    expect(parseBoardRoute('/storyboards/quest-01?tab=spec#top')).toEqual({ boardId: 'quest-01' });
+    expect(parseBoardRoute('/storyboards/quest-01#frag')).toEqual({ boardId: 'quest-01' });
+    expect(
+      parseBoardRoute('https://mcp-tool-shop-org.github.io/storyboard-os/campaigns/campaign-01/frames/beat-1/', {
+        storyboardBasePath: '/campaigns/',
+        siteBasePath: '/storyboard-os/',
+      }),
+    ).toEqual({ boardId: 'campaign-01', frameId: 'beat-1' });
+    expect(marketing.parseBoardRoute('/storyboard-os/campaigns/template-product_launch')).toEqual({
+      boardId: 'template-product_launch',
+    });
+    expect(marketing.parseProjectRoute('/storyboard-os/projects/p-1?x=1')).toEqual({
+      projectId: 'p-1',
+    });
+  });
+
+  it('normalizes leading-slash-omitted base paths and root base path', () => {
+    expect(parseBoardRoute('/campaigns/c1', { storyboardBasePath: 'campaigns' })).toEqual({
+      boardId: 'c1',
+    });
+    expect(parseBoardRoute('/c1', { storyboardBasePath: '' })).toEqual({ boardId: 'c1' });
+    expect(parseBoardRoute('/c1', { storyboardBasePath: '/' })).toEqual({ boardId: 'c1' });
+  });
+
+  it('rejects segment-boundary prefix collisions on siteBasePath and storyboardBasePath', () => {
+    expect(
+      parseBoardRoute('/storyboard-os-evil/campaigns/c1', {
+        storyboardBasePath: '/campaigns',
+        siteBasePath: '/storyboard-os',
+      }),
+    ).toBeNull();
+    expect(parseBoardRoute('/storyboards-other/quest-01')).toBeNull();
+    expect(parseBoardRoute('/storyboards')).toBeNull();
+    expect(parseBoardRoute('/storyboards/')).toBeNull();
+    expect(parseProjectRoute('/projects')).toBeNull();
+    expect(parseProjectRoute('/projects/')).toBeNull();
+    expect(parseProjectRoute('/projects/p1/extra')).toBeNull();
+    expect(parseProjectRoute('/other/p1')).toBeNull();
+    expect(parseProjectRoute('/wrong/projects/p1', { siteBasePath: '/storyboard-os' })).toBeNull();
+  });
+
+  it('rejects non-strings, oversize inputs, non-http(s) schemes, open redirects, backslashes, and interior //', () => {
+    expect(parseBoardRoute(null)).toBeNull();
+    expect(parseBoardRoute(undefined)).toBeNull();
+    expect(parseBoardRoute(42)).toBeNull();
+    expect(parseBoardRoute('')).toBeNull();
+    expect(parseBoardRoute(`/storyboards/${'a'.repeat(2050)}`)).toBeNull();
+    expect(parseBoardRoute('//evil.example/storyboards/quest-01')).toBeNull();
+    expect(parseBoardRoute('javascript:alert(1)')).toBeNull();
+    expect(parseBoardRoute('ftp://example.com/storyboards/quest-01')).toBeNull();
+    expect(parseBoardRoute('http://[invalid-url')).toBeNull();
+    expect(parseBoardRoute('storyboards/quest-01')).toBeNull();
+    expect(parseBoardRoute('/storyboards\\quest-01')).toBeNull();
+    expect(parseBoardRoute('/storyboards//quest-01')).toBeNull();
+    expect(parseBoardRoute('/storyboards/quest-01//')).toBeNull();
+    expect(parseBoardRoute('/storyboards/quest-01/other/f1')).toBeNull();
+    expect(parseBoardRoute('/storyboards/quest-01/frames/f1/extra')).toBeNull();
+    expect(parseProjectRoute(null)).toBeNull();
+  });
+
+  it('rejects malformed percent-encoding, dot traversal, decoded separators, blank IDs, and control bytes', () => {
+    expect(parseBoardRoute('/storyboards/%E0%A4%A')).toBeNull();
+    expect(parseBoardRoute('/storyboards/%ZZ')).toBeNull();
+    expect(parseBoardRoute('/storyboards/quest-01/frames/%ZZ')).toBeNull();
+    expect(parseBoardRoute('/storyboards/.')).toBeNull();
+    expect(parseBoardRoute('/storyboards/..')).toBeNull();
+    expect(parseBoardRoute('/storyboards/%2E')).toBeNull();
+    expect(parseBoardRoute('/storyboards/%2E%2E')).toBeNull();
+    expect(parseBoardRoute('/storyboards/a%2Fb')).toBeNull();
+    expect(parseBoardRoute('/storyboards/a%5Cb')).toBeNull();
+    expect(parseBoardRoute('/storyboards/%20%20')).toBeNull();
+    expect(parseBoardRoute('/storyboards/foo%00bar')).toBeNull();
+    expect(parseBoardRoute('/storyboards/foo%7Fbar')).toBeNull();
+    expect(parseProjectRoute('/projects/%2E%2E')).toBeNull();
   });
 });

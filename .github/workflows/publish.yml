@@ -90,6 +90,7 @@ jobs:
           pnpm run check:spdx
           pnpm run check:docs-commands
           pnpm run build:packages
+          pnpm run check:versions
           pnpm run check
           pnpm test
           pnpm build

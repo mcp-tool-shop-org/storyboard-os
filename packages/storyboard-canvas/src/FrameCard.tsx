@@ -10,6 +10,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { useEffect, useRef } from 'react';
 import { Group, Rect, Text } from 'react-konva';
 import Konva from 'konva';
 import type { KonvaEventObject } from 'konva/lib/Node';
@@ -17,9 +18,10 @@ import type { CanvasFrame, CanvasFrameStyle, CanvasBadge } from './types';
 import { DEFAULT_FRAME_STYLE, TYPE_BAR_HEIGHT } from './defaults';
 import { ensureFiniteSize } from './positions';
 import {
-  badgesWithText,
   cardBeatLine,
+  clampBadgeText,
   frameDisplayTitle,
+  resolveFrameBadges,
 } from './frameText';
 import { typeBarLabelFill } from './typeBarFill';
 
@@ -120,8 +122,9 @@ function layoutBadges(badges: CanvasBadge[], innerWidth: number): BadgeLayout {
 
   for (let i = 0; i < badges.length; i++) {
     const badge = badges[i];
-    let w = badgeWidth(badge.text);
-    let clamped = false;
+    const displayText = clampBadgeText(badge.text) || badge.text;
+    let w = badgeWidth(displayText);
+    let clamped = displayText !== badge.text;
 
     // A single chip wider than the card: clamp its box to the card width and
     // let the Konva Text ellipsis truncate the label.
@@ -215,8 +218,24 @@ export default function FrameCard({
   const { width, height } = ensureFiniteSize(frame.size, frame.id);
   const title = frameDisplayTitle(frame.title);
   const summary = cardBeatLine(frame.summary);
-  const badges = badgesWithText(frame.badges);
+  const badges = resolveFrameBadges(frame.badges, style.defaultBadges);
   const innerWidth = width - PADDING * 2;
+
+  // F-CI-205: keep the imperative Konva.Group synchronized with the authoritative
+  // `position` prop after drag completion or parent reset, without mutating
+  // react-konva's process-global strict mode flag.
+  const groupRef = useRef<Konva.Group>(null);
+  const isDraggingRef = useRef(false);
+
+  useEffect(() => {
+    if (isDraggingRef.current) return;
+    const node = groupRef.current;
+    if (!node) return;
+    if (node.x() !== position.x || node.y() !== position.y) {
+      node.position({ x: position.x, y: position.y });
+      node.getLayer()?.batchDraw();
+    }
+  }, [position.x, position.y]);
 
   // VP-010: lay badges out (measured widths, wrap, clamp) instead of a naive
   // left-to-right stack that overruns a 4-badge cinematic row.
@@ -237,7 +256,12 @@ export default function FrameCard({
   // Top y of the whole badge block (bottom-anchored inside the card).
   const badgeBlockY = height - layout.areaHeight - BADGE_BOTTOM_MARGIN;
 
+  function handleDragStart() {
+    isDraggingRef.current = true;
+  }
+
   function handleDragEnd(e: KonvaEventObject<DragEvent>) {
+    isDraggingRef.current = false;
     onDragEnd(frame.id, e.target.x(), e.target.y());
   }
 
@@ -258,9 +282,11 @@ export default function FrameCard({
 
   return (
     <Group
+      ref={groupRef}
       x={position.x}
       y={position.y}
       draggable
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onClick={handleClick}
       onTap={handleClick}
@@ -280,6 +306,7 @@ export default function FrameCard({
         fill={style.bg}
         stroke={isSelected ? '#f8fafc' : style.accent}
         strokeWidth={isSelected ? 2.5 : 1.5}
+        dash={style.borderDash ? [...style.borderDash] : undefined}
       />
 
       {/* Type color bar */}
@@ -364,38 +391,51 @@ export default function FrameCard({
       {/* Badge area — domain-provided chips, measured + wrapped, bottom-anchored */}
       {hasBadges && (
         <Group x={PADDING} y={badgeBlockY}>
-          {layout.placed.map((p, i) => (
-            <Group key={`${p.badge.text}-${i}`} x={p.x} y={p.y}>
-              {/* Badge fill (very subtle tint) */}
-              <Rect
-                width={p.width} height={BADGE_HEIGHT}
-                cornerRadius={3}
-                fill={p.badge.color}
-                opacity={0.12}
-              />
-              {/* Badge border */}
-              <Rect
-                width={p.width} height={BADGE_HEIGHT}
-                cornerRadius={3}
-                stroke={p.badge.color}
-                strokeWidth={1}
-                opacity={0.55}
-              />
-              {/* Badge label — clamped chips get a bounded width + ellipsis */}
-              <Text
-                x={BADGE_PADDING_X}
-                y={Math.floor((BADGE_HEIGHT - BADGE_FONT_SIZE) / 2) - 1}
-                width={p.clamped ? Math.max(0, p.width - BADGE_PADDING_X * 2) : undefined}
-                text={p.badge.text}
-                fontSize={BADGE_FONT_SIZE}
-                fontStyle="bold"
-                fill={p.badge.color}
-                letterSpacing={BADGE_LETTER_SPACING}
-                wrap="none"
-                ellipsis={p.clamped}
-              />
-            </Group>
-          ))}
+          {layout.placed.map((p, i) => {
+            const displayText = clampBadgeText(p.badge.text) || p.badge.text;
+            const variant = p.badge.variant ?? 'subtle';
+            const fillColor = p.badge.bg ?? p.badge.color;
+            const fillOpacity =
+              variant === 'solid' ? 0.92 : variant === 'outline' ? 0 : p.badge.bg ? 0.85 : 0.12;
+            const textColor =
+              variant === 'solid'
+                ? typeBarLabelFill(fillColor, style.bg)
+                : (style.badgeTextColor ?? p.badge.color);
+            return (
+              <Group key={`${p.badge.id ?? p.badge.text}-${i}`} x={p.x} y={p.y}>
+                {/* Badge fill */}
+                {fillOpacity > 0 && (
+                  <Rect
+                    width={p.width} height={BADGE_HEIGHT}
+                    cornerRadius={3}
+                    fill={fillColor}
+                    opacity={fillOpacity}
+                  />
+                )}
+                {/* Badge border */}
+                <Rect
+                  width={p.width} height={BADGE_HEIGHT}
+                  cornerRadius={3}
+                  stroke={p.badge.color}
+                  strokeWidth={1}
+                  opacity={variant === 'outline' ? 0.85 : 0.55}
+                />
+                {/* Badge label — C2 clamped <=12 chars, ellipsis when card-width-constrained */}
+                <Text
+                  x={BADGE_PADDING_X}
+                  y={Math.floor((BADGE_HEIGHT - BADGE_FONT_SIZE) / 2) - 1}
+                  width={p.clamped ? Math.max(0, p.width - BADGE_PADDING_X * 2) : undefined}
+                  text={displayText}
+                  fontSize={BADGE_FONT_SIZE}
+                  fontStyle="bold"
+                  fill={textColor}
+                  letterSpacing={BADGE_LETTER_SPACING}
+                  wrap="none"
+                  ellipsis={p.clamped}
+                />
+              </Group>
+            );
+          })}
         </Group>
       )}
     </Group>

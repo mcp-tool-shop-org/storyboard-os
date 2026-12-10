@@ -5,10 +5,13 @@ import { describe, it, expect } from 'vitest';
 import { DEFAULT_FRAME_STYLE, DEFAULT_CONNECTION_STYLE } from './defaults';
 import {
   UNTITLED_FRAME,
+  MAX_BADGE_TEXT_LENGTH,
   frameDisplayTitle,
   frameDisplaySummary,
   cardBeatLine,
+  clampBadgeText,
   badgesWithText,
+  resolveFrameBadges,
   frameTypeLabel,
   accessibleFrameName,
   connectionVisibleLabel,
@@ -252,5 +255,49 @@ describe('accessibleConnectionName', () => {
         ),
       ).toBe(' to ');
     }
+  });
+});
+
+describe('clampBadgeText, resolveFrameBadges, and ariaLabel (F-CI-209)', () => {
+  it('clamps badge labels to <=12 chars with ellipsis and handles invalid inputs safely', () => {
+    expect(clampBadgeText('STATE')).toBe('STATE');
+    expect(clampBadgeText('TWELVE_CHARS')).toBe('TWELVE_CHARS');
+    expect(clampBadgeText('THIRTEEN_CHAR')).toBe('THIRTEEN_CH…');
+    expect(clampBadgeText('  LONG_CUSTOM_BADGE  ', 8)).toBe('LONG_CU…');
+    expect(clampBadgeText('  SHORT  ', 1)).toBe('SHORT');
+    expect(clampBadgeText('   ')).toBe('');
+    expect(clampBadgeText(null)).toBe('');
+    expect(MAX_BADGE_TEXT_LENGTH).toBe(12);
+  });
+
+  it('merges defaultBadges and frame badges with id-based override deduplication', () => {
+    const defaults = [
+      { id: 'cat', text: 'DEFAULT', color: '#94a3b8', category: 'custom' as const },
+      { text: 'UNTAGGED', color: '#3b82f6' },
+    ];
+    const frameBadges = [
+      { id: 'cat', text: 'OVERRIDE', color: '#22c55e', variant: 'solid' as const },
+      { text: 'EXTRA', color: '#f97316', bg: '#1f0e00', variant: 'outline' as const },
+    ];
+    expect(resolveFrameBadges(frameBadges, defaults).map(b => b.text)).toEqual([
+      'UNTAGGED',
+      'OVERRIDE',
+      'EXTRA',
+    ]);
+    expect(resolveFrameBadges(undefined, defaults).map(b => b.text)).toEqual(['DEFAULT', 'UNTAGGED']);
+    expect(resolveFrameBadges(frameBadges, undefined).map(b => b.text)).toEqual(['OVERRIDE', 'EXTRA']);
+  });
+
+  it('announces badge.ariaLabel in accessibleFrameName when provided', () => {
+    expect(
+      accessibleFrameName({
+        title: 'Opening Shot',
+        type: 'shot',
+        badges: [
+          { text: 'CAM_WIDE_ANAMORPHIC', color: '#06b6d4', ariaLabel: 'Wide Anamorphic 35mm Camera' },
+          { text: 'VFX', color: '#a855f7' },
+        ],
+      }),
+    ).toBe('Opening Shot — FRAME — Wide Anamorphic 35mm Camera, VFX');
   });
 });

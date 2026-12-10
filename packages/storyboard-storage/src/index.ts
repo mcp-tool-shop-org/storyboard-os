@@ -6,6 +6,8 @@
 // Domain-agnostic browser persistence for Storyboard OS verticals.
 // ─────────────────────────────────────────────────────────────────────────────
 
+export { VERSION } from './version';
+
 export { createProjectStore } from './store';
 
 export {
