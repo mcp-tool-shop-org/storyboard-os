@@ -107,110 +107,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 22,
+      "added": 0,
       "assigned": 0,
-      "changed": 6,
+      "changed": 2,
       "moved": 0,
-      "parts": 5,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "screenplay-storyboard-domain now imports storyboard-core.",
-        "subjects": [
-          "screenplay-storyboard-domain",
-          "storyboard-core"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs packages/screenplay-storyboard-domain/src/project.test.ts and packages/screenplay-storyboard-domain/src/screenplay.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/screenplay-storyboard-domain/src/project.test.ts",
-          "packages/screenplay-storyboard-domain/src/screenplay.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also builds packages/screenplay-storyboard-domain/src/index.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/screenplay-storyboard-domain/src/index.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/screenplay-storyboard-domain/src/project.test.ts and packages/screenplay-storyboard-domain/src/screenplay.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/screenplay-storyboard-domain/src/project.test.ts",
-          "packages/screenplay-storyboard-domain/src/screenplay.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "docs/schemas/screenplay-handoff.json is now read by .github/scripts/check-docs-commands.mjs.",
-        "subjects": [
-          "docs/schemas/screenplay-handoff.json",
-          ".github/scripts/check-docs-commands.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/screenplay-storyboard-domain/ is now read by .github/scripts/check-pack-contents.mjs.",
-        "subjects": [
-          "packages/screenplay-storyboard-domain/",
-          ".github/scripts/check-pack-contents.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/screenplay-storyboard-domain/package.json is now read by .github/scripts/check-pack-contents.mjs.",
-        "subjects": [
-          "packages/screenplay-storyboard-domain/package.json",
-          ".github/scripts/check-pack-contents.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "screenplay-storyboard-domain is a new part, drawn from `packages/screenplay-storyboard-domain/**`.",
-        "subjects": [
-          "screenplay-storyboard-domain"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "22 files added and 6 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-10; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0a7ea4f60fdfadeddb5a4e00316a67d12671ca21",
-      "generatedAt": "2026-12-10T10:42:23.583Z"
+      "commit": "5c5377c63b3838bebfe032a6bb3b6a7f904a9d3d",
+      "generatedAt": "2026-12-10T11:12:40.076Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9df3bb0ed64d0e179002a1fa2c01affe1f1b1dea",
+  "commit": "fc16200f3840d5de9bca2166bbfe067de202ab35",
   "defaultBranch": "main",
-  "derived": "17 parts, mostly TypeScript (257 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 14 parts. It deploys a site to GitHub Pages.",
+  "derived": "17 parts, mostly TypeScript (261 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 14 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -271,7 +196,7 @@
         {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
-          "files": 14
+          "files": 18
         },
         {
           "boundary": "site",
@@ -358,6 +283,7 @@
         "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
         "packages/rpg-storyboard-domain/src/templates.test.ts",
         "packages/rpg-storyboard-domain/src/worldForge.test.ts",
+        "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts",
         "packages/screenplay-storyboard-domain/src/project.test.ts",
         "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
@@ -389,8 +315,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 83,
-      "runsMore": 139,
+      "runsCount": 84,
+      "runsMore": 140,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -460,7 +386,7 @@
         {
           "boundary": "screenplay-storyboard-domain",
           "depth": 0,
-          "files": 14
+          "files": 18
         },
         {
           "boundary": "storyboard-app-shell",
@@ -542,6 +468,7 @@
         "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
         "packages/rpg-storyboard-domain/src/templates.test.ts",
         "packages/rpg-storyboard-domain/src/worldForge.test.ts",
+        "packages/screenplay-storyboard-domain/src/compile.fuzz.test.ts",
         "packages/screenplay-storyboard-domain/src/project.test.ts",
         "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
@@ -571,8 +498,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 81,
-      "runsMore": 136,
+      "runsCount": 82,
+      "runsMore": 137,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -759,7 +686,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T11:05:21.191Z",
+  "generatedAt": "2026-12-10T11:17:42.887Z",
   "limits": [
     "1 write and 7 reads use paths built at run time and are not named here.",
     "17 reads go to a path their caller passes, not to this repository.",
@@ -799,15 +726,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 87,
+  "testFiles": 88,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
-    "screenplay-storyboard-domain": 2,
+    "screenplay-storyboard-domain": 3,
     "storyboard-app-shell": 9,
     "storyboard-canvas": 13,
-    "storyboard-core": 52,
+    "storyboard-core": 53,
     "storyboard-routing": 2,
     "storyboard-storage": 5
   },

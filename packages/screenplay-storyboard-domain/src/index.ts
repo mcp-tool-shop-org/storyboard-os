@@ -150,3 +150,18 @@ export type {
   AddScreenplayConnectionInput,
   ScreenplayConnectionPatch,
 } from './project';
+
+export { gateScreenplayHandoff } from './compileGate';
+
+export {
+  escapeFountainDelimiters,
+  compileScreenplayToFountain,
+} from './compileFountain';
+export type { FountainCompileOptions } from './compileFountain';
+
+export {
+  sanitizeXml10Text,
+  escapeXml,
+  compileScreenplayToFdx,
+} from './compileFdx';
+export type { FdxCompileOptions } from './compileFdx';
