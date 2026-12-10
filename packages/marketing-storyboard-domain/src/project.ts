@@ -11,8 +11,30 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { Storyboard, MarketingTemplateId, MarketingFrameContent, FrameAnnotation } from './schema';
+import {
+    addConnection as coreAddConnection,
+    addFrame as coreAddFrame,
+    duplicateFrame as coreDuplicateFrame,
+    measureBoardDensity,
+    removeConnection as coreRemoveConnection,
+    removeFrameCascade as coreRemoveFrameCascade,
+    updateConnection as coreUpdateConnection,
+    DENSITY_SOFT_CAP,
+    DENSITY_HARD_CAP,
+    type BoardDensity,
+} from '@storyboard-os/core';
+import type {
+    Storyboard,
+    StoryboardFrame,
+    StoryboardConnection,
+    MarketingFrameType,
+    MarketingConnectionType,
+    MarketingTemplateId,
+    MarketingFrameContent,
+    FrameAnnotation,
+} from './schema';
 import { createCampaignFromTemplate } from './templates';
+import { validateMarketingStoryboard, type StoryboardValidationError } from './validate';
 
 // ─── Progress types ───────────────────────────────────────────────────────────
 
@@ -407,4 +429,351 @@ export function setTestCriterionComplete(
             },
         },
     };
+}
+
+// ─── Campaign Topology CRUD (Wave 1 PR-03) ───────────────────────────────────
+
+export const MARKETING_FRAME_TYPES: readonly MarketingFrameType[] = [
+    'audience',
+    'message',
+    'touchpoint',
+    'asset',
+    'approval',
+    'launch_event',
+    'conversion',
+    'follow_up',
+    'measurement',
+];
+
+export const MARKETING_CONNECTION_TYPES: readonly MarketingConnectionType[] = [
+    'sequence',
+    'choice',
+    'dependency',
+    'approval',
+    'consequence',
+    'optional',
+];
+
+const MARKETING_FRAME_TYPE_SET = new Set<string>(MARKETING_FRAME_TYPES);
+const MARKETING_CONN_TYPE_SET = new Set<string>(MARKETING_CONNECTION_TYPES);
+
+const NEW_FRAME_W = 240;
+const NEW_FRAME_H = 148;
+const NEW_FRAME_GAP = 280;
+
+export type MarketingTopologyFailReason =
+    | 'density_over'
+    | 'invalid_type'
+    | 'unknown_frame'
+    | 'last_frame'
+    | 'missing_endpoint'
+    | 'self_loop'
+    | 'duplicate_edge'
+    | 'dependency_cycle'
+    | 'unknown_connection'
+    | 'validation';
+
+export interface MarketingTopologyOk {
+    readonly ok: true;
+    readonly project: MarketingStoryboardProject;
+    readonly density: BoardDensity;
+    readonly warning?: string;
+    readonly frameId?: string;
+    readonly connectionId?: string;
+}
+
+export interface MarketingTopologyFail {
+    readonly ok: false;
+    readonly reason: MarketingTopologyFailReason;
+    readonly message: string;
+    readonly density?: BoardDensity;
+    readonly errors?: readonly StoryboardValidationError[];
+}
+
+export type MarketingTopologyResult = MarketingTopologyOk | MarketingTopologyFail;
+
+export interface AddMarketingFrameInput {
+    readonly type: MarketingFrameType;
+    readonly title?: string;
+    readonly summary?: string;
+    readonly position?: FramePosition;
+}
+
+export interface AddMarketingConnectionInput {
+    readonly fromFrameId: string;
+    readonly toFrameId: string;
+    readonly type: MarketingConnectionType;
+    readonly label?: string;
+}
+
+export interface MarketingConnectionPatch {
+    readonly type?: MarketingConnectionType;
+    readonly label?: string | null;
+}
+
+function defaultMarketingFrameTitle(type: MarketingFrameType): string {
+    switch (type) {
+        case 'audience':     return 'New Audience';
+        case 'message':      return 'New Message';
+        case 'touchpoint':   return 'New Touchpoint';
+        case 'asset':        return 'New Asset';
+        case 'approval':     return 'New Approval Gate';
+        case 'launch_event': return 'New Launch Event';
+        case 'conversion':   return 'New Conversion';
+        case 'follow_up':    return 'New Follow-Up';
+        case 'measurement':  return 'New Measurement';
+    }
+}
+
+/** Seed required fields for every marketing frame type so new beats pass validation immediately. */
+export function defaultMarketingFrameContent(type: MarketingFrameType): MarketingFrameContent {
+    switch (type) {
+        case 'audience':
+            return { objective: 'Define target audience segment', audienceSegment: 'Target segment (to specify)' };
+        case 'message':
+            return { objective: 'Articulate core campaign claim', messageClaim: 'Core claim (to specify)' };
+        case 'touchpoint':
+            return { objective: 'Specify channel placement', channel: 'Channel (to specify)' };
+        case 'asset':
+            return { objective: 'Produce required campaign asset', requiredAssets: ['Primary asset (to specify)'] };
+        case 'approval':
+            return { objective: 'Clear stakeholder sign-off', approvalRequirements: ['Stakeholder sign-off (to specify)'] };
+        case 'launch_event':
+            return { objective: 'Execute public launch moment', requiredAssets: ['Launch announcement (to specify)'] };
+        case 'conversion':
+            return { objective: 'Drive measurable conversion action', conversionGoal: 'Conversion goal (to specify)' };
+        case 'follow_up':
+            return { objective: 'Sustain post-launch engagement' };
+        case 'measurement':
+            return { objective: 'Track post-launch outcome signals', metrics: ['Primary KPI (to specify)'] };
+    }
+}
+
+function nextMarketingPosition(frames: readonly StoryboardFrame[]): FramePosition {
+    if (frames.length === 0) return { x: 80, y: 200 };
+    let maxX = -Infinity;
+    let yAtMax = 200;
+    for (const f of frames) {
+        if (f.position.x >= maxX) {
+            maxX = f.position.x;
+            yAtMax = f.position.y;
+        }
+    }
+    return { x: maxX + NEW_FRAME_GAP, y: yAtMax };
+}
+
+function omitMarketingFrameProgress(progress: ProjectProgress, frameId: string): ProjectProgress {
+    if (!(frameId in progress.frames)) return progress;
+    const { [frameId]: _dropped, ...frames } = progress.frames;
+    return { frames };
+}
+
+function marketingDensityWarning(density: BoardDensity): string | undefined {
+    if (density.level === 'over') {
+        return `Board reached the ${DENSITY_HARD_CAP}-frame hard cap. Split this campaign or remove unused beats before adding more.`;
+    }
+    if (density.level === 'warn') {
+        return `Board has ${density.frameCount} beats (soft cap ${DENSITY_SOFT_CAP}). Consider keeping launch phases concise.`;
+    }
+    return undefined;
+}
+
+function failMarketingTopology(
+    reason: MarketingTopologyFailReason,
+    message: string,
+    extras?: { density?: BoardDensity; errors?: readonly StoryboardValidationError[] },
+): MarketingTopologyFail {
+    return { ok: false, reason, message, ...extras };
+}
+
+function commitMarketingTopology(
+    project: MarketingStoryboardProject,
+    storyboard: Storyboard,
+    progress: ProjectProgress,
+    extras?: { frameId?: string; connectionId?: string },
+): MarketingTopologyResult {
+    const density = measureBoardDensity(storyboard);
+    const validation = validateMarketingStoryboard(storyboard);
+    if (!validation.valid) {
+        const hasCycle = validation.errors.some(e => e.code === 'MARKETING_DEPENDENCY_CYCLE');
+        return failMarketingTopology(
+            hasCycle ? 'dependency_cycle' : 'validation',
+            validation.errors[0]?.message ?? 'Campaign board is invalid after this change.',
+            { density, errors: validation.errors },
+        );
+    }
+    return {
+        ok: true,
+        project: {
+            ...project,
+            updatedAt: new Date().toISOString(),
+            storyboard,
+            progress,
+        },
+        density,
+        warning: marketingDensityWarning(density),
+        frameId: extras?.frameId,
+        connectionId: extras?.connectionId,
+    };
+}
+
+/** Add one marketing campaign beat. Enforces hard density cap; wires zero automatic edges (C3). */
+export function addMarketingFrame(
+    project: MarketingStoryboardProject,
+    input: AddMarketingFrameInput,
+): MarketingTopologyResult {
+    const densityNow = measureBoardDensity(project.storyboard);
+    if (densityNow.level === 'over') {
+        return failMarketingTopology(
+            'density_over',
+            `Cannot add a beat — the board is at the ${DENSITY_HARD_CAP}-frame cap.`,
+            { density: densityNow },
+        );
+    }
+    if (!MARKETING_FRAME_TYPE_SET.has(input.type)) {
+        return failMarketingTopology('invalid_type', `Unknown marketing frame type "${input.type}".`);
+    }
+
+    const id = `frm-${crypto.randomUUID()}`;
+    const frame: StoryboardFrame = {
+        id,
+        type: input.type,
+        title: input.title?.trim() || defaultMarketingFrameTitle(input.type),
+        summary: input.summary?.trim() || 'Author this campaign beat.',
+        position: input.position ?? nextMarketingPosition(project.storyboard.frames),
+        size: { width: NEW_FRAME_W, height: NEW_FRAME_H },
+        content: defaultMarketingFrameContent(input.type),
+        annotations: [],
+    };
+
+    const added = coreAddFrame(project.storyboard, frame);
+    if (!added.ok) {
+        return failMarketingTopology('validation', added.message);
+    }
+    return commitMarketingTopology(project, added.storyboard, project.progress, { frameId: id });
+}
+
+/** Duplicate an existing marketing beat with offset coordinates, re-keyed annotations, and zero auto-edges (C3). */
+export function duplicateMarketingFrame(
+    project: MarketingStoryboardProject,
+    sourceFrameId: string,
+    opts?: { readonly dx?: number; readonly dy?: number; readonly titleSuffix?: string },
+): MarketingTopologyResult {
+    const densityNow = measureBoardDensity(project.storyboard);
+    if (densityNow.level === 'over') {
+        return failMarketingTopology(
+            'density_over',
+            `Cannot duplicate a beat — the board is at the ${DENSITY_HARD_CAP}-frame cap.`,
+            { density: densityNow },
+        );
+    }
+    const newId = `frm-${crypto.randomUUID()}`;
+    const dup = coreDuplicateFrame(project.storyboard, sourceFrameId, newId, opts);
+    if (!dup.ok) {
+        return failMarketingTopology('unknown_frame', dup.message);
+    }
+    return commitMarketingTopology(project, dup.storyboard, project.progress, { frameId: newId });
+}
+
+/** Remove a marketing beat, cascade incident connections/children/collapsedIds, and prune progress. */
+export function removeMarketingFrame(
+    project: MarketingStoryboardProject,
+    frameId: string,
+): MarketingTopologyResult {
+    const removed = coreRemoveFrameCascade(project.storyboard, frameId);
+    if (!removed.ok) {
+        if (removed.code === 'LAST_FRAME_PROTECTED') {
+            return failMarketingTopology(
+                'last_frame',
+                'Cannot delete the last beat — a campaign board must keep at least one.',
+                { density: measureBoardDensity(project.storyboard) },
+            );
+        }
+        return failMarketingTopology('unknown_frame', `No campaign beat with id "${frameId}".`);
+    }
+    const progress = omitMarketingFrameProgress(project.progress, frameId);
+    return commitMarketingTopology(project, removed.storyboard, progress);
+}
+
+/**
+ * Add one author-specified marketing connection.
+ * Rejects pre-launch dependency cycles (`dependency_cycle`) while allowing valid
+ * post-launch closed measurement feedback loops.
+ */
+export function addMarketingConnection(
+    project: MarketingStoryboardProject,
+    input: AddMarketingConnectionInput,
+): MarketingTopologyResult {
+    if (!MARKETING_CONN_TYPE_SET.has(input.type)) {
+        return failMarketingTopology('invalid_type', `Unknown marketing connection type "${input.type}".`);
+    }
+    const id = `conn-${crypto.randomUUID()}`;
+    const label = input.label?.trim();
+    const conn: StoryboardConnection = {
+        id,
+        fromFrameId: input.fromFrameId,
+        toFrameId: input.toFrameId,
+        type: input.type,
+        ...(label ? { label } : {}),
+    };
+    const added = coreAddConnection(project.storyboard, conn);
+    if (!added.ok) {
+        switch (added.code) {
+            case 'SELF_LOOP_CONNECTION':
+                return failMarketingTopology('self_loop', 'A campaign beat cannot connect to itself.');
+            case 'BROKEN_CONNECTION_FROM':
+            case 'BROKEN_CONNECTION_TO':
+                return failMarketingTopology('missing_endpoint', 'Both ends of a connection must be existing beats.');
+            case 'DUPLICATE_CONNECTION_EDGE':
+                return failMarketingTopology('duplicate_edge', 'That connection already exists. Edit the existing edge instead.');
+            default:
+                return failMarketingTopology('validation', added.message);
+        }
+    }
+    return commitMarketingTopology(project, added.storyboard, project.progress, { connectionId: id });
+}
+
+/** Patch a marketing connection's type and/or label immutably. */
+export function updateMarketingConnection(
+    project: MarketingStoryboardProject,
+    connectionId: string,
+    patch: MarketingConnectionPatch,
+): MarketingTopologyResult {
+    const existing = project.storyboard.connections.find(c => c.id === connectionId);
+    if (!existing) {
+        return failMarketingTopology('unknown_connection', `No connection with id "${connectionId}".`);
+    }
+    if (patch.type !== undefined && !MARKETING_CONN_TYPE_SET.has(patch.type)) {
+        return failMarketingTopology('invalid_type', `Unknown marketing connection type "${patch.type}".`);
+    }
+    const nextType = patch.type ?? existing.type;
+    const nextLabel = 'label' in patch ? (patch.label?.trim() || undefined) : existing.label;
+    if (nextType === existing.type && nextLabel === existing.label) {
+        return {
+            ok: true,
+            project,
+            density: measureBoardDensity(project.storyboard),
+            connectionId,
+        };
+    }
+    const updated = coreUpdateConnection(project.storyboard, connectionId, {
+        type: nextType,
+        label: nextLabel,
+    });
+    if (!updated.ok) {
+        return failMarketingTopology('unknown_connection', updated.message);
+    }
+    return commitMarketingTopology(project, updated.storyboard, project.progress, { connectionId });
+}
+
+/** Remove one marketing connection while leaving beats untouched. */
+export function removeMarketingConnection(
+    project: MarketingStoryboardProject,
+    connectionId: string,
+): MarketingTopologyResult {
+    const removed = coreRemoveConnection(project.storyboard, connectionId);
+    if (!removed.ok) {
+        return failMarketingTopology('unknown_connection', `No connection with id "${connectionId}".`);
+    }
+    return commitMarketingTopology(project, removed.storyboard, project.progress);
 }

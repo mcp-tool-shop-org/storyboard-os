@@ -36,17 +36,22 @@ import {
   type FrameContent,
   type FrameAnnotation,
 } from '@storyboard-os/rpg-domain';
-import { statusColors, statusLabels, surfaces, textColors, typeScale, spacing } from '@storyboard-os/core';
+import { statusColors, statusLabels, surfaces, textColors, typeScale, spacing, type BoardDensity } from '@storyboard-os/core';
 import type { Storyboard, StoryboardFrameType, StoryboardConnectionType } from '../lib/storyboard/schema';
 import type { FrameBasicsPatch, FrameProgress, ProjectProgress, ProjectProgressSummary } from '../lib/storyboard/project';
 import { loadBoardView, saveBoardView } from '../lib/storyboard/boardViewStorage';
 import type { TopologyBanner } from '../lib/storyboard/topology';
-import { CONNECTION_TYPE_OPTIONS } from '../lib/storyboard/topology';
-import { ErrorBoundary, HANDBOOK_URL, ViewControls } from '@storyboard-os/app-shell';
+import { CONNECTION_TYPE_OPTIONS, FRAME_TYPE_OPTIONS } from '../lib/storyboard/topology';
+import {
+  ErrorBoundary,
+  HANDBOOK_URL,
+  TopologyToolbar,
+  ViewControls,
+  type TopologyUndoControls,
+} from '@storyboard-os/app-shell';
 import FrameInspector from './storyboard/FrameInspector';
 import FanControls from './storyboard/FanControls';
 import BeatEditPanel from './projects/BeatEditPanel';
-import TopologyToolbar from './projects/TopologyToolbar';
 
 // ─── RPG canvas config ────────────────────────────────────────────────────────
 // choice and consequence connections use heavier strokes to visually distinguish
@@ -179,8 +184,11 @@ interface Props {
    */
   topology?: {
     addDisabled?: boolean;
+    density?: BoardDensity;
     banner?: TopologyBanner | null;
-    onAddFrame: (type: StoryboardFrameType) => boolean;
+    undo?: TopologyUndoControls;
+    onAddFrame: (type: StoryboardFrameType, selectedFrameId?: string | null) => boolean;
+    onDuplicateFrame?: (frameId: string) => boolean;
     onRemoveFrame: (frameId: string) => boolean;
     onAddConnection: (input: {
       fromFrameId: string;
@@ -552,11 +560,18 @@ function StoryboardCanvasInner({
 
           {topology && (
             <TopologyToolbar
+              frameTypeOptions={FRAME_TYPE_OPTIONS}
+              connectionTypeOptions={CONNECTION_TYPE_OPTIONS}
+              defaultFrameType="scene"
+              defaultConnectionType="sequence"
+              itemNoun="beat"
               frames={storyboard.frames.map(f => ({ id: f.id, title: f.title }))}
               selectedFrameId={selectedFrameId}
               selectedConnectionId={selectedConnectionId}
               addDisabled={Boolean(topology.addDisabled)}
+              density={topology.density}
               banner={topology.banner ?? null}
+              undo={topology.undo}
               connectArmed={connectArmed}
               connectFromId={connectFromId}
               connectToId={connectToId}
@@ -569,7 +584,14 @@ function StoryboardCanvasInner({
               }}
               onConnectFromChange={setConnectFromId}
               onConnectToChange={setConnectToId}
-              onAddFrame={topology.onAddFrame}
+              onAddFrame={type => topology.onAddFrame(type, selectedFrameId)}
+              onDuplicateSelected={
+                topology.onDuplicateFrame && selectedFrameId
+                  ? () => {
+                      topology.onDuplicateFrame?.(selectedFrameId);
+                    }
+                  : undefined
+              }
               onAddConnection={topology.onAddConnection}
               onDeleteSelected={() => {
                 if (selectedConnectionId) {

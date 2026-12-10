@@ -25,7 +25,13 @@ import type {
 import { createStoryboardFromTemplate } from './templates';
 import { validateRpgStoryboard, type StoryboardValidationError } from './validate';
 import {
+  addConnection as coreAddConnection,
+  addFrame as coreAddFrame,
+  duplicateFrame as coreDuplicateFrame,
   measureBoardDensity,
+  removeConnection as coreRemoveConnection,
+  removeFrameCascade as coreRemoveFrameCascade,
+  updateConnection as coreUpdateConnection,
   DENSITY_SOFT_CAP,
   DENSITY_HARD_CAP,
   type BoardDensity,
@@ -702,43 +708,70 @@ export function addFrame(
     annotations: [],
   };
 
+  const added = coreAddFrame(project.storyboard, frame);
+  if (!added.ok) {
+    return failTopology('validation', added.message);
+  }
+
   return commitTopology(
     project,
-    { ...project.storyboard, frames: [...project.storyboard.frames, frame] },
+    added.storyboard,
     project.progress,
     { frameId: id },
   );
 }
 
 /**
- * Remove a beat, drop connections that referenced it, and drop its progress.
+ * Duplicate a beat under a fresh id with re-keyed annotations and offset position.
+ * Refuses when the board is already at the hard density cap. Never adds edges (C3).
+ */
+export function duplicateRpgFrame(
+  project: RpgStoryboardProject,
+  sourceFrameId: string,
+  opts?: { readonly dx?: number; readonly dy?: number; readonly titleSuffix?: string },
+): TopologyResult {
+  const densityNow = measureBoardDensity(project.storyboard);
+  if (densityNow.level === 'over') {
+    return failTopology(
+      'density_over',
+      `Cannot duplicate a beat — the board is at the ${DENSITY_HARD_CAP}-frame cap.`,
+      { density: densityNow },
+    );
+  }
+  const newId = `frm-${crypto.randomUUID()}`;
+  const dup = coreDuplicateFrame(project.storyboard, sourceFrameId, newId, opts);
+  if (!dup.ok) {
+    return failTopology('unknown_frame', dup.message);
+  }
+  return commitTopology(project, dup.storyboard, project.progress, { frameId: newId });
+}
+
+/**
+ * Remove a beat, drop connections that referenced it, unparent nested children,
+ * prune `collapsedIds`, and drop its progress.
  * Refuses when it is the last remaining beat (empty boards are invalid).
  */
 export function removeFrame(
   project: RpgStoryboardProject,
   frameId: string,
 ): TopologyResult {
-  const exists = project.storyboard.frames.some(f => f.id === frameId);
-  if (!exists) {
+  const removed = coreRemoveFrameCascade(project.storyboard, frameId);
+  if (!removed.ok) {
+    if (removed.code === 'LAST_FRAME_PROTECTED') {
+      return failTopology(
+        'last_frame',
+        'Cannot delete the last beat — a board must keep at least one.',
+        { density: measureBoardDensity(project.storyboard) },
+      );
+    }
     return failTopology('unknown_frame', `No beat with id "${frameId}".`);
   }
-  if (project.storyboard.frames.length <= 1) {
-    return failTopology(
-      'last_frame',
-      'Cannot delete the last beat — a board must keep at least one.',
-      { density: measureBoardDensity(project.storyboard) },
-    );
-  }
 
-  const frames = project.storyboard.frames.filter(f => f.id !== frameId);
-  const connections = project.storyboard.connections.filter(
-    c => c.fromFrameId !== frameId && c.toFrameId !== frameId,
-  );
   const progress = omitFrameProgress(project.progress, frameId);
 
   return commitTopology(
     project,
-    { ...project.storyboard, frames, connections },
+    removed.storyboard,
     progress,
   );
 }
@@ -753,28 +786,6 @@ export function addConnection(
   if (!CONNECTION_TYPE_SET.has(input.type)) {
     return failTopology('invalid_type', `Unknown connection type "${input.type}".`);
   }
-  if (input.fromFrameId === input.toFrameId) {
-    return failTopology('self_loop', 'A beat cannot connect to itself.');
-  }
-
-  const fromExists = project.storyboard.frames.some(f => f.id === input.fromFrameId);
-  const toExists = project.storyboard.frames.some(f => f.id === input.toFrameId);
-  if (!fromExists || !toExists) {
-    return failTopology(
-      'missing_endpoint',
-      'Both ends of a connection must be existing beats.',
-    );
-  }
-
-  const duplicate = project.storyboard.connections.some(
-    c => c.fromFrameId === input.fromFrameId && c.toFrameId === input.toFrameId,
-  );
-  if (duplicate) {
-    return failTopology(
-      'duplicate_edge',
-      'That path already exists. Edit the existing connection instead.',
-    );
-  }
 
   const id = `conn-${crypto.randomUUID()}`;
   const label = input.label?.trim();
@@ -786,17 +797,31 @@ export function addConnection(
     ...(label ? { label } : {}),
   };
 
+  const added = coreAddConnection(project.storyboard, connection);
+  if (!added.ok) {
+    switch (added.code) {
+      case 'SELF_LOOP_CONNECTION':
+        return failTopology('self_loop', 'A beat cannot connect to itself.');
+      case 'BROKEN_CONNECTION_FROM':
+      case 'BROKEN_CONNECTION_TO':
+        return failTopology('missing_endpoint', 'Both ends of a connection must be existing beats.');
+      case 'DUPLICATE_CONNECTION_EDGE':
+        return failTopology('duplicate_edge', 'That path already exists. Edit the existing connection instead.');
+      default:
+        return failTopology('validation', added.message);
+    }
+  }
+
   return commitTopology(
     project,
     {
-      ...project.storyboard,
+      ...added.storyboard,
       frames: stampChoiceFanParent(
-        project.storyboard.frames,
+        added.storyboard.frames,
         input.fromFrameId,
         input.toFrameId,
         input.type,
       ),
-      connections: [...project.storyboard.connections, connection],
     },
     project.progress,
     { connectionId: id },
@@ -834,22 +859,17 @@ export function updateConnection(
     };
   }
 
-  const updated: StoryboardConnection = {
-    id: existing.id,
-    fromFrameId: existing.fromFrameId,
-    toFrameId: existing.toFrameId,
+  const updated = coreUpdateConnection(project.storyboard, connectionId, {
     type: nextType,
-    ...(nextLabel ? { label: nextLabel } : {}),
-  };
+    label: nextLabel,
+  });
+  if (!updated.ok) {
+    return failTopology('unknown_connection', updated.message);
+  }
 
   return commitTopology(
     project,
-    {
-      ...project.storyboard,
-      connections: project.storyboard.connections.map(c =>
-        c.id === connectionId ? updated : c,
-      ),
-    },
+    updated.storyboard,
     project.progress,
     { connectionId },
   );
@@ -860,17 +880,14 @@ export function removeConnection(
   project: RpgStoryboardProject,
   connectionId: string,
 ): TopologyResult {
-  const exists = project.storyboard.connections.some(c => c.id === connectionId);
-  if (!exists) {
+  const removed = coreRemoveConnection(project.storyboard, connectionId);
+  if (!removed.ok) {
     return failTopology('unknown_connection', `No connection with id "${connectionId}".`);
   }
 
   return commitTopology(
     project,
-    {
-      ...project.storyboard,
-      connections: project.storyboard.connections.filter(c => c.id !== connectionId),
-    },
+    removed.storyboard,
     project.progress,
   );
 }

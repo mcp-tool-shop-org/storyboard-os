@@ -17,11 +17,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
+    findStronglyConnectedComponents,
     validateStoryboard,
     type StoryboardValidationError,
     type StoryboardValidationResult,
 } from '@storyboard-os/core';
 import type { Storyboard, MarketingFrameContent } from './schema';
+import { isForwardCampaignEdge } from './launchReadiness';
 
 export type { StoryboardValidationError, StoryboardValidationResult };
 export { validateStoryboard };
@@ -154,6 +156,22 @@ export function validateMarketingStoryboard(
                     frameId: frame.id,
                 });
             }
+        }
+    }
+
+    // Pre-Launch Forward Projection SCC check:
+    // Closed post-launch measurement feedback loops remain valid, while pre-launch
+    // dependency cycles emit MARKETING_DEPENDENCY_CYCLE.
+    if (Array.isArray(storyboard.connections) && storyboard.connections.length > 0) {
+        const scc = findStronglyConnectedComponents(storyboard, {
+            edgeFilter: isForwardCampaignEdge,
+        });
+        for (const cycle of scc.sccs) {
+            errors.push({
+                code: 'MARKETING_DEPENDENCY_CYCLE',
+                message: `Pre-launch dependency cycle detected across beats: ${cycle.join(' → ')}.`,
+                frameId: cycle[0],
+            });
         }
     }
 
