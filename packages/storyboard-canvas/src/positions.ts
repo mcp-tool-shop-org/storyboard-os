@@ -211,6 +211,69 @@ export function didBoardSwap(
 }
 
 /**
+ * Compute a non-overlapping spawn position for a newly added frame (VP-009).
+ * Places the frame adjacent to the selected frame (`x + width + 80`) when one
+ * is selected, or after the rightmost frame otherwise, stepping cleanly off
+ * existing bounding boxes so new cards never stack blindly on top of each other.
+ */
+export function findSpawnPosition(
+  frames: ReadonlyArray<Pick<CanvasFrame, 'id' | 'position' | 'size'>>,
+  selectedFrameId?: string | null,
+  defaultSize: { readonly width: number; readonly height: number } = DEFAULT_FRAME_SIZE,
+): { x: number; y: number } {
+  if (frames.length === 0) {
+    return { x: 80, y: 80 };
+  }
+
+  const selected = selectedFrameId ? frames.find(f => f.id === selectedFrameId) : undefined;
+  let candidate: { x: number; y: number };
+  if (selected) {
+    const pos = ensureFinitePosition(selected.position);
+    const sz = ensureFiniteSize(selected.size);
+    candidate = { x: Math.round(pos.x + sz.width + 80), y: Math.round(pos.y) };
+  } else {
+    let rightmost = frames[0];
+    let maxRight = -Infinity;
+    for (const f of frames) {
+      const pos = ensureFinitePosition(f.position);
+      const sz = ensureFiniteSize(f.size);
+      const right = pos.x + sz.width;
+      if (right > maxRight) {
+        maxRight = right;
+        rightmost = f;
+      }
+    }
+    const rPos = ensureFinitePosition(rightmost.position);
+    const rSize = ensureFiniteSize(rightmost.size);
+    candidate = { x: Math.round(rPos.x + rSize.width + 80), y: Math.round(rPos.y) };
+  }
+
+  const w = Number.isFinite(defaultSize.width) && defaultSize.width >= 40 ? defaultSize.width : DEFAULT_FRAME_SIZE.width;
+  const h = Number.isFinite(defaultSize.height) && defaultSize.height >= 40 ? defaultSize.height : DEFAULT_FRAME_SIZE.height;
+  const gap = 24;
+
+  const overlapsAny = (pt: { x: number; y: number }) =>
+    frames.some(f => {
+      const fp = ensureFinitePosition(f.position);
+      const fs = ensureFiniteSize(f.size);
+      return (
+        pt.x < fp.x + fs.width + gap &&
+        pt.x + w + gap > fp.x &&
+        pt.y < fp.y + fs.height + gap &&
+        pt.y + h + gap > fp.y
+      );
+    });
+
+  let attempts = 0;
+  while (overlapsAny(candidate) && attempts < 24) {
+    candidate = { x: candidate.x, y: candidate.y + h + 40 };
+    attempts += 1;
+  }
+
+  return candidate;
+}
+
+/**
  * Whether the autoFit effect should run a (re)fit.
  * Waits for a measured container and at least one frame so an empty first
  * measure does not consume the one-shot guard.

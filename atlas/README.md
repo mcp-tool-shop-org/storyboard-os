@@ -1,31 +1,27 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit afb5bd4 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit a0fabc9 by Atlas 1.28.0.
 
 ## What this is
 
-16 parts, mostly TypeScript (238 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
+16 parts, mostly TypeScript (242 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (1822814)
+## What changed since 2026-12-10 (afb5bd4)
 
-- CI now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.
-- Publish to npm now also runs packages/storyboard-core/src/graph.fuzz.test.ts, packages/storyboard-core/src/graph.test.ts and packages/storyboard-core/src/patchProposal.test.ts.
-- docs/schemas/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.
-- packages/storyboard-core/schema/storyboard-patch.schema.json is now read by .github/scripts/check-docs-commands.mjs.
-- site/ is now also read by docs/v1.6-execution-plan.md.
-- And 1 more new writer or reader of a place.
-- 9 files added and 3 changed content, across 5 parts.
+- CI now also runs packages/storyboard-app-shell/src/history.test.ts.
+- Publish to npm now also runs packages/storyboard-app-shell/src/history.test.ts.
+- 4 files added and 5 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 16 paths; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs and 136 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
-2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 133 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
+1. **CI.** On a pull request to main; on a push to main touching 16 paths; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs and 137 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
+2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 134 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. Runs no file this map can see.
 
 ## What happens through CI
 
-1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 12 files in marketing-storyboard-domain, and 71 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
+1. The workflow runs 5 files in .github, apps/cinematic-storyboard/astro.config.mjs and apps/cinematic-storyboard/src/ in cinematic-storyboard, 16 files in cinematic-storyboard-domain, apps/marketing-storyboard/astro.config.mjs and apps/marketing-storyboard/src/ in marketing-storyboard, 12 files in marketing-storyboard-domain, and 72 files in 8 more parts; it builds packages/cinematic-storyboard-domain/src/index.ts in cinematic-storyboard-domain, packages/marketing-storyboard-domain/src/index.ts in marketing-storyboard-domain, packages/rpg-storyboard-domain/src/index.ts in rpg-storyboard-domain, packages/storyboard-app-shell/src/index.ts in storyboard-app-shell, packages/storyboard-canvas/src/index.ts in storyboard-canvas, and 3 files in 3 more parts.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -34,7 +30,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 133 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
+**Publish to npm** runs .github/scripts/check-docs-commands.mjs, .github/scripts/check-pack-contents.mjs, .github/scripts/check-spdx.mjs and 134 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 5 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
 
 **Deploy site to GitHub Pages** runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -70,12 +66,12 @@ No place this map can see is written, so none goes unread.
 These are candidates from names and call order, not a judgement.
 
 - **CorruptStoreRecovery** is exported by apps/rpg-storyboard/src/components/projects/CorruptStoreRecovery.tsx (rpg-storyboard) and packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx (storyboard-app-shell); the two look alike.
+- **TopologyToolbar** is exported by apps/rpg-storyboard/src/components/projects/TopologyToolbar.tsx (rpg-storyboard) and packages/storyboard-app-shell/src/TopologyToolbar.tsx (storyboard-app-shell); the two look alike.
 - **getFrameProgress** is exported by packages/marketing-storyboard-domain/src/project.ts (marketing-storyboard-domain) and packages/rpg-storyboard-domain/src/project.ts (rpg-storyboard-domain); the two look alike.
 - **getProjectProgress** is exported by packages/marketing-storyboard-domain/src/project.ts (marketing-storyboard-domain) and packages/rpg-storyboard-domain/src/project.ts (rpg-storyboard-domain); the two look alike.
 - **getStaticPaths** is exported by 3 parts (cinematic-storyboard, marketing-storyboard and rpg-storyboard); with the same name in this many parts it is most likely a shared contract, not a copy.
-- **humanizeConnectionType** is exported by packages/cinematic-storyboard-domain/src/labels.ts (cinematic-storyboard-domain) and packages/marketing-storyboard-domain/src/labels.ts (marketing-storyboard-domain); the two look alike.
 
-And 8 more pairs.
+And 9 more pairs.
 
 ## Generated, never hand-edited
 

@@ -32,3 +32,35 @@ export type { CorruptStoreRecoveryProps } from './CorruptStoreRecovery';
 
 export { BrandMark, HANDBOOK_URL, useCompactViewport } from './BrandMark';
 export type { BrandMarkProps } from './BrandMark';
+
+export {
+  DEFAULT_UNDO_LIMIT,
+  DEFAULT_COALESCE_WINDOW_MS,
+  createHistoryState,
+  pushHistory,
+  undoHistory,
+  redoHistory,
+  resetHistory,
+  isEditableKeyboardTarget,
+  matchHistoryShortcut,
+} from './history';
+export type {
+  CommitOptions,
+  HistoryEntry,
+  HistoryState,
+  HistoryShortcutEventLike,
+} from './history';
+
+export { useProjectHistory } from './useProjectHistory';
+export type {
+  UseProjectHistoryOptions,
+  ProjectHistoryControls,
+} from './useProjectHistory';
+
+export { TopologyToolbar } from './TopologyToolbar';
+export type {
+  TopologyOption,
+  TopologyBannerMessage,
+  TopologyUndoControls,
+  TopologyToolbarProps,
+} from './TopologyToolbar';
