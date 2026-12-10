@@ -40,6 +40,10 @@ boundaries:
     globs:
       - packages/rpg-storyboard-domain/**
     role: code
+  - name: screenplay-storyboard-domain
+    globs:
+      - packages/screenplay-storyboard-domain/**
+    role: code
   - name: site
     globs:
       - site/**

@@ -1,0 +1,61 @@
+{
+  "name": "@storyboard-os/screenplay-domain",
+  "version": "1.5.0",
+  "description": "Screenplay & script-breakdown storyboard domain contract — scene/beat/dialogue types, table-read readiness signals, Gold templates, and C4 handoff.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./schema/screenplay-handoff.json": "./schema/screenplay-handoff.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "schema"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os.git",
+    "directory": "packages/screenplay-storyboard-domain"
+  },
+  "homepage": "https://mcp-tool-shop-org.github.io/storyboard-os/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external @storyboard-os/core",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch --external @storyboard-os/core",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@storyboard-os/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.0.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "storyboard",
+    "screenplay",
+    "script",
+    "fountain",
+    "fdx",
+    "film",
+    "tv"
+  ],
+  "author": "mcp-tool-shop"
+}

@@ -18,7 +18,7 @@
           "exports": [
             "scanMarkdownContent"
           ],
-          "hash": "a42dd4faec0c4b7aa12f47d4846568d6dc5d78ea8bb9ecc4ff59c35e1c2ebffc",
+          "hash": "d02277c9a4c1773481ed868ffec25e9eb17fe5862fb58ec86fb2468f9c27da26",
           "path": ".github/scripts/check-docs-commands.mjs",
           "sequences": []
         },
@@ -29,19 +29,19 @@
             {
               "in": "runPackDryRun",
               "kind": "throw",
-              "line": 86
+              "line": 87
             },
             {
               "in": "runPackDryRun",
               "kind": "throw",
-              "line": 93
+              "line": 94
             },
             {
               "kind": "catch",
-              "line": 124
+              "line": 125
             }
           ],
-          "hash": "0d48ca8ee6d6a9c3cb7309e378c44acef550c3531fe3b415a913c7bd23c5bd4b",
+          "hash": "655c0d095184c0c1e46febab49e19fdd50cf99f351ee34a5c1b3b6506061934b",
           "path": ".github/scripts/check-pack-contents.mjs",
           "sequences": []
         },
@@ -80,7 +80,7 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "5ece861760a23dd008c910cb5c5f6f29a5b8090d0a42953bac922b19d558855c",
+          "hash": "5e9af793e724d8bc60ae4307aece3789ed27516e0ba0a948d872d7dc3d449aef",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -3632,6 +3632,10 @@
           "path": "docs/schemas/quest-handoff.json"
         },
         {
+          "hash": "4d2694900128c057bb1200eebb6ea17d46228c76b726360ff48cba98a6237da7",
+          "path": "docs/schemas/screenplay-handoff.json"
+        },
+        {
           "hash": "ce93cd2358612934b1067bc9b679c2bd5b2f8539fc33145e1a2f36327051a378",
           "path": "docs/schemas/storyboard-patch.schema.json"
         },
@@ -3644,7 +3648,7 @@
           "path": "docs/snapshot-checklist.md"
         },
         {
-          "hash": "1fcf6c28558a9a044d101a0393971dd60741446c70afc0ceb63e8490fd82f2f3",
+          "hash": "0f1398618d855bfc0d64449261110446a53f0a084c929b940b7d8bae67924979",
           "path": "docs/v1.6-execution-plan.md"
         }
       ],
@@ -7045,11 +7049,11 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "769d79c0ab324c1ecf7546ebbd792fc16add2db47b91aaeb19f6427da1515a86",
+          "hash": "d03287c99bbd70b3e9f3247dfb1ac17968dfc7602d342d5b7f51cdfd99692f72",
           "path": "package.json"
         },
         {
-          "hash": "6cd433eb5f2f61feaedf8c2ce574e75098096f9620173643f936459f900ece5b",
+          "hash": "87e3e61cce27c190abcea8696e442395de8a1955bcd8c4a4f0600e88dd42c0ac",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -10826,6 +10830,561 @@
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/screenplay-storyboard-domain/src/index.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/screenplay-storyboard-domain/LICENSE"
+        },
+        {
+          "hash": "29157dfb23ead1d9cb02eb4beaa0b4379c9d6bb2099452ddbfd08b036f35f0d6",
+          "path": "packages/screenplay-storyboard-domain/README.md"
+        },
+        {
+          "hash": "4caab226550a505919ce4ad2ad2163cf74eaa9a4b68004ea66320e148acd612a",
+          "path": "packages/screenplay-storyboard-domain/package.json"
+        },
+        {
+          "hash": "4d2694900128c057bb1200eebb6ea17d46228c76b726360ff48cba98a6237da7",
+          "path": "packages/screenplay-storyboard-domain/schema/screenplay-handoff.json"
+        },
+        {
+          "exports": [
+            "getScreenplayBeatStatus",
+            "getScreenplayReadiness"
+          ],
+          "hash": "648d06b5a96a3d60cf4f1ac2b31a880ec774d269ea6d6e8796809bca6929722b",
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/beatStatus.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "29bbab2ed9f0ad04a01f494a39dd7f21d52305aeddeeaf9074e4b25bc8d8652f",
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/schema.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/demo-screenplay.ts"
+        },
+        {
+          "exports": [
+            "getScreenplayCardLine",
+            "getScreenplayFrameBadges",
+            "getScreenplayFrameSignal"
+          ],
+          "hash": "b3679c3b608febb1f9cb912cd19af92b3d0b9beb84b57bf136f3839e6c663438",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "statusColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/frameSignals.ts"
+        },
+        {
+          "exports": [
+            "generateScreenplayHandoff",
+            "generateScreenplayMarkdown",
+            "serializeScreenplayHandoffJson",
+            "validateScreenplayHandoff"
+          ],
+          "hash": "69f58337ecc11500b0abd03a9ca7e22e6cabe72a379a2548a524afe6e3f7226d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "topologicalOrderCycleSafe"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/tableReadSignals.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/tableReadSignals.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/handoff.ts"
+        },
+        {
+          "hash": "f0e37ad770ba1a088974fa9ad211baa9a5b4be2147fc5fe18a95d95cc4fd39cc",
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/version.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts",
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/frameSignals.ts",
+            "packages/screenplay-storyboard-domain/src/tableReadSignals.ts",
+            "packages/screenplay-storyboard-domain/src/demo-screenplay.ts",
+            "packages/screenplay-storyboard-domain/src/templates.ts",
+            "packages/screenplay-storyboard-domain/src/handoff.ts",
+            "packages/screenplay-storyboard-domain/src/project.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/demo-screenplay.ts",
+            "packages/screenplay-storyboard-domain/src/frameSignals.ts",
+            "packages/screenplay-storyboard-domain/src/handoff.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/project.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/tableReadSignals.ts",
+            "packages/screenplay-storyboard-domain/src/templates.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts",
+            "packages/screenplay-storyboard-domain/src/version.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/index.ts",
+          "reexportsOnly": true
+        },
+        {
+          "exports": [
+            "formatPageEighths",
+            "humanizeAnnotationType",
+            "humanizeConnectionType",
+            "humanizeFrameType",
+            "humanizeMissingReason"
+          ],
+          "hash": "b91668acc8d10987792e4efdc2a15ad2c76e367b7112138031b5a376ee13a22d",
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/schema.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/labels.ts"
+        },
+        {
+          "hash": "4458ee2bbdd498d2d4e4d5ca0c9378f83d7d5e07df4e001e14db6ca7b402db97",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "DENSITY_HARD_CAP"
+                },
+                {
+                  "name": "DENSITY_SOFT_CAP"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/project.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "addScreenplayConnection",
+            "addScreenplayFrame",
+            "createScreenplayProject",
+            "defaultScreenplayFrameContent",
+            "duplicateScreenplayFrame",
+            "generateProjectScreenplayHandoff",
+            "generateProjectScreenplayMarkdown",
+            "getScreenplayFrameProgress",
+            "getScreenplayProjectProgress",
+            "removeScreenplayConnection",
+            "removeScreenplayFrame",
+            "setScreenplayChecklistComplete",
+            "setScreenplayTestCriterionComplete",
+            "updateScreenplayBeat",
+            "updateScreenplayConnection",
+            "updateScreenplayFramePosition"
+          ],
+          "hash": "66042e78ef90ed5ed9e69ac7a0f2190c23d3ee6a40f408fb83f8623df266c59d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "addConnection"
+                },
+                {
+                  "name": "addFrame"
+                },
+                {
+                  "name": "duplicateFrame"
+                },
+                {
+                  "name": "measureBoardDensity"
+                },
+                {
+                  "name": "removeConnection"
+                },
+                {
+                  "name": "removeFrameCascade"
+                },
+                {
+                  "name": "updateConnection"
+                },
+                {
+                  "name": "DENSITY_HARD_CAP"
+                },
+                {
+                  "name": "DENSITY_SOFT_CAP"
+                },
+                {
+                  "name": "BoardDensity",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/templates.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts",
+            "packages/screenplay-storyboard-domain/src/handoff.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/handoff.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/templates.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/project.ts"
+        },
+        {
+          "hash": "f8d32d55661a48e64e77bddc318ceb87f08175d4d13c02d34d1f25bd5a17f45f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "CreateStoryboardInput",
+                  "type": true
+                },
+                {
+                  "name": "FrameAnnotation",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardConnection",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardTemplateDefinition",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": true
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/schema.ts"
+        },
+        {
+          "hash": "f515079bda1bfcdb82dfc5c5af732698494e03375ed9e6f64444b25eaebddcab",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "getScreenplayTableReadSignals"
+          ],
+          "hash": "f16eb3c0757c68d2cd60bcc2f7a076a9e96ee9f5783dca80996430ac33de62bd",
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/beatStatus.ts",
+            "packages/screenplay-storyboard-domain/src/labels.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/validate.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/tableReadSignals.ts"
+        },
+        {
+          "exports": [
+            "createScreenplayFromTemplate",
+            "getScreenplayTemplate",
+            "listPublishedScreenplays"
+          ],
+          "failurePaths": [
+            {
+              "in": "createScreenplayFromTemplate",
+              "kind": "throw",
+              "line": 508
+            }
+          ],
+          "hash": "409cbda96238862d7ee365778bd7b4369f7c060b59e63cc07b761ad9dd085c92",
+          "importOrder": [
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/screenplay-storyboard-domain/src/demo-screenplay.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/demo-screenplay.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts"
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/templates.ts"
+        },
+        {
+          "exports": [
+            "isValidSlugline",
+            "normalizeSpeakerName",
+            "validateScreenplayStoryboard"
+          ],
+          "hash": "cb6e9a7e83fc786d2bc6a3f032f8408b0ba709a122cc44981e4527cd95c94ecd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "validateStoryboard"
+                },
+                {
+                  "name": "StoryboardValidationError",
+                  "type": true
+                },
+                {
+                  "name": "StoryboardValidationResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/screenplay-storyboard-domain/src/schema.ts"
+          ],
+          "importsFiles": [
+            "packages/screenplay-storyboard-domain/src/schema.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/src/validate.ts"
+        },
+        {
+          "constantOnly": true,
+          "hash": "e7b179508a030e0d3c4dc89dd0ea763087b02697a9d2bceb72f859150e48e828",
+          "path": "packages/screenplay-storyboard-domain/src/version.ts"
+        },
+        {
+          "hash": "afe86ed324a9c8b044852a3638c61cf001e33b135465bd4e5df26f299d684e56",
+          "path": "packages/screenplay-storyboard-domain/tsconfig.json"
+        },
+        {
+          "hash": "cd7e2446995a74228b8d57901d90c96764b70e63fab5fb411b2596ec130a6d2f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/screenplay-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/screenplay-storyboard-domain/vitest.config.ts"
+        }
+      ],
+      "globs": [
+        "packages/screenplay-storyboard-domain/**"
+      ],
+      "importConfidence": "full",
+      "name": "screenplay-storyboard-domain",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
+      "role": "code",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 2,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
       "files": [
@@ -10916,6 +11475,10 @@
         {
           "hash": "7ad533387b35a6e5207d667a38f124e72c0cc77b0605551f08cef735965fd434",
           "path": "site/public/schemas/quest-handoff.json"
+        },
+        {
+          "hash": "4d2694900128c057bb1200eebb6ea17d46228c76b726360ff48cba98a6237da7",
+          "path": "site/public/schemas/screenplay-handoff.json"
         },
         {
           "hash": "ce93cd2358612934b1067bc9b679c2bd5b2f8539fc33145e1a2f36327051a378",
@@ -13416,7 +13979,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 51,
+      "testedBy": 52,
       "unresolvedSites": 0
     },
     {
@@ -14344,6 +14907,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard-domain",
+          "depth": 0,
+          "files": 14
+        },
+        {
           "boundary": "site",
           "depth": 0,
           "files": 5
@@ -15141,6 +15709,46 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
+          "built": true,
+          "job": "node-compat",
+          "path": "packages/screenplay-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "built": true,
+          "job": "verify",
+          "path": "packages/screenplay-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "node-compat",
           "matched": true,
           "path": "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
@@ -15595,7 +16203,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 89,
+      "runsCount": 92,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -15679,6 +16287,18 @@
           "through": [
             "pnpm test",
             "pnpm test (packages/rpg-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/screenplay-storyboard-domain/vitest.config.ts",
+          "dir": "packages/screenplay-storyboard-domain",
+          "files": 2,
+          "job": "verify",
+          "runner": "vitest",
+          "step": "Run tests",
+          "through": [
+            "pnpm test",
+            "pnpm test (packages/screenplay-storyboard-domain)"
           ]
         },
         {
@@ -15817,6 +16437,19 @@
             "pnpm run verify",
             "pnpm test",
             "pnpm test (packages/rpg-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/screenplay-storyboard-domain/vitest.config.ts",
+          "dir": "packages/screenplay-storyboard-domain",
+          "files": 2,
+          "job": "node-compat",
+          "runner": "vitest",
+          "step": "Verify workspace",
+          "through": [
+            "pnpm run verify",
+            "pnpm test",
+            "pnpm test (packages/screenplay-storyboard-domain)"
           ]
         },
         {
@@ -16366,6 +16999,11 @@
           "files": 32
         },
         {
+          "boundary": "screenplay-storyboard-domain",
+          "depth": 0,
+          "files": 14
+        },
+        {
           "boundary": "storyboard-app-shell",
           "depth": 0,
           "files": 15
@@ -16776,6 +17414,26 @@
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
         {
+          "built": true,
+          "job": "publish",
+          "path": "packages/screenplay-storyboard-domain/src/index.ts",
+          "runKind": "executes"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/project.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/screenplay-storyboard-domain/vitest.config.ts"
+        },
+        {
           "job": "publish",
           "matched": true,
           "path": "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
@@ -16988,7 +17646,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 87,
+      "runsCount": 90,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -17077,6 +17735,18 @@
           "through": [
             "pnpm test",
             "pnpm test (packages/rpg-storyboard-domain)"
+          ]
+        },
+        {
+          "config": "packages/screenplay-storyboard-domain/vitest.config.ts",
+          "dir": "packages/screenplay-storyboard-domain",
+          "files": 2,
+          "job": "publish",
+          "runner": "vitest",
+          "step": "Verify build before publish (trust-but-verify)",
+          "through": [
+            "pnpm test",
+            "pnpm test (packages/screenplay-storyboard-domain)"
           ]
         },
         {
@@ -17332,6 +18002,11 @@
       "to": "storyboard-core"
     },
     {
+      "from": "screenplay-storyboard-domain",
+      "kind": "file",
+      "to": "storyboard-core"
+    },
+    {
       "from": "storyboard-app-shell",
       "kind": "file",
       "to": "storyboard-canvas"
@@ -17344,8 +18019,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0a7ea4f60fdfadeddb5a4e00316a67d12671ca21",
-    "tracked": 424
+    "commit": "9df3bb0ed64d0e179002a1fa2c01affe1f1b1dea",
+    "tracked": 446
   },
   "landings": [
     {
@@ -17476,6 +18151,17 @@
         }
       ],
       "target": "docs/schemas/quest-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "docs/schemas/screenplay-handoff.json",
       "writers": []
     },
     {
@@ -17730,6 +18416,44 @@
           "confidence": "ast"
         }
       ],
+      "target": "packages/screenplay-storyboard-domain",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        },
+        {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/screenplay-storyboard-domain/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "packages/screenplay-storyboard-domain/schema/screenplay-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-pack-contents.mjs",
+          "call": "existsSync",
+          "confidence": "ast"
+        }
+      ],
       "target": "packages/storyboard-canvas",
       "writers": []
     },
@@ -17827,6 +18551,11 @@
         },
         {
           "by": "packages/marketing-storyboard-domain/vitest.config.ts",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "packages/screenplay-storyboard-domain/vitest.config.ts",
           "call": "literal",
           "confidence": "ast"
         }
@@ -17990,6 +18719,17 @@
           "confidence": "ast"
         }
       ],
+      "target": "site/public/schemas/screenplay-handoff.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/scripts/check-docs-commands.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
       "target": "site/public/schemas/storyboard-patch.schema.json",
       "writers": []
     },
@@ -18113,6 +18853,13 @@
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.5.0"
+    },
+    {
+      "name": "@storyboard-os/screenplay-domain",
+      "path": "packages/screenplay-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "1.5.0"
@@ -18927,6 +19674,56 @@
     {
       "field": "dependencies",
       "kind": "workspace",
+      "manifest": "packages/screenplay-storyboard-domain/package.json",
+      "name": "@storyboard-os/core",
+      "purl": "pkg:npm/%40storyboard-os/core",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/screenplay-storyboard-domain/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/screenplay-storyboard-domain/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/screenplay-storyboard-domain/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.0.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/screenplay-storyboard-domain/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
       "manifest": "packages/storyboard-app-shell/package.json",
       "name": "@storyboard-os/canvas",
       "purl": "pkg:npm/%40storyboard-os/canvas",
@@ -19349,7 +20146,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 85,
+  "testFiles": 87,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",
@@ -19358,6 +20155,7 @@
     "packages/cinematic-storyboard-domain",
     "packages/marketing-storyboard-domain",
     "packages/rpg-storyboard-domain",
+    "packages/screenplay-storyboard-domain",
     "packages/storyboard-app-shell",
     "packages/storyboard-canvas",
     "packages/storyboard-core",
