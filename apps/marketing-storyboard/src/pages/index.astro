@@ -108,9 +108,19 @@ const campaigns = listPublishedCampaigns();
     </p>
 
     <div class="campaign-grid">
+      <a class="campaign-card" href="/projects" style="border-color: rgba(34,197,94,0.3);">
+        <span class="campaign-card-label" style="color: #86efac;">Authoring · Browser Store</span>
+        <span class="campaign-card-title">Your Campaign Projects</span>
+        <span class="campaign-card-desc">
+          Create campaigns from the three Gold templates, drag beats, edit specs,
+          track checklist &amp; test progress, export/import .storyboard.json Project Packs,
+          and regenerate live campaign briefs — stored locally in IndexedDB.
+        </span>
+        <span class="campaign-card-cta" style="color: #86efac;">Open projects →</span>
+      </a>
       {campaigns.map(campaign => (
         <a class="campaign-card" href={`/campaigns/${campaign.id}`}>
-          <span class="campaign-card-label">Campaign</span>
+          <span class="campaign-card-label">Reference Campaign (SSG)</span>
           <span class="campaign-card-title">{campaign.title}</span>
           <span class="campaign-card-desc">{campaign.description}</span>
           <span class="campaign-card-meta">

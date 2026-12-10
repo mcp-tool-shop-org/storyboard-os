@@ -40,6 +40,17 @@
     {
       "doors": 2,
       "importedBy": [
+        "marketing-storyboard",
+        "rpg-storyboard"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "storyboard-storage",
+      "partLabel": "storyboard-storage"
+    },
+    {
+      "doors": 2,
+      "importedBy": [
         "cinematic-storyboard"
       ],
       "importedByTests": [],
@@ -78,16 +89,6 @@
       "partLabel": "storyboard-routing"
     },
     {
-      "doors": 2,
-      "importedBy": [
-        "rpg-storyboard"
-      ],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "storyboard-storage",
-      "partLabel": "storyboard-storage"
-    },
-    {
       "doors": 3,
       "importedBy": [],
       "importedByTests": [],
@@ -98,99 +99,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 22,
+      "added": 9,
       "assigned": 0,
-      "changed": 77,
+      "changed": 10,
       "moved": 0,
-      "parts": 14,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "import-added",
-        "sentence": "rpg-storyboard now imports storyboard-storage.",
+        "sentence": "marketing-storyboard now imports storyboard-storage.",
         "subjects": [
-          "rpg-storyboard",
-          "storyboard-storage"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `README.md`, `SECURITY.md` and `SHIP_GATE.md`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts, packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts, packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts and 5 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
-          "packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts",
-          "packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts",
-          "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
-          "packages/storyboard-core/src/core.fuzz.test.ts",
-          "packages/storyboard-routing/src/routes.fuzz.test.ts",
-          "packages/storyboard-storage/src/storage.fuzz.test.ts",
-          "packages/storyboard-storage/src/storage.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also builds packages/storyboard-storage/src/index.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-storage/src/index.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 10 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/storyboard-storage/ is now read by .github/scripts/check-pack-contents.mjs.",
-        "subjects": [
-          "packages/storyboard-storage/",
-          ".github/scripts/check-pack-contents.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/storyboard-storage/package.json is now read by .github/scripts/check-pack-contents.mjs and .github/workflows/publish.yml.",
-        "subjects": [
-          "packages/storyboard-storage/package.json",
-          ".github/scripts/check-pack-contents.mjs",
-          ".github/workflows/publish.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/ is now also read by CONTRIBUTING.md.",
-        "subjects": [
-          "site/",
-          "CONTRIBUTING.md"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": "storyboard-storage is a new part, drawn from `packages/storyboard-storage/**`.",
-        "subjects": [
+          "marketing-storyboard",
           "storyboard-storage"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "22 files added and 77 changed content, across 14 parts.",
+        "sentence": "9 files added and 10 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1bd0bcee95cee47dba7e42caefc7e35cbd45b782",
-      "generatedAt": "2026-12-05T22:34:53.800Z"
+      "commit": "d3395f108261a41629ceb1002d807b943a7d87d4",
+      "generatedAt": "2026-12-09T23:55:49.935Z"
     },
     "unchanged": false
   },
@@ -199,9 +133,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d3395f108261a41629ceb1002d807b943a7d87d4",
+  "commit": "15e45207c83f2dfeadb772157086acf948862b8e",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (190 files), Astro (19), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
+  "derived": "15 parts, mostly TypeScript (196 files), Astro (22), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -240,7 +174,7 @@
         {
           "boundary": "marketing-storyboard",
           "depth": 0,
-          "files": 14
+          "files": 23
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -352,7 +286,7 @@
         "site/src/"
       ],
       "runsCount": 66,
-      "runsMore": 111,
+      "runsMore": 117,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -400,7 +334,7 @@
         {
           "boundary": "marketing-storyboard",
           "depth": 0,
-          "files": 14
+          "files": 23
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -505,7 +439,7 @@
         "packages/storyboard-storage/src/storage.test.ts"
       ],
       "runsCount": 64,
-      "runsMore": 108,
+      "runsMore": 114,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -661,7 +595,7 @@
   ],
   "duplicatesLead": "These are candidates from names and call order, not a judgement.",
   "duplicatesNote": [
-    "And 6 more pairs."
+    "And 7 more pairs."
   ],
   "edges": [
     {
@@ -682,7 +616,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-09T23:55:49.935Z",
+  "generatedAt": "2026-12-10T00:08:25.749Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "15 reads go to a path their caller passes, not to this repository.",
@@ -720,15 +654,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 69,
+  "testFiles": 70,
   "testedBy": {
     "cinematic-storyboard-domain": 17,
-    "marketing-storyboard-domain": 14,
+    "marketing-storyboard-domain": 15,
     "rpg-storyboard-domain": 15,
     "storyboard-canvas": 9,
     "storyboard-core": 37,
     "storyboard-routing": 2,
-    "storyboard-storage": 3
+    "storyboard-storage": 4
   },
   "testedCodeParts": 7,
   "unnamedWrites": 0,

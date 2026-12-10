@@ -42,6 +42,10 @@ import {
     type MarketingConnectionType,
     type Storyboard,
     type StoryboardFrame,
+    type FrameBasicsPatch,
+    type MarketingFrameContent,
+    type ProjectProgress,
+    type ProjectProgressSummary,
 } from '@storyboard-os/marketing-domain';
 import { statusColors, statusLabels, textColors, typeScale } from '@storyboard-os/core';
 import {
@@ -54,6 +58,7 @@ import {
     type BlockedBeatEntry,
 } from '../lib/launchBlockers';
 import MarketingFrameInspector from './MarketingFrameInspector';
+import MarketingBeatEditPanel from './projects/MarketingBeatEditPanel';
 import ErrorBoundary from './ErrorBoundary';
 
 // ─── Neutral connection greys ─────────────────────────────────────────────────
@@ -210,27 +215,65 @@ function SOBadge() {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+export type MarketingSaveStatus =
+    | 'saving'
+    | 'saved'
+    | { kind: 'failed'; message: string; code?: string }
+    | null;
+
 interface Props {
     storyboard: Storyboard;
+    handoffHref?: string;
+    backHref?: string;
+    backLabel?: string;
+    onFramePositionChange?: (frameId: string, position: { x: number; y: number }) => void;
+    onBeatChange?: (
+        frameId: string,
+        basics: FrameBasicsPatch,
+        content: Partial<MarketingFrameContent>,
+    ) => void;
+    onProgressChange?: (
+        frameId: string,
+        type: 'checklist' | 'test',
+        index: number,
+        complete: boolean,
+    ) => void;
+    projectProgress?: ProjectProgress;
+    progressSummary?: ProjectProgressSummary;
+    saveStatus?: MarketingSaveStatus;
 }
 
 // Exported as the default at the bottom of the file, wrapped in an error
 // boundary so a thrown Konva mount error renders a graceful fallback (with a
 // link to the SSG launch brief) instead of blanking the page.
-function MarketingStoryboardCanvasInner({ storyboard }: Props) {
-    const handoffHref = `/campaigns/${storyboard.id}/handoff`;
+function MarketingStoryboardCanvasInner({
+    storyboard,
+    handoffHref: customHandoffHref,
+    backHref,
+    backLabel,
+    onFramePositionChange,
+    onBeatChange,
+    onProgressChange,
+    projectProgress,
+    progressSummary,
+    saveStatus,
+}: Props) {
+    const handoffHref = customHandoffHref ?? `/campaigns/${storyboard.id}/handoff`;
     const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
     const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
+    const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
     const [scale, setScale] = useState(1);
 
     const canvasRef = useRef<ViewportHandle | null>(null);
 
     const handleSelectFrame = useCallback((id: string | null) => {
         setSelectedFrameId(id);
+        setEditingFrameId(null);
     }, []);
 
     const handleSelectConnection = useCallback((id: string | null) => {
         setSelectedConnectionId(id);
+        setEditingFrameId(null);
     }, []);
 
     // ── Marketing badge + readiness computation ────────────────────────────────
@@ -350,10 +393,10 @@ function MarketingStoryboardCanvasInner({ storyboard }: Props) {
                 display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
                 flexShrink: 0, zIndex: 30,
             }}>
-                <a href="/" aria-label="Storyboard OS home" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', flexShrink: 0 }}>
+                <a href={backHref ?? '/'} aria-label={backLabel ? `Back to ${backLabel}` : 'Storyboard OS home'} style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', flexShrink: 0 }}>
                     <SOBadge />
                     <span style={{ fontSize: 11, color: textColors.secondary, textTransform: 'uppercase', letterSpacing: typeScale.tracking.wide, fontWeight: 600 }}>
-                        Marketing Storyboard
+                        {backLabel ? `← ${backLabel}` : 'Marketing Storyboard'}
                     </span>
                 </a>
                 <span style={{ color: SLATE_LINE_DIM }} aria-hidden="true">|</span>
@@ -366,6 +409,12 @@ function MarketingStoryboardCanvasInner({ storyboard }: Props) {
                     </span>
                 )}
                 <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                    {saveStatus && <SaveStatusChip status={saveStatus} />}
+                    {progressSummary && (progressSummary.totalChecklist > 0 || progressSummary.totalTests > 0) && (
+                        <span style={{ fontSize: 11, color: textColors.secondary }}>
+                            ✓ {progressSummary.doneChecklist}/{progressSummary.totalChecklist} tasks
+                        </span>
+                    )}
                     <span style={{ fontSize: 11, color: textColors.muted }}>
                         {storyboard.frames.length} frames · {storyboard.connections.length} connections
                     </span>
@@ -420,6 +469,7 @@ function MarketingStoryboardCanvasInner({ storyboard }: Props) {
                         onSelectFrame={handleSelectFrame}
                         selectedConnectionId={selectedConnectionId}
                         onSelectConnection={handleSelectConnection}
+                        onFramePositionChange={onFramePositionChange}
                         onViewStateChange={v => setScale(v.scale)}
                         autoFit
                     />
@@ -428,13 +478,29 @@ function MarketingStoryboardCanvasInner({ storyboard }: Props) {
                     <ViewControls canvasRef={canvasRef} scale={scale} />
                 </div>
 
-                {/* Frame inspector */}
-                {selectedFrame && (
+                {/* Inline beat editor (authored project boards only) */}
+                {selectedFrame && editingFrameId === selectedFrame.id && onBeatChange ? (
+                    <MarketingBeatEditPanel
+                        frame={selectedFrame}
+                        onSave={(basics, content) => {
+                            onBeatChange(selectedFrame.id, basics, content);
+                            setEditingFrameId(null);
+                        }}
+                        onCancel={() => setEditingFrameId(null)}
+                    />
+                ) : selectedFrame ? (
                     <MarketingFrameInspector
                         frame={selectedFrame}
                         onClose={() => setSelectedFrameId(null)}
+                        onEditBeat={onBeatChange ? () => setEditingFrameId(selectedFrame.id) : undefined}
+                        frameProgress={projectProgress?.frames[selectedFrame.id]}
+                        onProgressChange={
+                            onProgressChange
+                                ? (type, index, complete) => onProgressChange(selectedFrame.id, type, index, complete)
+                                : undefined
+                        }
                     />
-                )}
+                ) : null}
 
                 {/* Launch blockers panel — visible when issues exist and no frame/connection is selected.
                     Pending approvals count as an issue: they must surface here even when
@@ -903,11 +969,38 @@ function BlockerItem({ label, detail }: { label: string; detail: string }) {
     );
 }
 
-export default function MarketingStoryboardCanvas({ storyboard }: Props) {
-    const handoffHref = `/campaigns/${storyboard.id}/handoff`;
+function SaveStatusChip({ status }: { status: MarketingSaveStatus }) {
+    if (!status) return null;
+    if (status === 'saving') {
+        return (
+            <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#93c5fd', background: 'rgba(59,130,246,0.14)', border: '1px solid rgba(59,130,246,0.35)' }}>
+                Saving…
+            </span>
+        );
+    }
+    if (status === 'saved') {
+        return (
+            <span style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#86efac', background: 'rgba(34,197,94,0.14)', border: '1px solid rgba(34,197,94,0.35)' }}>
+                Saved
+            </span>
+        );
+    }
+    return (
+        <span
+            role="alert"
+            title={status.message}
+            style={{ fontSize: 10, fontWeight: 700, padding: '2px 7px', borderRadius: 4, color: '#fca5a5', background: 'rgba(239,68,68,0.14)', border: '1px solid rgba(239,68,68,0.4)' }}
+        >
+            Save failed
+        </span>
+    );
+}
+
+export default function MarketingStoryboardCanvas(props: Props) {
+    const handoffHref = props.handoffHref ?? `/campaigns/${props.storyboard.id}/handoff`;
     return (
         <ErrorBoundary handoffHref={handoffHref}>
-            <MarketingStoryboardCanvasInner storyboard={storyboard} />
+            <MarketingStoryboardCanvasInner {...props} />
         </ErrorBoundary>
     );
 }

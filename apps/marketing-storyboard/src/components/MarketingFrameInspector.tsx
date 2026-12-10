@@ -20,6 +20,7 @@ import {
     type CampaignBeatStatusLevel,
     type StoryboardFrame,
     type MarketingFrameType,
+    type FrameProgress,
 } from '@storyboard-os/marketing-domain';
 import { statusColors, statusLabels, textColors, typeScale, spacing } from '@storyboard-os/core';
 import { resolveInspectorContent } from '../lib/frameContent';
@@ -64,9 +65,21 @@ const STATUS_LABELS: Record<CampaignBeatStatusLevel, string> = {
 interface Props {
     frame: StoryboardFrame;
     onClose: () => void;
+    /** Optional edit button handler (provided on browser-authored project boards only). */
+    onEditBeat?: () => void;
+    /** Optional per-frame progress record (project boards only). */
+    frameProgress?: FrameProgress;
+    /** Optional interactive checklist/test progress callback (project boards only). */
+    onProgressChange?: (type: 'checklist' | 'test', index: number, complete: boolean) => void;
 }
 
-export default function MarketingFrameInspector({ frame, onClose }: Props) {
+export default function MarketingFrameInspector({
+    frame,
+    onClose,
+    onEditBeat,
+    frameProgress,
+    onProgressChange,
+}: Props) {
     const accent = TYPE_COLORS[frame.type];
     const status = getCampaignBeatStatus(frame);
     const content = resolveInspectorContent(frame);
@@ -113,15 +126,30 @@ export default function MarketingFrameInspector({ frame, onClose }: Props) {
                         {frame.title}
                     </span>
                 </div>
-                <button
-                    onClick={onClose}
-                    style={{
-                        background: 'none', border: 'none', color: textColors.muted,
-                        cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
-                        flexShrink: 0,
-                    }}
-                    aria-label="Close inspector"
-                >×</button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                    {onEditBeat && (
+                        <button
+                            type="button"
+                            onClick={onEditBeat}
+                            style={{
+                                fontSize: 11, fontWeight: 700, padding: '4px 9px', borderRadius: 4,
+                                background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.35)',
+                                color: '#86efac', cursor: 'pointer',
+                            }}
+                        >
+                            Edit Beat ✎
+                        </button>
+                    )}
+                    <button
+                        onClick={onClose}
+                        style={{
+                            background: 'none', border: 'none', color: textColors.muted,
+                            cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
+                            flexShrink: 0,
+                        }}
+                        aria-label="Close inspector"
+                    >×</button>
+                </div>
             </div>
 
             {/* ── Summary ─────────────────────────────────────────────────────────── */}
@@ -373,13 +401,30 @@ export default function MarketingFrameInspector({ frame, onClose }: Props) {
                 {/* Implementation checklist */}
                 {content.implementationChecklist && content.implementationChecklist.length > 0 && (
                     <ContentSection title="Implementation Checklist">
-                        <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                            {content.implementationChecklist.map((item, i) => (
-                                <li key={i} style={{ fontSize: 11, color: '#94a3b8', lineHeight: 1.6, display: 'flex', gap: 6 }}>
-                                    <span style={{ color: textColors.heading, flexShrink: 0 }}>☐</span>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
+                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                            {content.implementationChecklist.map((item, i) => {
+                                const checked = frameProgress?.checklist[String(i)] === true;
+                                return (
+                                    <li key={i} style={{ fontSize: 11, color: checked ? '#86efac' : '#94a3b8', lineHeight: 1.6, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                                        {onProgressChange ? (
+                                            <label style={{ display: 'flex', gap: 6, alignItems: 'flex-start', cursor: 'pointer' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={(e) => onProgressChange('checklist', i, e.target.checked)}
+                                                    style={{ marginTop: 3 }}
+                                                />
+                                                <span style={{ textDecoration: checked ? 'line-through' : 'none' }}>{item}</span>
+                                            </label>
+                                        ) : (
+                                            <>
+                                                <span style={{ color: textColors.heading, flexShrink: 0 }}>☐</span>
+                                                <span>{item}</span>
+                                            </>
+                                        )}
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </ContentSection>
                 )}
@@ -387,13 +432,30 @@ export default function MarketingFrameInspector({ frame, onClose }: Props) {
                 {/* Test criteria */}
                 {content.testCriteria && content.testCriteria.length > 0 && (
                     <ContentSection title="Test Criteria">
-                        <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                            {content.testCriteria.map((t, i) => (
-                                <li key={i} style={{ fontSize: 11, color: '#94a3b8', lineHeight: 1.6, display: 'flex', gap: 6 }}>
-                                    <span style={{ color: '#3B82F6', flexShrink: 0 }}>✦</span>
-                                    <span>{t}</span>
-                                </li>
-                            ))}
+                        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                            {content.testCriteria.map((t, i) => {
+                                const checked = frameProgress?.testCriteria[String(i)] === true;
+                                return (
+                                    <li key={i} style={{ fontSize: 11, color: checked ? '#93c5fd' : '#94a3b8', lineHeight: 1.6, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                                        {onProgressChange ? (
+                                            <label style={{ display: 'flex', gap: 6, alignItems: 'flex-start', cursor: 'pointer' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={(e) => onProgressChange('test', i, e.target.checked)}
+                                                    style={{ marginTop: 3 }}
+                                                />
+                                                <span style={{ textDecoration: checked ? 'line-through' : 'none' }}>{t}</span>
+                                            </label>
+                                        ) : (
+                                            <>
+                                                <span style={{ color: '#3B82F6', flexShrink: 0 }}>✦</span>
+                                                <span>{t}</span>
+                                            </>
+                                        )}
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </ContentSection>
                 )}

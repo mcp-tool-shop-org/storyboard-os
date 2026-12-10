@@ -98,6 +98,9 @@ importers:
       '@storyboard-os/marketing-domain':
         specifier: workspace:*
         version: link:../../packages/marketing-storyboard-domain
+      '@storyboard-os/storage':
+        specifier: workspace:*
+        version: link:../../packages/storyboard-storage
       astro:
         specifier: ^7.3.8
         version: 7.4.11(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -126,6 +129,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
+      fake-indexeddb:
+        specifier: ^6.2.9
+        version: 6.2.9
       typescript:
         specifier: ^5.0.0
         version: 5.9.3

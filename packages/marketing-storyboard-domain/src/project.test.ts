@@ -6,12 +6,19 @@ import {
     updateFramePosition,
     updateFrameBasics,
     updateFrameContent,
+    updateFrameAnnotations,
+    updateMarketingBeat,
     setChecklistItemComplete,
     setTestCriterionComplete,
     getFrameProgress,
     getProjectProgress,
 } from './project';
-import { generateProjectCampaignMarkdown, generateProjectCampaignHandoff } from './handoff';
+import {
+    generateProjectCampaignMarkdown,
+    generateProjectCampaignHandoff,
+    serializeProjectCampaignHandoffJson,
+} from './handoff';
+import { getCampaignLaunchReadiness } from './launchReadiness';
 
 describe('createCampaignProject', () => {
     it('creates a project with a UUID', () => {
@@ -331,5 +338,63 @@ describe('DM-001 through-render — insert / delete / duplicate (V3-003)', () =>
         const undoneLines = md.split('\n').filter(l => l === '- [ ] dup');
         expect(doneLines).toHaveLength(1);   // exactly one 'dup' claimed
         expect(undoneLines).toHaveLength(2); // the other two are undone
+    });
+});
+
+describe('Phase 3B — updateMarketingBeat, annotations & live handoff parity', () => {
+    it('updateMarketingBeat updates basics, content, and annotations immutably', () => {
+        const original = createCampaignProject({ title: 'Q4 Launch', templateId: 'product_launch' });
+        const fid = original.storyboard.frames[0].id;
+        const origTitle = original.storyboard.frames[0].title;
+
+        const updated = updateMarketingBeat(original, fid, {
+            basics: { title: 'Updated Hook', summary: 'Sharper pitch' },
+            content: { objective: 'Convert trial users', channel: 'Product Hunt' },
+            annotations: [{ id: 'ann-1', type: 'legal_constraint', text: 'Avoid unverified benchmarks' }],
+        });
+
+        expect(original.storyboard.frames[0].title).toBe(origTitle);
+        expect(original.storyboard.frames[0].annotations).toEqual([]);
+        expect(updated.storyboard.frames[0].title).toBe('Updated Hook');
+        expect(updated.storyboard.frames[0].content.channel).toBe('Product Hunt');
+        expect(updated.storyboard.frames[0].annotations).toHaveLength(1);
+    });
+
+    it('updateFrameAnnotations returns same reference for unknown frameId', () => {
+        const original = createCampaignProject({ title: 'Noop', templateId: 'campaign_funnel' });
+        expect(updateFrameAnnotations(original, 'nonexistent', [])).toBe(original);
+    });
+
+    it('recalculates launch readiness live across edits and emits formatVersion: 1 JSON + Launch markdown', () => {
+        const project = createCampaignProject({ title: 'Live Gate Check', templateId: 'product_launch' });
+        const measurementFrame = project.storyboard.frames.find(f => f.type === 'measurement');
+        const messageFrame = project.storyboard.frames.find(f => f.type === 'message');
+        expect(measurementFrame).toBeDefined();
+        expect(messageFrame).toBeDefined();
+
+        // Clearing metrics shifts launch readiness to at_risk with missingMeasurementFrameIds
+        const unmeasured = updateMarketingBeat(project, measurementFrame!.id, {
+            content: { metrics: [] },
+        });
+        const atRisk = getCampaignLaunchReadiness(unmeasured.storyboard);
+        expect(atRisk.level).toBe('at_risk');
+        expect(atRisk.missingMeasurementFrameIds).toContain(measurementFrame!.id);
+
+        // Clearing messageClaim on the message beat shifts launch readiness to blocked
+        const blocked = updateMarketingBeat(unmeasured, messageFrame!.id, {
+            content: { messageClaim: '' },
+        });
+        const blockedReadiness = getCampaignLaunchReadiness(blocked.storyboard);
+        expect(blockedReadiness.level).toBe('blocked');
+        expect(blockedReadiness.blockedFrameIds).toContain(messageFrame!.id);
+
+        const handoff = generateProjectCampaignHandoff(blocked);
+        expect(handoff.formatVersion).toBe(1);
+        const json = JSON.parse(serializeProjectCampaignHandoffJson(handoff)) as Record<string, unknown>;
+        expect(json.formatVersion).toBe(1);
+
+        const md = generateProjectCampaignMarkdown(handoff);
+        expect(md).toContain('## Launch');
+        expect(md).toContain('Critical path:');
     });
 });

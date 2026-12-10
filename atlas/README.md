@@ -1,28 +1,20 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-09 from commit d3395f1 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 15e4520 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly TypeScript (190 files), Astro (19), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.
+15 parts, mostly TypeScript (196 files), Astro (22), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-05 (1bd0bce)
+## What changed since 2026-12-09 (d3395f1)
 
-- rpg-storyboard now imports storyboard-storage.
-- CI's push trigger now also names `README.md`, `SECURITY.md` and `SHIP_GATE.md`.
-- CI now also runs packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts, packages/marketing-storyboard-domain/src/marketing.fuzz.test.ts, packages/rpg-storyboard-domain/src/rpg.fuzz.test.ts and 5 more.
-- CI now also builds packages/storyboard-storage/src/index.ts.
-- And 10 more changes to doors.
-- packages/storyboard-storage/ is now read by .github/scripts/check-pack-contents.mjs.
-- packages/storyboard-storage/package.json is now read by .github/scripts/check-pack-contents.mjs and .github/workflows/publish.yml.
-- site/ is now also read by CONTRIBUTING.md.
-- storyboard-storage is a new part, drawn from `packages/storyboard-storage/**`.
-- 22 files added and 77 changed content, across 14 parts.
+- marketing-storyboard now imports storyboard-storage.
+- 9 files added and 10 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 111 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more.
-2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/publish-package.sh, apps/cinematic-storyboard/astro.config.mjs and 108 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more.
+1. **CI.** On a pull request to main; on a push to main touching 15 paths; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/check-site-dist.mjs, apps/cinematic-storyboard/astro.config.mjs and 117 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more.
+2. **Publish to npm.** When a tag matching `v*` is pushed; when a release is published; or by hand. Runs .github/scripts/check-pack-contents.mjs, .github/scripts/publish-package.sh, apps/cinematic-storyboard/astro.config.mjs and 114 more; builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more.
 3. **Deploy site to GitHub Pages.** On a push to main touching 6 paths; or by hand. Runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`7 8 * * 6`), Saturday at 08:07 UTC; or by hand. Runs no file this map can see.
 
@@ -37,7 +29,7 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish to npm** runs .github/scripts/check-pack-contents.mjs, .github/scripts/publish-package.sh, apps/cinematic-storyboard/astro.config.mjs and 108 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
+**Publish to npm** runs .github/scripts/check-pack-contents.mjs, .github/scripts/publish-package.sh, apps/cinematic-storyboard/astro.config.mjs and 114 more, builds packages/cinematic-storyboard-domain/src/index.ts, packages/marketing-storyboard-domain/src/index.ts, packages/rpg-storyboard-domain/src/index.ts and 4 more, creates a GitHub release, and uploads storyboard-os.cdx.json to the release.
 
 **Deploy site to GitHub Pages** runs .github/scripts/check-site-dist.mjs, site/astro.config.mjs and site/src/, and deploys the site.
 
@@ -47,11 +39,11 @@ CI writes nothing this map can see.
 
 - **storyboard-core** is imported by 6 parts (cinematic-storyboard, cinematic-storyboard-domain, marketing-storyboard, marketing-storyboard-domain, rpg-storyboard, rpg-storyboard-domain) and sits on the path of 2 doors.
 - **storyboard-canvas** is imported by 3 parts (cinematic-storyboard, marketing-storyboard, rpg-storyboard) and sits on the path of 2 doors.
+- **storyboard-storage** is imported by 2 parts (marketing-storyboard, rpg-storyboard) and sits on the path of 2 doors.
 - **cinematic-storyboard-domain** is imported by 1 part (cinematic-storyboard) and sits on the path of 2 doors.
 - **marketing-storyboard-domain** is imported by 1 part (marketing-storyboard) and sits on the path of 2 doors.
 - **rpg-storyboard-domain** is imported by 1 part (rpg-storyboard) and sits on the path of 2 doors.
 - **storyboard-routing** is imported by 1 part (rpg-storyboard) and sits on the path of 2 doors.
-- **storyboard-storage** is imported by 1 part (rpg-storyboard) and sits on the path of 2 doors.
 - **.github** is imported by no other part and sits on the path of 3 doors.
 
 ## What tends to change together
@@ -78,7 +70,7 @@ These are candidates from names and call order, not a judgement.
 - **humanizeConnectionType** is exported by packages/cinematic-storyboard-domain/src/labels.ts (cinematic-storyboard-domain) and packages/marketing-storyboard-domain/src/labels.ts (marketing-storyboard-domain); the two look alike.
 - **humanizeFrameType** is exported by packages/cinematic-storyboard-domain/src/labels.ts (cinematic-storyboard-domain) and packages/marketing-storyboard-domain/src/labels.ts (marketing-storyboard-domain); the two look alike.
 
-And 6 more pairs.
+And 7 more pairs.
 
 ## Generated, never hand-edited
 
