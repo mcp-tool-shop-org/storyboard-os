@@ -837,10 +837,10 @@
             {
               "in": "CinematicProjectHandoffInner",
               "kind": "catch",
-              "line": 95
+              "line": 96
             }
           ],
-          "hash": "af98878ebd7f77ffcaf64fac57cbc82080ab57973f6045419df9bf4fe506d3cf",
+          "hash": "68227b6fb1d651cb069801744576f362bf7c1064b7059dc18fa05d62c281bf79",
           "importNames": [
             {
               "form": "import",
@@ -892,6 +892,9 @@
                   "name": "serializeProductionBriefJson"
                 },
                 {
+                  "name": "compileToUnrealSequencerJson"
+                },
+                {
                   "name": "formatProductionBriefCamera"
                 },
                 {
@@ -915,7 +918,7 @@
             },
             {
               "form": "import",
-              "line": 30,
+              "line": 31,
               "names": [
                 {
                   "name": "ErrorBoundary"
@@ -2185,6 +2188,168 @@
           "testFramework": "vitest"
         },
         {
+          "exports": [
+            "gateProductionBrief"
+          ],
+          "hash": "945d9cf4c6570fb7adea725c4bbe7ea6df92ba589f6a976d8f8b3e23a5731cd4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "detectWrongArtifactKind"
+                },
+                {
+                  "name": "parseCompileInput"
+                },
+                {
+                  "name": "CompileGateIssue",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateOptions",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/compileGate.ts"
+        },
+        {
+          "hash": "86c43fc5be283414af8f2a267a723f11daa208bc79745db4f4a225e9de1af40a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/cinematic-storyboard-domain/src/templates.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.ts",
+            "packages/cinematic-storyboard-domain/src/version.ts"
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.ts",
+            "packages/cinematic-storyboard-domain/src/handoff.ts",
+            "packages/cinematic-storyboard-domain/src/templates.ts",
+            "packages/cinematic-storyboard-domain/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "compileToUnrealSequencerJson"
+          ],
+          "hash": "6cfd64f0c86f5f7a87581f9c4657c58256046a403245289d4365b7adb1f06175",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "buildFidelityReport"
+                },
+                {
+                  "name": "CompileFidelityNotice",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateOptions",
+                  "type": true
+                },
+                {
+                  "name": "CompileResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/productionSignals.ts"
+          ],
+          "importsFiles": [
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/productionSignals.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cinematic-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.ts"
+        },
+        {
           "hash": "6eb194317a74a45ddbab537887b5ebb43d0ae9941cfd347722b9edd333cff659",
           "importNames": [
             {
@@ -2405,7 +2570,7 @@
           "path": "packages/cinematic-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "ff29ee5d3882ff265d468c4158cf844666fda30327e0722359ff22af7631bc51",
+          "hash": "b31c99dc8019258289163b3bc0c5636211440852f22982335daeb06a76e486e8",
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/version.ts",
             "packages/cinematic-storyboard-domain/src/schema.ts",
@@ -2421,12 +2586,16 @@
             "packages/cinematic-storyboard-domain/src/playlist.ts",
             "packages/cinematic-storyboard-domain/src/nest.ts",
             "packages/cinematic-storyboard-domain/src/adapters.ts",
-            "packages/cinematic-storyboard-domain/src/project.ts"
+            "packages/cinematic-storyboard-domain/src/project.ts",
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.ts"
           ],
           "importsFiles": [
             "packages/cinematic-storyboard-domain/src/adapters.ts",
             "packages/cinematic-storyboard-domain/src/beatStatus.ts",
             "packages/cinematic-storyboard-domain/src/cardBeat.ts",
+            "packages/cinematic-storyboard-domain/src/compileGate.ts",
+            "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.ts",
             "packages/cinematic-storyboard-domain/src/demo-sequence.ts",
             "packages/cinematic-storyboard-domain/src/frameSignals.ts",
             "packages/cinematic-storyboard-domain/src/handoff.ts",
@@ -3165,7 +3334,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 20,
+      "testedBy": 21,
       "unresolvedSites": 0
     },
     {
@@ -3839,10 +4008,10 @@
             {
               "in": "MarketingProjectHandoffInner",
               "kind": "catch",
-              "line": 70
+              "line": 72
             }
           ],
-          "hash": "d5d3946bdf51706acd3b315fccb3d8f3fc560e6d3b982a08e7d86342104687be",
+          "hash": "d104b7f84fe1f6dafe3c96c184b5b631f9464711fb5ee76158598fcdc0580c46",
           "importNames": [
             {
               "form": "import",
@@ -3879,6 +4048,12 @@
                   "name": "serializeProjectCampaignHandoffJson"
                 },
                 {
+                  "name": "compileCampaignToCsv"
+                },
+                {
+                  "name": "compileCampaignToTasksJson"
+                },
+                {
                   "name": "LAUNCH_READINESS_LABELS"
                 },
                 {
@@ -3898,7 +4073,7 @@
             },
             {
               "form": "import",
-              "line": 21,
+              "line": 23,
               "names": [
                 {
                   "name": "statusColors"
@@ -3913,7 +4088,7 @@
             },
             {
               "form": "import",
-              "line": 27,
+              "line": 29,
               "names": [
                 {
                   "name": "ErrorBoundary"
@@ -5231,6 +5406,169 @@
           "path": "packages/marketing-storyboard-domain/src/beatStatus.ts"
         },
         {
+          "hash": "46394edf7827c5859174a9267d633fa0d89a6b5f6eeec333223174cfd3d15009",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/templates.ts",
+            "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/marketing-storyboard-domain/src/project.ts",
+            "packages/marketing-storyboard-domain/src/compileGate.ts",
+            "packages/marketing-storyboard-domain/src/compileCampaignTasks.ts",
+            "packages/marketing-storyboard-domain/src/version.ts"
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/compileCampaignTasks.ts",
+            "packages/marketing-storyboard-domain/src/compileGate.ts",
+            "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/marketing-storyboard-domain/src/project.ts",
+            "packages/marketing-storyboard-domain/src/templates.ts",
+            "packages/marketing-storyboard-domain/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "compileCampaignToCsv",
+            "compileCampaignToTasksJson",
+            "escapeCsvCell"
+          ],
+          "hash": "a65254289d7af7fb0c59b5fafdb31d17dc934116f1c5684f5227d63348aa2395",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "buildFidelityReport"
+                },
+                {
+                  "name": "CompileFidelityNotice",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateOptions",
+                  "type": true
+                },
+                {
+                  "name": "CompileResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/marketing-storyboard-domain/src/compileGate.ts"
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/compileGate.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/marketing-storyboard-domain/src/compileCampaignTasks.ts"
+        },
+        {
+          "exports": [
+            "gateCampaignHandoff",
+            "isProjectCampaignHandoff"
+          ],
+          "hash": "8d768c31da700641e12caf564446b3196c40665dbaf59891754a5e2d2321617f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "detectWrongArtifactKind"
+                },
+                {
+                  "name": "parseCompileInput"
+                },
+                {
+                  "name": "CompileGateIssue",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateOptions",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/marketing-storyboard-domain/src/handoff.ts"
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/marketing-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
+          ],
+          "path": "packages/marketing-storyboard-domain/src/compileGate.ts"
+        },
+        {
           "hash": "0641cbcda19443ef6a0b7005ac45199939a69e26aa38b1bf77dec78f5165bfb4",
           "importNames": [
             {
@@ -5488,7 +5826,7 @@
           "path": "packages/marketing-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "8222dded503f14ebc3841e03714e2c73eaa1f4f27109ad8bada240e747478a8a",
+          "hash": "75cbc56d2d3ed98c5f78266f08f15761dd1f1d6e7b71ea12475874469c31f4a2",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/version.ts",
             "packages/marketing-storyboard-domain/src/schema.ts",
@@ -5501,11 +5839,15 @@
             "packages/marketing-storyboard-domain/src/handoff.ts",
             "packages/marketing-storyboard-domain/src/adapters.ts",
             "packages/marketing-storyboard-domain/src/project.ts",
-            "packages/marketing-storyboard-domain/src/launchReadiness.ts"
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts",
+            "packages/marketing-storyboard-domain/src/compileGate.ts",
+            "packages/marketing-storyboard-domain/src/compileCampaignTasks.ts"
           ],
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/adapters.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts",
+            "packages/marketing-storyboard-domain/src/compileCampaignTasks.ts",
+            "packages/marketing-storyboard-domain/src/compileGate.ts",
             "packages/marketing-storyboard-domain/src/demo-campaign.ts",
             "packages/marketing-storyboard-domain/src/frameSignals.ts",
             "packages/marketing-storyboard-domain/src/handoff.ts",
@@ -6077,7 +6419,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 16,
+      "testedBy": 17,
       "unresolvedSites": 0
     },
     {
@@ -6827,10 +7169,15 @@
             {
               "in": "ProjectHandoffPageInner",
               "kind": "catch",
-              "line": 167
+              "line": 168
+            },
+            {
+              "in": "ProjectHandoffPageInner",
+              "kind": "catch",
+              "line": 183
             }
           ],
-          "hash": "ec7a1103b37e651b2f1facc9ffb290c709859aced4e81be29884f09070c0c7d0",
+          "hash": "e06586e8d336f5342e2cb4a4cdef3621ebd25ee9dac4b1a281a174ef04361361",
           "importNames": [
             {
               "form": "import",
@@ -6864,6 +7211,9 @@
                   "name": "serializeProjectHandoffJson"
                 },
                 {
+                  "name": "compileRpgToGodotTres"
+                },
+                {
                   "name": "ProjectHandoff",
                   "type": true
                 },
@@ -6882,7 +7232,7 @@
             },
             {
               "form": "import",
-              "line": 28,
+              "line": 29,
               "names": [
                 {
                   "name": "statusLabels"
@@ -6897,7 +7247,7 @@
             },
             {
               "form": "import",
-              "line": 29,
+              "line": 30,
               "names": [
                 {
                   "name": "ErrorBoundary"
@@ -8796,7 +9146,70 @@
           "path": "packages/rpg-storyboard-domain/src/combatSpec.ts"
         },
         {
+          "hash": "2aa039f23d5069b1ae0b76a5a720958411b67a45a12ea1cd3bb0c54069ea4752",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/rpg-storyboard-domain/src/templates.ts",
+            "packages/rpg-storyboard-domain/src/handoff.ts",
+            "packages/rpg-storyboard-domain/src/project.ts",
+            "packages/rpg-storyboard-domain/src/compileGate.ts",
+            "packages/rpg-storyboard-domain/src/version.ts"
+          ],
+          "importsFiles": [
+            "packages/rpg-storyboard-domain/src/compileGate.ts",
+            "packages/rpg-storyboard-domain/src/handoff.ts",
+            "packages/rpg-storyboard-domain/src/project.ts",
+            "packages/rpg-storyboard-domain/src/templates.ts",
+            "packages/rpg-storyboard-domain/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/rpg-storyboard-domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/rpg-storyboard-domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/rpg-storyboard-domain/src/compileGate.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
+            "compileRpgToGodotTres",
+            "gateRpgHandoff",
             "isProjectHandoff",
             "requireSchemaValidHandoff"
           ],
@@ -8804,13 +9217,69 @@
             {
               "in": "requireSchemaValidHandoff",
               "kind": "catch",
-              "line": 34
+              "line": 48
             }
           ],
-          "hash": "3db00cae65e56b8a86e7e38451520d940d8cbfc866e50388400b827e64e25fe3",
-          "importsFiles": [
+          "hash": "d82e6fc9384f4279b08ff41e8e9489156e9f7ac01757033d4aec4fd7fc58add4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "buildFidelityReport"
+                },
+                {
+                  "name": "detectWrongArtifactKind"
+                },
+                {
+                  "name": "parseCompileInput"
+                },
+                {
+                  "name": "CompileFidelityNotice",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateIssue",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateOptions",
+                  "type": true
+                },
+                {
+                  "name": "CompileGateResult",
+                  "type": true
+                },
+                {
+                  "name": "CompileResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/rpg-storyboard-domain/src/combatSpec.ts",
+            "packages/rpg-storyboard-domain/src/compileTres.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
             "packages/rpg-storyboard-domain/src/handoffValidate.ts"
+          ],
+          "importsFiles": [
+            "packages/rpg-storyboard-domain/src/combatSpec.ts",
+            "packages/rpg-storyboard-domain/src/compileTres.ts",
+            "packages/rpg-storyboard-domain/src/handoff.ts",
+            "packages/rpg-storyboard-domain/src/handoffValidate.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/rpg-storyboard-domain/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            }
           ],
           "path": "packages/rpg-storyboard-domain/src/compileGate.ts"
         },
@@ -8865,7 +9334,7 @@
           "exports": [
             "compileHandoffToTres"
           ],
-          "hash": "d077e1ce1315c141e6505662fe1805a1d449777748db8b0f1421eb489a7cba91",
+          "hash": "9bf17f3702f8fed6a3f7a7a05c9fd88f195bbce003522a0dbef9d8118aa61de7",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
@@ -9287,7 +9756,7 @@
           "path": "packages/rpg-storyboard-domain/src/handoffValidate.ts"
         },
         {
-          "hash": "45861f820bb1a3d8410c8b167f88132a127d19e327efb3ba87420ef0dc3fe01a",
+          "hash": "58226052072932871a2868690339ab7c537f85bdca26686f3ade57999eeacfc3",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/version.ts",
             "packages/rpg-storyboard-domain/src/schema.ts",
@@ -9302,12 +9771,14 @@
             "packages/rpg-storyboard-domain/src/beatStatus.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
             "packages/rpg-storyboard-domain/src/handoffValidate.ts",
-            "packages/rpg-storyboard-domain/src/project.ts"
+            "packages/rpg-storyboard-domain/src/project.ts",
+            "packages/rpg-storyboard-domain/src/compileGate.ts"
           ],
           "importsFiles": [
             "packages/rpg-storyboard-domain/src/beatStatus.ts",
             "packages/rpg-storyboard-domain/src/choiceFans.ts",
             "packages/rpg-storyboard-domain/src/combatSpec.ts",
+            "packages/rpg-storyboard-domain/src/compileGate.ts",
             "packages/rpg-storyboard-domain/src/compileTres.ts",
             "packages/rpg-storyboard-domain/src/demo-project.ts",
             "packages/rpg-storyboard-domain/src/frameSignals.ts",
@@ -9810,7 +10281,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -10589,7 +11060,7 @@
             "formatRawStoreBackupFilename",
             "triggerJsonDownload"
           ],
-          "hash": "3af208c7ae0de836bad36f124ae33eb5e18c223b626ff3864c4490d5d10ed259",
+          "hash": "4f55fd9bd0801d08a4a79e479ea375a147a2689beb820489e7a4640bca87cf0d",
           "path": "packages/storyboard-app-shell/src/packFileIo.ts"
         },
         {
@@ -11638,6 +12109,57 @@
           "path": "packages/storyboard-core/schema/storyboard.schema.json"
         },
         {
+          "hash": "a0607a80905422a24c80858c587ff58de0d188518449d36844885b52b1229547",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/compileTypes.ts",
+            "packages/storyboard-core/src/version.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-core/src/compileTypes.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "buildFidelityReport",
+            "detectWrongArtifactKind",
+            "parseCompileInput"
+          ],
+          "failurePaths": [
+            {
+              "in": "parseCompileInput",
+              "kind": "catch",
+              "line": 70
+            }
+          ],
+          "hash": "124a587053524218723f2de9ee67ce1caeb9ecfc2cb0f0b06923d019c4f71521",
+          "path": "packages/storyboard-core/src/compileTypes.ts"
+        },
+        {
           "hash": "ea0e8284c9c7eb90fb5d6548cff72f0065d92cc7e1f462f9e1525344a1156099",
           "importNames": [
             {
@@ -11729,16 +12251,18 @@
           "path": "packages/storyboard-core/src/density.ts"
         },
         {
-          "hash": "86065308236592bd33745ee7426650731175f0ed0a467c750b756d7a76f8ba34",
+          "hash": "9e7b420c46042740b61dea45e3e196ea1e4576620f089d3c6888598a1a1577f5",
           "importOrder": [
             "packages/storyboard-core/src/version.ts",
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/validate.ts",
             "packages/storyboard-core/src/density.ts",
             "packages/storyboard-core/src/nest.ts",
-            "packages/storyboard-core/src/tokens.ts"
+            "packages/storyboard-core/src/tokens.ts",
+            "packages/storyboard-core/src/compileTypes.ts"
           ],
           "importsFiles": [
+            "packages/storyboard-core/src/compileTypes.ts",
             "packages/storyboard-core/src/density.ts",
             "packages/storyboard-core/src/nest.ts",
             "packages/storyboard-core/src/schema.ts",
@@ -11981,7 +12505,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 39,
+      "testedBy": 43,
       "unresolvedSites": 0
     },
     {
@@ -12886,7 +13410,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 34
+          "files": 37
         },
         {
           "boundary": "marketing-storyboard",
@@ -12896,7 +13420,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 24
+          "files": 27
         },
         {
           "boundary": "rpg-storyboard",
@@ -12906,7 +13430,7 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "site",
@@ -12926,7 +13450,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 13
+          "files": 15
         },
         {
           "boundary": "storyboard-routing",
@@ -13140,6 +13664,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
@@ -13334,6 +13872,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
@@ -13508,6 +14060,20 @@
           "job": "verify",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/combatSpec.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/compileGate.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/compileGate.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -13826,6 +14392,20 @@
           "path": "packages/storyboard-canvas/src/visibility.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-core/src/compileTypes.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-core/src/compileTypes.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
         },
         {
           "job": "node-compat",
@@ -14034,7 +14614,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 80,
+      "runsCount": 84,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -14087,7 +14667,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 15,
+          "files": 16,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -14099,7 +14679,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 11,
+          "files": 12,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -14111,7 +14691,7 @@
         {
           "config": "packages/rpg-storyboard-domain/vitest.config.ts",
           "dir": "packages/rpg-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -14147,7 +14727,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 6,
+          "files": 7,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -14222,7 +14802,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 15,
+          "files": 16,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -14235,7 +14815,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 11,
+          "files": 12,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -14248,7 +14828,7 @@
         {
           "config": "packages/rpg-storyboard-domain/vitest.config.ts",
           "dir": "packages/rpg-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -14287,7 +14867,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 6,
+          "files": 7,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -14782,7 +15362,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 34
+          "files": 37
         },
         {
           "boundary": "marketing-storyboard",
@@ -14792,7 +15372,7 @@
         {
           "boundary": "marketing-storyboard-domain",
           "depth": 0,
-          "files": 24
+          "files": 27
         },
         {
           "boundary": "rpg-storyboard",
@@ -14802,7 +15382,7 @@
         {
           "boundary": "rpg-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "storyboard-app-shell",
@@ -14817,7 +15397,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 13
+          "files": 15
         },
         {
           "boundary": "storyboard-routing",
@@ -14933,6 +15513,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
           "via": "vitest packages/cinematic-storyboard-domain/vitest.config.ts"
@@ -15030,6 +15617,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/marketing-storyboard-domain/src/compileCampaignTasks.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/marketing-storyboard-domain/src/contentGuards.test.ts",
           "runKind": "executes",
           "via": "vitest packages/marketing-storyboard-domain/vitest.config.ts"
@@ -15114,6 +15708,13 @@
           "job": "publish",
           "matched": true,
           "path": "packages/rpg-storyboard-domain/src/combatSpec.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/rpg-storyboard-domain/src/compileGate.test.ts",
           "runKind": "executes",
           "via": "vitest packages/rpg-storyboard-domain/vitest.config.ts"
         },
@@ -15278,6 +15879,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-core/src/compileTypes.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-core/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-core/src/core.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-core/vitest.config.ts"
@@ -15364,7 +15972,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 78,
+      "runsCount": 82,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -15422,7 +16030,7 @@
         {
           "config": "packages/cinematic-storyboard-domain/vitest.config.ts",
           "dir": "packages/cinematic-storyboard-domain",
-          "files": 15,
+          "files": 16,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -15434,7 +16042,7 @@
         {
           "config": "packages/marketing-storyboard-domain/vitest.config.ts",
           "dir": "packages/marketing-storyboard-domain",
-          "files": 11,
+          "files": 12,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -15446,7 +16054,7 @@
         {
           "config": "packages/rpg-storyboard-domain/vitest.config.ts",
           "dir": "packages/rpg-storyboard-domain",
-          "files": 12,
+          "files": 13,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -15482,7 +16090,7 @@
         {
           "config": "packages/storyboard-core/vitest.config.ts",
           "dir": "packages/storyboard-core",
-          "files": 6,
+          "files": 7,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -15720,8 +16328,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e4b4317e1eae647fad4b2bc17fde53507a336d39",
-    "tracked": 402
+    "commit": "3afefbddbcb036dad3d4e9542cd817b619c1421a",
+    "tracked": 411
   },
   "landings": [
     {
@@ -17687,7 +18295,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 76,
+  "testFiles": 80,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

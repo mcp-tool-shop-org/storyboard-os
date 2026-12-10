@@ -168,3 +168,13 @@ export type {
   CinematicFrameBasicsPatch,
   CinematicShotPatch,
 } from './project';
+
+export { gateProductionBrief } from './compileGate';
+
+export { compileToUnrealSequencerJson } from './compileUnrealSequencer';
+export type {
+  UnrealSequencerCompileOptions,
+  UnrealSequencerCameraCut,
+  UnrealSequencerMarker,
+  UnrealSequencerManifest,
+} from './compileUnrealSequencer';

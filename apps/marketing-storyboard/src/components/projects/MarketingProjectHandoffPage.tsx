@@ -13,6 +13,8 @@ import {
   generateProjectCampaignHandoff,
   generateProjectCampaignMarkdown,
   serializeProjectCampaignHandoffJson,
+  compileCampaignToCsv,
+  compileCampaignToTasksJson,
   LAUNCH_READINESS_LABELS,
   humanizeBeatStatus,
   humanizeFrameType,
@@ -95,6 +97,28 @@ function MarketingProjectHandoffInner() {
     );
   }, [handoff]);
 
+  const handleDownloadTasksCsv = useCallback(() => {
+    if (!handoff) return;
+    const rawHandoffJson = serializeProjectCampaignHandoffJson(handoff);
+    const compiled = compileCampaignToCsv(rawHandoffJson);
+    if (compiled.ok) {
+      download(compiled.artifact, `${handoff.projectId}-tasks.csv`, 'text/csv;charset=utf-8');
+    }
+  }, [handoff]);
+
+  const handleDownloadTasksJson = useCallback(() => {
+    if (!handoff) return;
+    const rawHandoffJson = serializeProjectCampaignHandoffJson(handoff);
+    const compiled = compileCampaignToTasksJson(rawHandoffJson);
+    if (compiled.ok) {
+      download(
+        JSON.stringify(compiled.artifact, null, 2),
+        `${handoff.projectId}-tasks.json`,
+        'application/json',
+      );
+    }
+  }, [handoff]);
+
   if (loading) {
     return <div style={{ color: textColors.secondary, padding: 48, textAlign: 'center' }}>Generating campaign brief…</div>;
   }
@@ -125,7 +149,7 @@ function MarketingProjectHandoffInner() {
         <a href={boardHref} style={{ fontSize: 12, color: '#94a3b8', textDecoration: 'none' }}>
           ← Back to Board
         </a>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" onClick={handleDownloadMd} style={BTN}>
             Download Markdown (.md)
           </button>
@@ -133,6 +157,25 @@ function MarketingProjectHandoffInner() {
             Download Handoff JSON (v{handoff.formatVersion})
           </button>
         </div>
+      </div>
+
+      <div
+        aria-label="Downstream Compile Adapters (Post-C4)"
+        style={{
+          display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
+          marginBottom: 18, padding: '8px 12px', borderRadius: 6,
+          background: 'rgba(15,24,37,0.65)', border: '1px solid rgba(255,255,255,0.06)',
+        }}
+      >
+        <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: textColors.secondary }}>
+          Post-C4 Compile Adapters
+        </span>
+        <button type="button" onClick={handleDownloadTasksCsv} style={BTN}>
+          ↓ Tasks CSV (OWASP-safe)
+        </button>
+        <button type="button" onClick={handleDownloadTasksJson} style={BTN}>
+          ↓ Task Manifest JSON
+        </button>
       </div>
 
       <p style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: textColors.secondary, marginBottom: 8 }}>

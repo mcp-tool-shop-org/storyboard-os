@@ -16,6 +16,7 @@ import {
   generateProductionBrief,
   generateCinematicProjectSequenceMarkdown,
   serializeProductionBriefJson,
+  compileToUnrealSequencerJson,
   formatProductionBriefCamera,
   humanizeFrameType,
   humanizeStatus,
@@ -117,6 +118,19 @@ function CinematicProjectHandoffInner() {
     );
   }, [brief, activeSequence]);
 
+  const handleDownloadSequencerJson = useCallback(() => {
+    if (!brief || !activeSequence) return;
+    const rawBriefJson = serializeProductionBriefJson(brief);
+    const compiled = compileToUnrealSequencerJson(rawBriefJson);
+    if (compiled.ok) {
+      download(
+        JSON.stringify(compiled.artifact, null, 2),
+        `${activeSequence.id}-unreal-sequencer.json`,
+        'application/json',
+      );
+    }
+  }, [brief, activeSequence]);
+
   if (loading) {
     return <div style={{ color: '#94a3b8', padding: 48, textAlign: 'center' }}>Generating production brief…</div>;
   }
@@ -163,6 +177,22 @@ function CinematicProjectHandoffInner() {
             Download Brief JSON (formatVersion {brief.formatVersion})
           </button>
         </div>
+      </div>
+
+      <div
+        aria-label="Downstream Compile Adapters (Post-C4)"
+        style={{
+          display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
+          marginBottom: 18, padding: '8px 12px', borderRadius: 6,
+          background: 'rgba(15,24,37,0.65)', border: '1px solid rgba(255,255,255,0.06)',
+        }}
+      >
+        <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#94a3b8' }}>
+          Post-C4 Compile Adapter
+        </span>
+        <button type="button" onClick={handleDownloadSequencerJson} style={BTN}>
+          ↓ Unreal Sequencer Manifest JSON
+        </button>
       </div>
 
       <p style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#94a3b8', marginBottom: 8 }}>

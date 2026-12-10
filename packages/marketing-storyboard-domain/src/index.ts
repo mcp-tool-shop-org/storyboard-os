@@ -165,3 +165,20 @@ export type {
     ApprovalGateSignal,
     MeasurementLoopSignal,
 } from './launchReadiness';
+
+export {
+    gateCampaignHandoff,
+    isProjectCampaignHandoff,
+} from './compileGate';
+export type { MarketingCompilableHandoff } from './compileGate';
+
+export {
+    escapeCsvCell,
+    compileCampaignToTasksJson,
+    compileCampaignToCsv,
+} from './compileCampaignTasks';
+export type {
+    MarketingCompiledTaskKind,
+    MarketingCompiledTaskRow,
+    MarketingTaskManifest,
+} from './compileCampaignTasks';

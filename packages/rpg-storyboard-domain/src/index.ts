@@ -177,3 +177,11 @@ export type {
   AddConnectionInput,
   ConnectionPatch,
 } from './project';
+
+export {
+  compileRpgToGodotTres,
+  gateRpgHandoff,
+  isProjectHandoff,
+  requireSchemaValidHandoff,
+} from './compileGate';
+export type { SchemaValidHandoff } from './compileGate';
