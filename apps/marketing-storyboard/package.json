@@ -11,9 +11,11 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@storyboard-os/app-shell": "workspace:*",
     "@storyboard-os/canvas": "workspace:*",
     "@storyboard-os/core": "workspace:*",
     "@storyboard-os/marketing-domain": "workspace:*",
+    "@storyboard-os/routing": "workspace:*",
     "@storyboard-os/storage": "workspace:*",
     "astro": "^7.3.8",
     "konva": "^10.12.0",

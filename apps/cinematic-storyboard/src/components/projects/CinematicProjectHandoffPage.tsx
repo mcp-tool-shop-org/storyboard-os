@@ -27,7 +27,7 @@ import {
   getCinematicProject,
   getLastCinematicReadWarning,
 } from '../../lib/projectStorage';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 
 function download(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });

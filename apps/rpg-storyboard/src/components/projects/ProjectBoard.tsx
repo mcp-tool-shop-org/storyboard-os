@@ -35,7 +35,7 @@ import type { StoryboardFrameType, StoryboardConnectionType } from '../../lib/st
 import { addBeatBlocked, densityBanner, topologyOpBanner, type TopologyBanner } from '../../lib/storyboard/topology';
 import StoryboardCanvas, { type SaveStatus } from '../StoryboardCanvas';
 import { measureBoardDensity, textColors } from '@storyboard-os/core';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 import CorruptStoreRecovery from './CorruptStoreRecovery';
 
 function ProjectBoardInner() {

@@ -27,7 +27,7 @@ import {
   downloadRawCinematicStoreBlobAsync,
   type ReadWarning,
 } from '../../lib/projectStorage';
-import ErrorBoundary from '../ErrorBoundary';
+import { ErrorBoundary } from '@storyboard-os/app-shell';
 
 function formatDate(iso: string): string {
   const d = new Date(iso);

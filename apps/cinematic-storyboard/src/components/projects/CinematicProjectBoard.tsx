@@ -27,14 +27,15 @@ import {
   type CinematicFrameBasicsPatch,
   type CinematicFrameContent,
 } from '@storyboard-os/cinematic-domain';
+import { CorruptStoreRecovery, ErrorBoundary } from '@storyboard-os/app-shell';
 import {
+  downloadRawCinematicStoreBlobAsync,
   hydrateCinematicStore,
   getCinematicProject,
   saveCinematicProjectAsync,
   getLastCinematicReadWarning,
 } from '../../lib/projectStorage';
 import CinematicStoryboardCanvas, { type CinematicSaveStatus } from '../CinematicStoryboardCanvas';
-import ErrorBoundary from '../ErrorBoundary';
 
 function CinematicProjectBoardInner() {
   const [project, setProject] = useState<CinematicStoryboardProject | null>(null);
@@ -204,7 +205,14 @@ function CinematicProjectBoardInner() {
 
   if (loading) return <StateScreen text="Loading sequence…" />;
   if (storeUnreadable) {
-    return <StateScreen text="Cinematic storage is corrupt. Open Projects to recover." href="/projects" linkLabel="← Projects" />;
+    return (
+      <CorruptStoreRecovery
+        onDownloadRawBlob={downloadRawCinematicStoreBlobAsync}
+        title="Saved cinematic store could not be read"
+        backHref="/projects"
+        backLabel="← Back to Projects"
+      />
+    );
   }
   if (notFound || !project || !activeSequence) {
     return <StateScreen text="Cinematic project not found." href="/projects" linkLabel="← Back to Projects" />;

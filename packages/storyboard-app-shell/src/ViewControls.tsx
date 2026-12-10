@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
-// ─── ViewControls.tsx ──────────────────────────────────────────────────────────
+// ─── storyboard-app-shell / ViewControls.tsx ─────────────────────────────────
 //
-// Floating viewport controls overlaid in the lower-right corner of the canvas.
-// Calls ViewportHandle methods — no viewport math lives here.
+// Shared lower-right floating viewport controls calling ViewportHandle methods.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type React from 'react';
 import type { ViewportHandle } from '@storyboard-os/canvas';
 import { textColors } from '@storyboard-os/core';
 
-interface Props {
+export interface ViewControlsProps {
   canvasRef: React.RefObject<ViewportHandle | null>;
   scale: number;
 }
@@ -22,7 +22,7 @@ const BTN: React.CSSProperties = {
   borderRadius: 5,
   color: '#94a3b8',
   cursor: 'pointer',
-  fontSize: 15,
+  fontSize: 13,
   fontWeight: 700,
   lineHeight: 1,
   padding: '6px 10px',
@@ -49,7 +49,9 @@ function CtrlBtn({
 }) {
   return (
     <button
+      type="button"
       title={title}
+      aria-label={title}
       onClick={onClick}
       style={BTN}
       onMouseEnter={e => Object.assign((e.currentTarget as HTMLElement).style, BTN_HOVER)}
@@ -60,7 +62,7 @@ function CtrlBtn({
   );
 }
 
-export default function ViewControls({ canvasRef, scale }: Props) {
+export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
   const pct = Math.round(scale * 100);
 
   return (
@@ -73,19 +75,16 @@ export default function ViewControls({ canvasRef, scale }: Props) {
         alignItems: 'center',
         gap: 4,
         zIndex: 20,
-        // Prevent this overlay from intercepting canvas mouse events when not
-        // directly over a button
         pointerEvents: 'none',
       }}
     >
-      {/* All children re-enable pointer events individually */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: 4,
           pointerEvents: 'auto',
-          background: 'rgba(11,17,32,0.7)',
+          background: 'rgba(11,17,32,0.75)',
           backdropFilter: 'blur(6px)',
           borderRadius: 7,
           padding: '4px 6px',
@@ -94,16 +93,14 @@ export default function ViewControls({ canvasRef, scale }: Props) {
       >
         <CtrlBtn
           label="Fit"
-          title="Fit board to screen  (F)"
+          title="Fit board to screen (F)"
           onClick={() => canvasRef.current?.fitToFrames()}
         />
         <CtrlBtn
           label="1:1"
-          title="Reset zoom to 100%  (0)"
+          title="Reset zoom to 100% (0)"
           onClick={() => canvasRef.current?.resetView()}
         />
-
-        {/* Separator */}
         <div
           style={{
             width: 1,
@@ -112,10 +109,9 @@ export default function ViewControls({ canvasRef, scale }: Props) {
             margin: '0 2px',
           }}
         />
-
         <CtrlBtn
           label="−"
-          title="Zoom out  (−)"
+          title="Zoom out (−)"
           onClick={() => canvasRef.current?.zoomOut()}
         />
         <span
@@ -133,10 +129,12 @@ export default function ViewControls({ canvasRef, scale }: Props) {
         </span>
         <CtrlBtn
           label="+"
-          title="Zoom in  (+)"
+          title="Zoom in (+)"
           onClick={() => canvasRef.current?.zoomIn()}
         />
       </div>
     </div>
   );
 }
+
+export default ViewControls;

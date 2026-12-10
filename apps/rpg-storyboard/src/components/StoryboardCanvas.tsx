@@ -42,12 +42,11 @@ import type { FrameBasicsPatch, FrameProgress, ProjectProgress, ProjectProgressS
 import { loadBoardView, saveBoardView } from '../lib/storyboard/boardViewStorage';
 import type { TopologyBanner } from '../lib/storyboard/topology';
 import { CONNECTION_TYPE_OPTIONS } from '../lib/storyboard/topology';
+import { ErrorBoundary, HANDBOOK_URL, ViewControls } from '@storyboard-os/app-shell';
 import FrameInspector from './storyboard/FrameInspector';
-import ViewControls from './storyboard/ViewControls';
 import FanControls from './storyboard/FanControls';
 import BeatEditPanel from './projects/BeatEditPanel';
 import TopologyToolbar from './projects/TopologyToolbar';
-import ErrorBoundary from './ErrorBoundary';
 
 // ─── RPG canvas config ────────────────────────────────────────────────────────
 // choice and consequence connections use heavier strokes to visually distinguish
@@ -469,7 +468,7 @@ function StoryboardCanvasInner({
           {progressSummary && <ProgressCounts summary={progressSummary} />}
           {saveStatus && <SaveStatusChip status={saveStatus} />}
           <a
-            href="https://mcp-tool-shop-org.github.io/storyboard-os/"
+            href={HANDBOOK_URL}
             target="_blank"
             rel="noreferrer"
             style={{
@@ -513,6 +512,7 @@ function StoryboardCanvasInner({
         >
           <KonvaBoard
             ref={canvasRef}
+            boardKey={storyboard.id}
             frames={canvasFrames}
             connections={boardView.connections}
             config={RPG_CANVAS_CONFIG}
