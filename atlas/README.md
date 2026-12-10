@@ -1,16 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit 3435bef by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 0a7ea4f by Atlas 1.28.0.
 
 ## What this is
 
 16 parts, mostly TypeScript (242 files), Astro (25), JavaScript (9), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 13 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (a0fabc9)
+## What changed since 2026-12-10 (3435bef)
 
-- CI now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.
-- Publish to npm now also runs packages/marketing-storyboard-domain/src/criticalPath.fuzz.test.ts.
-- 1 file added, 1 removed and 16 changed content, across 5 parts.
+Nothing structural changed since 2026-12-10; 7 files changed content.
 
 ## What comes in
 
@@ -90,7 +88,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 1 write and 7 reads use paths built at run time and are not named here.
-- 17 reads go to a path their caller passes, not to this repository.
+- 16 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

@@ -12,22 +12,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CINEMATIC_TEMPLATES,
+  addCinematicConnection,
+  addCinematicShot,
   addSequenceToProject,
-  removeSequenceFromProject,
-  reorderReelSequences,
-  getProjectSequence,
+  deleteCinematicSequence,
+  duplicateCinematicSequence,
+  duplicateCinematicShot,
+  getCinematicSequenceProgressSummary,
   getOrderedReelSequences,
-  updateCinematicFramePosition,
-  updateCinematicShot,
+  getProjectSequence,
+  removeCinematicConnection,
+  removeCinematicShot,
+  renameCinematicSequence,
+  reorderReelSequences,
   setCinematicChecklistComplete,
   setCinematicTestCriterionComplete,
-  getCinematicSequenceProgressSummary,
-  type CinematicStoryboardProject,
-  type CinematicTemplateId,
+  updateCinematicConnection,
+  updateCinematicFramePosition,
+  updateCinematicShot,
+  type CinematicConnectionType,
   type CinematicFrameBasicsPatch,
   type CinematicFrameContent,
+  type CinematicFrameType,
+  type CinematicStoryboardProject,
+  type CinematicTemplateId,
+  type CinematicTopologyResult,
 } from '@storyboard-os/cinematic-domain';
-import { CorruptStoreRecovery, ErrorBoundary } from '@storyboard-os/app-shell';
+import { measureBoardDensity } from '@storyboard-os/core';
+import { findSpawnPosition } from '@storyboard-os/canvas';
+import {
+  CorruptStoreRecovery,
+  ErrorBoundary,
+  useProjectHistory,
+  type TopologyBannerMessage,
+} from '@storyboard-os/app-shell';
 import {
   downloadRawCinematicStoreBlobAsync,
   hydrateCinematicStore,
@@ -37,20 +55,62 @@ import {
 } from '../../lib/projectStorage';
 import CinematicStoryboardCanvas, { type CinematicSaveStatus } from '../CinematicStoryboardCanvas';
 
+interface CinematicHistoryScope {
+  readonly activeSequenceId: string;
+}
+
+function syncSequenceUrl(projectId: string, seqId: string) {
+  if (typeof window !== 'undefined') {
+    const url = `/projects/board?id=${encodeURIComponent(projectId)}&seq=${encodeURIComponent(seqId)}`;
+    window.history.replaceState(null, '', url);
+  }
+}
+
 function CinematicProjectBoardInner() {
-  const [project, setProject] = useState<CinematicStoryboardProject | null>(null);
   const [activeSeqId, setActiveSeqId] = useState<string>('');
   const [showReelDrawer, setShowReelDrawer] = useState(false);
   const [addTemplate, setAddTemplate] = useState<CinematicTemplateId>('cutscene_sequence');
   const [addTitle, setAddTitle] = useState('');
+  const [renamingSeqId, setRenamingSeqId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
+  const [reelBanner, setReelBanner] = useState<string | null>(null);
+  const [topoBanner, setTopoBanner] = useState<TopologyBannerMessage | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [storeUnreadable, setStoreUnreadable] = useState(false);
   const [saveStatus, setSaveStatus] = useState<CinematicSaveStatus>(null);
 
-  const projectRef = useRef<CinematicStoryboardProject | null>(null);
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
+
+  const persistAsync = useCallback((updated: CinematicStoryboardProject) => {
+    setSaveStatus('saving');
+    const seq = ++saveSeqRef.current;
+    void saveCinematicProjectAsync(updated).then((res) => {
+      if (seq !== saveSeqRef.current) return;
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+      if (res.ok) {
+        setSaveStatus('saved');
+        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
+      } else {
+        setSaveStatus({ kind: 'failed', message: res.message, code: res.code });
+      }
+    });
+  }, []);
+
+  const history = useProjectHistory<CinematicStoryboardProject | null, CinematicHistoryScope>(null, {
+    initialScope: { activeSequenceId: '' },
+    onChange: (updated, scope) => {
+      if (!updated) return;
+      persistAsync(updated);
+      const resolved = getProjectSequence(updated, scope.activeSequenceId);
+      if (resolved) {
+        setActiveSeqId(resolved.id);
+        syncSequenceUrl(updated.id, resolved.id);
+      }
+    },
+  });
+  const { project, projectRef, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
 
   useEffect(() => {
     let cancelled = false;
@@ -75,37 +135,20 @@ function CinematicProjectBoardInner() {
         return;
       }
       const seq = getProjectSequence(found, seqParam);
-      projectRef.current = found;
-      setProject(found);
-      setActiveSeqId(seq?.id ?? '');
+      const initialSeqId = seq?.id ?? '';
+      reset(found, { activeSequenceId: initialSeqId });
+      setActiveSeqId(initialSeqId);
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reset]);
 
   useEffect(() => {
     return () => {
       if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
     };
-  }, []);
-
-  const persistAndNotify = useCallback((updated: CinematicStoryboardProject) => {
-    projectRef.current = updated;
-    setProject(updated);
-    setSaveStatus('saving');
-    const seq = ++saveSeqRef.current;
-    void saveCinematicProjectAsync(updated).then((res) => {
-      if (seq !== saveSeqRef.current) return;
-      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-      if (res.ok) {
-        setSaveStatus('saved');
-        savedTimerRef.current = setTimeout(() => setSaveStatus(null), 2000);
-      } else {
-        setSaveStatus({ kind: 'failed', message: res.message, code: res.code });
-      }
-    });
   }, []);
 
   const activeSequence = useMemo(
@@ -120,29 +163,35 @@ function CinematicProjectBoardInner() {
 
   const switchSequence = useCallback((seqId: string) => {
     setActiveSeqId(seqId);
+    setTopoBanner(null);
     const current = projectRef.current;
-    if (current && typeof window !== 'undefined') {
-      const url = `/projects/board?id=${encodeURIComponent(current.id)}&seq=${encodeURIComponent(seqId)}`;
-      window.history.replaceState(null, '', url);
-    }
-  }, []);
+    if (current) syncSequenceUrl(current.id, seqId);
+  }, [projectRef]);
 
   const handlePositionChange = useCallback(
     (frameId: string, position: { x: number; y: number }) => {
       const current = projectRef.current;
       if (!current || !activeSequence) return;
-      persistAndNotify(updateCinematicFramePosition(current, activeSequence.id, frameId, position));
+      commit(
+        updateCinematicFramePosition(current, activeSequence.id, frameId, position),
+        { coalesceKey: `pos:${activeSequence.id}:${frameId}` },
+        { activeSequenceId: activeSequence.id },
+      );
     },
-    [activeSequence, persistAndNotify],
+    [activeSequence, commit, projectRef],
   );
 
   const handleShotChange = useCallback(
     (frameId: string, basics: CinematicFrameBasicsPatch, content: Partial<CinematicFrameContent>) => {
       const current = projectRef.current;
       if (!current || !activeSequence) return;
-      persistAndNotify(updateCinematicShot(current, activeSequence.id, frameId, { basics, content }));
+      commit(
+        updateCinematicShot(current, activeSequence.id, frameId, { basics, content }),
+        undefined,
+        { activeSequenceId: activeSequence.id },
+      );
     },
-    [activeSequence, persistAndNotify],
+    [activeSequence, commit, projectRef],
   );
 
   const handleProgressChange = useCallback(
@@ -153,10 +202,67 @@ function CinematicProjectBoardInner() {
         type === 'checklist'
           ? setCinematicChecklistComplete(current, activeSequence.id, frameId, index, complete)
           : setCinematicTestCriterionComplete(current, activeSequence.id, frameId, index, complete);
-      persistAndNotify(updated);
+      commit(updated, undefined, { activeSequenceId: activeSequence.id });
     },
-    [activeSequence, persistAndNotify],
+    [activeSequence, commit, projectRef],
   );
+
+  const applyShotTopology = useCallback((result: CinematicTopologyResult): boolean => {
+    if (!result.ok) {
+      setTopoBanner({ text: result.message, tone: 'error' });
+      return false;
+    }
+    setTopoBanner(result.warning ? { text: result.warning, tone: 'warn' } : null);
+    commit(result.project, undefined, { activeSequenceId: result.sequenceId });
+    return true;
+  }, [commit]);
+
+  const handleAddShot = useCallback((type: CinematicFrameType, selectedFrameId?: string | null): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    const position = findSpawnPosition(activeSequence.frames, selectedFrameId);
+    return applyShotTopology(addCinematicShot(current, activeSequence.id, { type, position }));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  const handleDuplicateShot = useCallback((frameId: string): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    return applyShotTopology(duplicateCinematicShot(current, activeSequence.id, frameId));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  const handleRemoveShot = useCallback((frameId: string): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    return applyShotTopology(removeCinematicShot(current, activeSequence.id, frameId));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  const handleAddConnection = useCallback((input: {
+    fromFrameId: string;
+    toFrameId: string;
+    type: CinematicConnectionType;
+    label?: string;
+  }): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    return applyShotTopology(addCinematicConnection(current, activeSequence.id, input));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  const handleUpdateConnection = useCallback((
+    connectionId: string,
+    patch: { type?: CinematicConnectionType; label?: string | null },
+  ): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    return applyShotTopology(updateCinematicConnection(current, activeSequence.id, connectionId, patch));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  const handleRemoveConnection = useCallback((connectionId: string): boolean => {
+    const current = projectRef.current;
+    if (!current || !activeSequence) return false;
+    return applyShotTopology(removeCinematicConnection(current, activeSequence.id, connectionId));
+  }, [activeSequence, applyShotTopology, projectRef]);
+
+  // ── Undoable Reel sequence CRUD ────────────────────────────────────────────
 
   const handleAddSequence = useCallback(() => {
     const current = projectRef.current;
@@ -166,9 +272,35 @@ function CinematicProjectBoardInner() {
       title: addTitle.trim() || undefined,
     });
     setAddTitle('');
-    persistAndNotify(updated);
-    switchSequence(sequence.id);
-  }, [addTemplate, addTitle, persistAndNotify, switchSequence]);
+    setReelBanner(null);
+    commit(updated, undefined, { activeSequenceId: sequence.id });
+  }, [addTemplate, addTitle, commit, projectRef]);
+
+  const handleRenameSequenceSubmit = useCallback((seqId: string) => {
+    const current = projectRef.current;
+    if (!current) return;
+    const res = renameCinematicSequence(current, seqId, renameDraft);
+    if (!res.ok) {
+      setReelBanner(res.message);
+      return;
+    }
+    setRenamingSeqId(null);
+    setRenameDraft('');
+    setReelBanner(null);
+    commit(res.project, undefined, { activeSequenceId: activeSeqId || seqId });
+  }, [activeSeqId, commit, projectRef, renameDraft]);
+
+  const handleDuplicateSequence = useCallback((seqId: string) => {
+    const current = projectRef.current;
+    if (!current) return;
+    const res = duplicateCinematicSequence(current, seqId);
+    if (!res.ok) {
+      setReelBanner(res.message);
+      return;
+    }
+    setReelBanner(null);
+    commit(res.project, undefined, { activeSequenceId: res.sequenceId });
+  }, [commit, projectRef]);
 
   const handleMoveReel = useCallback(
     (index: number, delta: -1 | 1) => {
@@ -179,29 +311,75 @@ function CinematicProjectBoardInner() {
       if (target < 0 || target >= ids.length) return;
       const next = [...ids];
       [next[index], next[target]] = [next[target], next[index]];
-      persistAndNotify(reorderReelSequences(current, next));
+      setReelBanner(null);
+      commit(reorderReelSequences(current, next), undefined, { activeSequenceId: activeSeqId });
     },
-    [persistAndNotify],
+    [activeSeqId, commit, projectRef],
   );
 
   const handleRemoveSequence = useCallback(
     (seqId: string) => {
       const current = projectRef.current;
-      if (!current || current.storyboards.length <= 1) return;
-      const updated = removeSequenceFromProject(current, seqId);
-      persistAndNotify(updated);
-      if (seqId === activeSeqId) {
-        const nextSeq = getProjectSequence(updated);
-        if (nextSeq) switchSequence(nextSeq.id);
+      if (!current) return;
+      const res = deleteCinematicSequence(current, seqId);
+      if (!res.ok) {
+        setReelBanner(res.message);
+        return;
       }
+      setReelBanner(null);
+      const nextActive = seqId === activeSeqId ? res.sequenceId : activeSeqId;
+      commit(res.project, undefined, { activeSequenceId: nextActive });
     },
-    [activeSeqId, persistAndNotify, switchSequence],
+    [activeSeqId, commit, projectRef],
   );
 
   const progressSummary = useMemo(
     () => (project && activeSequence ? getCinematicSequenceProgressSummary(project, activeSequence.id) : undefined),
     [project, activeSequence],
   );
+
+  const density = useMemo(
+    () => (activeSequence ? measureBoardDensity(activeSequence) : undefined),
+    [activeSequence],
+  );
+
+  const topology = useMemo(() => {
+    if (!density) return undefined;
+    return {
+      addDisabled: density.level === 'over',
+      density,
+      banner: topoBanner,
+      undo: {
+        canUndo,
+        canRedo,
+        undoDepth,
+        redoDepth,
+        onUndo: () => { undo(); },
+        onRedo: () => { redo(); },
+      },
+      onAddFrame: handleAddShot,
+      onDuplicateFrame: handleDuplicateShot,
+      onRemoveFrame: handleRemoveShot,
+      onAddConnection: handleAddConnection,
+      onUpdateConnection: handleUpdateConnection,
+      onRemoveConnection: handleRemoveConnection,
+    };
+  }, [
+    density,
+    topoBanner,
+    canUndo,
+    canRedo,
+    undoDepth,
+    redoDepth,
+    undo,
+    redo,
+    handleAddShot,
+    handleDuplicateShot,
+    handleRemoveShot,
+    handleAddConnection,
+    handleUpdateConnection,
+    handleRemoveConnection,
+  ]);
 
   if (loading) return <StateScreen text="Loading sequence…" />;
   if (storeUnreadable) {
@@ -231,6 +409,7 @@ function CinematicProjectBoardInner() {
         sequenceProgress={project.progress.sequences[activeSequence.id]}
         progressSummary={progressSummary}
         saveStatus={saveStatus}
+        topology={topology}
         reelControls={{
           projectTitle: project.title,
           sequenceCount: orderedSequences.length,
@@ -273,9 +452,28 @@ function CinematicProjectBoardInner() {
             </button>
           </div>
 
+          {reelBanner && (
+            <div
+              role="alert"
+              style={{
+                margin: '10px 16px 0',
+                padding: '6px 10px',
+                borderRadius: 5,
+                fontSize: 11,
+                fontWeight: 600,
+                background: 'rgba(239,68,68,0.16)',
+                border: '1px solid rgba(239,68,68,0.4)',
+                color: '#fecaca',
+              }}
+            >
+              {reelBanner}
+            </div>
+          )}
+
           <div style={{ padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             {orderedSequences.map((seq, idx) => {
               const isActive = seq.id === activeSequence.id;
+              const isRenaming = renamingSeqId === seq.id;
               return (
                 <div
                   key={seq.id}
@@ -289,19 +487,73 @@ function CinematicProjectBoardInner() {
                     gap: 6,
                   }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => switchSequence(seq.id)}
-                    style={{
-                      background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer',
-                      color: '#f1f5f9', fontSize: 12, fontWeight: 700,
-                    }}
-                  >
-                    {idx + 1}. {seq.title}
-                  </button>
+                  {isRenaming ? (
+                    <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                      <input
+                        aria-label={`Rename ${seq.title}`}
+                        value={renameDraft}
+                        onChange={(e) => setRenameDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleRenameSequenceSubmit(seq.id);
+                          if (e.key === 'Escape') {
+                            setRenamingSeqId(null);
+                            setRenameDraft('');
+                          }
+                        }}
+                        style={{ ...DRAWER_INPUT, flex: 1, minWidth: 0 }}
+                        autoFocus
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleRenameSequenceSubmit(seq.id)}
+                        style={{ ...MINI_BTN, color: '#93c5fd', borderColor: 'rgba(59,130,246,0.45)' }}
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setRenamingSeqId(null); setRenameDraft(''); }}
+                        style={MINI_BTN}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => switchSequence(seq.id)}
+                      style={{
+                        background: 'none', border: 'none', padding: 0, textAlign: 'left', cursor: 'pointer',
+                        color: '#f1f5f9', fontSize: 12, fontWeight: 700,
+                      }}
+                    >
+                      {idx + 1}. {seq.title}
+                    </button>
+                  )}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10, color: '#94a3b8' }}>
                     <span>{seq.frames.length} shots</span>
                     <div style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRenamingSeqId(seq.id);
+                          setRenameDraft(seq.title);
+                        }}
+                        aria-label={`Rename ${seq.title}`}
+                        title="Rename sequence"
+                        style={MINI_BTN}
+                      >
+                        ✎
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDuplicateSequence(seq.id)}
+                        aria-label={`Duplicate ${seq.title}`}
+                        title="Duplicate sequence"
+                        style={MINI_BTN}
+                      >
+                        ⧉
+                      </button>
                       <button
                         type="button"
                         disabled={idx === 0}
@@ -320,16 +572,22 @@ function CinematicProjectBoardInner() {
                       >
                         ↓
                       </button>
-                      {orderedSequences.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveSequence(seq.id)}
-                          aria-label={`Remove ${seq.title} from reel`}
-                          style={{ ...MINI_BTN, color: '#f87171', borderColor: 'rgba(248,113,113,0.35)' }}
-                        >
-                          ×
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        disabled={orderedSequences.length <= 1}
+                        onClick={() => handleRemoveSequence(seq.id)}
+                        aria-label={`Remove ${seq.title} from reel`}
+                        title={orderedSequences.length <= 1 ? 'At least one sequence must remain' : 'Delete sequence'}
+                        style={{
+                          ...MINI_BTN,
+                          color: '#f87171',
+                          borderColor: 'rgba(248,113,113,0.35)',
+                          opacity: orderedSequences.length <= 1 ? 0.35 : 1,
+                          cursor: orderedSequences.length <= 1 ? 'not-allowed' : 'pointer',
+                        }}
+                      >
+                        ×
+                      </button>
                     </div>
                   </div>
                 </div>
