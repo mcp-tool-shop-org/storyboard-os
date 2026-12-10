@@ -10,7 +10,8 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./schema/storyboard.json": "./schema/storyboard.schema.json"
+    "./schema/storyboard.json": "./schema/storyboard.schema.json",
+    "./schema/storyboard-patch.json": "./schema/storyboard-patch.schema.json"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

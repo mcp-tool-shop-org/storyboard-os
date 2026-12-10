@@ -1,0 +1,67 @@
+{
+  "name": "@storyboard-os/mcp",
+  "version": "1.5.0",
+  "mcpName": "io.github.mcp-tool-shop-org/storyboard-os",
+  "description": "Air-gapped stdio MCP v2 server for Storyboard OS — inspect, validate, signals, diff, handoff, compile, and C3 contrastive patch proposals across all 4 verticals.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "storyboard-os-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mcp-tool-shop-org/storyboard-os.git",
+    "directory": "packages/storyboard-mcp"
+  },
+  "homepage": "https://mcp-tool-shop-org.github.io/storyboard-os/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --platform node --external @modelcontextprotocol/server --external zod --external @storyboard-os/core --external @storyboard-os/sidecar && tsup src/cli.ts --format esm --platform node --external @modelcontextprotocol/server --external zod --external @storyboard-os/core --external @storyboard-os/sidecar",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@storyboard-os/core": "workspace:*",
+    "@storyboard-os/sidecar": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "^5.0.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "storyboard",
+    "rpg",
+    "marketing",
+    "cinematic",
+    "screenplay"
+  ],
+  "author": "mcp-tool-shop"
+}
