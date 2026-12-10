@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note
-This page is the **rpg-storyboard** authoring loop (`/projects`, Edit Beat, localStorage persist). Marketing: [Marketing campaigns](./marketing-storyboard/). Cinematic: [Cinematic sequences](./cinematic-storyboard/). First-run URLs: [Getting Started](./getting-started/).
+This page is the **rpg-storyboard** authoring loop (`/projects`, Edit Beat, IndexedDB persist via `@storyboard-os/storage`, `.storyboard.json` Project Pack import/export). Marketing: [Marketing campaigns](./marketing-storyboard/). Cinematic: [Cinematic sequences](./cinematic-storyboard/). First-run URLs: [Getting Started](./getting-started/).
 :::
 
 ## The full authoring loop

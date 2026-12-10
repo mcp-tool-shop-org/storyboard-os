@@ -189,9 +189,10 @@ Does not import from any app, `@storyboard-os/canvas`, `@storyboard-os/routing`,
 - Production signals: `getSequenceProductionSignals()` — continuity risk, VFX/audio burden, camera complexity, production health
 - Templates: trailer_flow, cutscene_sequence, explainer_video
 - Validation: `validateCinematicStoryboard()`
-- Handoff: `generateProductionBrief()`, `generateProductionMarkdown()`
+- Handoff: `generateProductionBrief()`, `generateProductionMarkdown()`, `generateCinematicProjectSequenceMarkdown()`
+- Multi-sequence projects: `createCinematicProject()`, `addSequenceToCinematicProject()`, `reorderCinematicReel()`, `updateCinematicProjectShot()`
 
-Sequences are the authored unit. Grouping many sequences is a thin **playlist / reel** (ordered sequence ids, optional take labels, SSG) — not `CinematicStoryboardProject` and not `localStorage`. See [Cinematic playlist](./cinematic-playlist/).
+Sequences remain the authored unit. Under `/projects`, `CinematicStoryboardProject` holds independent `storyboards: Storyboard[]` plus an ordered custom reel (`reelSequenceIds: string[]`) persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, while `/sequences/*` and `/reels/demo-launch-reel` remain zero-storage static SSG routes. See [Cinematic playlist](./cinematic-playlist/).
 
 ### What the cinematic domain is NOT
 
@@ -260,30 +261,41 @@ Apps pass their own base path. A second app with a different URL structure gets 
 
 ---
 
-## `apps/rpg-storyboard`
+## `@storyboard-os/storage`
 
-The RPG product shell. Everything that is RPG-specific and not reusable across verticals.
+Domain-agnostic local-first persistence and portability layer. Zero runtime dependencies.
 
-Key components:
+- **`createProjectStore<TProject>(options)`** — isolated per-vertical IndexedDB store (`rpg-sb`, `marketing-sb`, `cinematic-sb`) with a synchronous in-memory cache + serialized FIFO async write queue, automatic `localStorage` fallback when IndexedDB is unavailable, one-time non-destructive `localStorage` migration, `NEWER_SCHEMA` soft-sanitize, corrupt-record quarantine, and `STORE_CORRUPT` write refusal.
+- **`exportProjectPack()` / `parseProjectPack()`** — lossless `.storyboard.json` (`kind: "storyboard-project-pack"`, `schemaVersion: 1`) export/import seawall that rejects downstream `formatVersion` handoff files (`HANDOFF_NOT_PROJECT_PACK`) and cross-vertical packs (`domain` mismatch).
+
+---
+
+## `apps/rpg-storyboard` (and vertical project shells)
+
+Each vertical app shell (`apps/rpg-storyboard`, `apps/marketing-storyboard`, `apps/cinematic-storyboard`) wires its own domain package, canvas config, inspector/editor, and isolated `@storyboard-os/storage` database without importing from any sibling vertical.
+
+Key RPG components (mirrored by marketing and cinematic project shells):
 
 - **`StoryboardCanvas.tsx`** — app adapter: wires RPG config, readiness, canvasRef, keyboard shortcuts, edit mode, progress, handoffHref
-- **`ProjectBoard.tsx`** — loads project from localStorage by `?id=`; handles position, content, and progress updates via `persistAndNotify`
+- **`ProjectBoard.tsx`** — hydrates project from IndexedDB (`rpg-sb`) by `?id=`; handles position, content, and progress updates via `persistAndNotify`
 - **`BeatEditPanel`** — inline edit form for all spec fields; array fields as one-per-line textareas
 - **`FrameInspector`** — reads RPG content fields, shows readiness status and missing spec reasons
 - **`ProjectHandoffPage`** — client-only page; reads `?id=`, generates `ProjectHandoff`, renders and enables download
 
 ### Project storage boundary
 
-`src/lib/storyboard/projectStorage.ts` is the **only** place in the app that touches localStorage:
+Each app isolates browser persistence behind a single module (`projectStorage.ts`) backed by `@storyboard-os/storage`:
 
 ```ts
-saveProject(project)   // serialize + write
-getProject(id)         // read + deserialize + migrate
-listProjects()         // read all + migrate
-deleteProject(id)      // remove
+hydrateProjects()      // async IndexedDB hydration (with one-time localStorage migration)
+saveProject(project)   // synchronous cache update + serialized IndexedDB write queue
+getProject(id)         // read from hydrated store
+listProjects()         // list all validated projects
+deleteProject(id)      // remove from cache + IndexedDB
+importProjectPack(raw) // validate schema + domain + C4 boundary before persisting
 ```
 
-`migrate(project)` runs inside every read. It is the sole backward-compatibility layer — all migration logic lives here, nowhere else. Components do not touch localStorage directly.
+Domain migration and structural validation run inside the storage adapter on every load and import. Components never touch `indexedDB` or `localStorage` directly.
 
 ### `persistAndNotify` pattern
 
@@ -291,10 +303,12 @@ deleteProject(id)      // remove
 
 ```ts
 const persistAndNotify = (updated: RpgStoryboardProject) => {
-  projectRef.current = updated;  // keep ref current for next callback
-  setProject(updated);           // trigger re-render
-  saveProject(updated);          // persist to localStorage
-  setSaveStatus('saved');        // show chip, dismiss after 2 seconds
+  projectRef.current = updated;         // keep ref current for next callback
+  setProject(updated);                  // trigger re-render
+  setSaveStatus('saving');              // optimistic status while async IDB write commits
+  void saveProjectAsync(updated).then((res) => {
+    setSaveStatus(res.ok ? 'saved' : 'error');
+  });
 };
 ```
 

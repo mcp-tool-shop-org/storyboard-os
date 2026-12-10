@@ -5631,8 +5631,16 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "e0a7d4784a3d1f3af19205aac608668f69217c38bdc98379aa5a5ff93376cbe4",
+          "hash": "b4ad527f07851302e4a2c7904a7053a64f71cb6a1d43a80d4c0e74e2de74ab12",
+          "path": "CODE_OF_CONDUCT.md"
+        },
+        {
+          "hash": "92a7b0855157f9646e37da23dc1e2de4823055a11b255c25e1f06e057836ff12",
           "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "78135f4b49549fa5e73b171a27157a118ec0bc452b9242f6e574a480700b5fc2",
+          "path": "GOVERNANCE.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
@@ -5671,11 +5679,15 @@
           "path": "README.zh.md"
         },
         {
-          "hash": "9d9171bc82e2757c29ca0af1bd7a944917148cf262f4b3376e0c9e743060dc3d",
+          "hash": "70b80788ff6275a0b4ccf02ee4da5cb14d8db008b2da3153b0559add71d93b3a",
+          "path": "ROADMAP.md"
+        },
+        {
+          "hash": "cc6bac39834ab51d112b869cd44eeb8493f2335875e7d2c804d0db156f05146d",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "19612fa5bcca9c1ac701a5811dcd849897a4665f5f0abb0c5d7b38d94b134075",
+          "hash": "177327bda905a917a66fa6496eb7f7ea8a6637b54084f2f27265a0af0309adc1",
           "path": "SECURITY.md"
         },
         {
@@ -9443,7 +9455,7 @@
           "path": "site/src/content.config.ts"
         },
         {
-          "hash": "bca72d9d83f307f7d37fd2ddc71debf3f2eacac452f21c9f2e9580e3ea944ee2",
+          "hash": "57f20b9d082be99c3bcd640536bffdf98f9939276b0e15d8f2f70efe904f41a2",
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
@@ -9455,15 +9467,15 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "2fa7740efb16946c6f136b9dfc573d1fe47746e868dcf8745dce057ab88a9ac0",
+          "hash": "b8a1777fb590d4ebfaf16535ea53e0c13362e32ab87dce21fff2d9d541ee4cd6",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "373294bafdd8c601f1eb3687c55892a9af888a44d4014b23e0cd7974edc6682b",
+          "hash": "a3e297b4f08f1c61d2ea592c8d842cdef346afdce93e0cca072dbe36795393df",
           "path": "site/src/content/docs/handbook/handoff-json.md"
         },
         {
-          "hash": "dd27dd82e557e51f42988b6a35eaa8af71da214c47f811056ae90d5d7caa0b79",
+          "hash": "52631d78748a9f4d9b0b2a041a338e8a0e756523add7302b9e7bb6816a1b7e2d",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -9475,7 +9487,7 @@
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "aaacf9847d04c1e46d667eacaf1f539051d5e05dda3756bd54afd4b19c02966d",
+          "hash": "348a3658b98eb6d9386d667535ba408722af537fb699478458cf15348269acd6",
           "path": "site/src/content/docs/handbook/usage.md"
         },
         {
@@ -9584,7 +9596,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "102205dc77cc096543e1de42aaf549732985aafe1a7737fe47489a7a46c29580",
+          "hash": "cf8704e72e52f2a5800ecd2350f0db3230927a69cdfd7e0dbaf4883cfd983c5a",
           "importNames": [
             {
               "form": "import",
@@ -14433,8 +14445,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "e5fce01239309082563b9618acc7640feac5607d",
-    "tracked": 374
+    "commit": "fa64819c3a23591b5898bdc1ed4f7c97e232e00a",
+    "tracked": 377
   },
   "landings": [
     {

@@ -1,19 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-10 from commit e5fce01 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit fa64819 by Atlas 1.28.0.
 
 ## What this is
 
 15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (7), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.
 
-## What changed since 2026-12-10 (52f0184)
+## What changed since 2026-12-10 (e5fce01)
 
-- CI now also runs .github/scripts/check-spdx.mjs.
-- Publish to npm now also runs .github/scripts/check-spdx.mjs.
-- apps/ is now read by .github/scripts/check-spdx.mjs.
-- packages/ is now read by .github/scripts/check-spdx.mjs.
-- site/src/ is now read by .github/scripts/check-spdx.mjs.
-- 1 file added and 259 changed content, across 14 parts.
+Nothing structural changed since 2026-12-10; 3 files added and 9 changed content.
 
 ## What comes in
 

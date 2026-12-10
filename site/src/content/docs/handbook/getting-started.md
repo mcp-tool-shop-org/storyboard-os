@@ -110,7 +110,7 @@ Click any frame, then **Edit Beat ✎**. The inline form exposes all spec fields
 - Possible outcomes, required assets, test criteria
 - Implementation checklist
 
-Hit **Save** — the panel closes, the board updates, localStorage persists (RPG only).
+Hit **Save** — the panel closes, the board updates, and IndexedDB persists automatically via `@storyboard-os/storage` (all three verticals under `/projects`).
 
 ### 5. Navigate the board
 

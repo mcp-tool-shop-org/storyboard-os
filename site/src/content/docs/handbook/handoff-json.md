@@ -59,7 +59,11 @@ Per-vertical extras (not optional for a complete beat, but not the C4 spine):
 | Authority | Twin of the JSON, not a second source | **The** portable contract. Validate against the published schema. |
 | What it is not | Not a schema. Not `.tres`. | Not the Konva graph. Not an engine resource. |
 
-RPG project Markdown overlays `[x]` / `[ ]` from live `localStorage` progress. Marketing and cinematic Markdown is SSG from the authored board — no progress overlay.
+Across all three verticals, `/projects/handoff` regenerates live Markdown with `[x]` / `[ ]` progress overlays directly from each vertical's isolated IndexedDB store (`rpg-sb`, `marketing-sb`, `cinematic-sb`), while static SSG demo/template routes export build-time briefs with no progress overlay.
+
+### Project Packs vs. Handoffs (C4 boundary)
+
+Lossless **Project Packs** (`.storyboard.json`, `kind: "storyboard-project-pack"`, `schemaVersion: 1`) are the browser-to-browser authoring backup format handled by `@storyboard-os/storage`. They are strictly separate from one-way downstream **Handoff JSON** (`formatVersion: 1 | 3`): uploading a handoff JSON to **Import Pack** is rejected with `HANDOFF_NOT_PROJECT_PACK` rather than silently coerced.
 
 ## Engine-native is an adapter
 
@@ -77,7 +81,7 @@ A Godot exporter, if one ships later, reads validated JSON (or the domain object
 |---|---|---|
 | RPG template board | `generateHandoff(storyboard)` | `generateMarkdown(handoff)` |
 | RPG project | `generateProjectHandoff(project)` | `generateProjectMarkdown(handoff)` |
-| Marketing | `generateCampaignHandoff(board)` | `generateCampaignMarkdown(handoff)` |
-| Cinematic | `generateProductionBrief(storyboard)` | `generateProductionMarkdown(brief)` |
+| Marketing (SSG / live project) | `generateCampaignHandoff(board)` / `serializeProjectCampaignHandoffJson(project)` | `generateCampaignMarkdown(handoff)` / `generateProjectCampaignMarkdown(project)` |
+| Cinematic (SSG / live sequence) | `generateProductionBrief(storyboard)` | `generateProductionMarkdown(brief)` / `generateCinematicProjectSequenceMarkdown(project, seqId)` |
 
 First-run download URLs: [Getting Started](./getting-started/). Authoring loops: [RPG](./usage/), [Marketing](./marketing-storyboard/), [Cinematic](./cinematic-storyboard/).
