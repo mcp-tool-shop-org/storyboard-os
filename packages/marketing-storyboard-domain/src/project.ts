@@ -8,7 +8,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { Storyboard, MarketingTemplateId, MarketingFrameContent } from './schema';
+import type { Storyboard, MarketingTemplateId, MarketingFrameContent, FrameAnnotation } from './schema';
 import { createCampaignFromTemplate } from './templates';
 
 // ─── Progress types ───────────────────────────────────────────────────────────
@@ -273,6 +273,54 @@ export function updateFrameContent(
             ),
         },
     };
+}
+
+export interface MarketingBeatPatch {
+    basics?: FrameBasicsPatch;
+    content?: Partial<MarketingFrameContent>;
+    annotations?: FrameAnnotation[];
+}
+
+export function updateFrameAnnotations(
+    project: MarketingStoryboardProject,
+    frameId: string,
+    annotations: FrameAnnotation[],
+): MarketingStoryboardProject {
+    const frameExists = project.storyboard.frames.some(f => f.id === frameId);
+    if (!frameExists) return project;
+
+    return {
+        ...project,
+        updatedAt: new Date().toISOString(),
+        storyboard: {
+            ...project.storyboard,
+            frames: project.storyboard.frames.map(f =>
+                f.id === frameId ? { ...f, annotations: [...annotations] } : f,
+            ),
+        },
+    };
+}
+
+/**
+ * Pure, immutable beat update combining basics, content (with progress
+ * reconciliation), and optional annotations in a single timestamp bump.
+ */
+export function updateMarketingBeat(
+    project: MarketingStoryboardProject,
+    frameId: string,
+    patch: MarketingBeatPatch,
+): MarketingStoryboardProject {
+    let next = project;
+    if (patch.basics) {
+        next = updateFrameBasics(next, frameId, patch.basics);
+    }
+    if (patch.content) {
+        next = updateFrameContent(next, frameId, patch.content);
+    }
+    if (patch.annotations !== undefined) {
+        next = updateFrameAnnotations(next, frameId, patch.annotations);
+    }
+    return next;
 }
 
 // ─── Progress helpers ─────────────────────────────────────────────────────────

@@ -835,6 +835,21 @@ export function generateProjectCampaignMarkdown(handoff: ProjectCampaignHandoff)
     lines.push(`| **Total** | **${handoff.readiness.total}** |`);
     lines.push('');
 
+    // Launch readiness & critical path
+    const launch = handoff.launch;
+    const titleFor = (id: string) => handoff.beats.find(b => b.id === id)?.title ?? id;
+    const listTitles = (ids: string[]) =>
+        ids.length === 0 ? 'none' : ids.map(titleFor).join(', ');
+    lines.push('## Launch');
+    lines.push('');
+    lines.push(`**${LAUNCH_READINESS_LABELS[launch.level]}** — ${esc(launch.summary)}`);
+    lines.push('');
+    lines.push(`- Critical path: ${launch.criticalPathFrameIds.length === 0 ? 'none' : launch.criticalPathFrameIds.map(titleFor).join(' → ')}`);
+    lines.push(`- Approval gates: ${listTitles(launch.approvalGateFrameIds)}`);
+    lines.push(`- Missing measurement: ${listTitles(launch.missingMeasurementFrameIds)}`);
+    lines.push(`- Open loops: ${listTitles(launch.openLoopFrameIds)}`);
+    lines.push('');
+
     // Beats with progress
     lines.push('---');
     lines.push('');
@@ -851,6 +866,39 @@ export function generateProjectCampaignMarkdown(handoff: ProjectCampaignHandoff)
 
         if (beat.objective) {
             lines.push(`**Objective:** ${esc(beat.objective)}`);
+            lines.push('');
+        }
+
+        if (beat.audienceSegment) {
+            lines.push(`**Audience:** ${esc(beat.audienceSegment)}`);
+            lines.push('');
+        }
+
+        if (beat.channel) {
+            lines.push(`**Channel:** ${esc(beat.channel)}`);
+            lines.push('');
+        }
+
+        if (beat.messageClaim) {
+            lines.push(`**Message:** ${esc(beat.messageClaim)}`);
+            lines.push('');
+        }
+
+        if (beat.requiredAssets.length > 0) {
+            lines.push('**Required Assets:**');
+            for (const a of beat.requiredAssets) lines.push(`- ${esc(a)}`);
+            lines.push('');
+        }
+
+        if (beat.approvalRequirements.length > 0) {
+            lines.push('**Approval Requirements:**');
+            for (const a of beat.approvalRequirements) lines.push(`- ${esc(a)}`);
+            lines.push('');
+        }
+
+        if (beat.metrics.length > 0) {
+            lines.push('**Metrics:**');
+            for (const m of beat.metrics) lines.push(`- ${esc(m)}`);
             lines.push('');
         }
 
@@ -893,9 +941,24 @@ export function generateProjectCampaignMarkdown(handoff: ProjectCampaignHandoff)
             lines.push('');
         }
 
+        if (beat.outgoingBranches.length > 0) {
+            lines.push('**Next:**');
+            for (const b of beat.outgoingBranches) {
+                lines.push(`- → ${esc(b.toTitle)} (${humanizeConnectionType(b.type)}${b.label ? ': ' + esc(b.label) : ''})`);
+            }
+            lines.push('');
+        }
+
         lines.push('---');
         lines.push('');
     }
 
     return lines.join('\n');
+}
+
+/**
+ * Serialize a ProjectCampaignHandoff (formatVersion: 1) as formatted JSON.
+ */
+export function serializeProjectCampaignHandoffJson(handoff: ProjectCampaignHandoff): string {
+    return JSON.stringify(handoff, null, 2);
 }

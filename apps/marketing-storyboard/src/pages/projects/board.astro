@@ -1,0 +1,31 @@
+---
+import MarketingProjectBoard from '../../components/projects/MarketingProjectBoard';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; font-src 'self' data:" />
+    <title>Campaign Board — Marketing Storyboard</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 100%; height: 100%; overflow: hidden; }
+      body {
+        background: #0f172a;
+        color: #f1f5f9;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 2px solid #94a3b8;
+        outline-offset: 2px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <MarketingProjectBoard client:only="react" />
+  </body>
+</html>

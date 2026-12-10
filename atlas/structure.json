@@ -2302,7 +2302,7 @@
           "path": "apps/marketing-storyboard/astro.config.mjs"
         },
         {
-          "hash": "29ea1b73bbcfc262baa37c5cae7dc562e53b8b761a78909ee04292ac0f1775f4",
+          "hash": "9c6df61efc632193cfc55aeaf56fe8b22d6d061e97114b76140436262c3d1250",
           "path": "apps/marketing-storyboard/package.json"
         },
         {
@@ -2352,7 +2352,7 @@
           "exports": [
             "MarketingFrameInspector"
           ],
-          "hash": "4d584f078cae4333757c65490b03d73e932c3e56eedd9cf5138ba1ee80d66a1c",
+          "hash": "a6567ae34cf578d3b45142e7dfd2074d0763d78e79eec4a7b8ffabb0b2237ad2",
           "importNames": [
             {
               "form": "import",
@@ -2387,6 +2387,10 @@
                 {
                   "name": "MarketingFrameType",
                   "type": true
+                },
+                {
+                  "name": "FrameProgress",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/marketing-domain",
@@ -2395,7 +2399,7 @@
             },
             {
               "form": "import",
-              "line": 24,
+              "line": 25,
               "names": [
                 {
                   "name": "statusColors"
@@ -2444,7 +2448,7 @@
           "exports": [
             "MarketingStoryboardCanvas"
           ],
-          "hash": "5a11c7e8e4d5ebf1efe0facd248faa82a162d4611ed5f392080dd27a05ee6cc7",
+          "hash": "b2bfe04bb50dd8f927c68619f1d1f4c366f38c30ed8ab0a7e14f0435d2b21831",
           "importNames": [
             {
               "form": "import",
@@ -2568,6 +2572,22 @@
                 {
                   "name": "StoryboardFrame",
                   "type": true
+                },
+                {
+                  "name": "FrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "MarketingFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "ProjectProgress",
+                  "type": true
+                },
+                {
+                  "name": "ProjectProgressSummary",
+                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40storyboard-os/marketing-domain",
@@ -2576,7 +2596,7 @@
             },
             {
               "form": "import",
-              "line": 46,
+              "line": 50,
               "names": [
                 {
                   "name": "statusColors"
@@ -2602,11 +2622,13 @@
             "packages/storyboard-core/src/index.ts",
             "apps/marketing-storyboard/src/lib/launchBlockers.ts",
             "apps/marketing-storyboard/src/components/MarketingFrameInspector.tsx",
+            "apps/marketing-storyboard/src/components/projects/MarketingBeatEditPanel.tsx",
             "apps/marketing-storyboard/src/components/ErrorBoundary.tsx"
           ],
           "importsFiles": [
             "apps/marketing-storyboard/src/components/ErrorBoundary.tsx",
             "apps/marketing-storyboard/src/components/MarketingFrameInspector.tsx",
+            "apps/marketing-storyboard/src/components/projects/MarketingBeatEditPanel.tsx",
             "apps/marketing-storyboard/src/lib/launchBlockers.ts",
             "packages/marketing-storyboard-domain/src/index.ts",
             "packages/storyboard-canvas/src/index.ts",
@@ -2631,6 +2653,406 @@
             }
           ],
           "path": "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx"
+        },
+        {
+          "exports": [
+            "MarketingBeatEditPanel"
+          ],
+          "hash": "df95ba72f3291e4a4fc4dd930aeb987166a70d1041982de04ca2ecd515fd3ecc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "FRAME_TYPE_LABELS"
+                },
+                {
+                  "name": "StoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "MarketingFrameContent",
+                  "type": true
+                },
+                {
+                  "name": "FrameBasicsPatch",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "textColors"
+                },
+                {
+                  "name": "typeScale"
+                },
+                {
+                  "name": "spacing"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/marketing-storyboard/src/lib/frameContent.ts"
+          ],
+          "importsFiles": [
+            "apps/marketing-storyboard/src/lib/frameContent.ts",
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/components/projects/MarketingBeatEditPanel.tsx"
+        },
+        {
+          "exports": [
+            "MarketingProjectBoard"
+          ],
+          "hash": "e976ca0735f6d22ad2a3523927bc41eaa4b3d692f700f9e5a8ee596a4d4ff895",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "updateFramePosition"
+                },
+                {
+                  "name": "updateMarketingBeat"
+                },
+                {
+                  "name": "setChecklistItemComplete"
+                },
+                {
+                  "name": "setTestCriterionComplete"
+                },
+                {
+                  "name": "getProjectProgress"
+                },
+                {
+                  "name": "MarketingStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "FrameBasicsPatch",
+                  "type": true
+                },
+                {
+                  "name": "MarketingFrameContent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/marketing-storyboard/src/components/MarketingStoryboardCanvas.tsx",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "packages/marketing-storyboard-domain/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectBoard.tsx"
+        },
+        {
+          "exports": [
+            "MarketingProjectHandoffPage"
+          ],
+          "failurePaths": [
+            {
+              "in": "MarketingProjectHandoffInner",
+              "kind": "catch",
+              "line": 67
+            }
+          ],
+          "hash": "e8c8285b30534ab9556cea0139065ee84e42eb387d9749d1e82657cb6fa717f1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "generateProjectCampaignHandoff"
+                },
+                {
+                  "name": "generateProjectCampaignMarkdown"
+                },
+                {
+                  "name": "serializeProjectCampaignHandoffJson"
+                },
+                {
+                  "name": "LAUNCH_READINESS_LABELS"
+                },
+                {
+                  "name": "humanizeBeatStatus"
+                },
+                {
+                  "name": "humanizeFrameType"
+                },
+                {
+                  "name": "ProjectCampaignHandoff",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 18,
+              "names": [
+                {
+                  "name": "statusColors"
+                },
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectHandoffPage.tsx"
+        },
+        {
+          "exports": [
+            "MarketingProjectList"
+          ],
+          "failurePaths": [
+            {
+              "in": "handleFileSelected",
+              "kind": "catch",
+              "line": 160
+            }
+          ],
+          "hash": "31f5c87fc4f4c0ed3560dd4647371cff60f906dcde973aa611920661d130d5e8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "default"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "MARKETING_TEMPLATES"
+                },
+                {
+                  "name": "createCampaignProject"
+                },
+                {
+                  "name": "getCampaignLaunchReadiness"
+                },
+                {
+                  "name": "LAUNCH_READINESS_LABELS"
+                },
+                {
+                  "name": "MarketingStoryboardProject",
+                  "type": true
+                },
+                {
+                  "name": "MarketingTemplateId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "statusColors"
+                },
+                {
+                  "name": "textColors"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx"
+          ],
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/ErrorBoundary.tsx",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/components/projects/MarketingProjectList.tsx"
         },
         {
           "hash": "5a498a2ff3c0abb338aff60209dfe32fb591fc5ad359182c5a14910f4c2fff8f",
@@ -2946,6 +3368,215 @@
           "path": "apps/marketing-storyboard/src/lib/launchBlockers.ts"
         },
         {
+          "hash": "fdb49f20e58b37d2fb8666efea45a829ffb59cd1ece05f9246b19603d25f0b44",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterAll"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createCampaignProject"
+                },
+                {
+                  "name": "setChecklistItemComplete"
+                },
+                {
+                  "name": "generateProjectCampaignHandoff"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "exportProjectPack"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts",
+            "apps/marketing-storyboard/src/lib/projectStorage.ts"
+          ],
+          "importsFiles": [
+            "apps/marketing-storyboard/src/lib/projectStorage.ts",
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/lib/projectStorage.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "deleteMarketingProjectAsync",
+            "downloadMarketingProjectPack",
+            "downloadRawMarketingStoreBlobAsync",
+            "flushMarketingStore",
+            "getLastMarketingReadWarning",
+            "getMarketingProject",
+            "hydrateMarketingStore",
+            "importMarketingProjectPack",
+            "listMarketingProjects",
+            "resetMarketingStoreCache",
+            "saveMarketingProjectAsync",
+            "serializeMarketingProjectPack"
+          ],
+          "failurePaths": [
+            {
+              "in": "triggerJsonDownload",
+              "kind": "catch",
+              "line": 116
+            }
+          ],
+          "hash": "7791f926e7f0a565d73709696bc0489cffcb8f0785798ebee802b54ea143fa34",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "validateStoryboard"
+                },
+                {
+                  "name": "MarketingStoryboardProject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain",
+              "specifier": "@storyboard-os/marketing-domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "createProjectStore"
+                },
+                {
+                  "name": "isRecord"
+                },
+                {
+                  "name": "isValidSingleBoardProject"
+                },
+                {
+                  "name": "softSanitizeSingleBoardProject"
+                },
+                {
+                  "name": "parseProjectPack"
+                },
+                {
+                  "name": "projectPackFilename"
+                },
+                {
+                  "name": "WriteResult",
+                  "type": true
+                },
+                {
+                  "name": "ReadWarning",
+                  "type": true
+                },
+                {
+                  "name": "ProjectPack",
+                  "type": true
+                },
+                {
+                  "name": "ImportProjectOptions",
+                  "type": true
+                },
+                {
+                  "name": "StoreImportResult",
+                  "type": true
+                },
+                {
+                  "name": "ProjectValidationIssue",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/storage",
+              "specifier": "@storyboard-os/storage",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/marketing-storyboard-domain/src/index.ts",
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/marketing-domain"
+            },
+            {
+              "manifest": "apps/marketing-storyboard/package.json",
+              "purl": "pkg:npm/%40storyboard-os/storage"
+            }
+          ],
+          "path": "apps/marketing-storyboard/src/lib/projectStorage.ts"
+        },
+        {
           "hash": "c7652c0f68e976e162c3d1512927dade2da3f750bc452b280f79a340ae57f3a3",
           "importNames": [
             {
@@ -3154,7 +3785,7 @@
           "path": "apps/marketing-storyboard/src/pages/campaigns/[campaignId]/handoff.astro"
         },
         {
-          "hash": "af7668c69c58cfbd6c1be755e95b9eaabe3a48a68060dbbb8b6ebff4ef08acf1",
+          "hash": "0fedf2b12114d39bdd213baf1e0843b01d28a42e3550ef36a5b5a77583f7e964",
           "importNames": [
             {
               "form": "import",
@@ -3199,6 +3830,27 @@
             }
           ],
           "path": "apps/marketing-storyboard/src/pages/index.astro"
+        },
+        {
+          "hash": "6fa58ad990d61f3f525ad633b32f5fa79118876e585153e34530564aed21b976",
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/projects/MarketingProjectBoard.tsx"
+          ],
+          "path": "apps/marketing-storyboard/src/pages/projects/board.astro"
+        },
+        {
+          "hash": "a544a2f9cc3dd50ef8a6f96670a1e80bd301b886359b0897737c9a4ecd888755",
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/projects/MarketingProjectHandoffPage.tsx"
+          ],
+          "path": "apps/marketing-storyboard/src/pages/projects/handoff.astro"
+        },
+        {
+          "hash": "8e6c5f07a399ea5cd9a4ffddb4ad2743b7d6974791fafbcb882967afed969b69",
+          "importsFiles": [
+            "apps/marketing-storyboard/src/components/projects/MarketingProjectList.tsx"
+          ],
+          "path": "apps/marketing-storyboard/src/pages/projects/index.astro"
         },
         {
           "hash": "8de772ddce6f69817538d546c728134cb7723c41ee75e1018d12560033a9c382",
@@ -3249,7 +3901,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 2,
+      "testedBy": 3,
       "unresolvedSites": 0
     },
     {
@@ -3619,6 +4271,7 @@
             "generateCampaignMarkdown",
             "generateProjectCampaignHandoff",
             "generateProjectCampaignMarkdown",
+            "serializeProjectCampaignHandoffJson",
             "validateCampaignHandoff"
           ],
           "failurePaths": [
@@ -3628,7 +4281,7 @@
               "line": 557
             }
           ],
-          "hash": "435b7381c86fc47440d785ac12297641a3c7e28e00106480ce9c65766164fde8",
+          "hash": "2bb03cd28ebbd1d7874b558667009b600d3e9d1cf7fb3f78e8ba2c9e03b587ec",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/beatStatus.ts",
@@ -3646,7 +4299,7 @@
           "path": "packages/marketing-storyboard-domain/src/handoff.ts"
         },
         {
-          "hash": "52499d575446323d56767732a994f388eaced86294a083ad1790bc1f20395b97",
+          "hash": "33c71b939335a7cbf86b70e66ed5826e5bd032a5985a140edf8c4cbdf7fb10a1",
           "importOrder": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts",
@@ -3882,7 +4535,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "b5bcf30118054c42b2372ce081b5115fece76ba58e7b6ea26e869a6904739be6",
+          "hash": "9e469453d79707030012d79b9072a3411d4bcd0afafbbc51a1f2463ee898c535",
           "importNames": [
             {
               "form": "import",
@@ -3905,10 +4558,12 @@
           ],
           "importOrder": [
             "packages/marketing-storyboard-domain/src/project.ts",
-            "packages/marketing-storyboard-domain/src/handoff.ts"
+            "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts"
           ],
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/handoff.ts",
+            "packages/marketing-storyboard-domain/src/launchReadiness.ts",
             "packages/marketing-storyboard-domain/src/project.ts"
           ],
           "packages": [
@@ -3927,11 +4582,13 @@
             "getProjectProgress",
             "setChecklistItemComplete",
             "setTestCriterionComplete",
+            "updateFrameAnnotations",
             "updateFrameBasics",
             "updateFrameContent",
-            "updateFramePosition"
+            "updateFramePosition",
+            "updateMarketingBeat"
           ],
-          "hash": "7eefa66ccd36c40b64876896eec05de4aa585120579ba78000db013e27480087",
+          "hash": "02900b3fab4af2d5500b9ff18935b3a0098fd182b37baaba8b7d9c84c48abfd9",
           "importsFiles": [
             "packages/marketing-storyboard-domain/src/schema.ts",
             "packages/marketing-storyboard-domain/src/templates.ts"
@@ -4224,7 +4881,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -4308,7 +4965,7 @@
           "path": "package.json"
         },
         {
-          "hash": "113fd32e534c0d25df4353abef474f205ed0306d886f359b5de39272136d49bd",
+          "hash": "568ed148e46f19bcbb81547bb548f028718d746ce292daed721191230dfffd26",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -9823,20 +10480,20 @@
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 157
+              "line": 168
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 314
+              "line": 325
             },
             {
               "in": "parseProjectPack",
               "kind": "catch",
-              "line": 328
+              "line": 339
             }
           ],
-          "hash": "ba285f65d01906d4aa8eccaf32d256f7964ef33cfdba8fb4673cb07a331af509",
+          "hash": "b0ddef1e8648bd8ed79e0a96c61803d4df80e8b0a58e723a293e4a55c204fdb0",
           "importsFiles": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts"
@@ -10121,7 +10778,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     }
   ],
@@ -10376,7 +11033,7 @@
         {
           "boundary": "marketing-storyboard",
           "depth": 0,
-          "files": 14
+          "files": 23
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -11459,7 +12116,7 @@
         {
           "config": "apps/marketing-storyboard/vitest.config.ts",
           "dir": "apps/marketing-storyboard",
-          "files": 3,
+          "files": 4,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -11580,7 +12237,7 @@
         {
           "config": "apps/marketing-storyboard/vitest.config.ts",
           "dir": "apps/marketing-storyboard",
-          "files": 3,
+          "files": 4,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -12157,7 +12814,7 @@
         {
           "boundary": "marketing-storyboard",
           "depth": 0,
-          "files": 14
+          "files": 23
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -12721,7 +13378,7 @@
         {
           "config": "apps/marketing-storyboard/vitest.config.ts",
           "dir": "apps/marketing-storyboard",
-          "files": 3,
+          "files": 4,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -12959,6 +13616,11 @@
       "to": "storyboard-core"
     },
     {
+      "from": "marketing-storyboard",
+      "kind": "file",
+      "to": "storyboard-storage"
+    },
+    {
       "from": "marketing-storyboard-domain",
       "kind": "file",
       "to": "storyboard-core"
@@ -12996,8 +13658,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d3395f108261a41629ceb1002d807b943a7d87d4",
-    "tracked": 353
+    "commit": "15e45207c83f2dfeadb772157086acf948862b8e",
+    "tracked": 362
   },
   "landings": [
     {
@@ -13644,6 +14306,16 @@
     },
     {
       "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "apps/marketing-storyboard/package.json",
+      "name": "@storyboard-os/storage",
+      "purl": "pkg:npm/%40storyboard-os/storage",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
       "kind": "registry",
       "manifest": "apps/marketing-storyboard/package.json",
       "name": "astro",
@@ -13730,6 +14402,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "5.1.2",
       "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "apps/marketing-storyboard/package.json",
+      "name": "fake-indexeddb",
+      "purl": "pkg:npm/fake-indexeddb",
+      "range": "^6.2.9",
+      "version": "6.2.9",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -14417,7 +15099,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 69,
+  "testFiles": 70,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",
