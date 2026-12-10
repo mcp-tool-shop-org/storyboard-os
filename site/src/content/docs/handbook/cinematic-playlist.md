@@ -55,18 +55,13 @@ The cinematic landing page renders **reel order**. `/sequences/:id` stays the au
 
 A take on a reel item is a **label** (`take: 'A'` on the demo trailer). It is not a persist fork and not a copy of the sequence.
 
-## What this is not
+## Browser authoring parity (v1.4.0)
 
-| Rejected | Why |
-|---|---|
-| `CinematicStoryboardProject` | RPG project envelope wrapping a cloned `Storyboard` |
-| `localStorage` / `projectStorage.ts` | RPG-only persist. Cinematic boards are SSG. |
-| `/projects/{index,new,board,handoff}` | RPG app routes. Cinematic stays on `/sequences` and `/reels`. |
-| `generateCinematicProjectHandoff` | Handoff stays per-sequence; reel brief is optional and thin |
-| Progress overlay / checklist completion store | Sequence readiness is spec depth, not a `project.progress` map |
-| App-shell extraction | C6 waits on playlist parity |
-
-Marketing `/campaigns` is also not the template. Campaigns are the marketing authored unit (one board). A cinematic reel is a **list of already-authored sequences**, not a campaign-shaped storyboard.
+In v1.4.0, `/projects` adds local-first IndexedDB persistence (`cinematic-sb` via `@storyboard-os/storage`) while preserving the sequence/reel boundary:
+- Each authored sequence remains a standalone `Storyboard` inside `storyboards: Storyboard[]` (never flattened into a single mega-board).
+- Custom reels remain an ordered `reelSequenceIds: string[]` playlist assembled in the board's **Reel** drawer.
+- Production brief handoff remains per-sequence and emits schema-valid `formatVersion: 3` structured-camera JSON plus `[x]`/`[ ]` progress-overlaid Markdown.
+- Static SSG reference routes (`/reels/demo-launch-reel`, `/sequences/*`) remain completely untouched and zero-storage.
 
 Camera language on shots is structured Sequencer fields (`shotSize` / `lensMm` / `fovDeg` / `move`). It is not a 35° sprite-orbit / azimuth / turnaround vocabulary.
 

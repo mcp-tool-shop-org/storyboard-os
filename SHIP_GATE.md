@@ -41,7 +41,7 @@
 - [x] `[all]` Version in manifest matches git tag — enforced in CI (`shipcheck manifest`) and release (`shipcheck manifest --expect`) (2026-12-09)
 - [x] `[all]` Dependency scanning runs in CI — `pnpm audit --prod --audit-level=high` gates every run (ci.yml) with **no** `auditConfig.ignoreGhsas`; apps run Astro 7.4+ and Vitest 5.1+ with `pnpm peers check` and `strictPeerDependencies: true` in `pnpm-workspace.yaml` (checked 2026-12-09)
 - [x] `[all]` Automated dependency update mechanism exists (2026-05-04)
-- [x] `[npm]` Six `@storyboard-os/*` packages publish to npm publicly via `.github/workflows/publish.yml` on release (core, routing, rpg-domain, canvas, marketing-domain, cinematic-domain) (2026-05-12)
+- [x] `[npm]` Seven `@storyboard-os/*` packages publish to npm publicly via `.github/workflows/publish.yml` on release (core, routing, storage, canvas, rpg-domain, marketing-domain, cinematic-domain) (2026-12-09)
 - [x] `[npm]` `engines.node` is set in root and per-package `package.json` (`>=22.13.0`, matching root engines) (checked 2026-09-14)
 - [x] `[npm]` Lockfile committed (`pnpm-lock.yaml`); CI installs with `--frozen-lockfile` (2026-05-12)
 - [x] `[npm]` README and LICENSE shipped inside each package tarball via `files` field (2026-05-12)

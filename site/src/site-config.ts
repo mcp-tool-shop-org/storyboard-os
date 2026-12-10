@@ -19,7 +19,7 @@ export const config: SiteConfig = {
     description: 'A visual authoring platform where every frame is an implementation spec. Three verticals — RPG quest authoring, marketing campaign implementation, and cinematic production storyboarding — share one canvas, zero cross-domain imports.',
     primaryCta: { href: '#platform', label: 'See the platform' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
-    // AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages, 3 apps) below are
+    // AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages, 3 apps) below are
     // manually updated. To verify, run:
     //   pnpm test            # total tests
     //   pnpm -r build        # builds all apps + counts pages
@@ -28,8 +28,8 @@ export const config: SiteConfig = {
     // See docs/snapshot-checklist.md for every doc location that holds these snapshots.
     previews: [
       { label: 'Install', code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\npnpm install && pnpm dev' },
-      { label: 'Verify', code: 'pnpm verify  # 1432 tests · 63 pages · 3 apps' },
-      { label: 'Packages', code: '@storyboard-os/core\n@storyboard-os/rpg-domain\n@storyboard-os/marketing-domain\n@storyboard-os/cinematic-domain\n@storyboard-os/canvas\n@storyboard-os/routing' },
+      { label: 'Verify', code: 'pnpm verify  # 1470 tests · 69 pages · 3 apps' },
+      { label: 'Packages', code: '@storyboard-os/core\n@storyboard-os/storage\n@storyboard-os/canvas\n@storyboard-os/routing\n@storyboard-os/rpg-domain\n@storyboard-os/marketing-domain\n@storyboard-os/cinematic-domain' },
     ],
   },
 
@@ -38,11 +38,15 @@ export const config: SiteConfig = {
       kind: 'features',
       id: 'platform',
       title: 'A platform, not a tool',
-      subtitle: 'Six focused packages. Each owns one concern. Nothing leaks across the boundary.',
+      subtitle: 'Seven focused packages. Each owns one concern. Nothing leaks across the boundary.',
       features: [
         {
           title: '@storyboard-os/core',
           desc: 'Generic storyboard primitives with no domain vocabulary — frames, connections (generic over type), projects, templates, and structural validation. Domains own their connection vocabularies.',
+        },
+        {
+          title: '@storyboard-os/storage',
+          desc: 'Zero-dependency IndexedDB project store with serialized async write queue, localStorage fallback/migration, corrupt-record quarantine, and lossless .storyboard.json Project Pack import/export.',
         },
         {
           title: '@storyboard-os/rpg-domain',
@@ -64,11 +68,11 @@ export const config: SiteConfig = {
           title: '@storyboard-os/routing',
           desc: 'URL construction helpers with zero dependencies. One factory, three route builders. Each vertical passes its own base path — the canvas and domain work without modification.',
         },
-        // AUTOGEN-NOTE: "1432 tests" below is a manually updated snapshot.
+        // AUTOGEN-NOTE: "1470 tests" below is a manually updated snapshot.
         // Verify with: pnpm test  (see docs/snapshot-checklist.md)
         {
-          title: '1432 tests, three verticals, zero cross-domain imports',
-          desc: 'The cinematic vertical proved multi-vertical architecture for the third time: zero changes to canvas, core, or routing. Core Hardening 1A extracted generic connection types — domains own their vocabulary without casts.',
+          title: '1470 tests, three verticals, zero cross-domain imports',
+          desc: 'All three verticals now ship full local-first IndexedDB authoring and lossless Project Pack import/export with zero changes to core, canvas, or routing.',
         },
       ],
     },
@@ -76,7 +80,7 @@ export const config: SiteConfig = {
       kind: 'features',
       id: 'features',
       title: 'Three verticals, one platform',
-      subtitle: 'rpg-storyboard for quest authoring. marketing-storyboard for campaign implementation. cinematic-storyboard for production storyboarding. All run locally — no backend, no accounts, no server. Durable localStorage projects are RPG-only today; marketing and cinematic ship static demo boards plus handoff export.',
+      subtitle: 'rpg-storyboard for quest authoring. marketing-storyboard for campaign implementation. cinematic-storyboard for production storyboarding. All three run locally with isolated IndexedDB project stores, lossless .storyboard.json Project Pack import/export, and static SSG reference boards — zero backend, zero accounts, zero network egress.',
       features: [
         {
           title: 'Game-state signal on the board',
@@ -84,11 +88,11 @@ export const config: SiteConfig = {
         },
         {
           title: 'Full spec depth per beat',
-          desc: 'Entry conditions, exit conditions, state changes, required assets, test criteria, implementation checklist, designer notes, player text, involved characters and factions — all editable inline on RPG project boards.',
+          desc: 'Entry conditions, exit conditions, state changes, required assets, test criteria, implementation checklist, designer notes, player text, involved characters and factions — all editable inline on project boards.',
         },
         {
-          title: 'Durable projects (RPG)',
-          desc: 'In rpg-storyboard: create from a template, rearrange the board, edit specs, mark checklist and test criteria complete. Position and progress persist in localStorage with no backend. Marketing and cinematic Phase 0 boards are static SSG demos.',
+          title: 'Durable projects & Project Packs (all 3 verticals)',
+          desc: 'Create projects from Gold templates, drag frames, edit specs inline, track checklist/test progress, and export/import lossless .storyboard.json Project Packs across browsers via isolated IndexedDB stores (rpg-sb, marketing-sb, cinematic-sb).',
         },
         {
           title: 'Topological handoff export',
@@ -133,13 +137,13 @@ export const config: SiteConfig = {
           title: 'Use a package',
           code: 'npm install @storyboard-os/rpg-domain\n\n// Generate a quest board\nimport { createStoryboardFromTemplate } from \'@storyboard-os/rpg-domain\';\nconst board = createStoryboardFromTemplate(\'quest_flow\');',
         },
-        // AUTOGEN-NOTE: "1432 tests", "6 packages", "3 apps", "63 pages" below
+        // AUTOGEN-NOTE: "1470 tests", "7 packages", "3 apps", "69 pages" below
         // are manually updated snapshots. Verify with:
         //   pnpm test; pnpm -r build; ls packages/ | wc -l; ls apps/ | wc -l
         // See docs/snapshot-checklist.md for every doc location that holds these.
         {
           title: 'Verify before ship',
-          code: '# All 1432 tests + full build in one command\npnpm verify  # 6 packages · 3 apps · 63 pages',
+          code: '# All 1470 tests + full build in one command\npnpm verify  # 7 packages · 3 apps · 69 pages',
         },
       ],
     },

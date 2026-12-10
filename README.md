@@ -90,6 +90,7 @@ Phase 1 established the read-only preview vertical: canvas rendering, game-state
 | `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 frame types, camera language, VFX/audio/continuity requirements, production signals (health, burden, complexity, blocked shots), production brief handoff, 3 templates, demo trailer sequence. |
 | `@storyboard-os/canvas` | Konva canvas renderer: frames, connections, selection, drag, type badges, connection labels, zoom/pan viewport. Domain config passed in. |
 | `@storyboard-os/routing` | Configurable URL helpers: board and frame route generation. No dependencies. |
+| `@storyboard-os/storage` | Domain-agnostic IndexedDB project store with serialized async write queue, `localStorage` fallback/migration, corrupt-record quarantine, and lossless `.storyboard.json` Project Pack import/export (C4-guarded against `formatVersion` handoffs). No dependencies. |
 
 ## Apps
 
@@ -110,16 +111,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -136,11 +138,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-A fourth vertical would create its own domain package and reuse `@storyboard-os/core`, `@storyboard-os/canvas`, and `@storyboard-os/routing` without touching any existing domain package. Three verticals have now proven this pattern: zero changes to canvas, core, or routing.
+A fourth vertical would create its own domain package and reuse `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing`, and `@storyboard-os/storage` without touching any existing domain package. Three verticals have now proven this pattern: zero changes to canvas, core, or routing.
 
 See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
@@ -148,15 +153,15 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -168,10 +173,10 @@ Test scope is automatically filtered to `@storyboard-os/*` packages and `rpg-sto
 
 ## Trust Model
 
-Storyboard OS is a **local-only browser application** (three verticals) — no server, no accounts, no network egress.
+Storyboard OS is a **local-only browser application** (three verticals) — no server, no accounts, no network egress (enforced by browser `Content-Security-Policy: connect-src 'none'`).
 
-- **Data touched:** **RPG only** — project data (beat specs, board positions, checklist progress) in browser `localStorage` on the user's machine. Marketing and cinematic ship static demo boards with handoff export and do **not** use `localStorage` today.
-- **Data NOT touched:** No credentials, no payment info, no personal data beyond what the operator types into spec fields (RPG) or what is authored into static demo content.
+- **Data touched:** Authored project data (beat/shot specs, board positions, checklist/test progress, custom reel ordering) persisted locally in isolated per-vertical IndexedDB databases via `@storyboard-os/storage` (`rpg-sb`, `marketing-sb`, `cinematic-sb`, with automatic `localStorage` fallback). Static SSG demo/template routes never touch browser storage. Lossless `.storyboard.json` Project Pack import/export runs strictly client-side.
+- **Data NOT touched:** No credentials, no payment info, no personal data beyond what the operator types into editable spec fields or authors into static demo content.
 - **No network requests at runtime.** Each app is a static site. After the initial page load, zero network calls are made.
 - **No telemetry.** Nothing is collected or transmitted.
 
@@ -181,7 +186,7 @@ See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability repo
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -190,10 +195,10 @@ See [`SECURITY.md`](SECURITY.md) for the full trust model and vulnerability repo
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | Phase | Description | Status |
@@ -226,6 +231,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | Feature Pass — nine gold templates + SSG catalogs; cinematic SequencePlaylist `/reels/demo-launch-reel`; nest (`parentFrameId` + `collapsedIds`); one-way engine adapters; JSON Schema handoffs | ✅ |
 | v1.3.1–1.3.2 | Security & fuzz hardening — OpenSSF Scorecard + Best Practices Passing badge (`#17826`); `fast-check` fuzz suites across all 6 packages; dependency remediation; immutable-release publish reliability | ✅ |
 | v1.3.3 | Toolchain & release hygiene — pnpm 11+ workspace migration (`strictPeerDependencies: true`); loopback `127.0.0.1` dev binding; `connect-src 'none'` CSP; Node 22/24/26 CI matrix; automated `shipcheck` + `front-door` CI/release gates | ✅ |
+| v1.4.0 | Multi-vertical persistence & portability — `@storyboard-os/storage` IndexedDB store + lossless `.storyboard.json` Project Packs (C4 handoff guard); Marketing & Cinematic `/projects` browser CRUD + custom reels; 7 packages · 3 apps · 69 pages | ✅ |
 
 ---
 

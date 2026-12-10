@@ -91,6 +91,7 @@
 | `@storyboard-os/cinematic-domain` | 电影制作合同：包含 9 种镜头类型、摄影语言、视觉特效/音频/连续性要求、制作信号（包括进度、工作量、复杂程度、拍摄受阻情况）、制作简报交接、3 份模板、演示预告片片段。 |
 | `@storyboard-os/canvas` | Konva 画布渲染器：框架、连接、选择、拖动、类型标签、连接标签、缩放/平移视口。已传递领域配置。 |
 | `@storyboard-os/routing` | 可配置的 URL 辅助函数：用于生成“版块”和“框架”的路由。无需任何依赖。 |
+| `@storyboard-os/storage` | 与领域无关的 IndexedDB 项目存储，具有序列化的异步写入队列、`localStorage` 备用/迁移机制、损坏记录隔离以及无损 `.storyboard.json` 项目包导入/导出功能（通过 C4 机制防止 `formatVersion` 传输）。不依赖任何外部库。 |
 
 ## 应用程序
 
@@ -111,16 +112,17 @@ apps/rpg-storyboard
   → @storyboard-os/rpg-domain       (RPG game-authoring contract)
   → @storyboard-os/canvas           (Konva renderer, domain-configurable)
   → @storyboard-os/routing          (URL helpers)
+  → @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   → @storyboard-os/marketing-domain  (marketing campaign-implementation contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   → @storyboard-os/cinematic-domain  (cinematic production contract)
   → @storyboard-os/canvas            (same canvas, different config)
-  → @storyboard-os/routing           (URL helpers)
+  → @storyboard-os/storage           (IndexedDB 'cinematic-sb' + Project Pack)
 
 @storyboard-os/rpg-domain
   → @storyboard-os/core              (generic primitives)
@@ -137,11 +139,14 @@ apps/cinematic-storyboard
 @storyboard-os/routing
   → (no deps — pure string helpers)
 
+@storyboard-os/storage
+  → (no deps — IndexedDB + Project Pack seawall)
+
 @storyboard-os/core
   → (no deps)
 ```
 
-增加第四个垂直模块将创建它自己的领域包，并重复使用 `@storyboard-os/core`、`@storyboard-os/canvas` 和 `@storyboard-os/routing`，而无需修改任何现有的领域包。目前，已有三个垂直模块证明了这种模式：对画布、核心或路由均未进行任何更改。
+第四个垂直模块将创建自己的领域软件包，并重用 `@storyboard-os/core`、`@storyboard-os/canvas`、`@storyboard-os/routing` 和 `@storyboard-os/storage`，而不会触及任何现有的领域软件包。目前已有三个垂直模块证明了这种模式：对画布、核心或路由模块不做任何更改。
 
 请参阅 `docs/architecture.md`（docs/architecture.md）以获取完整信息。
 
@@ -149,15 +154,15 @@ apps/cinematic-storyboard
 
 ## 快速入门
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
 ```bash
 pnpm install
 pnpm dev        # starts rpg-storyboard at 127.0.0.1:4321
-pnpm test       # runs all package + app tests (1432 tests)
-pnpm build      # builds all 3 apps (63 pages)
+pnpm test       # runs all package + app tests (1470 tests)
+pnpm build      # builds all 3 apps (69 pages)
 pnpm verify     # typecheck + test + build in one command (ship gate)
 ```
 
@@ -169,10 +174,10 @@ pnpm verify     # typecheck + test + build in one command (ship gate)
 
 ## 信任模型
 
-Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（具有三种垂直功能）——无需服务器、无需账户、无需网络连接。
+Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（三个垂直模块）——没有服务器、没有账户、没有网络连接（由浏览器 `Content-Security-Policy: connect-src 'none'` 强制执行）。
 
-- **Data touched:** **RPG only** — project data (beat specs, board positions, checklist progress) in browser `localStorage` on the user's machine. Marketing and cinematic ship static demo boards with handoff export and do **not** use `localStorage` today.
-- **Data NOT touched:** No credentials, no payment info, no personal data beyond what the operator types into spec fields (RPG) or what is authored into static demo content.
+- **涉及的数据：** 创作的项目数据（片段/镜头规范、版面位置、检查清单/测试进度、自定义片段排序），通过 `@storyboard-os/storage` 以隔离的、每个垂直模块独立的 IndexedDB 数据库的形式存储在本地（`rpg-sb`、`marketing-sb`、`cinematic-sb`，并具有自动 `localStorage` 备用机制）。静态 SSG 演示/模板路由绝不会触及浏览器存储。无损 `.storyboard.json` 项目包导入/导出完全在客户端执行。
+- **不涉及的数据：** 不涉及任何凭据、付款信息或超出操作员在可编辑规范字段中输入或在静态演示内容中创作的个人数据。
 - **No network requests at runtime.** Each app is a static site. After the initial page load, zero network calls are made.
 - **No telemetry.** Nothing is collected or transmitted.
 
@@ -182,7 +187,7 @@ Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（具有�
 
 ## 状态
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1432 tests, 63 pages, 6 packages, 3 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1470 tests, 69 pages, 7 packages, 3 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm -r build                   # pages built (count from Astro output)
@@ -191,10 +196,10 @@ Storyboard OS 是一款**仅在本地运行的浏览器应用程序**（具有�
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck gates
-1432/1432 tests passing
-63/63 pages built
-6 packages · 3 apps
+v1.4.0 — @storyboard-os/storage IndexedDB, Project Packs, multi-vertical CRUD parity
+1470/1470 tests passing
+69/69 pages built
+7 packages · 3 apps
 ```
 
 | 阶段 | 描述 | 状态 |
@@ -227,6 +232,7 @@ v1.3.3 — pnpm 11 workspace compliance, strict CSP, Node 22/24/26 CI, shipcheck
 | v1.3.0 | 功能通过——九个黄金模板 + SSG 目录；电影序列播放列表 `/reels/demo-launch-reel`；嵌套（`parentFrameId` + `collapsedIds`）；单向引擎适配器；JSON Schema 交付 | ✅ |
 | v1.3.1–1.3.2 | 安全性和模糊测试强化——OpenSSF Scorecard + 最佳实践通过徽章（`#17826`）；所有 6 个软件包的 `fast-check` 模糊测试套件；依赖项修复；不可变发布，提高发布可靠性 | ✅ |
 | v1.3.3 | 工具链和发布规范——pnpm 11+ 工作区迁移（`strictPeerDependencies: true`）；loopback `127.0.0.1` 开发绑定；`connect-src 'none'` CSP；Node 22/24/26 CI 矩阵；自动化的 `shipcheck` + `front-door` CI/发布流程 | ✅ |
+| v1.4.0 | 多垂直模块持久化和可移植性——`@storyboard-os/storage` IndexedDB 存储 + 无损 `.storyboard.json` 项目包（通过 C4 机制防止传输）；营销和电影 `/projects` 浏览器 CRUD + 自定义片段；7 个软件包 · 3 个应用程序 · 69 个页面 | ✅ |
 
 ---
 

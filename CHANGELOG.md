@@ -2,6 +2,32 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-09
+
+### Multi-Vertical Persistence & Portability Parity (Phases 3A–3D)
+
+All three verticals (`rpg-storyboard`, `marketing-storyboard`, and `cinematic-storyboard`) now ship local-first IndexedDB authoring, lossless `.storyboard.json` Project Pack import/export, and live handoff regeneration — with zero changes to `@storyboard-os/core`, `@storyboard-os/canvas`, or `@storyboard-os/routing`. Tests: **1,432 → 1,470** across 72 files. Pages: **63 → 69**. Packages: **6 → 7**.
+
+### Added
+
+- **`@storyboard-os/storage` (new zero-dependency Tier-0 package, Phase 3A):**
+  - Parameterized `createProjectStore<TProject>` backed by IndexedDB with synchronous in-memory cache + serialized FIFO async write queue, automatic `localStorage` fallback, one-time non-destructive `localStorage` migration (preserving legacy data for rollback), `NEWER_SCHEMA` soft-sanitize, corrupt-record quarantine, and `STORE_CORRUPT` write refusal.
+  - Pure, no-throw **Project Pack** (`.storyboard.json`, `schemaVersion: 1`) serialization & import seawall enforcing the C4 authority boundary: rejects downstream `formatVersion` handoff JSONs (`formatVersion: 1` RPG/Marketing, `formatVersion: 3` Cinematic) with `HANDOFF_NOT_PROJECT_PACK` and rejects cross-domain packs.
+  - Includes `fake-indexeddb` integration tests (`storage.test.ts`) and a `fast-check` property-based fuzz suite (`storage.fuzz.test.ts`).
+- **RPG IndexedDB + Project Pack import/export (`apps/rpg-storyboard`, Phase 3A):**
+  - Migrated `projectStorage.ts` to `@storyboard-os/storage` (`dbName: 'rpg-sb'`, one-time migration from `localStorage['rpg-sb:projects']`).
+  - Wired async IndexedDB hydration + `'saving' → 'saved'` chip transitions across `ProjectBoard`, `CreateProjectForm`, `ProjectHandoffPage`, and `ProjectList`, plus **Import Pack** / **Export Pack** (`.storyboard.json`) with `validateStoryboard` + `validateRpgStoryboard` seawalls and rename-on-conflict safety.
+- **Marketing browser authoring parity (`@storyboard-os/marketing-domain` + `apps/marketing-storyboard`, Phase 3B):**
+  - Added pure immutable `updateFrameAnnotations`, `updateMarketingBeat`, and `serializeProjectCampaignHandoffJson` (`formatVersion: 1`), plus enriched `generateProjectCampaignMarkdown` with the `## Launch` readiness / critical-path summary alongside `[x]`/`[ ]` progress overlays.
+  - Added IndexedDB-backed `/projects`, `/projects/board`, and `/projects/handoff` routes (`dbName: 'marketing-sb'`) with inline beat editing (`MarketingBeatEditPanel`), live readiness/critical-path/gate recalculation, and Project Pack import/export while keeping `/campaigns/*` as static SSG reference boards.
+- **Cinematic multi-sequence & custom-reel authoring parity (`@storyboard-os/cinematic-domain` + `apps/cinematic-storyboard`, Phase 3C):**
+  - Added `CinematicStoryboardProject` (`storyboards: Storyboard[]` + ordered `reelSequenceIds: string[]` + per-sequence `progress`) and pure immutable mutators for sequences, reel ordering, shot editing, progress reconciliation, and `[x]`/`[ ]` Markdown brief overlays while preserving `formatVersion: 3` structured-camera `ProductionBrief` schema parity.
+  - Added IndexedDB-backed `/projects`, `/projects/board` (with **Custom Reel Playlist** drawer and inline **Edit Shot ✎** across all 9 shot types), and `/projects/handoff` (`dbName: 'cinematic-sb'`) while keeping `/sequences/*` and `/reels/demo-launch-reel` as static SSG reference routes.
+
+### Docs & Security
+
+- Updated `SECURITY.md`, `docs/architecture.md`, `docs/operator-playbook.md` §5, Astro Handbook pages, landing page (`site/src/site-config.ts`), `SHIP_GATE.md`, `SCORECARD.md`, and `README.md` (with 7 translated `README.*.md` locales) for 7 packages, isolated per-vertical IndexedDB stores, Project Pack recovery, 1,470 tests, and 69 app pages.
+
 ## [1.3.3] - 2026-12-09
 
 ### Security & Hardening

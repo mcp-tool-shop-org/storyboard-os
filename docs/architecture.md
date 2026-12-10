@@ -17,22 +17,33 @@ apps/rpg-storyboard
   ├── @storyboard-os/rpg-domain
   │     └── @storyboard-os/core
   ├── @storyboard-os/canvas
-  └── @storyboard-os/routing
+  ├── @storyboard-os/routing
+  └── @storyboard-os/storage          (IndexedDB 'rpg-sb' + Project Pack)
 
 apps/marketing-storyboard
   ├── @storyboard-os/marketing-domain
   │     └── @storyboard-os/core
   ├── @storyboard-os/canvas
-  └── @storyboard-os/routing
+  └── @storyboard-os/storage          (IndexedDB 'marketing-sb' + Project Pack)
 
 apps/cinematic-storyboard
   ├── @storyboard-os/cinematic-domain
   │     └── @storyboard-os/core
   ├── @storyboard-os/canvas
-  └── @storyboard-os/routing
+  └── @storyboard-os/storage          (IndexedDB 'cinematic-sb' + Project Pack)
 ```
 
-Nothing in `@storyboard-os/core`, `@storyboard-os/canvas`, or `@storyboard-os/routing` imports from `@storyboard-os/rpg-domain`, `@storyboard-os/marketing-domain`, `@storyboard-os/cinematic-domain`, or any app. The domains and apps import from the platform; the platform does not import from any domain. The three domain packages do not import from each other.
+Nothing in `@storyboard-os/core`, `@storyboard-os/canvas`, `@storyboard-os/routing`, or `@storyboard-os/storage` imports from `@storyboard-os/rpg-domain`, `@storyboard-os/marketing-domain`, `@storyboard-os/cinematic-domain`, or any app. The domains and apps import from the platform; the platform does not import from any domain. The three domain packages do not import from each other.
+
+---
+
+## `@storyboard-os/storage`
+
+**Owns:** Domain-agnostic local browser persistence (zero runtime dependencies, zero domain vocabulary).
+
+- `createProjectStore<TProject>(options)` — parameterized IndexedDB store (`dbName`, `domain`, `currentSchemaVersion`, `migrations`, `validate`, `softSanitizeNewer`) with synchronous in-memory cache + serialized FIFO async write queue, automatic `localStorage` fallback, and one-time non-destructive migration from a legacy `localStorage` key.
+- Resilience primitives: `WriteResult` (`QUOTA_EXCEEDED`, `WRITE_FAILED`, `STORE_CORRUPT`), `ReadWarning` (`STORE_UNREADABLE`, `RECORDS_DROPPED`, `NEWER_SCHEMA`, `HANDOFF_NOT_PROJECT_PACK`), and reusable structural guards (`isValidSingleBoardProject`, `isValidMultiBoardProject`, `softSanitizeSingleBoardProject`, `softSanitizeMultiBoardProject`).
+- Lossless **Project Pack** (`.storyboard.json`, `schemaVersion`) export/import enforcing the C4 authority boundary by rejecting downstream `formatVersion` handoff exports.
 
 ---
 

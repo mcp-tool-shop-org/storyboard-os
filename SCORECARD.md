@@ -51,6 +51,6 @@ Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 ### Still open
 
 - npm Trusted Publisher bind on npmjs.com (operator-side; `NODE_AUTH_TOKEN` stays until then).
-- Coverage thresholds (≥80% branch coverage for OpenSSF Gold) — Codecov OIDC upload is wired in CI (informational); threshold enforcement scheduled for Phase 4.
-- Browser CRUD authoring parity for Marketing and Cinematic verticals (Phase 3).
+- Coverage thresholds (≥80% branch coverage for OpenSSF Gold) and per-file SPDX headers — scheduled for Phase 4.
+- Backup maintainer onboarding / multi-maintainer governance (`bus_factor >= 2`) for OpenSSF Silver.
 - CLI/MCP/desktop/vscode rows remain `SKIP` (browser-static product).

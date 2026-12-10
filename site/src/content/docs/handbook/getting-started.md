@@ -22,11 +22,11 @@ pnpm install
 
 | Vertical | Command | Default URL |
 |---|---|---|
-| **RPG** (durable projects) | `pnpm dev` | [http://127.0.0.1:4321](http://127.0.0.1:4321) |
-| **Marketing** (static campaign boards) | `pnpm dev:marketing` | Astro prints the local URL on start |
-| **Cinematic** (static sequence boards) | `pnpm dev:cinematic` | Astro prints the local URL on start |
+| **RPG** (durable projects + SSG demos) | `pnpm dev` | [http://127.0.0.1:4321](http://127.0.0.1:4321) |
+| **Marketing** (durable projects + SSG demos) | `pnpm dev:marketing` | Astro prints the loopback URL on start |
+| **Cinematic** (durable multi-sequence/reels + SSG demos) | `pnpm dev:cinematic` | Astro prints the loopback URL on start |
 
-Only one `pnpm dev*` process is needed for the vertical you are trying. Marketing and cinematic do **not** use localStorage — they ship SSG demo boards plus handoff export. RPG is the vertical with template → project → persist.
+Only one `pnpm dev*` process is needed for the vertical you are trying. All three verticals persist authored projects locally in isolated IndexedDB stores (`rpg-sb`, `marketing-sb`, `cinematic-sb`) with lossless `.storyboard.json` Project Pack import/export, while reference demo/template routes remain zero-storage SSG boards.
 
 ## Verify the build
 
@@ -34,36 +34,27 @@ Only one `pnpm dev*` process is needed for the vertical you are trying. Marketin
 pnpm verify
 ```
 
-<!-- AUTOGEN-NOTE: Snapshot values (1432 tests, 63 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1470 tests, 69 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm -r build (page count).
      See docs/snapshot-checklist.md for every doc location that holds these snapshots. -->
 
-Runs all 1432 tests + builds all 63 pages across all three apps. This is the gate before any commit.
+Runs all 1470 tests + builds all 69 pages across all three apps. This is the gate before any commit.
 
 ---
 
-## First run — marketing (`/campaigns`)
+## First run — marketing (`/projects` & `/campaigns`)
 
 1. Start the app: `pnpm dev:marketing`.
-2. Open the index — it lists the demo campaign and the three gold templates.
-3. Open the demo campaign board: **`/campaigns/campaign-01`**. Also live: `/campaigns/template-product_launch`, `/campaigns/template-campaign_funnel`, `/campaigns/template-content_to_conversion`. Factory ids for `createCampaignFromTemplate` are `product_launch` | `campaign_funnel` | `content_to_conversion`.
-4. Inspect frames for launch-readiness signals (approval gates, critical path, measurement loops). Full authoring loop: [Marketing campaigns](./marketing-storyboard/).
-5. Open **`/campaigns/campaign-01/handoff`** and download the campaign brief as Markdown or JSON.
-
-No project list and no browser persistence — edits are not saved across reload. Treat the handoff export as the deliverable.
+2. Open **`/projects`** to create an editable campaign from one of the three Gold templates (`product_launch`, `campaign_funnel`, `content_to_conversion`), drag beats, edit specs inline, check off checklist/test progress, export/import `.storyboard.json` Project Packs, and generate a live Campaign Brief at `/projects/handoff?id=...`.
+3. For static SSG reference boards (zero browser storage): open **`/campaigns/campaign-01`**, `/campaigns/template-product_launch`, `/campaigns/template-campaign_funnel`, or `/campaigns/template-content_to_conversion`, and download build-time briefs at `/campaigns/campaign-01/handoff`. Full authoring loop: [Marketing campaigns](./marketing-storyboard/).
 
 ---
 
-## First run — cinematic (`/sequences`)
+## First run — cinematic (`/projects`, `/sequences` & `/reels`)
 
 1. Start the app: `pnpm dev:cinematic`.
-2. Open the index — demo trailer plus template sequences, in reel order.
-3. Open the demo sequence board: **`/sequences/demo-launch-trailer`**. Also live: `/sequences/template-trailer-flow`, `/sequences/template-cutscene-sequence`, `/sequences/template-explainer-video`.
-4. Open the shipped reel: **`/reels/demo-launch-reel`**.
-5. Use the production signal panel (health, continuity risk, VFX/audio burden, camera complexity). Full authoring loop: [Cinematic sequences](./cinematic-storyboard/).
-6. Open **`/sequences/demo-launch-trailer/handoff`** and download the production brief as Markdown or JSON (`formatVersion` 3).
-
-Same persistence note as marketing: static SSG boards. Sequences stay the authored unit. Grouping many sequences is a shipped **playlist / reel** (ordered sequence ids, optional take labels) — not an RPG-style `localStorage` project. See [Cinematic playlist](./cinematic-playlist/).
+2. Open **`/projects`** to create a multi-sequence project from one of the three Gold templates (`trailer_flow`, `cutscene_sequence`, `explainer_video`), add/reorder sequences in the **Custom Reel Playlist** drawer, edit structured camera/VFX/audio shot specs inline, export/import `.storyboard.json` Project Packs, and regenerate live `formatVersion` 3 production briefs at `/projects/handoff?id=...`.
+3. For static SSG reference routes (zero browser storage): open **`/sequences/demo-launch-trailer`**, `/sequences/template-trailer-flow`, `/sequences/template-cutscene-sequence`, `/sequences/template-explainer-video`, or the shipped demo reel **`/reels/demo-launch-reel`**. Full authoring loop: [Cinematic sequences](./cinematic-storyboard/) and [Cinematic playlist](./cinematic-playlist/).
 
 ---
 
