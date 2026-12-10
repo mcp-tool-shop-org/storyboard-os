@@ -40,6 +40,7 @@
     {
       "doors": 2,
       "importedBy": [
+        "cinematic-storyboard",
         "marketing-storyboard",
         "rpg-storyboard"
       ],
@@ -99,32 +100,48 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 9,
+      "added": 11,
       "assigned": 0,
-      "changed": 10,
+      "changed": 8,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "import-added",
-        "sentence": "marketing-storyboard now imports storyboard-storage.",
+        "sentence": "cinematic-storyboard now imports storyboard-storage.",
         "subjects": [
-          "marketing-storyboard",
+          "cinematic-storyboard",
           "storyboard-storage"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/cinematic-storyboard-domain/src/project.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/cinematic-storyboard-domain/src/project.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/cinematic-storyboard-domain/src/project.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "packages/cinematic-storyboard-domain/src/project.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "9 files added and 10 changed content, across 4 parts.",
+        "sentence": "11 files added and 8 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d3395f108261a41629ceb1002d807b943a7d87d4",
-      "generatedAt": "2026-12-09T23:55:49.935Z"
+      "commit": "15e45207c83f2dfeadb772157086acf948862b8e",
+      "generatedAt": "2026-12-10T00:08:25.749Z"
     },
     "unchanged": false
   },
@@ -133,9 +150,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "15e45207c83f2dfeadb772157086acf948862b8e",
+  "commit": "52f0184c34618ac8669ebecdf8b2879441c1f962",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (196 files), Astro (22), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
+  "derived": "15 parts, mostly TypeScript (204 files), Astro (25), JavaScript (6), CSS (2) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 12 parts. It deploys a site to GitHub Pages.",
   "doors": [
     {
       "builds": [
@@ -164,12 +181,12 @@
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 16
+          "files": 25
         },
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 33
         },
         {
           "boundary": "marketing-storyboard",
@@ -237,6 +254,7 @@
         "packages/cinematic-storyboard-domain/src/nest.test.ts",
         "packages/cinematic-storyboard-domain/src/playlist.test.ts",
         "packages/cinematic-storyboard-domain/src/productionSignals.test.ts",
+        "packages/cinematic-storyboard-domain/src/project.test.ts",
         "packages/cinematic-storyboard-domain/src/templates.test.ts",
         "packages/cinematic-storyboard-domain/src/validate.test.ts",
         "packages/cinematic-storyboard-domain/src/validateProductionBrief.test.ts",
@@ -285,8 +303,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 66,
-      "runsMore": 117,
+      "runsCount": 67,
+      "runsMore": 124,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -324,12 +342,12 @@
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 16
+          "files": 25
         },
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 31
+          "files": 33
         },
         {
           "boundary": "marketing-storyboard",
@@ -392,6 +410,7 @@
         "packages/cinematic-storyboard-domain/src/nest.test.ts",
         "packages/cinematic-storyboard-domain/src/playlist.test.ts",
         "packages/cinematic-storyboard-domain/src/productionSignals.test.ts",
+        "packages/cinematic-storyboard-domain/src/project.test.ts",
         "packages/cinematic-storyboard-domain/src/templates.test.ts",
         "packages/cinematic-storyboard-domain/src/validate.test.ts",
         "packages/cinematic-storyboard-domain/src/validateProductionBrief.test.ts",
@@ -438,8 +457,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 64,
-      "runsMore": 114,
+      "runsCount": 65,
+      "runsMore": 121,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -616,7 +635,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T00:08:25.749Z",
+  "generatedAt": "2026-12-10T00:18:40.045Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "15 reads go to a path their caller passes, not to this repository.",
@@ -654,15 +673,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 70,
+  "testFiles": 72,
   "testedBy": {
-    "cinematic-storyboard-domain": 17,
+    "cinematic-storyboard-domain": 19,
     "marketing-storyboard-domain": 15,
     "rpg-storyboard-domain": 15,
     "storyboard-canvas": 9,
     "storyboard-core": 37,
     "storyboard-routing": 2,
-    "storyboard-storage": 4
+    "storyboard-storage": 5
   },
   "testedCodeParts": 7,
   "unnamedWrites": 0,

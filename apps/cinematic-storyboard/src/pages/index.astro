@@ -107,8 +107,18 @@ const sequences = reel.items.map(item => {
     </p>
 
     <div class="sequence-grid">
+      <a class="sequence-card" href="/projects" style="border-color: rgba(59,130,246,0.35);">
+        <span class="sequence-card-label" style="color: #93c5fd;">Authoring · Browser Store</span>
+        <span class="sequence-card-title">Your Cinematic Projects &amp; Custom Reels</span>
+        <span class="sequence-card-desc">
+          Author multi-sequence projects from the three Gold templates, assemble custom reel order,
+          edit structured camera/VFX/audio shot specs inline, export/import .storyboard.json Project Packs,
+          and regenerate formatVersion 3 briefs — stored locally in IndexedDB.
+        </span>
+        <span class="sequence-card-cta" style="color: #93c5fd;">Open projects →</span>
+      </a>
       <a class="sequence-card" href={`/reels/${reel.id}`}>
-        <span class="sequence-card-label">Reel</span>
+        <span class="sequence-card-label">Reference Reel (SSG)</span>
         <span class="sequence-card-title">{reel.title}</span>
         <span class="sequence-card-desc">{reel.description}</span>
         <span class="sequence-card-meta">
