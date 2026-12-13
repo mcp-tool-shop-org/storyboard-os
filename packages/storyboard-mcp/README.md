@@ -28,7 +28,7 @@ Air-gapped local stdio MCP v2 server (`storyboard-os-mcp`) for [Storyboard OS](h
 
 ## Progressive Discovery (`tool-compass` v2.6+)
 
-When pairing `@storyboard-os/mcp` with sibling creative, worldbuilding, voice, music, and local-LLM servers (`@mcptoolshop/world-forge`, `@mcptoolshop/voice-soundboard-mcp`, `@mcptoolshop/sensor-humor`, `@mcptoolshop/ai-jam-sessions`, `ollama-intern-mcp`), generate a [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) semantic gateway config via `@storyboard-os/sidecar`:
+When pairing `@storyboard-os/mcp` with sibling creative, worldbuilding, voice, music, and local-LLM servers (`@world-forge/mcp`, `@mcptoolshop/voice-soundboard-mcp`, `@mcptoolshop/sensor-humor`, `@mcptoolshop/ai-jam-sessions`, `ollama-intern-mcp`), generate a [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) semantic gateway config via `@storyboard-os/sidecar`:
 
 ```bash
 npx @storyboard-os/sidecar compass --workspace ./my-storyboards \

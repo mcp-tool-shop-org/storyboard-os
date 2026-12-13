@@ -202,13 +202,13 @@ function buildBackendCatalog(opts: {
     world: {
       type: 'stdio',
       command: 'npx',
-      args: ['-y', '@mcptoolshop/world-forge'],
+      args: ['-y', '@world-forge/mcp'],
       env: {},
       default_timeout: 30.0,
       category: 'creative',
       description:
-        'World Forge: 2D/3D RPG world authoring, districts, factions, quests, entity spawns, and deterministic engine bundle export.',
-      keywords: ['world', 'worldbuilding', 'district', 'faction', 'npc', 'map', 'spawn', 'lore'],
+        'World Forge (7 pure in-memory tools): 2D/2.5D RPG world scaffolding, schema validation, inspection, Unreal pack migration/diffing, and deterministic AI RPG Engine, Godot 4, and UE5 export.',
+      keywords: ['world', 'world-forge', 'worldbuilding', 'district', 'zone', 'godot', 'unreal', 'ai-rpg', 'map', 'spawn'],
     },
     voice: {
       type: 'stdio',

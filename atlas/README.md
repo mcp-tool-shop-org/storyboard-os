@@ -1,14 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-13 from commit fb98536 by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit 4b9a203 by Atlas 1.28.0.
 
 ## What this is
 
 20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.
 
-## What changed since 2026-12-13 (eae58b6)
+## What changed since 2026-12-13 (fb98536)
 
-Nothing structural changed since 2026-12-13; 27 files changed content.
+Nothing structural changed since 2026-12-13; 3 files changed content.
 
 ## What comes in
 

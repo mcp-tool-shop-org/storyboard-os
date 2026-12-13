@@ -16296,7 +16296,7 @@
           "path": "packages/storyboard-mcp/LICENSE"
         },
         {
-          "hash": "a4e86f433da532f6a363010f80aad2db77e3b5e44a6bc589ad5f60e0446830b8",
+          "hash": "8d2dd1a12b0884d3ad4e547dc11082ddc31fc43e26daa01a0f830fc73a4e2a70",
           "path": "packages/storyboard-mcp/README.md"
         },
         {
@@ -17560,7 +17560,7 @@
           "path": "packages/storyboard-sidecar/src/commands.ts"
         },
         {
-          "hash": "0c9ebf20e172342d66a8d9c4ebaefb48d6d0b927e8fb97de63a1b88343e52547",
+          "hash": "0e260272fb179fe03d8022402ccab1dc8cd8613bffa852dd9c1de241ffd65bd5",
           "importNames": [
             {
               "form": "import",
@@ -17642,7 +17642,7 @@
               "line": 387
             }
           ],
-          "hash": "a3bb1a2999b4710da8a8e6adb336acaf5386dfb1f2d22fe5901c73dc2120b8b5",
+          "hash": "1bee9361f040d12fd89d4541e39a1bfc56184b6aa2521d5a49b173c62e189d87",
           "importsFiles": [
             "packages/storyboard-sidecar/src/errors.ts",
             "packages/storyboard-sidecar/src/sandbox.ts"
@@ -22560,7 +22560,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "fb98536d09f76e055276e8bc7465a9c2b6629208",
+    "commit": "4b9a203dfc30b6ec23d65173a9650c30962614d4",
     "tracked": 513
   },
   "landings": [
