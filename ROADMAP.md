@@ -4,12 +4,12 @@ This document outlines the 12-month public roadmap for **Storyboard OS** followi
 
 ---
 
-## Shipped Baseline (`v1.6.0` — December 2026)
+## Shipped Baseline (`v1.7.0` — December 2026)
 
 - **Four shipped verticals with full topology CRUD & 50-step Undo/Redo:** `rpg-storyboard`, `marketing-storyboard`, `cinematic-storyboard`, and **`screenplay-storyboard`** (4 Astro 7 static apps, 107 built pages, 12 Gold templates, isolated per-vertical IndexedDB stores `rpg-sb` / `marketing-sb` / `cinematic-sb` / `screenplay-sb`, lossless `.storyboard.json` Project Packs, shared `TopologyToolbar`, 50-step structural-sharing `useProjectHistory`, Forward-DAG critical path + Tarjan SCC `MARKETING_DEPENDENCY_CYCLE`, and undoable Cinematic Reel sequence CRUD).
 - **Post-C4 downstream compile adapters across all 4 verticals:** Godot 4 `.tres` (RPG), OWASP-safe task CSV/JSON (Marketing), Unreal Sequencer Import Manifest JSON (Cinematic), and Fountain 1.1 `.fountain` + Final Draft XML v5 `.fdx` (Screenplay).
-- **Air-gapped Agent Sidecar CLI (`@storyboard-os/sidecar`), MCP v2 Server (`@storyboard-os/mcp`), and Contrastive `PatchReviewDrawer`:** Zero-dependency `storyboard-os` CLI (`WorkspaceSandbox`, 9 commands × 4 verticals), stdio-only `@storyboard-os/mcp` (`@modelcontextprotocol/server@2.5.0` + `zod@4.6.7`, 9 C3-safe tools, zero pack-mutating tool, Official MCP Registry `server.json`), and browser-side contrastive `.storyboard-patch.json` review (`PatchReviewDrawer` + progressive `FileSystemFileHandle` open/save) preserving strict `connect-src 'none'` CSP.
-- **10 published `@storyboard-os/*` packages & OpenSSF Silver (278%):** 1,580 tests across 95 files (15/15 test workspaces passing enforced V8 coverage thresholds), 20 Atlas boundaries, per-file SPDX headers (`check:spdx`), `check:docs-commands` (7 byte-identical JSON Schema triplets), `pnpm audit --audit-level=moderate` (0 vulnerabilities), CodeQL, and all 6 `shipcheck@1.0.10` gates (including `[cli]` and `[mcp]`).
+- **Air-gapped Agent Sidecar CLI (`@storyboard-os/sidecar`), MCP v2 Server (`@storyboard-os/mcp`), Tool Compass `v2.6.0+` Gateway, and Contrastive `PatchReviewDrawer`:** Zero-dependency `storyboard-os` CLI (`WorkspaceSandbox`, 10 commands incl. `compass` × 4 verticals), stdio-only `@storyboard-os/mcp` (`@modelcontextprotocol/server@2.5.0` + `zod@4.6.7`, 9 C3-safe tools, zero pack-mutating tool, Official MCP Registry `server.json`, progressive `tool-compass` gateway & client snippet builders), and browser-side contrastive `.storyboard-patch.json` review (`PatchReviewDrawer` + progressive `FileSystemFileHandle` open/save) preserving strict `connect-src 'none'` CSP.
+- **10 published `@storyboard-os/*` packages & OpenSSF Silver (278%):** 1,585 tests across 96 files (15/15 test workspaces passing enforced V8 coverage thresholds), 20 Atlas boundaries, per-file SPDX headers (`check:spdx`), `check:docs-commands` (7 byte-identical JSON Schema triplets), `pnpm audit --audit-level=moderate` (0 vulnerabilities), CodeQL, and all 6 `shipcheck@1.0.10` gates (including `[cli]` and `[mcp]`).
 
 ---
 

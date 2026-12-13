@@ -180,7 +180,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
+v1.7.0 — Tool Compass v2.6.0+ progressive MCP gateway, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
 1585/1585 tests passing
 107/107 pages built
 10 published packages · 4 apps
@@ -199,6 +199,7 @@ v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gappe
 | v1.4.0 | Multi-vertical persistence & portability — `@storyboard-os/storage` IndexedDB store + `.storyboard.json` Project Packs + Marketing & Cinematic `/projects` | ✅ |
 | v1.5.0 | Private `@storyboard-os/app-shell` parity, symmetric routing parser, Post-C4 compile adapters (Godot `.tres`, Marketing CSV/JSON, Unreal Sequencer JSON), OpenSSF Silver | ✅ |
 | v1.6.0 | Tier-0 graph CRUD & 50-step Undo/Redo (`TopologyToolbar`), Marketing Forward-DAG + Tarjan SCC, undoable Cinematic reels, **Screenplay fourth vertical** (Table-Read + Fountain 1.1 & Final Draft `.fdx`), **@storyboard-os/sidecar** CLI, **@storyboard-os/mcp** v2 stdio server + Official MCP Registry `server.json`, and browser **PatchReviewDrawer** + progressive FSA bridge | ✅ |
+| v1.7.0 | **Tool Compass `v2.6.0+` progressive MCP gateway** — `WorkspaceSandbox`-confined `storyboard-os compass` CLI (`creative-worlds` / `solo` / `full-creative` presets, Intel NPU `127.0.0.1:11491` profile, C3 read-only defaults) and `@storyboard-os/mcp` client snippet builders | ✅ |
 
 ---
 

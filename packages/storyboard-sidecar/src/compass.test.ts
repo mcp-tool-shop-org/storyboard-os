@@ -54,6 +54,7 @@ describe('@storyboard-os/sidecar Tool Compass (v2.6+) integration', () => {
       '--workspace',
       '/projects/storyboards',
     ]);
+    expect(creative.backends.world.args).toEqual(['-y', '@world-forge/mcp']);
     expect(creative.backends.storyboard.keywords).toEqual([...STORYBOARD_COMPASS_KEYWORDS]);
 
     const soloLocalWritable = buildStoryboardCompassConfig({

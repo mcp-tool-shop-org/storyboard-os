@@ -4,9 +4,9 @@
 > [`SHIP_GATE.md`](SHIP_GATE.md) — this file does not invent shipcheck totals.
 
 **Repo:** mcp-tool-shop-org/storyboard-os  
-**Date:** 2026-12-10  
+**Date:** 2026-12-13  
 **Type tags:** `[npm]` (ten `@storyboard-os/*` packages + private `@storyboard-os/app-shell`) · `[cli]` (`@storyboard-os/sidecar`) · `[mcp]` (`@storyboard-os/mcp`) · 4 browser-static apps · docs site  
-**Release line scored:** 1.6.0 (Full topology CRUD & 50-step Undo/Redo + Screenplay 4th vertical + Air-gapped Sidecar CLI / MCP v2 / Contrastive `PatchReviewDrawer`; OpenSSF Silver 278%)
+**Release line scored:** 1.7.0 (Tool Compass `v2.6.0+` progressive MCP gateway + Full topology CRUD & 50-step Undo/Redo + Screenplay 4th vertical + Air-gapped Sidecar CLI / MCP v2 / Contrastive `PatchReviewDrawer`; OpenSSF Silver 278%)
 
 ## Pre-Remediation Assessment
 

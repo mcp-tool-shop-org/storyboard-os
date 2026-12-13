@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-13
+
+### Tool Compass `v2.6.0+` Progressive MCP Gateway & Client Snippet Integration (PR #91 + Release)
+
+Tests: **1,580 → 1,585** across 96 files (15/15 test workspaces passing enforced V8 coverage thresholds). Packages: **10** published `@storyboard-os/*` packages (`1.7.0` synchronized) + Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os@1.7.0`. Dependabot alerts: **0**.
+
+### Added
+
+- **`@storyboard-os/sidecar` & `@storyboard-os/mcp` — `tool-compass v2.6.0+` Progressive Gateway Integration (`#91`):**
+  - Added zero-dependency `packages/storyboard-sidecar/src/compass.ts` (`STORYBOARD_COMPASS_BACKEND`, `CREATIVE_WORLDS_BACKENDS`, `FULL_CREATIVE_EXTRA_BACKENDS`, `buildStoryboardCompassConfig`, `buildClientMcpSnippet`) and re-exported the typed builders from both `@storyboard-os/sidecar` and `@storyboard-os/mcp`.
+  - Added 10th CLI command `storyboard-os compass` (`--mode creative-worlds|solo|full-creative`, `--embedder ollama|npu|hash` including Intel AI Boost NPU `npu-serve` at `http://127.0.0.1:11491` with `bge-base-en-v1.5`, `--client claude-code|claude-desktop|cursor|vscode`, `--local`, `--mcp-allow-write`, `--out`).
+  - Preserved all two-plane zero-egress and Feature Pass C3 invariants: every `--out` write is routed strictly through `WorkspaceSandbox` (`--workspace`, `--allow-write`, `--allow-overwrite`), and the generated `@storyboard-os/mcp` backend defaults to read-only unless `--mcp-allow-write` is explicitly passed.
+  - Updated Starlight Handbook (`sidecar-and-mcp.md`, `getting-started.md`), package READMEs, `site-config.ts`, `docs/snapshot-checklist.md`, and 20-boundary `atlas/`.
+
 ## [1.6.0] - 2026-12-10
 
 ### Full Topology Authoring, Screenplay 4th Vertical, Air-Gapped Sidecar CLI & MCP v2 Server (Waves 1–4, PRs #80–#89 + Release)
