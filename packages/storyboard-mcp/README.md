@@ -26,6 +26,15 @@ Air-gapped local stdio MCP v2 server (`storyboard-os-mcp`) for [Storyboard OS](h
 - `storyboard://templates` — catalog of all 12 Gold templates across RPG, Marketing, Cinematic, and Screenplay
 - `storyboard://schemas/{artifact}` — canonical JSON Schemas (`storyboard`, `storyboard-patch`, `quest-handoff`, `project-handoff`, `campaign-handoff`, `production-brief`, `screenplay-handoff`)
 
+## Progressive Discovery (`tool-compass` v2.6+)
+
+When pairing `@storyboard-os/mcp` with sibling creative, worldbuilding, voice, music, and local-LLM servers (`@mcptoolshop/world-forge`, `@mcptoolshop/voice-soundboard-mcp`, `@mcptoolshop/sensor-humor`, `@mcptoolshop/ai-jam-sessions`, `ollama-intern-mcp`), generate a [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) semantic gateway config via `@storyboard-os/sidecar`:
+
+```bash
+npx @storyboard-os/sidecar compass --workspace ./my-storyboards \
+  --out ./compass_config.json --allow-write --client claude
+```
+
 ## License
 
 MIT

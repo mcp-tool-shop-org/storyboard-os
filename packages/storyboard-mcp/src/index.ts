@@ -13,3 +13,25 @@ export type {
   McpToolName,
   StoryboardMcpServerOptions,
 } from './server';
+
+export {
+  COMPASS_MODES,
+  COMPASS_EMBEDDERS,
+  COMPASS_CLIENTS,
+  COMPASS_RUNNERS,
+  CREATIVE_STUDIO_SERVER_IDS,
+  STORYBOARD_COMPASS_KEYWORDS,
+  buildStoryboardCompassConfig,
+  buildStoryboardCompassClientConfig,
+} from '@storyboard-os/sidecar';
+export type {
+  CompassMode,
+  CompassEmbedder,
+  CompassClient,
+  CompassRunner,
+  CreativeStudioServerId,
+  CompassStdioBackend,
+  CompassGatewayConfig,
+  BuildStoryboardCompassConfigOptions,
+  BuildStoryboardCompassClientOptions,
+} from '@storyboard-os/sidecar';

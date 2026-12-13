@@ -3676,7 +3676,7 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "31c0341cc7db657a75ebcd47f1e72035102960e2975a8adcd103834a4b50fd00",
+          "hash": "ecb29278f84fadb7e77416f47bb486e1a0b07036687e9853f8ba0f001afa6291",
           "path": "docs/snapshot-checklist.md"
         },
         {
@@ -7077,7 +7077,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "0c8503de4f31015094de78af94e27a3a622d2f2c48d9557e1c487501bac4c4ba",
+          "hash": "72e30d2b687136ab7d8f7118c5ddbdb3c8d91731c7c0314a5215c6823c0c6c59",
           "path": "README.md"
         },
         {
@@ -13588,7 +13588,7 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "50b2a8613a08cb35440297128b52c963d8a2bf3bbb9ed2539f42c72469a71118",
+          "hash": "0677c9782af388e553ce2ce6e74055ac32a7384de743e36f827605665779eb87",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -13606,6 +13606,14 @@
         {
           "hash": "fd9e3bec7a73f69d3b2c0e1cffd44dd5c4991413d2c647bd9a3a520697732571",
           "path": "site/src/content/docs/handbook/reference.md"
+        },
+        {
+          "hash": "cca7d7ef55afe9865778f56869aeb69f2f5309d6525e89a19d7a535e49ea3083",
+          "path": "site/src/content/docs/handbook/screenplay-storyboard.md"
+        },
+        {
+          "hash": "a8b6d8034d3986650114940a2c92b6d8b86d69db36c57b778676706660676b1a",
+          "path": "site/src/content/docs/handbook/sidecar-and-mcp.md"
         },
         {
           "hash": "348a3658b98eb6d9386d667535ba408722af537fb699478458cf15348269acd6",
@@ -13717,7 +13725,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "7873d9de8d7e1a2f893ab5284d0e0a2ef8a334b86bb34608be3b8a32bd3b2d87",
+          "hash": "b2c2b8a5e1102b4fa7bce3a46a53d5989d0bc8139885871955bfa711beaeaf79",
           "importNames": [
             {
               "form": "import",
@@ -16288,7 +16296,7 @@
           "path": "packages/storyboard-mcp/LICENSE"
         },
         {
-          "hash": "b36eb6d2fe63c0e286c59af1fac540b863ad43ab8b311db116bbc867ea996bcb",
+          "hash": "a4e86f433da532f6a363010f80aad2db77e3b5e44a6bc589ad5f60e0446830b8",
           "path": "packages/storyboard-mcp/README.md"
         },
         {
@@ -16328,20 +16336,108 @@
           "path": "packages/storyboard-mcp/src/cli.ts"
         },
         {
-          "hash": "612235ca05654c0ca11d0a175984d60333f561a9c3338c75a663775ebf6714c5",
+          "hash": "920a5e14cf1d4d4bcbce40bc894e794772482c66a688f2ecc44c17141dd19204",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 17,
+              "names": [
+                {
+                  "name": "COMPASS_MODES"
+                },
+                {
+                  "name": "COMPASS_EMBEDDERS"
+                },
+                {
+                  "name": "COMPASS_CLIENTS"
+                },
+                {
+                  "name": "COMPASS_RUNNERS"
+                },
+                {
+                  "name": "CREATIVE_STUDIO_SERVER_IDS"
+                },
+                {
+                  "name": "STORYBOARD_COMPASS_KEYWORDS"
+                },
+                {
+                  "name": "buildStoryboardCompassConfig"
+                },
+                {
+                  "name": "buildStoryboardCompassClientConfig"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/sidecar",
+              "specifier": "@storyboard-os/sidecar",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 27,
+              "names": [
+                {
+                  "name": "CompassMode",
+                  "type": true
+                },
+                {
+                  "name": "CompassEmbedder",
+                  "type": true
+                },
+                {
+                  "name": "CompassClient",
+                  "type": true
+                },
+                {
+                  "name": "CompassRunner",
+                  "type": true
+                },
+                {
+                  "name": "CreativeStudioServerId",
+                  "type": true
+                },
+                {
+                  "name": "CompassStdioBackend",
+                  "type": true
+                },
+                {
+                  "name": "CompassGatewayConfig",
+                  "type": true
+                },
+                {
+                  "name": "BuildStoryboardCompassConfigOptions",
+                  "type": true
+                },
+                {
+                  "name": "BuildStoryboardCompassClientOptions",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/sidecar",
+              "specifier": "@storyboard-os/sidecar",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/storyboard-mcp/src/version.ts",
-            "packages/storyboard-mcp/src/server.ts"
+            "packages/storyboard-mcp/src/server.ts",
+            "packages/storyboard-sidecar/src/index.ts"
           ],
           "importsFiles": [
             "packages/storyboard-mcp/src/server.ts",
-            "packages/storyboard-mcp/src/version.ts"
+            "packages/storyboard-mcp/src/version.ts",
+            "packages/storyboard-sidecar/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-mcp/package.json",
+              "purl": "pkg:npm/%40storyboard-os/sidecar"
+            }
           ],
           "path": "packages/storyboard-mcp/src/index.ts",
           "reexportsOnly": true
         },
         {
-          "hash": "0523457b7314164288d1b8ab69f49e1699e9aaf1a6d4e3d534fc7ee94ff6afb3",
+          "hash": "8fe285de95e48c9d96aec5d7f19359ddd4ea29942c1f513c9fd7c5abd383524e",
           "importNames": [
             {
               "form": "import",
@@ -16484,7 +16580,7 @@
               "line": 493
             }
           ],
-          "hash": "038e0681368861e18af1cd3b87068725456aee41d5d0701799abfe39ce58c05d",
+          "hash": "41cebab975451dbf73bc33b0188c30dde6f1269f30ac5dc8c562eb2b9e844348",
           "importNames": [
             {
               "form": "import",
@@ -16918,7 +17014,7 @@
           "path": "packages/storyboard-sidecar/LICENSE"
         },
         {
-          "hash": "48221cde3802486d588694f34ad15899c626c22219bae7bc98eba808ab1306ed",
+          "hash": "edb24f25ffa259f155ba63164d4788df50bb112ec27d08eb40da422020e3028f",
           "path": "packages/storyboard-sidecar/README.md"
         },
         {
@@ -17464,6 +17560,96 @@
           "path": "packages/storyboard-sidecar/src/commands.ts"
         },
         {
+          "hash": "0c9ebf20e172342d66a8d9c4ebaefb48d6d0b927e8fb97de63a1b88343e52547",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-sidecar/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-sidecar/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-sidecar/src/compass.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "buildStoryboardCompassClientConfig",
+            "buildStoryboardCompassConfig",
+            "runCompass"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildStoryboardCompassConfig",
+              "kind": "throw",
+              "line": 266
+            },
+            {
+              "in": "buildStoryboardCompassConfig",
+              "kind": "throw",
+              "line": 274
+            },
+            {
+              "in": "buildStoryboardCompassConfig",
+              "kind": "throw",
+              "line": 282
+            },
+            {
+              "in": "buildStoryboardCompassConfig",
+              "kind": "throw",
+              "line": 292
+            },
+            {
+              "in": "buildStoryboardCompassConfig",
+              "kind": "throw",
+              "line": 300
+            },
+            {
+              "in": "buildStoryboardCompassClientConfig",
+              "kind": "throw",
+              "line": 379
+            },
+            {
+              "in": "buildStoryboardCompassClientConfig",
+              "kind": "throw",
+              "line": 387
+            }
+          ],
+          "hash": "a3bb1a2999b4710da8a8e6adb336acaf5386dfb1f2d22fe5901c73dc2120b8b5",
+          "importsFiles": [
+            "packages/storyboard-sidecar/src/errors.ts",
+            "packages/storyboard-sidecar/src/sandbox.ts"
+          ],
+          "path": "packages/storyboard-sidecar/src/compass.ts"
+        },
+        {
           "hash": "e436fb72f3cefd4d11dc965735ab353be06111ac7032f1a8a4a180ed0f779e8d",
           "importNames": [
             {
@@ -17527,7 +17713,7 @@
           "path": "packages/storyboard-sidecar/src/errors.ts"
         },
         {
-          "hash": "b04c235a6351ac8aaa1ea24198ce2f2b09f2a525f9ccdcd4f2020357fb8ccdac",
+          "hash": "d158e0d486c0207c3d038355e04b4ea0347b15189a150ac67f36526133b3534b",
           "importOrder": [
             "packages/storyboard-sidecar/src/version.ts",
             "packages/storyboard-sidecar/src/errors.ts",
@@ -17535,10 +17721,12 @@
             "packages/storyboard-sidecar/src/sandbox.ts",
             "packages/storyboard-sidecar/src/commands.ts",
             "packages/storyboard-sidecar/src/runner.ts",
-            "packages/storyboard-sidecar/src/schemas.ts"
+            "packages/storyboard-sidecar/src/schemas.ts",
+            "packages/storyboard-sidecar/src/compass.ts"
           ],
           "importsFiles": [
             "packages/storyboard-sidecar/src/commands.ts",
+            "packages/storyboard-sidecar/src/compass.ts",
             "packages/storyboard-sidecar/src/errors.ts",
             "packages/storyboard-sidecar/src/logger.ts",
             "packages/storyboard-sidecar/src/runner.ts",
@@ -17565,39 +17753,46 @@
             {
               "in": "requirePositional",
               "kind": "throw",
-              "line": 75
+              "line": 85
             },
             {
               "in": "requireOption",
               "kind": "throw",
-              "line": 87
+              "line": 97
             },
             {
               "in": "runCli",
               "kind": "throw",
-              "line": 335
+              "line": 356
             },
             {
               "in": "runCli",
               "kind": "throw",
-              "line": 344
+              "line": 368
+            },
+            {
+              "in": "runCli",
+              "kind": "throw",
+              "line": 407
             },
             {
               "in": "runCli",
               "kind": "catch",
-              "line": 351
+              "line": 414
             }
           ],
-          "hash": "8b459b7cc296278508ca795ab0b191ff54388797562ac3bcb247750b461edda1",
+          "hash": "dd591405a64783c640d4ebdf5e6397cbdb2d71837c5145545342641be99e2a0c",
           "importOrder": [
             "packages/storyboard-sidecar/src/version.ts",
             "packages/storyboard-sidecar/src/errors.ts",
             "packages/storyboard-sidecar/src/logger.ts",
             "packages/storyboard-sidecar/src/sandbox.ts",
-            "packages/storyboard-sidecar/src/commands.ts"
+            "packages/storyboard-sidecar/src/commands.ts",
+            "packages/storyboard-sidecar/src/compass.ts"
           ],
           "importsFiles": [
             "packages/storyboard-sidecar/src/commands.ts",
+            "packages/storyboard-sidecar/src/compass.ts",
             "packages/storyboard-sidecar/src/errors.ts",
             "packages/storyboard-sidecar/src/logger.ts",
             "packages/storyboard-sidecar/src/sandbox.ts",
@@ -17835,7 +18030,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 3,
+      "testedBy": 4,
       "unresolvedSites": 0
     },
     {
@@ -18567,7 +18762,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 11
+          "files": 13
         },
         {
           "boundary": "storyboard-storage",
@@ -19886,6 +20081,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/storyboard-sidecar/src/compass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-sidecar/src/compass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
@@ -19994,7 +20203,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 104,
+      "runsCount": 105,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -20167,7 +20376,7 @@
         {
           "config": "packages/storyboard-sidecar/vitest.config.ts",
           "dir": "packages/storyboard-sidecar",
-          "files": 2,
+          "files": 3,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -20360,7 +20569,7 @@
         {
           "config": "packages/storyboard-sidecar/vitest.config.ts",
           "dir": "packages/storyboard-sidecar",
-          "files": 2,
+          "files": 3,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -20955,7 +21164,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 11
+          "files": 13
         },
         {
           "boundary": "storyboard-storage",
@@ -21626,6 +21835,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-sidecar/src/compass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
@@ -21664,7 +21880,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 103,
+      "runsCount": 104,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -21842,7 +22058,7 @@
         {
           "config": "packages/storyboard-sidecar/vitest.config.ts",
           "dir": "packages/storyboard-sidecar",
-          "files": 2,
+          "files": 3,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -21991,7 +22207,7 @@
             "file": "packages/storyboard-sidecar/src/index.ts",
             "from": "packages/storyboard-mcp/src/server.ts"
           },
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -22078,7 +22294,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -22344,8 +22560,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
-    "tracked": 509
+    "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072",
+    "tracked": 513
   },
   "landings": [
     {
@@ -25089,7 +25305,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 95,
+  "testFiles": 96,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

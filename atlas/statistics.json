@@ -419,8 +419,8 @@
         "path": ".github/scripts/publish-package.sh"
       },
       {
-        "commits": 37,
-        "lines": 420,
+        "commits": 38,
+        "lines": 428,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -429,8 +429,8 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 25,
-        "lines": 346,
+        "commits": 26,
+        "lines": 408,
         "path": ".github/workflows/publish.yml"
       },
       {
@@ -449,13 +449,13 @@
         "path": ".npmrc"
       },
       {
-        "commits": 2,
-        "lines": 45,
+        "commits": 3,
+        "lines": 58,
         "path": "AGENTS.md"
       },
       {
-        "commits": 12,
-        "lines": 231,
+        "commits": 13,
+        "lines": 253,
         "path": "CHANGELOG.md"
       },
       {
@@ -474,63 +474,63 @@
         "path": "GOVERNANCE.md"
       },
       {
-        "commits": 6,
-        "lines": 780,
+        "commits": 7,
+        "lines": 1055,
         "path": "README.es.md"
       },
       {
-        "commits": 6,
-        "lines": 844,
+        "commits": 7,
+        "lines": 1113,
         "path": "README.fr.md"
       },
       {
-        "commits": 6,
-        "lines": 774,
+        "commits": 7,
+        "lines": 1035,
         "path": "README.hi.md"
       },
       {
-        "commits": 6,
-        "lines": 812,
+        "commits": 7,
+        "lines": 1075,
         "path": "README.it.md"
       },
       {
-        "commits": 6,
-        "lines": 798,
+        "commits": 7,
+        "lines": 1075,
         "path": "README.ja.md"
       },
       {
-        "commits": 11,
-        "lines": 141,
+        "commits": 12,
+        "lines": 394,
         "path": "README.md"
       },
       {
-        "commits": 6,
-        "lines": 742,
+        "commits": 7,
+        "lines": 1013,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 6,
-        "lines": 785,
+        "commits": 7,
+        "lines": 1072,
         "path": "README.zh.md"
       },
       {
-        "commits": 3,
-        "lines": 88,
+        "commits": 4,
+        "lines": 107,
         "path": "ROADMAP.md"
       },
       {
-        "commits": 8,
-        "lines": 164,
+        "commits": 9,
+        "lines": 182,
         "path": "SCORECARD.md"
       },
       {
-        "commits": 6,
-        "lines": 172,
+        "commits": 7,
+        "lines": 230,
         "path": "SECURITY.md"
       },
       {
-        "commits": 7,
-        "lines": 18,
+        "commits": 8,
+        "lines": 50,
         "path": "SHIP_GATE.md"
       },
       {
@@ -1149,8 +1149,8 @@
         "path": "apps/screenplay-storyboard/vitest.config.ts"
       },
       {
-        "commits": 27,
-        "lines": 893,
+        "commits": 28,
+        "lines": 914,
         "path": "atlas/README.md"
       },
       {
@@ -1159,18 +1159,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 27,
-        "lines": 4282,
+        "commits": 28,
+        "lines": 4370,
         "path": "atlas/page.json"
       },
       {
-        "commits": 27,
-        "lines": 10802,
+        "commits": 28,
+        "lines": 10980,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 27,
-        "lines": 34030,
+        "commits": 28,
+        "lines": 34246,
         "path": "atlas/structure.json"
       },
       {
@@ -1179,8 +1179,8 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 4,
-        "lines": 44,
+        "commits": 5,
+        "lines": 87,
         "path": "docs/architecture.md"
       },
       {
@@ -1199,8 +1199,8 @@
         "path": "docs/marketing-storyboard.md"
       },
       {
-        "commits": 4,
-        "lines": 274,
+        "commits": 5,
+        "lines": 349,
         "path": "docs/operator-playbook.md"
       },
       {
@@ -1254,18 +1254,18 @@
         "path": "docs/schemas/storyboard.schema.json"
       },
       {
-        "commits": 6,
-        "lines": 72,
+        "commits": 7,
+        "lines": 97,
         "path": "docs/snapshot-checklist.md"
       },
       {
-        "commits": 10,
-        "lines": 132,
+        "commits": 11,
+        "lines": 134,
         "path": "docs/v1.6-execution-plan.md"
       },
       {
-        "commits": 29,
-        "lines": 101,
+        "commits": 30,
+        "lines": 105,
         "path": "package.json"
       },
       {
@@ -1279,8 +1279,8 @@
         "path": "packages/cinematic-storyboard-domain/README.md"
       },
       {
-        "commits": 17,
-        "lines": 63,
+        "commits": 18,
+        "lines": 65,
         "path": "packages/cinematic-storyboard-domain/package.json"
       },
       {
@@ -1464,8 +1464,8 @@
         "path": "packages/cinematic-storyboard-domain/src/validateProductionBrief.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/cinematic-storyboard-domain/src/version.ts"
       },
       {
@@ -1489,8 +1489,8 @@
         "path": "packages/marketing-storyboard-domain/README.md"
       },
       {
-        "commits": 17,
-        "lines": 61,
+        "commits": 18,
+        "lines": 63,
         "path": "packages/marketing-storyboard-domain/package.json"
       },
       {
@@ -1634,8 +1634,8 @@
         "path": "packages/marketing-storyboard-domain/src/validate.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/marketing-storyboard-domain/src/version.ts"
       },
       {
@@ -1654,8 +1654,8 @@
         "path": "packages/rpg-storyboard-domain/README.md"
       },
       {
-        "commits": 17,
-        "lines": 64,
+        "commits": 18,
+        "lines": 66,
         "path": "packages/rpg-storyboard-domain/package.json"
       },
       {
@@ -1799,8 +1799,8 @@
         "path": "packages/rpg-storyboard-domain/src/validate.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/rpg-storyboard-domain/src/version.ts"
       },
       {
@@ -1834,8 +1834,8 @@
         "path": "packages/screenplay-storyboard-domain/README.md"
       },
       {
-        "commits": 1,
-        "lines": 61,
+        "commits": 2,
+        "lines": 63,
         "path": "packages/screenplay-storyboard-domain/package.json"
       },
       {
@@ -1929,8 +1929,8 @@
         "path": "packages/screenplay-storyboard-domain/src/validate.ts"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 7,
         "path": "packages/screenplay-storyboard-domain/src/version.ts"
       },
       {
@@ -2099,8 +2099,8 @@
         "path": "packages/storyboard-canvas/README.zh.md"
       },
       {
-        "commits": 16,
-        "lines": 65,
+        "commits": 17,
+        "lines": 67,
         "path": "packages/storyboard-canvas/package.json"
       },
       {
@@ -2204,8 +2204,8 @@
         "path": "packages/storyboard-canvas/src/types.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/storyboard-canvas/src/version.ts"
       },
       {
@@ -2244,8 +2244,8 @@
         "path": "packages/storyboard-core/README.md"
       },
       {
-        "commits": 19,
-        "lines": 68,
+        "commits": 20,
+        "lines": 70,
         "path": "packages/storyboard-core/package.json"
       },
       {
@@ -2354,8 +2354,8 @@
         "path": "packages/storyboard-core/src/validate.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/storyboard-core/src/version.ts"
       },
       {
@@ -2374,13 +2374,13 @@
         "path": "packages/storyboard-mcp/README.md"
       },
       {
-        "commits": 1,
-        "lines": 67,
+        "commits": 2,
+        "lines": 69,
         "path": "packages/storyboard-mcp/package.json"
       },
       {
-        "commits": 1,
-        "lines": 36,
+        "commits": 2,
+        "lines": 40,
         "path": "packages/storyboard-mcp/server.json"
       },
       {
@@ -2404,8 +2404,8 @@
         "path": "packages/storyboard-mcp/src/server.ts"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 7,
         "path": "packages/storyboard-mcp/src/version.ts"
       },
       {
@@ -2429,8 +2429,8 @@
         "path": "packages/storyboard-routing/README.md"
       },
       {
-        "commits": 18,
-        "lines": 57,
+        "commits": 19,
+        "lines": 59,
         "path": "packages/storyboard-routing/package.json"
       },
       {
@@ -2459,8 +2459,8 @@
         "path": "packages/storyboard-routing/src/routes.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/storyboard-routing/src/version.ts"
       },
       {
@@ -2479,8 +2479,8 @@
         "path": "packages/storyboard-sidecar/README.md"
       },
       {
-        "commits": 1,
-        "lines": 69,
+        "commits": 2,
+        "lines": 71,
         "path": "packages/storyboard-sidecar/package.json"
       },
       {
@@ -2534,8 +2534,8 @@
         "path": "packages/storyboard-sidecar/src/sidecar.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 7,
         "path": "packages/storyboard-sidecar/src/version.ts"
       },
       {
@@ -2559,8 +2559,8 @@
         "path": "packages/storyboard-storage/README.md"
       },
       {
-        "commits": 3,
-        "lines": 60,
+        "commits": 4,
+        "lines": 62,
         "path": "packages/storyboard-storage/package.json"
       },
       {
@@ -2604,8 +2604,8 @@
         "path": "packages/storyboard-storage/src/validate.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/storyboard-storage/src/version.ts"
       },
       {
@@ -2629,8 +2629,8 @@
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 3,
-        "lines": 18,
+        "commits": 4,
+        "lines": 20,
         "path": "site/astro.config.mjs"
       },
       {
@@ -2704,8 +2704,8 @@
         "path": "site/src/content.config.ts"
       },
       {
-        "commits": 7,
-        "lines": 134,
+        "commits": 8,
+        "lines": 211,
         "path": "site/src/content/docs/handbook/architecture.md"
       },
       {
@@ -2719,18 +2719,18 @@
         "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
       },
       {
-        "commits": 11,
-        "lines": 166,
+        "commits": 12,
+        "lines": 188,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
-        "commits": 3,
-        "lines": 107,
+        "commits": 4,
+        "lines": 148,
         "path": "site/src/content/docs/handbook/handoff-json.md"
       },
       {
-        "commits": 6,
-        "lines": 100,
+        "commits": 7,
+        "lines": 151,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
@@ -2739,9 +2739,19 @@
         "path": "site/src/content/docs/handbook/marketing-storyboard.md"
       },
       {
-        "commits": 4,
-        "lines": 38,
+        "commits": 5,
+        "lines": 101,
         "path": "site/src/content/docs/handbook/reference.md"
+      },
+      {
+        "commits": 1,
+        "lines": 64,
+        "path": "site/src/content/docs/handbook/screenplay-storyboard.md"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
+        "path": "site/src/content/docs/handbook/sidecar-and-mcp.md"
       },
       {
         "commits": 3,
@@ -2754,8 +2764,8 @@
         "path": "site/src/pages/index.astro"
       },
       {
-        "commits": 11,
-        "lines": 124,
+        "commits": 12,
+        "lines": 226,
         "path": "site/src/site-config.ts"
       },
       {
@@ -2774,9 +2784,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T13:21:34.453Z",
+  "generatedAt": "2026-12-13T19:59:54.550Z",
   "generatedFrom": {
-    "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e"
+    "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3519,8 +3529,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T07:36:40-05:00",
-    "inScopeFiles": 514,
+    "headDate": "2026-12-10T08:32:33-05:00",
+    "inScopeFiles": 518,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 64,
@@ -3528,7 +3538,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T12:36:40.000Z",
+    "since": "2026-06-13T13:32:33.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

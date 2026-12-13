@@ -84,7 +84,7 @@ Across all four verticals, an author can build a complete project from start to 
 | `@storyboard-os/marketing-domain` | Marketing campaign-implementation contract: 9 frame types, Pre-Launch Forward Projection + Tarjan SCC cycle detection, approval gates, measurement loops, `formatVersion: 1` handoff, Post-C4 OWASP-safe CSV/JSON task compilers. |
 | `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, multi-sequence undoable reels, `formatVersion: 3` Production Brief, Post-C4 Unreal Sequencer JSON compiler. |
 | `@storyboard-os/screenplay-domain` | Screenplay structure contract: 8 frame types, 7 dramatic connection types, Table-Read signals, dual dialogue, script timing, 3 templates, `formatVersion: 1` handoff, Post-C4 Fountain 1.1 & Final Draft v5 (`.fdx`) compilers. |
-| `@storyboard-os/sidecar` | Air-gapped Node `>=22.13` CLI (`storyboard-os`) with `WorkspaceSandbox` confinement, structured exit codes (`0` through `3`), and 9 commands across all four verticals. Zero external npm deps. |
+| `@storyboard-os/sidecar` | Air-gapped Node `>=22.13` CLI (`storyboard-os`) with `WorkspaceSandbox` confinement, structured exit codes (`0` through `3`), and 10 commands across all four verticals (including `compass` gateway generation). Zero external npm deps. |
 | `@storyboard-os/mcp` | Stdio-only MCP v2 server (`storyboard-os-mcp`, Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os`) exposing 9 C3-safe tools with 4-hint `ToolAnnotations`, read-only resources, and zero pack-mutation tool in code. |
 
 *(Internal workspace `packages/storyboard-app-shell` is `"private": true` and consolidates shared React chrome, 50-step `useProjectHistory`, `TopologyToolbar`, `PatchReviewDrawer`, and progressive File System Access helpers for the four Astro apps.)*
@@ -124,7 +124,7 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1580 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1585 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
@@ -134,7 +134,7 @@ pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
 pnpm dev:marketing    # starts marketing-storyboard
 pnpm dev:cinematic    # starts cinematic-storyboard
 pnpm dev:screenplay   # starts screenplay-storyboard
-pnpm test             # runs all package + app tests (1580 tests)
+pnpm test             # runs all package + app tests (1585 tests)
 pnpm build            # builds all 4 apps (107 pages)
 pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
@@ -148,6 +148,9 @@ npx @storyboard-os/sidecar compile ./script.storyboard.json --target fdx --out .
 
 # Launch the stdio-only MCP v2 server confined to a local project directory
 npx @storyboard-os/mcp --workspace ./my-storyboards
+
+# Or generate a Tool Compass (v2.6+) progressive discovery gateway across creative studio servers
+npx @storyboard-os/sidecar compass --workspace ./my-storyboards --out ./compass_config.json --allow-write --client claude
 ```
 
 Requirements: Node ≥ 22.13, pnpm ≥ 11.
@@ -168,7 +171,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1580 tests, 107 pages, 10 published packages, 4 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1585 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm build                      # pages built (count from Astro output)
@@ -178,7 +181,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ```
 v1.6.0 — Topology CRUD & 50-step Undo/Redo, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
-1580/1580 tests passing
+1585/1585 tests passing
 107/107 pages built
 10 published packages · 4 apps
 ```

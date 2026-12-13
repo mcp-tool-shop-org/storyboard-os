@@ -119,56 +119,40 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 4,
       "assigned": 0,
-      "changed": 55,
+      "changed": 11,
       "moved": 0,
-      "parts": 16,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "Publish to npm now also checks packages/storyboard-mcp/server.json.",
+        "sentence": "CI now also runs packages/storyboard-sidecar/src/compass.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/storyboard-sidecar/src/compass.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/storyboard-sidecar/src/compass.test.ts.",
         "subjects": [
           ".github/workflows/publish.yml",
-          "packages/storyboard-mcp/server.json"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/screenplay-storyboard-domain/package.json is now also read by .github/workflows/publish.yml.",
-        "subjects": [
-          "packages/screenplay-storyboard-domain/package.json",
-          ".github/workflows/publish.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/storyboard-mcp/package.json is now also read by .github/workflows/publish.yml.",
-        "subjects": [
-          "packages/storyboard-mcp/package.json",
-          ".github/workflows/publish.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/storyboard-sidecar/package.json is now also read by .github/workflows/publish.yml.",
-        "subjects": [
-          "packages/storyboard-sidecar/package.json",
-          ".github/workflows/publish.yml"
+          "packages/storyboard-sidecar/src/compass.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "55 files changed content, across 16 parts.",
+        "sentence": "4 files added and 11 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "642e4c12415a64e425392fc142b5d56fa82abfb5",
-      "generatedAt": "2026-12-10T12:23:57.473Z"
+      "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
+      "generatedAt": "2026-12-10T13:21:34.453Z"
     },
     "unchanged": false
   },
@@ -209,9 +193,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
+  "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (298 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -316,7 +300,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 11
+          "files": 13
         },
         {
           "boundary": "storyboard-storage",
@@ -410,6 +394,7 @@
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
+        "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
@@ -417,8 +402,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 91,
-      "runsMore": 160,
+      "runsCount": 92,
+      "runsMore": 161,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -529,7 +514,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 11
+          "files": 13
         },
         {
           "boundary": "storyboard-storage",
@@ -623,13 +608,14 @@
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
+        "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 89,
-      "runsMore": 157,
+      "runsCount": 90,
+      "runsMore": 158,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -725,7 +711,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 2,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -776,7 +762,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -943,7 +929,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T13:21:34.453Z",
+  "generatedAt": "2026-12-13T19:59:54.550Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "24 reads go to a path their caller passes, not to this repository.",
@@ -986,7 +972,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 95,
+  "testFiles": 96,
   "testedBy": {
     "cinematic-storyboard-domain": 21,
     "marketing-storyboard-domain": 18,
@@ -997,7 +983,7 @@
     "storyboard-core": 55,
     "storyboard-mcp": 1,
     "storyboard-routing": 3,
-    "storyboard-sidecar": 3,
+    "storyboard-sidecar": 4,
     "storyboard-storage": 6
   },
   "testedCodeParts": 11,

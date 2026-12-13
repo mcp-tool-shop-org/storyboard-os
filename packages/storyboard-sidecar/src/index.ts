@@ -65,3 +65,28 @@ export {
   readCanonicalSchemaText,
 } from './schemas';
 export type { SchemaArtifactName } from './schemas';
+
+export {
+  COMPASS_MODES,
+  COMPASS_EMBEDDERS,
+  COMPASS_CLIENTS,
+  COMPASS_RUNNERS,
+  CREATIVE_STUDIO_SERVER_IDS,
+  STORYBOARD_COMPASS_KEYWORDS,
+  buildStoryboardCompassConfig,
+  buildStoryboardCompassClientConfig,
+  runCompass,
+} from './compass';
+export type {
+  CompassMode,
+  CompassEmbedder,
+  CompassClient,
+  CompassRunner,
+  CreativeStudioServerId,
+  CompassStdioBackend,
+  CompassGatewayConfig,
+  BuildStoryboardCompassConfigOptions,
+  BuildStoryboardCompassClientOptions,
+  RunCompassCommandOptions,
+  CompassCommandResult,
+} from './compass';

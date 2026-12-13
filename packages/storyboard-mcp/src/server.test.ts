@@ -12,6 +12,8 @@ import {
   MCP_SERVER_NAME,
   MCP_TOOL_NAMES,
   VERSION,
+  buildStoryboardCompassClientConfig,
+  buildStoryboardCompassConfig,
   createStoryboardMcpServer,
 } from './index';
 
@@ -275,5 +277,15 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
     } finally {
       await close();
     }
+  });
+
+  it('re-exports Tool Compass v2.6+ progressive gateway & client generators cleanly', () => {
+    const cfg = buildStoryboardCompassConfig({ mode: 'creative-worlds', embedder: 'npu' });
+    expect(cfg.embedding_provider).toBe('ollama');
+    expect(cfg.ollama_url).toBe('http://127.0.0.1:11491');
+    expect(Object.keys(cfg.backends)).toContain('storyboard');
+
+    const snippet = buildStoryboardCompassClientConfig({ client: 'antigravity', runner: 'npx' });
+    expect((snippet.mcpServers as Record<string, unknown>)['tool-compass']).toBeDefined();
   });
 });

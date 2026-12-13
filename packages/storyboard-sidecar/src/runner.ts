@@ -29,6 +29,13 @@ import {
   type CompileTarget,
   type PatchVariantInput,
 } from './commands';
+import {
+  runCompass,
+  type CompassClient,
+  type CompassEmbedder,
+  type CompassMode,
+  type CompassRunner,
+} from './compass';
 
 export interface CliRunResult {
   readonly exitCode: ExitCode;
@@ -54,6 +61,9 @@ Commands:
                                                 Simulate and create a C3 Contrastive Patch Proposal (2..4 variants)
   patch apply <pack> <patch> --variant <id> [--out <pack> --allow-write]
                                                 Verify basePackDigest and apply a chosen variant
+  compass [--mode creative-worlds|solo|full-creative] [--embedder ollama|npu|openai-compatible|hash]
+          [--client claude|antigravity|cursor|vscode] [--out <file> --allow-write]
+                                                Generate Tool Compass (v2.6+) progressive MCP gateway config
 
 Global Options:
   --workspace <dir>         Confine all filesystem I/O inside <dir> (default: cwd)
@@ -127,6 +137,17 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
         note: { type: 'string' },
         strict: { type: 'boolean', default: false },
         force: { type: 'boolean', default: false },
+        mode: { type: 'string' },
+        servers: { type: 'string' },
+        embedder: { type: 'string' },
+        'embed-url': { type: 'string' },
+        'embed-model': { type: 'string' },
+        'inline-schemas': { type: 'string' },
+        'mcp-workspace': { type: 'string' },
+        'mcp-allow-write': { type: 'boolean', default: false },
+        local: { type: 'boolean', default: false },
+        client: { type: 'string' },
+        runner: { type: 'string' },
       },
     });
 
@@ -340,11 +361,53 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
         });
       }
 
+      case 'compass': {
+        let inlineSchemasTopN: number | undefined;
+        if (opts['inline-schemas'] !== undefined) {
+          if (!/^\d+$/.test(opts['inline-schemas'])) {
+            throw new StoryboardCliError({
+              code: 'CLI_INVALID_OPTION',
+              message: `Invalid --inline-schemas "${opts['inline-schemas']}".`,
+              hint: 'Pass an integer between 0 and 10.',
+              exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            });
+          }
+          inlineSchemasTopN = Number.parseInt(opts['inline-schemas'], 10);
+        }
+        const res = runCompass(sandbox, {
+          mode: opts.mode as CompassMode | undefined,
+          servers: opts.servers !== undefined ? opts.servers.split(',') : undefined,
+          embedder: opts.embedder as CompassEmbedder | undefined,
+          embedUrl: opts['embed-url'],
+          embedModel: opts['embed-model'],
+          inlineSchemasTopN,
+          mcpWorkspace: opts['mcp-workspace'],
+          mcpAllowWrite: Boolean(opts['mcp-allow-write']),
+          local: Boolean(opts.local),
+          outPath: opts.out,
+          client: opts.client as CompassClient | undefined,
+          runner: opts.runner as CompassRunner | undefined,
+          write: writeOpts,
+        });
+        if (jsonMode) {
+          stdoutChunks.push(JSON.stringify(res, null, 2));
+        } else if (res.clientConfig) {
+          stdoutChunks.push(JSON.stringify(res.clientConfig, null, 2));
+        } else if (res.writtenPath) {
+          stdoutChunks.push(
+            `Wrote Tool Compass config (${res.servers.join(', ')}) to ${res.writtenPath}`,
+          );
+        } else {
+          stdoutChunks.push(JSON.stringify(res.config, null, 2));
+        }
+        return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+      }
+
       default:
         throw new StoryboardCliError({
           code: 'CLI_UNKNOWN_COMMAND',
           message: `Unknown command "${cmd}".`,
-          hint: 'Run `storyboard-os --help` to see all 9 commands.',
+          hint: 'Run `storyboard-os --help` to see all 10 commands.',
           exitCode: EXIT_CODES.USAGE_OR_POLICY,
         });
     }
