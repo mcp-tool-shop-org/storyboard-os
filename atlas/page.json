@@ -119,42 +119,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 0,
       "assigned": 0,
-      "changed": 11,
+      "changed": 27,
       "moved": 0,
-      "parts": 5,
+      "parts": 11,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-sidecar/src/compass.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-sidecar/src/compass.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-sidecar/src/compass.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/storyboard-sidecar/src/compass.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 11 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-13; 27 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6777ae28047e8735ee732e17e99d6da28d3c158e",
-      "generatedAt": "2026-12-10T13:21:34.453Z"
+      "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072",
+      "generatedAt": "2026-12-13T19:59:54.550Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -193,7 +177,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072",
+  "commit": "fb98536d09f76e055276e8bc7465a9c2b6629208",
   "defaultBranch": "main",
   "derived": "20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
@@ -929,7 +913,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-13T19:59:54.550Z",
+  "generatedAt": "2026-12-13T20:27:08.481Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "24 reads go to a path their caller passes, not to this repository.",

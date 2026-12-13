@@ -90,7 +90,7 @@ npm audit signatures
 Inspect a package's OIDC publisher identity and SLSA provenance predicate directly on npm:
 
 ```bash
-npm view @storyboard-os/core@1.6.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
+npm view @storyboard-os/core@1.7.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
 ```
 
 Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and `predicateType: "https://slsa.dev/provenance/v1"`.
@@ -100,13 +100,13 @@ Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and
 Download `storyboard-os.cdx.json` from the matching [GitHub Release](https://github.com/mcp-tool-shop-org/storyboard-os/releases) (or via GitHub CLI):
 
 ```bash
-gh release download v1.6.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
+gh release download v1.7.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
 ```
 
 ### 3. Reproduce a release build from the signed git tag
 
 ```bash
-git clone --branch v1.6.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
+git clone --branch v1.7.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
 cd storyboard-os
 pnpm install --frozen-lockfile
 pnpm run verify

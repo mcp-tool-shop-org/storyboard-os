@@ -2116,7 +2116,7 @@
           "path": "packages/cinematic-storyboard-domain/README.md"
         },
         {
-          "hash": "6314d5bd70b6d106f5e5b55c9bcc764e2838b85e67adab7e060f7f52e7a59190",
+          "hash": "847c784d2ff319c8b5a4a0499792609581db03529f55efb3c0dfd1b000f6f179",
           "path": "packages/cinematic-storyboard-domain/package.json"
         },
         {
@@ -3532,7 +3532,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/cinematic-storyboard-domain/src/version.ts"
         },
         {
@@ -5682,7 +5682,7 @@
           "path": "packages/marketing-storyboard-domain/README.md"
         },
         {
-          "hash": "917d3d3c31fecf3b7cf56832778bedfddeb4b51b36c05113bdb26886aeef728c",
+          "hash": "9326148cd12e6769f9a3f358da9e119b1f981b2c63df3916a6a1730c822003ed",
           "path": "packages/marketing-storyboard-domain/package.json"
         },
         {
@@ -6961,7 +6961,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/marketing-storyboard-domain/src/version.ts"
         },
         {
@@ -7037,7 +7037,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "808b37bb5070d1cc0689947a630fd560d98c631a443a5028bd69cc7e30e5c9ec",
+          "hash": "45904086faae9cf9af95251b9bece05a5204b2003841c15fd42e2de28f604fd8",
           "path": "CHANGELOG.md"
         },
         {
@@ -7077,7 +7077,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "72e30d2b687136ab7d8f7118c5ddbdb3c8d91731c7c0314a5215c6823c0c6c59",
+          "hash": "bdae1a15e3ad6cc773069d26b04d89131f45eaea7c8b760cdf3bd9a71ec5d406",
           "path": "README.md"
         },
         {
@@ -7089,15 +7089,15 @@
           "path": "README.zh.md"
         },
         {
-          "hash": "9302f3da4d5da04d26bdf4613ca5e50422b3a6cdb03e32f41f81b88d7eac7d2f",
+          "hash": "ab76538d692dd99a0bafbc59e9e791cbb5811fbdf0536c0892cd978b7d439817",
           "path": "ROADMAP.md"
         },
         {
-          "hash": "72925f23e1fff961dec2f86d79b6b903e199139890e804b314fb4b7bb8914031",
+          "hash": "3e47bfed7de5b7aa2bc2012c867beec45e72617069298b7922ee22befecb90d8",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "64e28a790656853aaca29f136ba426b479ce59bae464b79fafb5cc6eeb99cc31",
+          "hash": "6c643a7fc7e8140ab6419c2e189757b38e18bd25d03d6db317a3903d34473208",
           "path": "SECURITY.md"
         },
         {
@@ -7109,7 +7109,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "6604471dda934c267dadc220c21bfe62057ab892131040cca2258fc1b5e65b3d",
+          "hash": "5d7ba2810a216aa057d921c25e6eb5845c095d8a9ae208c7fb99760502654150",
           "path": "package.json"
         },
         {
@@ -9532,7 +9532,7 @@
           "path": "packages/rpg-storyboard-domain/README.zh.md"
         },
         {
-          "hash": "a882ad2553807becb521a36a6dcd9b6e370d5b10a9f2c4120b297f5d47328a73",
+          "hash": "2de0f997e7dd05c2411546f9e7b4d6ac19170e89bb2803b64d02516e6782568f",
           "path": "packages/rpg-storyboard-domain/package.json"
         },
         {
@@ -10792,7 +10792,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/rpg-storyboard-domain/src/version.ts"
         },
         {
@@ -12661,7 +12661,7 @@
           "path": "packages/screenplay-storyboard-domain/README.md"
         },
         {
-          "hash": "45f7dd1fd0fa902cc278f113dce2981ba76740797f790ba0ea7471df277062ec",
+          "hash": "dec8046a7c015fb061506d2d7a532a45346e13123c0240e06fa1038237190d02",
           "path": "packages/screenplay-storyboard-domain/package.json"
         },
         {
@@ -13367,7 +13367,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "71af768d37d9b427e5bb0d1d6984823a3fc96556f9f72e30996d304527b29fa3",
+          "hash": "782997a10d2cd9bd62db5295aec064fb37791694bf8a9e2f6291371e3f573444",
           "path": "packages/screenplay-storyboard-domain/src/version.ts"
         },
         {
@@ -14736,7 +14736,7 @@
           "path": "packages/storyboard-canvas/README.zh.md"
         },
         {
-          "hash": "0033e0230ef44c6c1eadf20a2e5c77dd23c3909f82c84cf4eb7a1aa94926e92c",
+          "hash": "81603c6a54f8d6eac3d0eda5d72a2d62cb71d6f1ff76ac9440a91fb02bd85108",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
@@ -15472,7 +15472,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/storyboard-canvas/src/version.ts"
         },
         {
@@ -15678,7 +15678,7 @@
           "path": "packages/storyboard-core/README.zh.md"
         },
         {
-          "hash": "fde56a2e1f892789105f403555281fdc2ad366780feca9b96e43a91075ff66e7",
+          "hash": "d6d6a7dba09a729f9a0b450e045d83050e5d49c57692cad1963add7f48df13de",
           "path": "packages/storyboard-core/package.json"
         },
         {
@@ -16225,7 +16225,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/storyboard-core/src/version.ts"
         },
         {
@@ -16300,11 +16300,11 @@
           "path": "packages/storyboard-mcp/README.md"
         },
         {
-          "hash": "495541f80257b968c7a0197613c8f8a358bfb2fea5d9d7046fff823018017a0f",
+          "hash": "090d062f3f5b9728f24e8c7be61c9f92a29ccde94372b176704ecaf9a87bd57f",
           "path": "packages/storyboard-mcp/package.json"
         },
         {
-          "hash": "58a3454702623179346bd22c8bd31470157c823bb734304a95bb9dc12b8d4548",
+          "hash": "031598c5afbf46e0bb51ca1ea97be2cf7cb9bf1621e5dd51fddde58032644ae0",
           "path": "packages/storyboard-mcp/server.json"
         },
         {
@@ -16715,7 +16715,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "bbbc417c211688e3edd03d42e849b1fbb86ac94d881db660dacbc61c3fa828c0",
+          "hash": "8cb068c903fb3372b9d3d9e3d456c1e7b7f1ce49a45e2ab24adb9ee3e3f1ff5a",
           "path": "packages/storyboard-mcp/src/version.ts"
         },
         {
@@ -16807,7 +16807,7 @@
           "path": "packages/storyboard-routing/README.zh.md"
         },
         {
-          "hash": "d6646f4ee9b9d60ca16514d57b5a6a79f66720f54e07930761cfc9b5cab4b291",
+          "hash": "51ce9a4eb7e1d9e7d5e95b8d5ee847f261ec2141f434ec12236d9f60c43a3992",
           "path": "packages/storyboard-routing/package.json"
         },
         {
@@ -16953,7 +16953,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/storyboard-routing/src/version.ts"
         },
         {
@@ -17018,7 +17018,7 @@
           "path": "packages/storyboard-sidecar/README.md"
         },
         {
-          "hash": "448cb6af03d5b1ff5d7273371957a0f86c5a9bab03601e71110f7a42ed06e6ab",
+          "hash": "8f33ddef953452234d0507caaa2891dc6c2bd6c88b1c5d85a93f625df4c611cd",
           "path": "packages/storyboard-sidecar/package.json"
         },
         {
@@ -17978,7 +17978,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "71af768d37d9b427e5bb0d1d6984823a3fc96556f9f72e30996d304527b29fa3",
+          "hash": "782997a10d2cd9bd62db5295aec064fb37791694bf8a9e2f6291371e3f573444",
           "path": "packages/storyboard-sidecar/src/version.ts"
         },
         {
@@ -18052,7 +18052,7 @@
           "path": "packages/storyboard-storage/README.md"
         },
         {
-          "hash": "229b3c290c5cb39b3b71c3d71ed439043a078511e83c3fecf6fa5582f521eb1b",
+          "hash": "701613f332bf6b677a0db3bf747c66c321b0d3204d5667d03019349742ba9ef4",
           "path": "packages/storyboard-storage/package.json"
         },
         {
@@ -18380,7 +18380,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ec947241ca8a0e3f995fd713bf7d307361cd7fe5bb056c65400305ded06795ad",
+          "hash": "2c6dc1a6203eb22c85d4275c9967340cb805f2d878e39c8286ce44cc4c4c2aa9",
           "path": "packages/storyboard-storage/src/version.ts"
         },
         {
@@ -22560,7 +22560,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "eae58b67beb2b2a5e234acf1527ff8c52c48b072",
+    "commit": "fb98536d09f76e055276e8bc7465a9c2b6629208",
     "tracked": 513
   },
   "landings": [
@@ -23589,35 +23589,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/cinematic-domain",
       "path": "packages/cinematic-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/marketing-domain",
       "path": "packages/marketing-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/screenplay-domain",
       "path": "packages/screenplay-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/app-shell",
@@ -23632,42 +23632,42 @@
       "path": "packages/storyboard-canvas/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/core",
       "path": "packages/storyboard-core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/mcp",
       "path": "packages/storyboard-mcp/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/routing",
       "path": "packages/storyboard-routing/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/sidecar",
       "path": "packages/storyboard-sidecar/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "@storyboard-os/storage",
       "path": "packages/storyboard-storage/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
       "name": "site",

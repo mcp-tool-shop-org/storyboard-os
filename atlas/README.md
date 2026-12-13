@@ -1,16 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2026-12-13 from commit eae58b6 by Atlas 1.28.0.
+Mapped at 2026-12-13 from commit fb98536 by Atlas 1.28.0.
 
 ## What this is
 
 20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.
 
-## What changed since 2026-12-10 (6777ae2)
+## What changed since 2026-12-13 (eae58b6)
 
-- CI now also runs packages/storyboard-sidecar/src/compass.test.ts.
-- Publish to npm now also runs packages/storyboard-sidecar/src/compass.test.ts.
-- 4 files added and 11 changed content, across 5 parts.
+Nothing structural changed since 2026-12-13; 27 files changed content.
 
 ## What comes in
 
