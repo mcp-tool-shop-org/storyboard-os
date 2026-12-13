@@ -140,7 +140,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
     {
       instructions:
-        'Air-gapped Storyboard OS MCP server. All file operations stay confined inside the configured workspace. To suggest edits to a user project pack, ALWAYS use storyboard_propose_patch with 2 to 4 genuinely distinct contrastive variants; never mutate .storyboard.json packs directly (Feature Pass C3).',
+        'Air-gapped Storyboard OS MCP server. All file operations stay confined inside the configured workspace. To suggest edits to a user project pack, ALWAYS use storyboard_propose_patch with 2 to 4 genuinely distinct contrastive variants; never mutate .storyboard.json packs directly (Feature Pass C3). When pairing Storyboard OS with sibling creative/voice/world servers, run `storyboard-os compass` to generate a Tool Compass (v2.6+) progressive discovery gateway config.',
     },
   );
 

@@ -86,6 +86,20 @@ Every tool declares `inputSchema`, `outputSchema` (`structuredContent`), and non
 - **Read-only resources:** `storyboard://templates` and `storyboard://schemas/{artifact}`
 - **Intentionally absent:** There is **no** pack-mutating `apply_patch` tool in `@storyboard-os/mcp`. An AI agent can inspect packs, run diagnostics, and propose 2–4 distinct structural alternatives as `.storyboard-patch.json` — only the human author commits a variant.
 
+### Progressive discovery across creative studio servers (`tool-compass` v2.6+)
+
+When working alongside sibling MCP servers — World Forge (`world`), Voice Soundboard (`voice`), Sensor Humor (`humor`), AI Jam Sessions (`jam`), and Ollama Intern (`intern`) — loading every server's full JSON schemas on every turn consumes large prompt budgets. Use `storyboard-os compass` to generate a [`@mcptoolshop/tool-compass`](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) semantic + keyword gateway config (preserving `--workspace` confinement and read-only defaults unless `--mcp-allow-write` is passed):
+
+```bash
+# Write a 5-server creative-worlds gateway config + print your MCP client snippet
+npx @storyboard-os/sidecar compass --workspace ./my-storyboards \
+  --out ./compass_config.json --allow-write --client claude
+
+# Wrap all 6 creative + audio servers using Intel NPU embeddings (zero GPU VRAM)
+npx @storyboard-os/sidecar compass --mode full-creative --embedder npu \
+  --mcp-allow-write --out ./compass_config.json --allow-write --client antigravity
+```
+
 ---
 
 ## Browser round-trip (`PatchReviewDrawer` & File System Access)

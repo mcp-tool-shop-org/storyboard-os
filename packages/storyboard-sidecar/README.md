@@ -13,6 +13,7 @@ Zero-dependency local filesystem CLI sidecar (`storyboard-os`) for [Storyboard O
 - `storyboard-os init --domain <d> --template <t> --title <title> --out <file> --allow-write` — scaffold a new `.storyboard.json` Project Pack from any Gold template
 - `storyboard-os patch propose <packFile> --variants <variants.json> [--out <patchFile> --allow-write]` — build & dry-run a Feature Pass C3 Contrastive Patch Proposal (`2..4` distinct variants)
 - `storyboard-os patch apply <packFile> <patchFile> --variant <id> [--out <outPack> --allow-write]` — verify optimistic lock (`basePackDigest`) and apply a chosen variant
+- `storyboard-os compass [--mode creative-worlds|solo|full-creative] [--embedder ollama|npu|openai-compatible|hash] [--client claude|antigravity|cursor|vscode] [--out <file.json> --allow-write]` — generate a [Tool Compass](https://github.com/mcp-tool-shop-org/tool-compass) (`v2.6.0+`) progressive MCP discovery gateway config & client snippet
 
 ## Security & Exit Codes
 
