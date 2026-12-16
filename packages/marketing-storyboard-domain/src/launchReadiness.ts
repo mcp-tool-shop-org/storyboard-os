@@ -18,9 +18,51 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { Storyboard, StoryboardFrame, StoryboardConnection } from './schema';
+import {
+    findStronglyConnectedComponents,
+    topologicalOrderCycleSafe,
+} from '@storyboard-os/core';
+import type {
+    MarketingFrameType,
+    Storyboard,
+    StoryboardFrame,
+    StoryboardConnection,
+} from './schema';
 import { getCampaignBeatStatus } from './beatStatus';
 import type { CampaignBeatStatusLevel, MissingSpecReason } from './beatStatus';
+
+// ─── Pre-Launch Forward Projection ────────────────────────────────────────────
+
+const PRE_LAUNCH_FRAME_TYPES = new Set<MarketingFrameType>([
+    'audience',
+    'message',
+    'touchpoint',
+    'asset',
+    'approval',
+    'launch_event',
+]);
+
+/** True for pre-launch / launch frame types that cannot depend cyclically on themselves. */
+export function isPreLaunchFrame(frame: Pick<StoryboardFrame, 'type'>): boolean {
+    return PRE_LAUNCH_FRAME_TYPES.has(frame.type);
+}
+
+/**
+ * Forward-projection edge filter:
+ * Excludes intentional post-launch feedback loops (`measurement -> *` and
+ * `follow_up -> pre-launch`) so closed measurement loops stay valid while
+ * genuine pre-launch dependency cycles are flagged by Tarjan SCC.
+ */
+export function isForwardCampaignEdge(
+    _conn: StoryboardConnection,
+    fromFrame: StoryboardFrame,
+    toFrame: StoryboardFrame,
+): boolean {
+    return (
+        fromFrame.type !== 'measurement' &&
+        !(fromFrame.type === 'follow_up' && isPreLaunchFrame(toFrame))
+    );
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -40,6 +82,8 @@ export interface LaunchReadinessSummary {
     approvalGateFrameIds: string[];
     missingMeasurementFrameIds: string[];
     criticalPathFrameIds: string[];
+    /** Frame IDs participating in an illegal forward-projected dependency cycle. */
+    dependencyCycleFrameIds: string[];
     summary: string;
 }
 
@@ -87,58 +131,59 @@ function buildReverseAdjacency(connections: StoryboardConnection[]): Map<string,
 }
 
 /**
- * Find the longest path from any root (0 in-degree) to any launch_event frame.
- * Critical-path adjacency intentionally includes all connection types
- * (sequence, choice, dependency, approval, consequence, optional) — not only
- * dependency/consequence edges — so campaign flow and segment branches both
- * contribute to launch ordering. Returns frame IDs in path order.
+ * Find the longest forward path from any root to and through `launch_event`
+ * using the Pre-Launch Forward Projection (`isForwardCampaignEdge`) and
+ * cycle-safe topological ordering (`topologicalOrderCycleSafe`).
+ *
+ * Strictly relaxing only edges that advance `topoRank` guarantees an acyclic
+ * `prev` tree and `O(V + E)` termination even when pre-launch cycles exist.
  */
 function longestPathToLaunchEvent(
     frames: StoryboardFrame[],
     connections: StoryboardConnection[],
 ): string[] {
-    const frameIds = new Set(frames.map(f => f.id));
-    const adj = buildAdjacency(connections);
+    if (frames.length === 0) return [];
 
-    // Compute in-degree
-    const inDegree = new Map<string, number>();
-    for (const f of frames) inDegree.set(f.id, 0);
+    const frameById = new Map<string, StoryboardFrame>();
+    for (const f of frames) {
+        if (f && typeof f.id === 'string' && !frameById.has(f.id)) {
+            frameById.set(f.id, f);
+        }
+    }
+    const frameIds = new Set(frameById.keys());
+
+    // Build forward-projected adjacency list
+    const forwardAdj = new Map<string, string[]>();
+    for (const id of frameIds) forwardAdj.set(id, []);
     for (const c of connections) {
-        if (frameIds.has(c.toFrameId)) {
-            inDegree.set(c.toFrameId, (inDegree.get(c.toFrameId) ?? 0) + 1);
-        }
+        if (!c) continue;
+        const from = frameById.get(c.fromFrameId);
+        const to = frameById.get(c.toFrameId);
+        if (!from || !to) continue;
+        if (!isForwardCampaignEdge(c, from, to)) continue;
+        forwardAdj.get(from.id)!.push(to.id);
     }
 
-    // Topological sort (Kahn's)
-    const queue: string[] = [];
-    for (const [id, deg] of inDegree) {
-        if (deg === 0) queue.push(id);
-    }
+    const { orderedIds } = topologicalOrderCycleSafe(
+        { frames, connections },
+        { edgeFilter: isForwardCampaignEdge },
+    );
+    const topoRank = new Map<string, number>(orderedIds.map((id, idx) => [id, idx]));
 
-    const topoOrder: string[] = [];
-    while (queue.length > 0) {
-        const id = queue.shift()!;
-        topoOrder.push(id);
-        for (const neighbor of adj.get(id) ?? []) {
-            if (!frameIds.has(neighbor)) continue;
-            const newDeg = (inDegree.get(neighbor) ?? 1) - 1;
-            inDegree.set(neighbor, newDeg);
-            if (newDeg === 0) queue.push(neighbor);
-        }
-    }
-
-    // Find longest path to each node using DP on topo order
+    // Longest-path DP strictly along forward-rank edges (cycle-safe)
     const dist = new Map<string, number>();
     const prev = new Map<string, string | null>();
-    for (const id of topoOrder) {
+    for (const id of orderedIds) {
         dist.set(id, 0);
         prev.set(id, null);
     }
 
-    for (const id of topoOrder) {
+    for (const id of orderedIds) {
         const d = dist.get(id) ?? 0;
-        for (const neighbor of adj.get(id) ?? []) {
-            if (!frameIds.has(neighbor)) continue;
+        const fromRank = topoRank.get(id) ?? 0;
+        for (const neighbor of forwardAdj.get(id) ?? []) {
+            const toRank = topoRank.get(neighbor) ?? -1;
+            if (toRank <= fromRank) continue;
             if (d + 1 > (dist.get(neighbor) ?? 0)) {
                 dist.set(neighbor, d + 1);
                 prev.set(neighbor, id);
@@ -147,7 +192,6 @@ function longestPathToLaunchEvent(
     }
 
     // Find launch_event frame with longest distance
-    const frameMap = new Map(frames.map(f => [f.id, f]));
     let bestLaunchId: string | null = null;
     let bestDist = -1;
     for (const f of frames) {
@@ -162,22 +206,22 @@ function longestPathToLaunchEvent(
 
     if (!bestLaunchId) return [];
 
-    // Also include downstream from launch_event (conversion, measurement, follow_up)
-    // Find longest path continuing from launch_event
+    // Extend downstream from launch_event along forward-projected edges
     let endId = bestLaunchId;
-    for (const id of topoOrder) {
+    for (const id of orderedIds) {
         if ((dist.get(id) ?? 0) > (dist.get(endId) ?? 0)) {
-            // Only extend if reachable from launch
-            if (isReachableFrom(bestLaunchId, id, adj, frameIds)) {
+            if (isReachableFrom(bestLaunchId, id, forwardAdj, frameIds)) {
                 endId = id;
             }
         }
     }
 
-    // Trace back from endId to root
+    // Trace back from endId to root with visited guard
     const path: string[] = [];
+    const seen = new Set<string>();
     let current: string | null = endId;
-    while (current !== null) {
+    while (current !== null && !seen.has(current)) {
+        seen.add(current);
         path.unshift(current);
         current = prev.get(current) ?? null;
     }
@@ -249,6 +293,7 @@ export function getCampaignLaunchReadiness(campaign: Storyboard): LaunchReadines
             approvalGateFrameIds: [],
             missingMeasurementFrameIds: [],
             criticalPathFrameIds: [],
+            dependencyCycleFrameIds: [],
             summary: 'Campaign has no beats — add frames before launch readiness applies',
         };
     }
@@ -286,7 +331,14 @@ export function getCampaignLaunchReadiness(campaign: Storyboard): LaunchReadines
         .length;
     const hasOpenMeasurementLoops = openLoopCount > 0;
 
-    // Critical path (all connection types — see longestPathToLaunchEvent)
+    // Pre-Launch Forward Projection SCC check (allows closed measurement feedback loops)
+    const forwardScc = findStronglyConnectedComponents(campaign, {
+        edgeFilter: isForwardCampaignEdge,
+    });
+    const dependencyCycleFrameIds = [...forwardScc.cyclicFrameIds];
+    const hasDependencyCycle = dependencyCycleFrameIds.length > 0;
+
+    // Critical path (forward-projected & cycle-safe)
     const criticalPathFrameIds = longestPathToLaunchEvent(frames, connections);
 
     // Determine overall level
@@ -298,7 +350,14 @@ export function getCampaignLaunchReadiness(campaign: Storyboard): LaunchReadines
     let level: LaunchReadinessLevel;
     let summary: string;
 
-    if (hasBlockedOnCriticalPath || hasBlockedApproval) {
+    if (hasDependencyCycle) {
+        level = 'blocked';
+        const cycleCount = dependencyCycleFrameIds.length;
+        const suffix = blockedFrameIds.length > 0
+            ? ` and ${blockedFrameIds.length} launch ${blockedFrameIds.length === 1 ? 'blocker' : 'blockers'}`
+            : '';
+        summary = `Dependency cycle across ${cycleCount} beats${suffix} — break the pre-launch loop before shipping`;
+    } else if (hasBlockedOnCriticalPath || hasBlockedApproval) {
         level = 'blocked';
         const blockerCount = blockedFrameIds.length;
         summary = `${blockerCount} launch ${blockerCount === 1 ? 'blocker' : 'blockers'} — campaign cannot ship`;
@@ -336,6 +395,7 @@ export function getCampaignLaunchReadiness(campaign: Storyboard): LaunchReadines
         approvalGateFrameIds,
         missingMeasurementFrameIds,
         criticalPathFrameIds,
+        dependencyCycleFrameIds,
         summary,
     };
 }

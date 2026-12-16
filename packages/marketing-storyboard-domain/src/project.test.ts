@@ -370,20 +370,30 @@ describe('Phase 3B — updateMarketingBeat, annotations & live handoff parity', 
 
     it('recalculates launch readiness live across edits and emits formatVersion: 1 JSON + Launch markdown', () => {
         const project = createCampaignProject({ title: 'Live Gate Check', templateId: 'product_launch' });
+        const audienceFrame = project.storyboard.frames.find(f => f.type === 'audience');
         const measurementFrame = project.storyboard.frames.find(f => f.type === 'measurement');
         const messageFrame = project.storyboard.frames.find(f => f.type === 'message');
+        expect(audienceFrame).toBeDefined();
         expect(measurementFrame).toBeDefined();
         expect(messageFrame).toBeDefined();
 
-        // Clearing metrics shifts launch readiness to at_risk with missingMeasurementFrameIds
-        const unmeasured = updateMarketingBeat(project, measurementFrame!.id, {
+        // Clearing testCriteria on audience turns a beat partial → launch readiness shifts to at_risk
+        const partial = updateMarketingBeat(project, audienceFrame!.id, {
+            content: { testCriteria: [] },
+        });
+        const atRisk = getCampaignLaunchReadiness(partial.storyboard);
+        expect(atRisk.level).toBe('at_risk');
+
+        // Clearing metrics on the critical-path measurement beat blocks launch with missingMeasurementFrameIds
+        const unmeasured = updateMarketingBeat(partial, measurementFrame!.id, {
             content: { metrics: [] },
         });
-        const atRisk = getCampaignLaunchReadiness(unmeasured.storyboard);
-        expect(atRisk.level).toBe('at_risk');
-        expect(atRisk.missingMeasurementFrameIds).toContain(measurementFrame!.id);
+        const unmeasuredReadiness = getCampaignLaunchReadiness(unmeasured.storyboard);
+        expect(unmeasuredReadiness.level).toBe('blocked');
+        expect(unmeasuredReadiness.criticalPathFrameIds).toContain(measurementFrame!.id);
+        expect(unmeasuredReadiness.missingMeasurementFrameIds).toContain(measurementFrame!.id);
 
-        // Clearing messageClaim on the message beat shifts launch readiness to blocked
+        // Clearing messageClaim on the message beat adds messageFrame to blockedFrameIds
         const blocked = updateMarketingBeat(unmeasured, messageFrame!.id, {
             content: { messageClaim: '' },
         });

@@ -18,6 +18,7 @@ export {
   getFrameProgress,
   getProjectProgress,
   addFrame,
+  duplicateRpgFrame,
   removeFrame,
   addConnection,
   updateConnection,

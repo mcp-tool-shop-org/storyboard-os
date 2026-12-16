@@ -17,7 +17,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { Storyboard, StoryboardFrame, FrameContent, CombatSpec } from './schema';
-import { statusLabels, type StoryboardConnection } from '@storyboard-os/core';
+import {
+  statusLabels,
+  topologicalOrderCycleSafe,
+  type StoryboardConnection,
+} from '@storyboard-os/core';
 import { getBeatStatus, getStoryboardReadiness } from './beatStatus';
 import { normalizeCombatSpec } from './combatSpec';
 import type { BeatStatusLevel, MissingSpecReason } from './beatStatus';
@@ -190,51 +194,19 @@ export interface ProjectHandoff {
   partialBeatIds: string[];
 }
 
-// ─── Topological sort (Kahn's algorithm) ─────────────────────────────────────
+// ─── Topological sort (cycle-safe Kahn via @storyboard-os/core) ──────────────
 
 function topologicalSort(
   frames: StoryboardFrame[],
   connections: StoryboardConnection[],
 ): StoryboardFrame[] {
-  const frameIds = new Set(frames.map(f => f.id));
-
-  // Build adjacency and in-degree — only for connections between known frames
-  const adjacency = new Map<string, string[]>(frames.map(f => [f.id, []]));
-  const inDegree  = new Map<string, number>(frames.map(f => [f.id, 0]));
-
-  for (const conn of connections) {
-    if (!frameIds.has(conn.fromFrameId) || !frameIds.has(conn.toFrameId)) continue;
-    adjacency.get(conn.fromFrameId)!.push(conn.toFrameId);
-    inDegree.set(conn.toFrameId, (inDegree.get(conn.toFrameId) ?? 0) + 1);
-  }
-
+  const { orderedIds } = topologicalOrderCycleSafe({ frames, connections });
   const frameMap = new Map(frames.map(f => [f.id, f]));
-
-  // Start with all frames that have no incoming edges
-  // Preserve original frame order among ties (stable sort property)
-  const queue = frames.filter(f => inDegree.get(f.id) === 0);
   const sorted: StoryboardFrame[] = [];
-
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    sorted.push(current);
-
-    for (const nextId of adjacency.get(current.id) ?? []) {
-      const deg = (inDegree.get(nextId) ?? 0) - 1;
-      inDegree.set(nextId, deg);
-      if (deg === 0) {
-        const nextFrame = frameMap.get(nextId);
-        if (nextFrame) queue.push(nextFrame);
-      }
-    }
+  for (const id of orderedIds) {
+    const f = frameMap.get(id);
+    if (f) sorted.push(f);
   }
-
-  // Append cycle members (frames not reached by BFS) in original order
-  const sortedIds = new Set(sorted.map(f => f.id));
-  for (const frame of frames) {
-    if (!sortedIds.has(frame.id)) sorted.push(frame);
-  }
-
   return sorted;
 }
 

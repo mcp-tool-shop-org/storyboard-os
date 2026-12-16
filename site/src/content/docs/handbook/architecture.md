@@ -1,8 +1,8 @@
 ---
 title: Architecture
-description: Package map for three verticals, C2 card vs inspector, density cap, and no-AI-auto-wire.
+description: Two-plane zero-egress architecture across four verticals, ten published packages, C2 card vs inspector, density cap, and C3 contrastive patch review.
 sidebar:
-  order: 6
+  order: 8
 ---
 
 ## Principle
@@ -11,34 +11,20 @@ Each package owns one concern and does not import from packages above it.
 
 The split between **domain-neutral infrastructure** and **domain-specific authoring contract** is intentional and load-bearing. The platform can grow without each new vertical inheriting another domain's vocabulary. Each vertical can evolve without being trapped inside generic library code.
 
-Three verticals have proven this architecture: RPG, marketing, and cinematic all shipped without modifying canvas, core, or routing. Core Hardening 1A then extracted generic connection types — domains now own their connection vocabularies without casts.
+Four verticals have proven this architecture: RPG, marketing, cinematic, and screenplay all shipped with zero cross-domain imports. Alongside the browser plane, `@storyboard-os/sidecar` and `@storyboard-os/mcp` form a separate Node local-filesystem plane that never imports canvas or React code and never opens browser sockets.
 
 ## Package map
 
 ```
-apps/rpg-storyboard
-  ├── @storyboard-os/rpg-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/app-shell (private Tier-1.5)
-  ├── @storyboard-os/canvas
-  ├── @storyboard-os/routing
-  └── @storyboard-os/storage
+Browser plane (static Astro 7 apps, strict connect-src 'none' CSP)
+├── apps/rpg-storyboard        → rpg-domain, app-shell (private), canvas, routing, storage
+├── apps/marketing-storyboard  → marketing-domain, app-shell (private), canvas, routing, storage
+├── apps/cinematic-storyboard  → cinematic-domain, app-shell (private), canvas, routing, storage
+└── apps/screenplay-storyboard → screenplay-domain, app-shell (private), canvas, routing, storage
 
-apps/marketing-storyboard
-  ├── @storyboard-os/marketing-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/app-shell (private Tier-1.5)
-  ├── @storyboard-os/canvas
-  ├── @storyboard-os/routing
-  └── @storyboard-os/storage
-
-apps/cinematic-storyboard
-  ├── @storyboard-os/cinematic-domain
-  │     └── @storyboard-os/core
-  ├── @storyboard-os/app-shell (private Tier-1.5)
-  ├── @storyboard-os/canvas
-  ├── @storyboard-os/routing
-  └── @storyboard-os/storage
+Node local filesystem plane (zero network egress, WorkspaceSandbox)
+├── @storyboard-os/sidecar     → core, storage, all 4 domain packages (0 external npm deps)
+└── @storyboard-os/mcp         → sidecar, core, @modelcontextprotocol/server, zod (stdio-only v2)
 ```
 
 ## Dependency rules
@@ -52,12 +38,13 @@ apps/cinematic-storyboard
 | `@storyboard-os/rpg-domain` | `@storyboard-os/core` only |
 | `@storyboard-os/marketing-domain` | `@storyboard-os/core` only |
 | `@storyboard-os/cinematic-domain` | `@storyboard-os/core` only |
+| `@storyboard-os/screenplay-domain` | `@storyboard-os/core` only |
 | `@storyboard-os/app-shell` *(private)* | `core`, `canvas`, `routing`, `storage`, `react`, `react-dom` |
-| `apps/rpg-storyboard` | `rpg-domain`, `app-shell`, `canvas`, `routing`, `storage` |
-| `apps/marketing-storyboard` | `marketing-domain`, `app-shell`, `canvas`, `routing`, `storage` |
-| `apps/cinematic-storyboard` | `cinematic-domain`, `app-shell`, `canvas`, `routing`, `storage` |
+| `@storyboard-os/sidecar` | `core`, `storage`, all 4 domain packages, Node built-ins only |
+| `@storyboard-os/mcp` | `sidecar`, `core`, `@modelcontextprotocol/server`, `zod`, Node built-ins |
+| `apps/*-storyboard` | Own domain package, `app-shell`, `canvas`, `routing`, `storage` |
 
-The three domain packages do not import from each other. Cross-package imports in the wrong direction break the isolation and must not be added.
+The four domain packages never import from each other. Browser apps never import Node CLI/MCP packages, and Node CLI/MCP packages never import canvas, routing, app-shell, or React. All 20 workspace boundaries are enforced continuously by `atlas/boundaries.yaml`.
 
 ---
 
@@ -85,15 +72,15 @@ Caps are **node counts** (frames), not edges. The density chip is chrome-only �
 
 ---
 
-## No AI auto-wire
+## No AI auto-wire (Feature Pass C3)
 
-Phase 0 already excludes AI-generated art or content. Feature Pass C3 extends that exclusion to **graph edits**.
+Phase 0 excluded AI-generated art or content. Feature Pass C3 enforces the same discipline on **graph edits**:
 
-- Do **not** auto-wire frames or connections. A later assist must not silently insert beats or edges.
-- Any AI suggestion is **opt-in** and **contrastive** (show alternatives; do not apply a single rewrite as a fait accompli).
-- The **author commits**. Suggestions that land on the board without an explicit accept are out of charter.
+- Do **not** auto-wire frames or connections. Neither the CLI nor `@storyboard-os/mcp` exposes any tool that silently mutates a board.
+- Any AI suggestion is **opt-in** and **contrastive**: `.storyboard-patch.json` proposals must carry **2–4 distinct structural variants** (`C3_NON_CONTRASTIVE_PROPOSAL`) obeying C2 card-length limits (`C2_CARD_PROSE_VIOLATION`).
+- The **author commits** in the browser **`PatchReviewDrawer`**, which compares Variant A/B/C/D side-by-side, flags stale `basePackDigest` values, and commits the chosen variant as a single step on the 50-step Undo stack (`Ctrl+Z` reverts cleanly).
 
-This page does not design an AI feature. It documents the constraint so Feature Pass cannot skip it. See also [product-brief exclusions](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/product-brief.md#phase-0-non-goals).
+See [Sidecar CLI & MCP Server](./sidecar-and-mcp/) for the full air-gapped workflow.
 
 ---
 
@@ -320,18 +307,12 @@ const persistAndNotify = (updated: RpgStoryboardProject) => {
 
 ---
 
-## Adding a fourth vertical
+## Adding a new vertical
 
-Three verticals ship today. A fourth (e.g. `apps/screenplay-storyboard`) would:
+Four verticals ship today (RPG, marketing, cinematic, screenplay). Adding a fifth follows the same proven recipe:
 
-1. Create `packages/screenplay-domain` — its own frame types, content fields, connection vocabulary, and templates built on `@storyboard-os/core` generics
-2. Define its own connection type: `type ScreenplayConnectionType = 'sequence' | 'flashback' | 'montage' | ...`
-3. Create an app that passes its own `StoryboardCanvasConfig` to `@storyboard-os/canvas`
-4. Write its own frame inspector reading its domain content fields
-5. Call `createStoryboardRoutes({ storyboardBasePath: '/scenes' })` from `@storyboard-os/routing`
+1. Create `packages/<name>-storyboard-domain` — frame types, content fields, connection vocabulary, signals, templates, and C4 handoff schema built on `@storyboard-os/core` generics
+2. Create `apps/<name>-storyboard` — Astro 7 app passing its own `StoryboardCanvasConfig` to `@storyboard-os/canvas`, reusing `@storyboard-os/app-shell` (`TopologyToolbar`, `PatchReviewDrawer`, `useProjectHistory`), `@storyboard-os/routing`, and an isolated `@storyboard-os/storage` IndexedDB database
+3. Register the domain in `atlas/boundaries.yaml` and `@storyboard-os/sidecar`
 
-It would not touch `@storyboard-os/rpg-domain`, `@storyboard-os/marketing-domain`, or `@storyboard-os/cinematic-domain`. The canvas viewport, connection selection, badge rendering, and frame drag all work without modification.
-
-Three verticals have proven this pattern: zero infrastructure changes required for any new vertical.
-
-Full operator checklist (workspace scripts, publish.yml, docs touchpoints, store recovery): [`docs/operator-playbook.md`](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md).
+Zero cross-domain imports are required. Full operator checklist (workspace scripts, `publish.yml`, docs touchpoints, store recovery): [`docs/operator-playbook.md`](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md).

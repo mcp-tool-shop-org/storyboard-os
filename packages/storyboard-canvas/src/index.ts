@@ -57,8 +57,8 @@ export type {
 export { nextFrameIndex, isNavKey } from './a11yNav';
 export type { NavKey } from './a11yNav';
 
-// Position reconcile + autoFit guards (pure; safe to unit-test without Konva).
-export { didBoardSwap, reconcilePositions, shouldAutoFit } from './positions';
+// Position reconcile + autoFit + spawn placement guards (pure; safe to unit-test without Konva).
+export { didBoardSwap, findSpawnPosition, reconcilePositions, shouldAutoFit } from './positions';
 export type { AutoFitSwapState, PropPositionMap, ReconcilePositionsResult } from './positions';
 
 // C2 card contract: one-line beat & badge text clamping/resolution.

@@ -13,6 +13,7 @@ import {
   getFrameProgress,
   getProjectProgress,
   addFrame,
+  duplicateRpgFrame,
   removeFrame,
   addConnection,
   updateConnection,
@@ -1000,5 +1001,42 @@ describe('addConnection / updateConnection / removeConnection', () => {
     const p = createProject({ title: 'T', templateId: 'quest_flow' });
     expect(updateConnection(p, 'no-conn', { type: 'sequence' }).ok).toBe(false);
     expect(removeConnection(p, 'no-conn').ok).toBe(false);
+  });
+});
+
+describe('duplicateRpgFrame & cycle-safe handoffs', () => {
+  it('duplicates a beat with offset position, re-keyed annotations, and zero auto-edges (C3)', () => {
+    const p = createProject({ title: 'T', templateId: 'quest_flow' });
+    const src = p.storyboard.frames[0];
+    const withAnn = updateFrameAnnotations(p, src.id, [
+      { id: 'ann-1', type: 'designer_note', text: 'Keep tight' },
+    ]);
+    const res = unwrapOk(duplicateRpgFrame(withAnn, src.id));
+    expect(res.project.storyboard.frames).toHaveLength(withAnn.storyboard.frames.length + 1);
+    expect(res.project.storyboard.connections).toHaveLength(withAnn.storyboard.connections.length);
+    const copy = res.project.storyboard.frames.find(f => f.id === res.frameId)!;
+    expect(copy.position).toEqual({ x: src.position.x + 48, y: src.position.y + 48 });
+    expect(copy.title).toBe(`${src.title} (Copy)`);
+    expect(copy.annotations[0]?.id).toBe(`${res.frameId}-ann-1`);
+    expect(validateRpgStoryboard(res.project.storyboard).valid).toBe(true);
+  });
+
+  it('rejects duplicate on unknown frame or at hard density cap', () => {
+    const p = createProject({ title: 'T', templateId: 'quest_flow' });
+    expect(duplicateRpgFrame(p, 'missing')).toMatchObject({ ok: false, reason: 'unknown_frame' });
+    const full = projectWithNFrames(DENSITY_HARD_CAP);
+    expect(duplicateRpgFrame(full, full.storyboard.frames[0].id)).toMatchObject({
+      ok: false,
+      reason: 'density_over',
+    });
+  });
+
+  it('generates project handoff deterministically even when quest edges contain a cycle', () => {
+    const p = createProject({ title: 'Loop', templateId: 'quest_flow' });
+    const first = p.storyboard.frames[0].id;
+    const last = p.storyboard.frames[p.storyboard.frames.length - 1].id;
+    const cyc = unwrapOk(addConnection(p, { fromFrameId: last, toFrameId: first, type: 'fallback', label: 'Retry quest' }));
+    const handoff = generateProjectHandoff(cyc.project);
+    expect(handoff.beats).toHaveLength(cyc.project.storyboard.frames.length);
   });
 });

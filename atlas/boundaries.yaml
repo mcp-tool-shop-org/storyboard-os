@@ -40,6 +40,14 @@ boundaries:
     globs:
       - packages/rpg-storyboard-domain/**
     role: code
+  - name: screenplay-storyboard
+    globs:
+      - apps/screenplay-storyboard/**
+    role: site
+  - name: screenplay-storyboard-domain
+    globs:
+      - packages/screenplay-storyboard-domain/**
+    role: code
   - name: site
     globs:
       - site/**
@@ -56,9 +64,17 @@ boundaries:
     globs:
       - packages/storyboard-core/**
     role: code
+  - name: storyboard-mcp
+    globs:
+      - packages/storyboard-mcp/**
+    role: code
   - name: storyboard-routing
     globs:
       - packages/storyboard-routing/**
+    role: code
+  - name: storyboard-sidecar
+    globs:
+      - packages/storyboard-sidecar/**
     role: code
   - name: storyboard-storage
     globs:

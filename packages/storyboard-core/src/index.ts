@@ -86,3 +86,54 @@ export type {
   CompileResult,
   CompileGateOptions,
 } from './compileTypes';
+
+export {
+  addFrame,
+  removeFrameCascade,
+  duplicateFrame,
+  addConnection,
+  updateConnection,
+  removeConnection,
+  setFrameParent,
+  findStronglyConnectedComponents,
+  topologicalOrderCycleSafe,
+} from './graph';
+
+export type {
+  GraphMutationErrorCode,
+  GraphMutationOk,
+  GraphMutationFail,
+  GraphMutationResult,
+  RemoveFrameCascadeMeta,
+  DuplicateFrameOptions,
+  GraphEdgeFilterOptions,
+  AddConnectionOptions,
+  UpdateConnectionPatch,
+  StronglyConnectedComponentsResult,
+  CycleSafeTopologicalOrderResult,
+} from './graph';
+
+export {
+  PATCH_PROPOSAL_KIND,
+  PATCH_PROPOSAL_SCHEMA_VERSION,
+  PATCH_PROPOSAL_SCHEMA_ID,
+  MIN_CONTRASTIVE_VARIANTS,
+  MAX_CONTRASTIVE_VARIANTS,
+  C2_MAX_TITLE_CHARS,
+  C2_MAX_SUMMARY_CHARS,
+  canonicalBoardDigest,
+  checkC2CardText,
+  validatePatchProposalStructure,
+  applyPatchOperations,
+} from './patchProposal';
+
+export type {
+  PatchOperation,
+  PatchVariantSimulation,
+  PatchVariant,
+  StoryboardPatchProposal,
+  PatchProposalErrorCode,
+  PatchProposalIssue,
+  PatchProposalValidationResult,
+  ApplyPatchResult,
+} from './patchProposal';

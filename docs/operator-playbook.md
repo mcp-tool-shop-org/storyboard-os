@@ -5,18 +5,22 @@
 > [architecture](../site/src/content/docs/handbook/architecture.md) pages.
 > Closed roadmap §3 (F-DS-205) — 2026-09-14.
 
-Three verticals ship today: **rpg-storyboard**, **marketing-storyboard**, and
-**cinematic-storyboard**. Only the RPG app persists projects in browser
-`localStorage`. Marketing and cinematic are static demo boards (SSG) with
-export handoffs — no browser store today.
+Four verticals ship today: **rpg-storyboard**, **marketing-storyboard**,
+**cinematic-storyboard**, and **screenplay-storyboard**. All four persist
+projects locally in isolated IndexedDB stores (`rpg-sb`, `marketing-sb`,
+`cinematic-sb`, `screenplay-sb`) via `@storyboard-os/storage` with lossless
+`.storyboard.json` Project Packs, shared `TopologyToolbar` + 50-step Undo/Redo,
+and browser `PatchReviewDrawer` collaboration with `@storyboard-os/sidecar` and
+`@storyboard-os/mcp` — while static SSG reference routes remain zero-storage.
 
 ---
 
-## 1. Add a fourth vertical
+## 1. Add a new vertical
 
-Do not import from existing domain packages. Reuse core, canvas, and routing
-only. Worked pattern: marketing and cinematic each shipped with zero changes to
-`@storyboard-os/core`, `@storyboard-os/canvas`, or `@storyboard-os/routing`.
+Do not import from existing domain packages. Reuse `@storyboard-os/core`,
+`@storyboard-os/canvas`, `@storyboard-os/routing`, `@storyboard-os/storage`,
+and private `@storyboard-os/app-shell`. Worked pattern: marketing, cinematic,
+and screenplay each shipped with zero cross-domain imports.
 
 ### Checklist
 
@@ -69,9 +73,27 @@ GitHub release commit is not stuck with stale README locales.
    or live endpoints in tracked files.
 6. Tag `vX.Y.Z` matching `packages/storyboard-core/package.json` version.
 7. Push commit + tag; create the GitHub release (`gh release create` or UI).
-8. Publish is triggered by `on: release` in `publish.yml` (six
-   `@storyboard-os/*` packages, `--provenance`). Confirm each package version
-   appears on npm.
+8. Publish is triggered by `push` tag `v*` or `release: published` in
+   `publish.yml` (ten `@storyboard-os/*` packages in topological tier order
+   with `--provenance` OIDC Trusted Publishing, followed by post-publish npm
+   propagation smoke verification and Official MCP Registry `mcp-publisher`
+   publication of `packages/storyboard-mcp/server.json`). Confirm each package
+   version appears on npm and in the MCP Registry.
+
+### New-package npm bootstrap (before first OIDC tag)
+
+When introducing brand-new `@storyboard-os/*` packages (as `v1.6.0` did for
+`@storyboard-os/screenplay-domain`, `@storyboard-os/sidecar`, and
+`@storyboard-os/mcp`), npm requires each package name to exist before OIDC
+Trusted Publishing can be bound on npmjs.com:
+
+1. Reserve each new name with a minimal `0.0.0` placeholder outside this repo
+   (`npm publish --access public`).
+2. On `https://www.npmjs.com/package/<name>/access`, configure Trusted
+   Publishing pointing at org `mcp-tool-shop-org`, repo `storyboard-os`,
+   workflow `publish.yml`, environment `npm-publish`.
+3. Only **then** push the release tag `vX.Y.Z` so `publish.yml` publishes
+   cleanly via OIDC with SLSA v1 provenance.
 
 ### Version policy quick reference
 
@@ -147,12 +169,13 @@ Use the cinematic-domain v1.1.0 changes as the worked example:
 
 ## 5. Browser store recovery (IndexedDB, localStorage fallback & Project Packs)
 
-**Applies to all three verticals** via `@storyboard-os/storage`:
+**Applies to all four verticals** via `@storyboard-os/storage`:
 - `apps/rpg-storyboard`: IndexedDB `rpg-sb` (one-time non-destructive migration from legacy `localStorage['rpg-sb:projects']`; legacy key retained + marked `rpg-sb:projects:migrated` for rollback)
 - `apps/marketing-storyboard`: IndexedDB `marketing-sb` (fallback key `marketing-sb:projects`)
 - `apps/cinematic-storyboard`: IndexedDB `cinematic-sb` (fallback key `cinematic-sb:projects`)
+- `apps/screenplay-storyboard`: IndexedDB `screenplay-sb` (fallback key `screenplay-sb:projects`)
 
-Envelope shape: `{ schemaVersion, projects[] }` (`CURRENT_SCHEMA_VERSION` = 1) stored under object store `'store'`, key `'envelope'`. Static SSG demo routes (`/storyboards/*`, `/campaigns/*`, `/sequences/*`, `/reels/*`) never touch browser storage.
+Envelope shape: `{ schemaVersion, projects[] }` (`CURRENT_SCHEMA_VERSION` = 1) stored under object store `'store'`, key `'envelope'`. Static SSG demo routes (`/storyboards/*`, `/campaigns/*`, `/sequences/*`, `/reels/*`, `/scenes/*`) never touch browser storage.
 
 Public API: `hydrate`, `listProjects`, `getProject`, `saveProjectAsync`, `deleteProjectAsync`, `getLastReadWarning`, `importProjectPack`, `exportProjectPack`. Writes return `WriteResult`; reads and imports may emit a `ReadWarning`.
 
@@ -190,9 +213,10 @@ or wiped. Soft-sanitization drops only crash-shaped frames/connections.
 |---------|---------|----------|
 | `STORE_UNREADABLE` | Root envelope unusable (not array, not `{ schemaVersion, projects }`). Storage left untouched and writes refused (`STORE_CORRUPT`). | Click **Download raw storage blob** on `/projects`, then clear the affected IndexedDB database (`rpg-sb`, `marketing-sb`, or `cinematic-sb`) in DevTools → Application → IndexedDB and re-import your `.storyboard.json` Project Packs. |
 | `RECORDS_DROPPED` | Some records failed validation; omitted from the list but still in storage. | Note `dropped` count. Valid projects still load. Export each good project via **Export Pack** (`.storyboard.json`), clear the database, and re-import cleanly. |
-| `HANDOFF_NOT_PROJECT_PACK` | User uploaded a downstream `formatVersion` Handoff JSON (`formatVersion: 1` RPG/Marketing or `formatVersion: 3` Cinematic) into the Project Pack importer. | Handoff briefs are one-way deliverables (C4). Use **Export Pack** (`.storyboard.json`, carrying `schemaVersion`) on `/projects` to transfer editable projects across browsers. |
+| `HANDOFF_NOT_PROJECT_PACK` | User uploaded a downstream `formatVersion` Handoff JSON (`formatVersion: 1` RPG/Marketing/Screenplay or `formatVersion: 3` Cinematic) into the Project Pack importer. | Handoff briefs are one-way deliverables (C4). Use **Export Pack** / **Save Pack** (`.storyboard.json`, carrying `schemaVersion`) to transfer editable projects across browsers or pass packs to `@storyboard-os/sidecar`. |
+| `PATCH_PROPOSAL_REQUIRES_REVIEW` | User uploaded a `.storyboard-patch.json` Contrastive Patch Proposal into the Project Pack importer. | Patch proposals cannot overwrite a project silently (Feature Pass C3). Open the project board and click **Review Patch** to compare Variant A/B/C side-by-side and commit one variant onto the 50-step Undo stack. |
 
-**Dev signal:** `[projectStorage]` / `[marketingProjectStorage]` / `[cinematicProjectStorage]` `console.warn` lines fire on drop / unreadable / migration / newer-schema.
+**Dev signal:** `[projectStorage]` / `[marketingProjectStorage]` / `[cinematicProjectStorage]` / `[screenplayProjectStorage]` `console.warn` lines fire on drop / unreadable / migration / newer-schema.
 
 ### Safe operator habits
 
@@ -209,10 +233,27 @@ pnpm install
 pnpm dev              # RPG app
 pnpm dev:marketing    # marketing app
 pnpm dev:cinematic    # cinematic app
-pnpm verify           # ship gate: build packages + check + test + build apps
+pnpm dev:screenplay   # screenplay app
+pnpm verify           # ship gate: SPDX + docs-commands + build packages + versions + pack:smoke + check + test + build apps
+```
+
+### Local Sidecar CLI & MCP Server (`@storyboard-os/sidecar` & `@storyboard-os/mcp`)
+
+```bash
+# Inspect / validate / compile a local .storyboard.json pack (read-only by default)
+npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json
+npx @storyboard-os/sidecar validate ./pack.storyboard.json --json
+npx @storyboard-os/sidecar signals ./pack.storyboard.json --json
+
+# Write a compiled Fountain script or contrastive patch proposal (explicit --allow-write)
+npx @storyboard-os/sidecar compile ./script.storyboard.json --target fountain --out ./script.fountain --allow-write
+
+# Launch the stdio-only MCP v2 server confined to a local project directory
+npx @storyboard-os/mcp --workspace ./my-storyboards
 ```
 
 Requirements: **Node ≥ 22.13**, pnpm ≥ 11. Workspace pin: `packageManager` `pnpm@11.4.0` (same pin as CI `publish.yml`).
 
 First-run paths for each vertical: handbook
-[Getting Started](../site/src/content/docs/handbook/getting-started.md).
+[Getting Started](../site/src/content/docs/handbook/getting-started.md) and
+[Sidecar CLI & MCP Server](../site/src/content/docs/handbook/sidecar-and-mcp.md).

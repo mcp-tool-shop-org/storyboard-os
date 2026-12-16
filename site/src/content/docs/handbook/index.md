@@ -7,10 +7,13 @@ sidebar:
 
 Storyboard OS is a visual authoring platform for implementable structure. It turns design into implementation specs a team can build from — not just notes, but entry conditions, state changes, required assets, test criteria, and a checklist for the production pass.
 
-Three verticals ship today:
+Four verticals ship today:
 - **rpg-storyboard** — RPG quest and scene authoring for video game designers
 - **marketing-storyboard** — campaign implementation storyboard for marketing teams
 - **cinematic-storyboard** — production storyboard for trailers, cutscenes, explainers, and game cinematics
+- **screenplay-storyboard** — screenplay structure, Table-Read signals, dual dialogue, and Fountain / Final Draft `.fdx` export
+
+Alongside the four browser apps, **@storyboard-os/sidecar** (CLI) and **@storyboard-os/mcp** (stdio MCP v2 server) enable air-gapped local tooling and Feature Pass C3 contrastive patch proposals without relaxing the browser's `connect-src 'none'` CSP.
 
 ## What makes it different
 
@@ -24,9 +27,9 @@ Most narrative tools capture story. Storyboard OS captures game-state. Every fra
 
 A frame without those fields is a story note. Storyboard OS makes the distinction visible: `SPEC` / `PARTIAL` / `DRAFT` badges show implementation depth at a glance without opening a single inspector. The card itself stays thin — type, title, one implementable line, readiness. Full spec lives in the inspector. See [Card vs inspector](./architecture/#card-vs-inspector).
 
-## Three workflows
+## Four workflows
 
-All three verticals share the same local-first architecture (`@storyboard-os/storage`): durable browser authoring backed by an isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`) with lossless `.storyboard.json` Project Pack import/export, alongside zero-storage static SSG reference boards. No backend, no accounts, no server, and zero runtime network egress.
+All four verticals share the same local-first architecture (`@storyboard-os/storage` + private `@storyboard-os/app-shell`): durable browser authoring backed by an isolated IndexedDB database (`rpg-sb`, `marketing-sb`, `cinematic-sb`, `screenplay-sb`), shared `TopologyToolbar` with **50-step Undo/Redo**, browser `PatchReviewDrawer` for contrastive `.storyboard-patch.json` proposals, and lossless `.storyboard.json` Project Pack import/export, alongside zero-storage static SSG reference boards. No backend, no accounts, no server, and zero runtime network egress.
 
 ### rpg-storyboard
 
@@ -58,37 +61,49 @@ The marketing board answers: Can this campaign ship, and what blocks it?
 
 The cinematic board answers: What makes this sequence hard to shoot, animate, edit, or hand off? Even inside durable multi-sequence projects, sequences remain the authored unit and reels remain ordered playlists of sequence IDs.
 
+### screenplay-storyboard
+
+| Workflow | Entry point | Purpose |
+|---|---|---|
+| **Script boards** (durable) | `/projects`, `/projects/board` | Author scene/beat structure, edit sluglines & dual dialogue, run Table-Read Signals (`P`), review C3 patches, import/export `.storyboard.json` Project Packs (IndexedDB `screenplay-sb`) |
+| **Live script handoff & compilers** | `/projects/handoff` | Regenerate Markdown + `formatVersion: 1` JSON + Post-C4 Fountain 1.1 (`.fountain`) & Final Draft v5 (`.fdx`) from live IndexedDB state |
+| **Scene & template previews** (read-only SSG) | `/templates`, `/scenes/:id`, `/scenes/:id/handoff` | Explore the Harbour Ledger demo screenplay and three Gold templates with zero browser storage |
+
+The screenplay board answers: Is this script structurally ready for a table read, and what breaks dramatic flow?
+
 ## The handoff & Project Packs
 
 **Handoff →** opens that vertical's export page. Per-vertical first-run URLs: [Getting Started](./getting-started/).
 
-### Live project exports (`/projects/handoff` — all three verticals)
+### Live project exports (`/projects/handoff` — all four verticals)
 
-On any durable project board across RPG, marketing, or cinematic, **Handoff →** regenerates from live IndexedDB state:
+On any durable project board across RPG, marketing, cinematic, or screenplay, **Handoff →** regenerates from live IndexedDB state:
 
 - Project identity and template provenance
 - Progress summary: checklist done/total, tests done/total (without mutating immutable spec strings)
-- All beats/shots in topological order (Kahn's algorithm — upstream dependencies before downstream outcomes)
-- Edited content, derived readiness/launch/production signals, and `[x]` / `[ ]` completion overlays
+- All beats/shots/scenes in topological order (Kahn's algorithm — upstream dependencies before downstream outcomes, cycle-safe)
+- Edited content, derived readiness/launch/production/table-read signals, and `[x]` / `[ ]` completion overlays
 
-Download as **Markdown** (developer/producer-readable) or **JSON** (schema-validated: `formatVersion: 1` for RPG and marketing, `formatVersion: 3` structured camera for cinematic). Contract: [Handoff JSON contract](./handoff-json/). Engine-native files are compile adapters, never the authoring source.
+Download as **Markdown** (developer/producer-readable), **JSON** (schema-validated: `formatVersion: 1` for RPG, marketing, and screenplay; `formatVersion: 3` structured camera for cinematic), or Post-C4 compiled outputs (Godot `.tres`, OWASP-safe Marketing CSV/JSON, Unreal Sequencer JSON, Fountain `.fountain`, Final Draft `.fdx`). Contract: [Handoff JSON contract](./handoff-json/).
 
 ### Static SSG reference briefs
 
-Reference routes (`/storyboards/:id/handoff`, `/campaigns/:id/handoff`, `/sequences/:id/handoff`) export build-time Markdown and JSON directly from static authored demo/template boards with zero browser storage and no progress overlay.
+Reference routes (`/storyboards/:id/handoff`, `/campaigns/:id/handoff`, `/sequences/:id/handoff`, `/scenes/:id/handoff`) export build-time Markdown and JSON directly from static authored demo/template boards with zero browser storage and no progress overlay.
 
-### Lossless Project Packs (`.storyboard.json`)
+### Lossless Project Packs (`.storyboard.json`) & C3 Patch Proposals
 
-Every vertical's `/projects` list and board header also supports **Export Pack** / **Import Pack** for cross-browser backup and portability (`kind: "storyboard-project-pack"`, `schemaVersion: 1`). Project Packs preserve full editable state, board positions, and progress — and strictly enforce the C4 authority boundary by rejecting downstream `formatVersion` handoff files (`HANDOFF_NOT_PROJECT_PACK`) and cross-vertical domain mismatches.
+Every vertical's `/projects` list and board toolbar supports **Export Pack** / **Save Pack** (using progressive Chromium File System Access API when available) and **Import Pack** (`kind: "storyboard-project-pack"`, `schemaVersion: 1`). Project Packs strictly enforce C3 and C4 seawalls by rejecting downstream `formatVersion` handoff files (`HANDOFF_NOT_PROJECT_PACK`), raw `.storyboard-patch.json` proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`), and cross-vertical domain mismatches.
 
 ## Next steps
 
-- [Getting Started](./getting-started/) — install and first-run paths for RPG, marketing, and cinematic
+- [Getting Started](./getting-started/) — install and first-run paths for RPG, marketing, cinematic, and screenplay
 - [Authoring Workflow](./usage/) — the RPG design loop from project creation to handoff
-- [Marketing campaigns](./marketing-storyboard/) — launch readiness, inline editing, Project Packs, Launch Blockers, live briefs
-- [Cinematic sequences](./cinematic-storyboard/) — production signals, multi-sequence authoring, custom reels, Project Packs, live briefs
+- [Marketing campaigns](./marketing-storyboard/) — launch readiness, Forward-DAG cycle detection, Launch Blockers, live briefs
+- [Cinematic sequences](./cinematic-storyboard/) — production signals, multi-sequence authoring, custom reels, live briefs
 - [Cinematic playlist](./cinematic-playlist/) — shipped SSG reel (`/reels/demo-launch-reel`) and custom reels under `/projects`
-- [Architecture](./architecture/) — 7-package map, `@storyboard-os/storage`, card vs inspector, density cap, no-AI-auto-wire
-- [Reference](./reference/) — frame types, connection types, readiness model, API
-- [Handoff JSON contract](./handoff-json/) — `formatVersion`, C4 fields, Markdown vs JSON, Project Pack boundary, engine adapters
-- [Operator playbook](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md) — fourth vertical, release/publish rerun, breaking changes, per-vertical IndexedDB store recovery
+- [Screenplay structure](./screenplay-storyboard/) — Table-Read signals, dual dialogue, Fountain 1.1 & Final Draft `.fdx` export
+- [Sidecar CLI & MCP Server](./sidecar-and-mcp/) — `@storyboard-os/sidecar`, `@storyboard-os/mcp`, and browser `PatchReviewDrawer`
+- [Architecture](./architecture/) — 10-package map, two zero-egress planes, C2 card vs inspector, density cap, no-AI-auto-wire
+- [Reference](./reference/) — frame types, connection types, readiness models, API
+- [Handoff JSON contract](./handoff-json/) — `formatVersion`, C4 fields, `.storyboard-patch.json`, Post-C4 compile adapters
+- [Operator playbook](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/operator-playbook.md) — new vertical checklist, 10-package release & MCP Registry runbook, breaking changes, per-vertical IndexedDB recovery

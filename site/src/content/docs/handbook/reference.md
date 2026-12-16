@@ -1,8 +1,8 @@
 ---
 title: Reference
-description: Frame types, connection types, readiness model, and full package API.
+description: Frame types, connection types, readiness models, and full package API across all four verticals.
 sidebar:
-  order: 7
+  order: 9
 ---
 
 ## Frame types
@@ -67,6 +67,18 @@ These five types are the core default connection vocabulary, which the RPG domai
 | `continuity` | Continuity dependency between shots |
 | `parallel_action` | Cross-cutting / simultaneous action |
 | `fallback` | Alternate coverage if primary fails |
+
+### Screenplay connections
+
+| Type | Meaning |
+|---|---|
+| `sequence` | Standard dramatic progression |
+| `setup_payoff` | Planted visual, prop, or line paying off later |
+| `flashback` | Non-linear cut back in story time |
+| `parallel` | Intercut or simultaneous dramatic thread |
+| `montage` | Rhythmic bridge inside a montage sequence |
+| `callback` | Thematic or dialogue echo |
+| `act_turn` | Structural hinge locking one act into the next |
 
 Domains own their connection vocabulary via `StoryboardConnection<TConnectionType>`. Core validates structural integrity (broken refs, duplicates) regardless of vocabulary.
 
@@ -331,14 +343,55 @@ generateProductionMarkdown(brief)
 
 ---
 
+## `@storyboard-os/screenplay-domain` API
+
+```ts
+// Frame & Table-Read signals
+getScreenplayFrameBadges(frame)
+getScreenplayBeatStatus(frame)
+getScreenplayTableReadSignals(storyboard)
+// → TableReadSignals: health, totalPageEighths, actRollups, dialogueDistribution,
+//   unearnedPayoffs, openSetups, zeroEighthsScenes, wallpaperCharacters, longSpeeches
+
+// Templates & validation
+SCREENPLAY_TEMPLATES // three_act_feature | tv_pilot_cold_open | short_film_character_study
+createScreenplayFromTemplate(templateId)
+validateScreenplayStoryboard(storyboard)
+
+// C4 Handoff & Post-C4 Compilers
+generateScreenplayHandoff(storyboard)
+generateScreenplayMarkdown(handoff)
+gateScreenplayHandoff(raw)
+compileScreenplayToFountain(raw, opts?)
+compileScreenplayToFdx(raw, opts?)
+```
+
+---
+
 ## `@storyboard-os/core` API
 
 ```ts
 validateStoryboard(storyboard)
 // → ValidationResult  (structural rules only — accepts any connection vocabulary)
+
+// Tier-0 immutable graph primitives
+addFrame(board, frame)
+removeFrameCascade(board, frameId)       // LAST_FRAME_PROTECTED, prunes edges/collapsedIds
+duplicateFrame(board, sourceId, opts)    // re-keyed annotations, zero auto-edges (C3)
+addConnection(board, conn, opts?)        // optional forbidCycles
+updateConnection(board, id, patch)
+removeConnection(board, id)
+setFrameParent(board, frameId, parentId) // strict 1-level nesting
+findStronglyConnectedComponents(board)   // O(V+E) Tarjan SCC
+topologicalOrderCycleSafe(board)         // deterministic Kahn tie/cycle breaking
+
+// Feature Pass C3 Contrastive Patch Proposals
+validatePatchProposalStructure(raw)      // 2..4 distinct variants + C2 card-length guards
+applyPatchOperations(board, ops)         // immutable dry-run + canonicalBoardDigest
+canonicalBoardDigest(board)
 ```
 
-Generic types: `StoryboardFrame<TFrameType, TContent, TAnnotationType>`, `StoryboardConnection<TConnectionType>`, `Storyboard<TFrame, TConnection>`, `StoryboardProject<TStoryboard>`, `AnyStoryboardConnection`, `StoryboardTemplateDefinition<TId, TStoryboard>`
+Generic types: `StoryboardFrame<TFrameType, TContent, TAnnotationType>`, `StoryboardConnection<TConnectionType>`, `Storyboard<TFrame, TConnection>`, `StoryboardProject<TStoryboard>`, `AnyStoryboardConnection`, `StoryboardTemplateDefinition<TId, TStoryboard>`, `StoryboardPatchProposal`
 
 ---
 
@@ -395,7 +448,7 @@ clampScale(scale)  // enforces [MIN_SCALE=0.1, MAX_SCALE=4]
 
 ## Keyboard shortcuts
 
-The Konva stage takes pointer gestures (pan, zoom, drag). The **board list** (`AccessibleFrameList`, top-left ARIA listbox) is the accessible equivalent of that stage on all three apps. Connection rows live in the same listbox.
+The Konva stage takes pointer gestures (pan, zoom, drag). The **board list** (`AccessibleFrameList`, top-left ARIA listbox) is the accessible equivalent of that stage on all four apps. Connection rows live in the same listbox.
 
 | Key | Action |
 |---|---|
@@ -403,6 +456,8 @@ The Konva stage takes pointer gestures (pan, zoom, drag). The **board list** (`A
 | `0` | Reset view (scale 1, origin) |
 | `+` / `=` | Zoom in |
 | `-` | Zoom out |
+| `Ctrl+Z` / `Cmd+Z` | Undo last board edit on `/projects/board` (50-step stack) |
+| `Ctrl+Shift+Z` / `Ctrl+Y` | Redo board edit on `/projects/board` |
 | `Escape` | Deselect frame / connection |
 | `Arrow Up` / `Arrow Down` | Move through frames and connections in the board list |
 | `Enter` / `Space` | Activate the focused frame (select + center) or connection |

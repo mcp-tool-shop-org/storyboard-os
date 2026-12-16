@@ -109,6 +109,9 @@ jobs:
             packages/rpg-storyboard-domain/package.json
             packages/marketing-storyboard-domain/package.json
             packages/cinematic-storyboard-domain/package.json
+            packages/screenplay-storyboard-domain/package.json
+            packages/storyboard-sidecar/package.json
+            packages/storyboard-mcp/package.json
           )
           for PKG_JSON in "${PKG_JSONS[@]}"; do
             PKG_VERSION=$(jq -r .version "$PKG_JSON")
@@ -119,7 +122,12 @@ jobs:
             fi
             echo "OK: ${PKG_NAME}@${PKG_VERSION} matches ${RESOLVED_TAG}"
           done
-          echo "All six publish targets match tag: ${RESOLVED_TAG}"
+          MCP_SERVER_VERSION=$(jq -r .version packages/storyboard-mcp/server.json)
+          if [ "$MCP_SERVER_VERSION" != "$EXPECTED_VERSION" ]; then
+            echo "ERROR: packages/storyboard-mcp/server.json version ${MCP_SERVER_VERSION} does not match ${EXPECTED_VERSION}"
+            exit 1
+          fi
+          echo "All ten publish targets + server.json match tag: ${RESOLVED_TAG}"
 
       - name: Shipcheck release gates
         run: |
@@ -214,6 +222,24 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Publish @storyboard-os/screenplay-domain
+        id: publish_screenplay_domain
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/screenplay-domain" "packages/screenplay-storyboard-domain"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @storyboard-os/sidecar
+        id: publish_sidecar
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/sidecar" "packages/storyboard-sidecar"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @storyboard-os/mcp
+        id: publish_mcp
+        run: bash .github/scripts/publish-package.sh "@storyboard-os/mcp" "packages/storyboard-mcp"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
       - name: Post-publish smoke verify
         if: success()
         run: |
@@ -225,6 +251,9 @@ jobs:
           echo "canvas:             ${{ steps.publish_canvas.outputs.status }}"
           echo "marketing-domain:   ${{ steps.publish_marketing_domain.outputs.status }}"
           echo "cinematic-domain:   ${{ steps.publish_cinematic_domain.outputs.status }}"
+          echo "screenplay-domain:  ${{ steps.publish_screenplay_domain.outputs.status }}"
+          echo "sidecar:            ${{ steps.publish_sidecar.outputs.status }}"
+          echo "mcp:                ${{ steps.publish_mcp.outputs.status }}"
           echo ""
           echo "=== Smoke-verify versions live on npm ==="
           # name => directory mapping (npm package names don't match directory layout for domain packages)
@@ -236,10 +265,13 @@ jobs:
             ["rpg-domain"]="packages/rpg-storyboard-domain"
             ["marketing-domain"]="packages/marketing-storyboard-domain"
             ["cinematic-domain"]="packages/cinematic-storyboard-domain"
+            ["screenplay-domain"]="packages/screenplay-storyboard-domain"
+            ["sidecar"]="packages/storyboard-sidecar"
+            ["mcp"]="packages/storyboard-mcp"
           )
           MISSING=0
           MISMATCH=0
-          for PKG in core routing storage canvas rpg-domain marketing-domain cinematic-domain; do
+          for PKG in core routing storage canvas rpg-domain marketing-domain cinematic-domain screenplay-domain sidecar mcp; do
             PKG_DIR="${PKG_DIRS[$PKG]}"
             if [ -f "${PKG_DIR}/package.json" ]; then
               EXPECTED=$(jq -r .version "${PKG_DIR}/package.json")
@@ -271,7 +303,31 @@ jobs:
             echo "ERROR: post-publish smoke failed (missing=${MISSING} mismatch=${MISMATCH})"
             exit 1
           fi
-          echo "All expected @storyboard-os/* versions are live on npm."
+          echo "All ten expected @storyboard-os/* versions are live on npm."
+
+      - name: Publish to Official MCP Registry
+        if: success()
+        run: |
+          set -euo pipefail
+          MCP_PUBLISHER_VERSION="v1.8.23"
+          MCP_PUBLISHER_SHA256="d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c"
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" -o "${TMP_DIR}/mcp-publisher.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  ${TMP_DIR}/mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf "${TMP_DIR}/mcp-publisher.tar.gz" -C "$TMP_DIR" mcp-publisher
+          chmod +x "${TMP_DIR}/mcp-publisher"
+          "${TMP_DIR}/mcp-publisher" validate packages/storyboard-mcp/server.json
+          "${TMP_DIR}/mcp-publisher" login github-oidc
+          if OUTPUT=$("${TMP_DIR}/mcp-publisher" publish packages/storyboard-mcp/server.json 2>&1); then
+            echo "$OUTPUT"
+          elif echo "$OUTPUT" | grep -Eqi 'already exists|409|duplicate'; then
+            echo "::notice::Official MCP Registry already lists this version — treating rerun as idempotent"
+            echo "$OUTPUT"
+          else
+            echo "$OUTPUT" >&2
+            exit 1
+          fi
 
       - name: Seal GitHub release
         if: success()

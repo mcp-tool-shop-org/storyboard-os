@@ -7,6 +7,7 @@ import {
   didBoardSwap,
   ensureFinitePosition,
   ensureFiniteSize,
+  findSpawnPosition,
   reconcilePositions,
   shouldAutoFit,
 } from './positions';
@@ -280,5 +281,40 @@ describe('didBoardSwap (F-CI-206)', () => {
 describe('VERSION export (F-CI-207)', () => {
   it('exports a non-empty semver string', () => {
     expect(VERSION).toMatch(/^\d+\.\d+\.\d+/);
+  });
+});
+
+describe('findSpawnPosition (VP-009)', () => {
+  it('places first frame at {x:80,y:80} when board is empty', () => {
+    expect(findSpawnPosition([])).toEqual({ x: 80, y: 80 });
+  });
+
+  it('spawns adjacent to selected frame and steps down to avoid collisions', () => {
+    const frames = [
+      { id: 'f1', position: { x: 0, y: 0 }, size: { width: 200, height: 120 } },
+      { id: 'f2', position: { x: 280, y: 0 }, size: { width: 200, height: 120 } },
+    ];
+    // Adjacent to f1 would land at x=280,y=0 which collides with f2 -> steps down
+    const spawned = findSpawnPosition(frames, 'f1');
+    expect(spawned.x).toBe(280);
+    expect(spawned.y).toBeGreaterThanOrEqual(160);
+
+    // Without selection, spawns past rightmost frame f2 (280 + 200 + 80 = 560)
+    expect(findSpawnPosition(frames, null)).toEqual({ x: 560, y: 0 });
+  });
+
+  it('does not trigger didBoardSwap when adding, deleting, or undoing frames on the same boardKey', () => {
+    expect(
+      didBoardSwap(
+        { boardKey: 'proj-1:seq-1', frameIds: ['f1', 'f2'] },
+        { boardKey: 'proj-1:seq-1', frameIds: ['f1', 'f2', 'f3'] },
+      ),
+    ).toBe(false);
+    expect(
+      didBoardSwap(
+        { boardKey: 'proj-1:seq-1', frameIds: ['f1', 'f2', 'f3'] },
+        { boardKey: 'proj-1:seq-1', frameIds: ['f1', 'f2'] },
+      ),
+    ).toBe(false);
   });
 });

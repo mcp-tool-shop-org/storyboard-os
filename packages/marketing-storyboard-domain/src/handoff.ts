@@ -13,6 +13,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { topologicalOrderCycleSafe } from '@storyboard-os/core';
 import type {
     Storyboard,
     StoryboardFrame,
@@ -220,49 +221,16 @@ export interface ProjectCampaignHandoff {
     blockedIds: string[];
 }
 
-// ─── Topological sort (Kahn's algorithm) ──────────────────────────────────────
+// ─── Topological sort (cycle-safe Kahn via @storyboard-os/core) ───────────────
 
 function topologicalSort(frames: StoryboardFrame[], connections: StoryboardConnection[]): StoryboardFrame[] {
-    const inDegree = new Map<string, number>();
-    const adjacency = new Map<string, string[]>();
-
-    for (const frame of frames) {
-        inDegree.set(frame.id, 0);
-        adjacency.set(frame.id, []);
-    }
-
-    for (const conn of connections) {
-        if (inDegree.has(conn.toFrameId)) {
-            inDegree.set(conn.toFrameId, (inDegree.get(conn.toFrameId) ?? 0) + 1);
-        }
-        adjacency.get(conn.fromFrameId)?.push(conn.toFrameId);
-    }
-
-    const queue: string[] = [];
-    for (const [id, deg] of inDegree) {
-        if (deg === 0) queue.push(id);
-    }
-
-    const sorted: StoryboardFrame[] = [];
+    const { orderedIds } = topologicalOrderCycleSafe({ frames, connections });
     const frameMap = new Map(frames.map(f => [f.id, f]));
-
-    while (queue.length > 0) {
-        const id = queue.shift()!;
-        const frame = frameMap.get(id);
-        if (frame) sorted.push(frame);
-
-        for (const neighbor of adjacency.get(id) ?? []) {
-            const newDeg = (inDegree.get(neighbor) ?? 1) - 1;
-            inDegree.set(neighbor, newDeg);
-            if (newDeg === 0) queue.push(neighbor);
-        }
+    const sorted: StoryboardFrame[] = [];
+    for (const id of orderedIds) {
+        const f = frameMap.get(id);
+        if (f) sorted.push(f);
     }
-
-    // Append any frames not reached (cycles or disconnected)
-    for (const frame of frames) {
-        if (!sorted.includes(frame)) sorted.push(frame);
-    }
-
     return sorted;
 }
 
