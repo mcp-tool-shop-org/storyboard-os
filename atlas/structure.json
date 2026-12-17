@@ -84,7 +84,7 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
-          "hash": "c1fe5e050edcf19384b84cbadc38601eb594cd75a5d2bb5aaa6f1c087df34286",
+          "hash": "4101de577ff90dbb0915563363004a2b52939230a8c9e04bd4755502bbd18d39",
           "path": ".github/security-insights.yml"
         },
         {
@@ -2152,7 +2152,7 @@
           "path": "packages/cinematic-storyboard-domain/README.md"
         },
         {
-          "hash": "0022838de3fec16803a65a06f6e909755fabac82860874f25604c5eeeb1e8191",
+          "hash": "472b04e7a05842caa857a33b0c285d12dcf05268ebef5709ced4945375585abf",
           "path": "packages/cinematic-storyboard-domain/package.json"
         },
         {
@@ -3676,7 +3676,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/cinematic-storyboard-domain/src/version.ts"
         },
         {
@@ -3820,7 +3820,7 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "cc08fe5656d98e20fa6c523aff65bffa5a99b2aec8b9ae4a9c4ebb34875619d4",
+          "hash": "d4ac542dc0c1d4629cee5755b7602e797802fe268d1aad47fdfc83ba480cdf2e",
           "path": "docs/snapshot-checklist.md"
         },
         {
@@ -3828,7 +3828,7 @@
           "path": "docs/v1.6-execution-plan.md"
         },
         {
-          "hash": "683f970fa44f4185803ac9c267cf6d220ed463b7109365061803a16461aa38bb",
+          "hash": "e13331d3583f930eaad6a9e67a50564debae2873c8a13c8819235e119ed6a5c4",
           "path": "docs/vex/openvex.json"
         }
       ],
@@ -5858,7 +5858,7 @@
           "path": "packages/marketing-storyboard-domain/README.md"
         },
         {
-          "hash": "27a61ef4f26c8a3d3f92a5e7005e9231c5b0bc683c510595e18502c69f16634f",
+          "hash": "a4c9d6704c698411c94daad071c0bd7e9ec6f25597c9515554c8d4f6fed9ec42",
           "path": "packages/marketing-storyboard-domain/package.json"
         },
         {
@@ -7137,7 +7137,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/marketing-storyboard-domain/src/version.ts"
         },
         {
@@ -7213,7 +7213,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "330f4e446d524b55952766b5ac61ca2582cd849669d4bbbab5d78f67ab146997",
+          "hash": "3317c6079301b1f8370f39d2b7cc08def2e4101db6cd9bf5f63bd6d8728f0cce",
           "path": "CHANGELOG.md"
         },
         {
@@ -7253,7 +7253,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "690da26d4e5c7984c15d821a4ed403b96707b3236a0f874ec738f32340a9f0bc",
+          "hash": "a94608a01599447144770d3e72c897d7c9ef846ae0a853cdcbe26f5c94fc86ba",
           "path": "README.md"
         },
         {
@@ -7289,7 +7289,7 @@
           "path": "codecov.yml"
         },
         {
-          "hash": "d4996f35b2283798f82b9106481ff341e75f9930ec26535946ed9de2ed72da0c",
+          "hash": "92db613f6b2b662b69402c0088bc1f9829a750cc9505dfdd30d4747fed531100",
           "path": "package.json"
         },
         {
@@ -9743,7 +9743,7 @@
           "path": "packages/rpg-storyboard-domain/README.zh.md"
         },
         {
-          "hash": "d734da0e6304234f5edd34bc3376cf958faf05fce7cd6f62a44ca853ee569226",
+          "hash": "0ae322bff8a788af80ff6c0b34aefd2ec0004ae6bf4f6c71e525419cdc341f6a",
           "path": "packages/rpg-storyboard-domain/package.json"
         },
         {
@@ -11003,7 +11003,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/rpg-storyboard-domain/src/version.ts"
         },
         {
@@ -12882,7 +12882,7 @@
           "path": "packages/screenplay-storyboard-domain/README.md"
         },
         {
-          "hash": "d302abca399608bbf7f585db4b39875503bcb08d4cb8db951ec61ffd032dacf7",
+          "hash": "cac571f2b5e3f5b08cd187784418bedca5a5a2d72f20290d96a4c42bbebccf87",
           "path": "packages/screenplay-storyboard-domain/package.json"
         },
         {
@@ -13588,7 +13588,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "d145a0721cd273616654d5cd4bdcefad775a042e6b45de39036a51b3c1b5d376",
+          "hash": "b9dc3ff39160d9e0a332da1dcf2328ccf323bf5804403ba587356d79218dc28c",
           "path": "packages/screenplay-storyboard-domain/src/version.ts"
         },
         {
@@ -13809,7 +13809,7 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "c7b6ee3d33122d6fc64ed4e44f031083c7f4ba7a7ab40be335ad3bf0202d76f8",
+          "hash": "7839ea2d9f29edb47b3ddb986ec46832b47cd7eb88d9350813d232fd62ba0c7f",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
@@ -13946,7 +13946,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "116bee5e531c6f5b1810d9bf1d31ce45a963427fa18056a1bb1b371051c69894",
+          "hash": "1b37511570efc87cb24ec4291b333088ad7c09407a1da0cc73956547fceb9ecd",
           "importNames": [
             {
               "form": "import",
@@ -14899,6 +14899,113 @@
           "path": "packages/storyboard-app-shell/src/responsiveLayout.ts"
         },
         {
+          "hash": "65eb6c410f6f1fd50da1263b4273629be516380afb93187cd547efe5b2f1e28e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "PATCH_PROPOSAL_KIND"
+                },
+                {
+                  "name": "PATCH_PROPOSAL_SCHEMA_VERSION"
+                },
+                {
+                  "name": "autoLayoutFrames"
+                },
+                {
+                  "name": "canonicalBoardDigest"
+                },
+                {
+                  "name": "hydrateVariantOperationsLayout"
+                },
+                {
+                  "name": "AnyStoryboardConnection",
+                  "type": true
+                },
+                {
+                  "name": "AnyStoryboardFrame",
+                  "type": true
+                },
+                {
+                  "name": "FrameRect",
+                  "type": true
+                },
+                {
+                  "name": "MinimalLayoutConnection",
+                  "type": true
+                },
+                {
+                  "name": "MinimalLayoutFrame",
+                  "type": true
+                },
+                {
+                  "name": "Storyboard",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/storyboard-core/src/index.ts",
+            "packages/storyboard-app-shell/src/index.ts"
+          ],
+          "importsFiles": [
+            "packages/storyboard-app-shell/src/index.ts",
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/react"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "useProjectHistory"
           ],
@@ -15015,7 +15122,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -15065,7 +15172,7 @@
           "path": "packages/storyboard-canvas/README.zh.md"
         },
         {
-          "hash": "248bb686ca4d133ee806e8ab3097a1b34ef3956ad7b8bb2e99e9e537acccd63b",
+          "hash": "cb3bce758ffff6b7d759e1e202f3f7bdde1a49a755d7882fedae59143560a444",
           "path": "packages/storyboard-canvas/package.json"
         },
         {
@@ -15801,7 +15908,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/storyboard-canvas/src/version.ts"
         },
         {
@@ -16007,7 +16114,7 @@
           "path": "packages/storyboard-core/README.zh.md"
         },
         {
-          "hash": "21cee4a617df4a4028039914e499d9af19486a9d976d53165607b98e59cc9e6f",
+          "hash": "6ce7b80e8abff45f7735680706445cdcc960810f7149f9764c1478479121b11c",
           "path": "packages/storyboard-core/package.json"
         },
         {
@@ -16753,7 +16860,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/storyboard-core/src/version.ts"
         },
         {
@@ -16805,7 +16912,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 59,
+      "testedBy": 60,
       "unresolvedSites": 0
     },
     {
@@ -16828,11 +16935,11 @@
           "path": "packages/storyboard-mcp/README.md"
         },
         {
-          "hash": "eb8ae04ad247237e9d592b1866e394a205fdb997e0c4fa9d737fce385847c76d",
+          "hash": "79bd8543fb00b5edde9d0e140025d951e27a1c6664eeda82ba85eee1dc63780b",
           "path": "packages/storyboard-mcp/package.json"
         },
         {
-          "hash": "7858456ee7949256bb744bdd56917d13eefdb242eaf5dde80a4e50643af48519",
+          "hash": "792914940bc313f8f9bc26d4329212efa8ca48ad032bdfad3af1371ba3a86dd2",
           "path": "packages/storyboard-mcp/server.json"
         },
         {
@@ -16963,6 +17070,78 @@
           ],
           "path": "packages/storyboard-mcp/src/index.ts",
           "reexportsOnly": true
+        },
+        {
+          "hash": "668e9e50437a8e5c8bb28f07401076030ea054e6204b0777840d0e2b7fff3d73",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 30,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 31,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/client",
+              "specifier": "@modelcontextprotocol/client",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 32,
+              "names": [
+                {
+                  "name": "InMemoryTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/server",
+              "specifier": "@modelcontextprotocol/server",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-mcp/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-mcp/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/client"
+            },
+            {
+              "manifest": "packages/storyboard-mcp/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/server"
+            },
+            {
+              "manifest": "packages/storyboard-mcp/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "c6e2e4f6663fdd1e37456cb70faa54a375f62c68663fcfdd0d8e4b9961d5daea",
@@ -17259,7 +17438,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "00f178e4ad60ec410ed071591479eac1a2560377fb6223910273f28194e9ff51",
+          "hash": "f93a2411e5bda382424e8ecd31fbad73d8816d13b025d18bd852af5ee5b7971a",
           "path": "packages/storyboard-mcp/src/version.ts"
         },
         {
@@ -17301,7 +17480,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -17351,7 +17530,7 @@
           "path": "packages/storyboard-routing/README.zh.md"
         },
         {
-          "hash": "b93b598a1ada33eeb70ea8dd057067e9824e9da13162108737ed23763077db67",
+          "hash": "adec33ff58f45a41e2cc95d1efa8037535ee728742c0d04dd7d0942898ba9c0c",
           "path": "packages/storyboard-routing/package.json"
         },
         {
@@ -17497,7 +17676,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/storyboard-routing/src/version.ts"
         },
         {
@@ -17562,7 +17741,7 @@
           "path": "packages/storyboard-sidecar/README.md"
         },
         {
-          "hash": "fd3de574b87638dd47522b4ac68f211e098579085c4fa11e5490d3ec86b48c6e",
+          "hash": "d8c2bd21193ab3a181717c42fc4d75bf62ef60c2cb79f3ece78c8f6d445426f0",
           "path": "packages/storyboard-sidecar/package.json"
         },
         {
@@ -18597,7 +18776,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "d145a0721cd273616654d5cd4bdcefad775a042e6b45de39036a51b3c1b5d376",
+          "hash": "b9dc3ff39160d9e0a332da1dcf2328ccf323bf5804403ba587356d79218dc28c",
           "path": "packages/storyboard-sidecar/src/version.ts"
         },
         {
@@ -18649,7 +18828,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 4,
+      "testedBy": 5,
       "unresolvedSites": 0
     },
     {
@@ -18671,8 +18850,82 @@
           "path": "packages/storyboard-storage/README.md"
         },
         {
-          "hash": "89dd538acc3c837ad77cdd5761ec7fd00ad5043540f4737d5baca3656c89080f",
+          "hash": "cecd141059a0958d4bee8f32f0b21ebad35fdca3158c180eb2ea624e39b4568e",
           "path": "packages/storyboard-storage/package.json"
+        },
+        {
+          "hash": "f40b8f726273737d409592901d594274d5f01e00cb11c59d242563f8aac5dc1a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "IDBFactory"
+                }
+              ],
+              "purl": "pkg:npm/fake-indexeddb",
+              "specifier": "fake-indexeddb",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-storage/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/fake-indexeddb"
+            },
+            {
+              "manifest": "packages/storyboard-storage/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "createSingleFlightWriteQueue"
+          ],
+          "failurePaths": [
+            {
+              "in": "commitToIdb",
+              "kind": "catch",
+              "line": 77
+            }
+          ],
+          "hash": "3636088fae3a256d198d681e58d5ca43f99b09b95a0cedb981fe49f809a992d6",
+          "importsFiles": [
+            "packages/storyboard-storage/src/types.ts",
+            "packages/storyboard-storage/src/validate.ts"
+          ],
+          "path": "packages/storyboard-storage/src/coalescedWriteQueue.ts"
         },
         {
           "exports": [
@@ -18706,16 +18959,18 @@
           "path": "packages/storyboard-storage/src/idb.ts"
         },
         {
-          "hash": "b5919c1426d8caec7df209465cf8273f88c70afafe90ae6e97604ba0d0af75e7",
+          "hash": "392175ffbc5ac44192677253744cfc7f3cca9a410cacaa92736f756903d90103",
           "importOrder": [
             "packages/storyboard-storage/src/version.ts",
             "packages/storyboard-storage/src/store.ts",
+            "packages/storyboard-storage/src/coalescedWriteQueue.ts",
             "packages/storyboard-storage/src/pack.ts",
             "packages/storyboard-storage/src/validate.ts",
             "packages/storyboard-storage/src/idb.ts",
             "packages/storyboard-storage/src/types.ts"
           ],
           "importsFiles": [
+            "packages/storyboard-storage/src/coalescedWriteQueue.ts",
             "packages/storyboard-storage/src/idb.ts",
             "packages/storyboard-storage/src/pack.ts",
             "packages/storyboard-storage/src/store.ts",
@@ -18885,87 +19140,84 @@
             {
               "in": "devWarn",
               "kind": "catch",
-              "line": 102
+              "line": 103
             },
             {
               "in": "isValidProject",
               "kind": "catch",
-              "line": 110
+              "line": 111
             },
             {
               "in": "runMigrationLadder",
               "kind": "catch",
-              "line": 127
+              "line": 128
             },
             {
               "in": "readLocalStorageRaw",
               "kind": "catch",
-              "line": 272
+              "line": 280
             },
             {
               "in": "readLocalStorageRaw",
               "kind": "catch",
-              "line": 279
+              "line": 287
             },
             {
               "in": "writeLocalStorage",
               "kind": "catch",
-              "line": 328
-            },
-            {
-              "in": "enqueueIdbWrite",
-              "kind": "catch",
-              "line": 360
+              "line": 336
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 400
+              "line": 386
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 456
+              "line": 442
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 465
+              "line": 451
             },
             {
               "in": "hydrate",
               "kind": "catch",
-              "line": 500
+              "line": 486
             },
             {
               "in": "readRawLocalStorageEntries",
               "kind": "catch",
-              "line": 576
+              "line": 562
             },
             {
               "in": "getRawStoreBlob",
               "kind": "catch",
-              "line": 677
+              "line": 663
             },
             {
               "in": "getRawStoreBlob",
               "kind": "catch",
-              "line": 687
+              "line": 673
             },
             {
               "in": "getRawStoreBlobAsync",
               "kind": "catch",
-              "line": 703
+              "line": 689
             }
           ],
-          "hash": "b4e5f61909939e85b8c3197d3ffc7ead2738bdf01ffb8f41a591138dc8195ee9",
+          "hash": "0250d79c54e95998f9afc5304cd0172c34fb68c048971e91420c05a4c0549327",
           "importOrder": [
             "packages/storyboard-storage/src/types.ts",
             "packages/storyboard-storage/src/validate.ts",
             "packages/storyboard-storage/src/pack.ts",
-            "packages/storyboard-storage/src/idb.ts"
+            "packages/storyboard-storage/src/idb.ts",
+            "packages/storyboard-storage/src/coalescedWriteQueue.ts"
           ],
           "importsFiles": [
+            "packages/storyboard-storage/src/coalescedWriteQueue.ts",
             "packages/storyboard-storage/src/idb.ts",
             "packages/storyboard-storage/src/pack.ts",
             "packages/storyboard-storage/src/types.ts",
@@ -18999,7 +19251,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "772a5326fb1be8a72cfecb9446d72810217da0cbebcbed648653590f339bc0fb",
+          "hash": "89ba70703d610372fcb185f9e4115a6c03856f94b5b8276c86c9cec695f7a886",
           "path": "packages/storyboard-storage/src/version.ts"
         },
         {
@@ -19041,7 +19293,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 6,
+      "testedBy": 7,
       "unresolvedSites": 0
     }
   ],
@@ -19367,7 +19619,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -19382,7 +19634,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-routing",
@@ -19397,7 +19649,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "readers": [],
@@ -20345,6 +20597,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
@@ -20701,6 +20967,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-mcp/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-mcp/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-mcp/src/server.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-mcp/vitest.config.ts"
@@ -20817,6 +21097,20 @@
           "path": "packages/storyboard-sidecar/src/sidecar.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
         },
         {
           "built": true,
@@ -20889,7 +21183,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 109,
+      "runsCount": 112,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -21002,7 +21296,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 4,
+          "files": 5,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -21038,7 +21332,7 @@
         {
           "config": "packages/storyboard-mcp/vitest.config.ts",
           "dir": "packages/storyboard-mcp",
-          "files": 1,
+          "files": 2,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -21074,7 +21368,7 @@
         {
           "config": "packages/storyboard-storage/vitest.config.ts",
           "dir": "packages/storyboard-storage",
-          "files": 2,
+          "files": 3,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -21190,7 +21484,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 4,
+          "files": 5,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -21229,7 +21523,7 @@
         {
           "config": "packages/storyboard-mcp/vitest.config.ts",
           "dir": "packages/storyboard-mcp",
-          "files": 1,
+          "files": 2,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -21268,7 +21562,7 @@
         {
           "config": "packages/storyboard-storage/vitest.config.ts",
           "dir": "packages/storyboard-storage",
-          "files": 2,
+          "files": 3,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -21945,7 +22239,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -21960,7 +22254,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "storyboard-routing",
@@ -21975,7 +22269,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "readers": [],
@@ -22453,6 +22747,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-canvas/src/a11yNav.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-canvas/vitest.config.ts"
@@ -22636,6 +22937,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-mcp/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-mcp/src/server.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-mcp/vitest.config.ts"
@@ -22694,6 +23002,13 @@
           "via": "vitest packages/storyboard-sidecar/vitest.config.ts"
         },
         {
+          "job": "publish",
+          "matched": true,
+          "path": "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-storage/vitest.config.ts"
+        },
+        {
           "built": true,
           "job": "publish",
           "path": "packages/storyboard-storage/src/index.ts",
@@ -22714,7 +23029,7 @@
           "via": "vitest packages/storyboard-storage/vitest.config.ts"
         }
       ],
-      "runsCount": 108,
+      "runsCount": 111,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -22832,7 +23147,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 4,
+          "files": 5,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -22868,7 +23183,7 @@
         {
           "config": "packages/storyboard-mcp/vitest.config.ts",
           "dir": "packages/storyboard-mcp",
-          "files": 1,
+          "files": 2,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -22904,7 +23219,7 @@
         {
           "config": "packages/storyboard-storage/vitest.config.ts",
           "dir": "packages/storyboard-storage",
-          "files": 2,
+          "files": 3,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -23086,7 +23401,7 @@
             "file": "packages/storyboard-storage/src/index.ts",
             "from": "packages/storyboard-sidecar/src/commands.ts"
           },
-          "files": 7
+          "files": 8
         }
       ],
       "readers": [],
@@ -23182,7 +23497,7 @@
             "file": "packages/storyboard-storage/src/index.ts",
             "from": "packages/storyboard-sidecar/src/commands.ts"
           },
-          "files": 7
+          "files": 8
         }
       ],
       "readers": [],
@@ -23394,8 +23709,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
-    "tracked": 525
+    "commit": "852db90f075db565aae99867edeac292706219af",
+    "tracked": 529
   },
   "landings": [
     {
@@ -24423,35 +24738,35 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/cinematic-domain",
       "path": "packages/cinematic-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/marketing-domain",
       "path": "packages/marketing-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/rpg-domain",
       "path": "packages/rpg-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/screenplay-domain",
       "path": "packages/screenplay-storyboard-domain/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/app-shell",
@@ -24466,42 +24781,42 @@
       "path": "packages/storyboard-canvas/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/core",
       "path": "packages/storyboard-core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/mcp",
       "path": "packages/storyboard-mcp/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/routing",
       "path": "packages/storyboard-routing/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/sidecar",
       "path": "packages/storyboard-sidecar/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "@storyboard-os/storage",
       "path": "packages/storyboard-storage/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "site",
@@ -26139,7 +26454,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 100,
+  "testFiles": 103,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

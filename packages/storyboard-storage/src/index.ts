@@ -10,6 +10,12 @@ export { VERSION } from './version';
 
 export { createProjectStore } from './store';
 
+export { createSingleFlightWriteQueue } from './coalescedWriteQueue';
+export type {
+  SingleFlightWriteQueue,
+  SingleFlightWriteQueueMetrics,
+} from './coalescedWriteQueue';
+
 export {
   PROJECT_PACK_KIND,
   projectPackFilename,

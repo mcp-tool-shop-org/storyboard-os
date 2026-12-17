@@ -5,8 +5,8 @@
 //
 // Parameterized project store factory with:
 //   - IndexedDB primary backend (removing ~5 MiB localStorage ceilings)
-//   - Synchronous in-memory cache + serialized FIFO async write queue
-//     (zero stale React closures, zero out-of-order overwrites)
+//   - Synchronous in-memory cache + single-flight latest-state coalescing async
+//     write queue (zero stale React closures, zero out-of-order overwrites)
 //   - One-time non-destructive migration from a legacy localStorage key
 //     (leaving the legacy key intact for rollback safety)
 //   - Automatic localStorage fallback when IndexedDB is unavailable
@@ -30,6 +30,7 @@ import type {
 import { isQuotaError, isRecord, safeErrorMessage } from './validate';
 import { exportProjectPack, parseProjectPack, serializeProjectPackJson } from './pack';
 import { idbReadEnvelope, idbReadMeta, idbWriteEnvelope, idbWriteMeta } from './idb';
+import { createSingleFlightWriteQueue } from './coalescedWriteQueue';
 
 const LEGACY_SCHEMA_VERSION = 0;
 
@@ -140,7 +141,14 @@ export function createProjectStore<TProject extends StoredProjectBase>(
   let cachedValidProjects: TProject[] = [];
   let cachedEnvelopeSchemaVersion: number = currentSchemaVersion;
   let cachedCorruptRawBlob: string | null = null;
-  let writeQueue: Promise<void> = Promise.resolve();
+  let activeIdbFactory: IDBFactory | null = null;
+  const idbWriteQueue = createSingleFlightWriteQueue<StoreEnvelope>((envelope) => {
+    const factory = activeIdbFactory ?? resolveIndexedDB();
+    if (!factory) {
+      return Promise.reject(new Error('IndexedDB is not available in this environment'));
+    }
+    return idbWriteEnvelope(factory, dbName, envelope);
+  });
 
   function evaluateParsedStore(
     store: ParsedStore,
@@ -350,37 +358,15 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     };
   }
 
-  // ── IndexedDB serialization & hydration ────────────────────────────────────
+  // ── IndexedDB single-flight write coalescing & hydration ───────────────────
   function enqueueIdbWrite(factory: IDBFactory, envelope: StoreEnvelope): Promise<WriteResult> {
-    let result: WriteResult = { ok: true };
-    const next = writeQueue.then(async () => {
-      try {
-        await idbWriteEnvelope(factory, dbName, envelope);
-        result = { ok: true };
-      } catch (err) {
-        if (isQuotaError(err)) {
-          result = {
-            ok: false,
-            code: 'QUOTA_EXCEEDED',
-            message: 'Browser storage is full. Delete unused projects to free space.',
-          };
-        } else {
-          result = {
-            ok: false,
-            code: 'WRITE_FAILED',
-            message: safeErrorMessage(err),
-          };
-        }
-      }
-    });
-    // Keep the queue alive even if a single write rejects unexpectedly.
-    writeQueue = next.catch(() => undefined);
-    return next.then(() => result);
+    activeIdbFactory = factory;
+    return idbWriteQueue.enqueue(envelope);
   }
 
   async function hydrate(): Promise<TProject[]> {
     // Wait for any in-flight writes before reading back.
-    await writeQueue;
+    await idbWriteQueue.flush();
     const idb = resolveIndexedDB();
 
     if (!idb) {
@@ -791,7 +777,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     currentSchemaVersion,
     hydrate,
     isHydrated: () => hydrated,
-    flush: () => writeQueue,
+    flush: () => idbWriteQueue.flush(),
     resetCache: () => {
       hydrated = false;
       lastReadWarning = null;
@@ -799,7 +785,8 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       cachedValidProjects = [];
       cachedEnvelopeSchemaVersion = currentSchemaVersion;
       cachedCorruptRawBlob = null;
-      writeQueue = Promise.resolve();
+      activeIdbFactory = null;
+      idbWriteQueue.reset();
     },
     listProjects,
     getProject,

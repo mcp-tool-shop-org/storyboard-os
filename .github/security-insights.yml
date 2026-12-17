@@ -4,7 +4,7 @@ header:
   last-updated: '2026-12-17'
   last-reviewed: '2026-12-17'
   project-url: https://github.com/mcp-tool-shop-org/storyboard-os
-  project-release: '1.8.0'
+  project-release: '1.8.1'
   changelog: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/CHANGELOG.md
   license: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/LICENSE
 project-lifecycle:

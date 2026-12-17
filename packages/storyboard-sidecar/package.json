@@ -1,6 +1,6 @@
 {
   "name": "@storyboard-os/sidecar",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Zero-dependency local filesystem CLI sidecar for Storyboard OS — sandboxed inspect, validate, signals, diff, handoff, Post-C4 compile, init, and C3 contrastive patch proposals across all 4 verticals.",
   "license": "MIT",
   "type": "module",

@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-17
+
+### Single-Flight IndexedDB Rapid-Undo Write Coalescing & Project Saltglass Verification Suites
+
+Tests: **1,610 → 1,624** across **103** files (15/15 test workspaces passing enforced V8 coverage thresholds). Packages: **10** published `@storyboard-os/*` packages (`1.8.1` synchronized) + Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os@1.8.1`. Dependabot alerts: **0**.
+
+### Added
+
+- **Single-Flight IndexedDB Rapid-Undo Write Coalescing (`@storyboard-os/storage`):**
+  - Added zero-delay `createSingleFlightWriteQueue` (`packages/storyboard-storage/src/coalescedWriteQueue.ts`) implementing a **1-In-Flight + 1-Latest-Pending-Slot** state machine with zero `setTimeout` debounce lag and wired it into `createProjectStore` (`enqueueIdbWrite` + `flush()`).
+  - Detaches `pendingSlot` strictly before `await commitToIdb(batch.envelope)` so mid-transaction mutations accumulate cleanly into the next batch without data loss, maps transient IndexedDB errors (`QUOTA_EXCEEDED` / `WRITE_FAILED`) into structured `WriteResult` values without terminating `drainLoop()`, and cuts a 25-step `8 ms` Rapid-Undo burst against `35 ms` IDB latency down to **7** IDB transactions (`[1, 5, 9, 14, 18, 22, 25]` — **72.0%** write reduction, `245 ms` drain vs. `875 ms` uncoalesced FIFO).
+- **Phase 5 & Post-C4 Project Saltglass Verification Suites (`@storyboard-os/storage`, `@storyboard-os/app-shell`, `@storyboard-os/mcp`):**
+  - `packages/storyboard-storage/src/coalesce.saltglass.test.ts`: Verifies the 25-step `8 ms` vs. `35 ms` Rapid-Undo cadence on both direct `createSingleFlightWriteQueue` and real `createProjectStore`, interleaved `saveProject` + `deleteProject`, `QUOTA_EXCEEDED` / `WRITE_FAILED` recovery, `STORE_CORRUPT` fail-closed protection, and `parseProjectPack` negative seawalls (`PATCH_PROPOSAL_REQUIRES_REVIEW`, `HANDOFF_NOT_PROJECT_PACK`, cross-vertical domain rejection).
+  - `packages/storyboard-app-shell/src/saltglassPhase5.test.ts`: Verifies all 7 Project Saltglass WCAG 2.1 AA badge & pill swatches (including `#75757A` Zinc dead-zone escalation to `#ffffff` pure white at `>= 4.58:1`), 6-stage `autoLayoutFrames` + `hydrateVariantOperationsLayout` on a 10-frame cyclic graph with a 3-node Tarjan SCC loop (`8 px` grid snap, `0` pairwise AABB overlaps), and 3-variant RPG `preparePatchReview` + 50-step `useProjectHistory` Undo ring with stale `basePackDigest` replay detection.
+  - `packages/storyboard-mcp/src/saltglassC4.test.ts`: Exercises `createStoryboardMcpServer` across all 4 Project Saltglass verticals (`COMPILE_WRONG_ARTIFACT_KIND` negative seawalls on packs and patch proposals, RPG Godot `format=3` `.tres` & `WorldForgePack v1.1.0` with `flag:sluice_unlocked=true`, Screenplay Fountain dual dialogue & Final Draft `Version="5"` `.fdx`, Cinematic `formatVersion: 3` Unreal Sequencer integer ticks & OpenTimelineIO `Timeline.1` @ 24 fps, and acyclic Marketing `tasks-json` + OWASP formula-injection-neutralized `tasks-csv`).
+
 ## [1.8.0] - 2026-12-17
 
 ### Internal OS Steering Governor, Zero-Egress Folder Live-Watch, WCAG 2.1 AA Contrast Polarity, OpenTimelineIO (`.otio`) & World Forge `v1.1.0` Spatial Bindings (PRs #94–#95)
