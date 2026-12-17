@@ -42,6 +42,7 @@ describe('@storyboard-os/sidecar Tool Compass (v2.6+) integration', () => {
     expect(creative.compass_inline_schemas_top_n).toBe(2);
     expect(Object.keys(creative.backends)).toEqual([
       'storyboard',
+      'dramaturg',
       'world',
       'voice',
       'humor',

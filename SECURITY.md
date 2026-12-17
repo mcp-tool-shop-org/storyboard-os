@@ -4,8 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| `1.7.x` (current) | Yes |
-| `1.0.x` – `1.6.x` | Security fixes ship on the latest `1.x` minor line |
+| `1.8.x` (current) | Yes |
+| `1.0.x` – `1.7.x` | Security fixes ship on the latest `1.x` minor line |
 
 ## Reporting a Vulnerability
 
@@ -53,7 +53,7 @@ Each vertical stores projects in its own isolated IndexedDB database and validat
 
 - **Data NOT touched (both planes):** No credentials, no authentication tokens, no payment information, no personal information beyond what an operator types into editable project fields or authors into local files. No project data is ever uploaded.
 - **Network requests:** None at runtime in any browser vertical (`<meta http-equiv="Content-Security-Policy" ... connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'>` on all 33 `.astro` pages) and none in `@storyboard-os/sidecar` or `@storyboard-os/mcp` (stdio transport only, `openWorldHint: false`).
-- **Permissions required:** Browser `IndexedDB` (with automatic `localStorage` fallback) to persist user-authored projects under `/projects`; optional user-initiated `showOpenFilePicker` / `showSaveFilePicker` (Chromium secure contexts) or `<input type="file">` / Blob download for `.storyboard.json` and `.storyboard-patch.json` files. CLI and MCP processes access only files inside `--workspace` (read-only by default; writes require explicit `--allow-write`, overwrites require `--allow-overwrite`).
+- **Permissions required:** Browser `IndexedDB` (with automatic `localStorage` fallback) to persist user-authored projects under `/projects`; optional user-initiated `showOpenFilePicker` / `showSaveFilePicker` / `showDirectoryPicker` (`Link Folder` single-flight `1500 ms` local live-watch with `2 MB` patch ceiling, post-close `selfWriteLedger`, and `visibilitychange` pause in Chromium secure contexts) or `<input type="file">` / Blob download for `.storyboard.json` and `.storyboard-patch.json` files. CLI and MCP processes access only files inside `--workspace` (read-only by default; writes require explicit `--allow-write`, overwrites require `--allow-overwrite`).
 - **No telemetry:** Nothing is collected or transmitted by any vertical, CLI command, or MCP server tool.
 
 ---

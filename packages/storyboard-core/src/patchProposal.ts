@@ -28,6 +28,10 @@ import {
   setFrameParent,
   updateConnection,
 } from './graph';
+import {
+  hydrateVariantOperationsLayout,
+  type HydratablePatchOperation,
+} from './autoLayout';
 
 export const PATCH_PROPOSAL_KIND = 'storyboard-patch-proposal' as const;
 export const PATCH_PROPOSAL_SCHEMA_VERSION = 1 as const;
@@ -87,6 +91,10 @@ export interface PatchVariant {
   readonly label: string;
   readonly rationale: string;
   readonly tradeOffs: string;
+  /** Optional creative persona identifier (e.g. `quest_architect`, `skeptical_cmo`). */
+  readonly personaId?: string;
+  /** Optional single-line contrastive stance badge (<= 40 chars). */
+  readonly stanceLabel?: string;
   readonly operations: readonly PatchOperation[];
   readonly simulation?: PatchVariantSimulation;
 }
@@ -95,6 +103,8 @@ export interface StoryboardPatchProposal {
   readonly $schema?: string;
   readonly kind: typeof PATCH_PROPOSAL_KIND;
   readonly schemaVersion: typeof PATCH_PROPOSAL_SCHEMA_VERSION;
+  /** Optional stable proposal identifier used by FSA workspace live-watch queue deduplication. */
+  readonly proposalId?: string;
   readonly domain: string;
   readonly projectId: string;
   readonly targetStoryboardId?: string;
@@ -325,6 +335,34 @@ export function validatePatchProposalStructure(
         }
         seenVariantIds.add(v.variantId);
       }
+      if (v.personaId !== undefined) {
+        if (
+          typeof v.personaId !== 'string' ||
+          v.personaId.length === 0 ||
+          v.personaId.length > 64 ||
+          !/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(v.personaId)
+        ) {
+          issues.push({
+            code: 'PATCH_INVALID_ENVELOPE',
+            path: `${vPath}/personaId`,
+            message: 'Optional personaId must match ^[a-z0-9]+(?:[-_][a-z0-9]+)*$ (1..64 chars).',
+          });
+        }
+      }
+      if (v.stanceLabel !== undefined) {
+        if (
+          typeof v.stanceLabel !== 'string' ||
+          v.stanceLabel.trim().length === 0 ||
+          v.stanceLabel.length > 40 ||
+          /[\r\n]/.test(v.stanceLabel)
+        ) {
+          issues.push({
+            code: 'PATCH_INVALID_ENVELOPE',
+            path: `${vPath}/stanceLabel`,
+            message: 'Optional stanceLabel must be a non-empty single line <=40 chars.',
+          });
+        }
+      }
       if (!Array.isArray(v.operations) || v.operations.length === 0) {
         issues.push({
           code: 'PATCH_OPERATION_INVALID',
@@ -367,12 +405,26 @@ export function applyPatchOperations<
   TFrame extends AnyStoryboardFrame,
   TConn extends AnyStoryboardConnection,
   TBoard extends Storyboard<TFrame, TConn>,
->(sb: TBoard, operations: readonly PatchOperation[]): ApplyPatchResult<TBoard> {
+>(sb: TBoard, operations: readonly (PatchOperation | HydratablePatchOperation)[]): ApplyPatchResult<TBoard> {
+  const needsHydration = operations.some(
+    op =>
+      op?.op === 'add_frame' &&
+      (!op.frame?.position ||
+        typeof op.frame.position.x !== 'number' ||
+        typeof op.frame.position.y !== 'number' ||
+        !op.frame?.size ||
+        typeof op.frame.size.width !== 'number' ||
+        typeof op.frame.size.height !== 'number'),
+  );
+  const resolvedOps: readonly PatchOperation[] = needsHydration
+    ? hydrateVariantOperationsLayout(sb, operations as readonly HydratablePatchOperation[])
+    : (operations as readonly PatchOperation[]);
+
   let current: TBoard = sb;
   const issues: PatchProposalIssue[] = [];
 
-  for (let i = 0; i < operations.length; i++) {
-    const op = operations[i];
+  for (let i = 0; i < resolvedOps.length; i++) {
+    const op = resolvedOps[i];
     const path = `/operations/${i}`;
     switch (op.op) {
       case 'add_frame': {

@@ -50,14 +50,26 @@ export {
   compileHandoffToWorldForgePack,
   WORLD_FORGE_PACK_FORMAT,
   WORLD_FORGE_PACK_VERSION,
+  WORLD_FORGE_PACK_SCHEMA_VERSION,
 } from './worldForge';
 
 export type {
   WorldForgePack,
+  WorldForgePackV1_1,
   WorldForgePackSource,
   WorldForgePackNode,
   WorldForgePackBranch,
   WorldForgePackCombat,
+  WorldForgeEncounterType,
+  WorldForgeTriggerKind,
+  WorldForgeGateKind,
+  WorldForgeEntityPlacement,
+  WorldForgeZoneBinding,
+  WorldForgeTriggerBinding,
+  WorldForgeEncounterBinding,
+  WorldForgeGateBinding,
+  WorldForgePackAdvisory,
+  WorldForgeFrameTrace,
 } from './worldForge';
 
 export {

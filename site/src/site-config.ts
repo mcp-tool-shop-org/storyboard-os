@@ -24,7 +24,7 @@ export const config: SiteConfig = {
     description: 'A visual authoring platform where every frame is an implementation spec. Four verticals — RPG quest authoring, marketing campaign implementation, cinematic production storyboarding, and screenplay structure — share one canvas, 50-step Undo/Redo, zero cross-domain imports, and an air-gapped CLI sidecar & MCP v2 server.',
     primaryCta: { href: '#platform', label: 'See the platform' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
-    // AUTOGEN-NOTE: Snapshot values (1601 tests, 107 pages, 4 apps) below are
+    // AUTOGEN-NOTE: Snapshot values (1610 tests, 107 pages, 4 apps) below are
     // manually updated. To verify, run:
     //   pnpm test            # total tests
     //   pnpm build           # builds all 4 apps + counts pages
@@ -33,7 +33,7 @@ export const config: SiteConfig = {
     // See docs/snapshot-checklist.md for every doc location that holds these snapshots.
     previews: [
       { label: 'Install', code: 'git clone https://github.com/mcp-tool-shop-org/storyboard-os\npnpm install && pnpm dev' },
-      { label: 'Verify', code: 'pnpm verify  # 1601 tests · 107 pages · 4 apps' },
+      { label: 'Verify', code: 'pnpm verify  # 1610 tests · 107 pages · 4 apps' },
       { label: 'Packages', code: '@storyboard-os/core · routing · storage · canvas\n@storyboard-os/rpg-domain · marketing-domain\n@storyboard-os/cinematic-domain · screenplay-domain\n@storyboard-os/sidecar · mcp' },
     ],
   },
@@ -75,12 +75,12 @@ export const config: SiteConfig = {
         },
         {
           title: '@storyboard-os/sidecar & @storyboard-os/mcp',
-          desc: 'Air-gapped Node CLI (0 external deps, WorkspaceSandbox, 10 commands × 4 verticals incl. Tool Compass gateway scaffolding) and stdio-only MCP v2 server (9 C3-safe tools, zero pack-mutation tool, Official MCP Registry server.json).',
+          desc: 'Air-gapped Node CLI (0 external deps, WorkspaceSandbox, 10 commands × 4 verticals incl. Tool Compass gateway scaffolding) and stdio-only MCP v2 server (10 C3-safe tools + 4 guided prompts, zero pack-mutation tool, Official MCP Registry server.json).',
         },
-        // AUTOGEN-NOTE: "1601 tests" below is a manually updated snapshot.
+        // AUTOGEN-NOTE: "1610 tests" below is a manually updated snapshot.
         // Verify with: pnpm test  (see docs/snapshot-checklist.md)
         {
-          title: '1601 tests, four verticals, zero cross-domain imports',
+          title: '1610 tests, four verticals, zero cross-domain imports',
           desc: 'All four verticals ship local-first IndexedDB authoring, TopologyToolbar + 50-step Undo/Redo, browser PatchReviewDrawer, lossless Project Packs, and schema-gated Post-C4 compile adapters across 20 Atlas-enforced boundaries.',
         },
       ],
@@ -138,13 +138,13 @@ export const config: SiteConfig = {
           title: 'Use the CLI sidecar or MCP server',
           code: 'npx @storyboard-os/sidecar inspect ./pack.storyboard.json --json\nnpx @storyboard-os/sidecar compile ./script.storyboard.json --target fountain --out ./script.fountain --allow-write\nnpx @storyboard-os/mcp --workspace ./storyboards',
         },
-        // AUTOGEN-NOTE: "1601 tests", "10 packages", "4 apps", "107 pages" below
+        // AUTOGEN-NOTE: "1610 tests", "10 packages", "4 apps", "107 pages" below
         // are manually updated snapshots. Verify with:
         //   pnpm test; pnpm build; ls packages/ | wc -l; ls apps/ | wc -l
         // See docs/snapshot-checklist.md for every doc location that holds these.
         {
           title: 'Verify before ship',
-          code: '# All 1601 tests + full build in one command\npnpm verify  # 10 packages · 4 apps · 107 pages',
+          code: '# All 1610 tests + full build in one command\npnpm verify  # 10 packages · 4 apps · 107 pages',
         },
       ],
     },

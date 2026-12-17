@@ -103,4 +103,97 @@ describe('compileHandoffToWorldForgePack (F-b82a6045)', () => {
     expect(mod).not.toHaveProperty('importWorldForgePack');
     expect(mod).not.toHaveProperty('packToStoryboard');
   });
+
+  it('emits v1.1.0 spatial zones, 2.5D strata, triggers, engine-fidelity encounters, gates, playerStart, and advisories', () => {
+    const frames: StoryboardFrame[] = [
+      {
+        ...makeFrame('hook-chapel', 'hook', {
+          entryConditions: ['quest_started == true'],
+          stateChanges: ['chapel_entered = true'],
+          involvedCharacters: ['Sister Maren', 'Relic Merchant'],
+          requiredAssets: ['zone:chapel-threshold', 'item:iron_seal'],
+        }),
+        title: 'Chapel Threshold',
+        summary: 'Upper balcony overlooking the flooded archive.',
+      },
+      {
+        ...makeFrame('parley-enc', 'encounter', {
+          entryConditions: ['item:iron_seal', 'chapel_entered == true'],
+          stateChanges: ['warden_persuaded = true'],
+          involvedCharacters: ['Vault Warden'],
+          involvedFactions: ['Order of the Seal'],
+        }),
+        title: 'Negotiate with Warden',
+        summary: 'Parley at the crypt vault gate to avoid bloodshed.',
+        annotations: [{ id: 'a1', type: 'designer_note', text: 'zone: Flooded Crypt Vault' }],
+      },
+      {
+        ...makeFrame('boss-enc', 'encounter', {
+          entryConditions: ['warden_persuaded == false'],
+          stateChanges: ['archon_defeated = true'],
+          combatSpec: {
+            anticipation: 'Raise halberd',
+            hit: 'Arcing strike',
+            ability: { id: 'res://abilities/judgment.tres', ap: 4 },
+          },
+        }),
+        title: 'Archon Boss Clash',
+        summary: 'Final boss fight in the deep ruin chamber.',
+        annotations: [{ id: 'a2', type: 'danger', text: 'Lethal cleave' }],
+      },
+      {
+        ...makeFrame('npc-epilogue', 'npc_beat', {
+          involvedCharacters: ['Sister Maren'],
+        }),
+        title: 'Epilogue Debrief',
+        summary: 'Wilderness road farewell.',
+        annotations: [{ id: 'a3', type: 'designer_note', text: 'location: Forest Ridge Trail' }],
+      },
+    ];
+    const board: Storyboard = {
+      id: 'q-spatial',
+      title: 'Spatial Binding Test',
+      frames,
+      connections: [
+        { id: 'c1', fromFrameId: 'hook-chapel', toFrameId: 'parley-enc', type: 'sequence', label: 'Present Iron Seal' },
+        { id: 'c2', fromFrameId: 'parley-enc', toFrameId: 'boss-enc', type: 'fallback', label: 'Talks collapse' },
+        { id: 'c3', fromFrameId: 'parley-enc', toFrameId: 'npc-epilogue', type: 'consequence', label: 'Peaceful exit' },
+      ],
+    };
+
+    const pack = compileHandoffToWorldForgePack(generateHandoff(board));
+    expect(pack.schemaVersion).toBe('1.1.0');
+    expect(pack.projectId).toBe('q-spatial');
+    expect(pack.canonicalBoardDigest).toMatch(/^[0-9a-f]{16}$/);
+    expect(pack.playerStart.zoneId).toBe('zone-chapel-threshold');
+    expect(pack.zones.length).toBe(3);
+
+    // Spawn + NPC + merchant + item placed cleanly
+    const startZone = pack.zones.find(z => z.zoneId === 'zone-chapel-threshold')!;
+    expect(startZone.spatial25D.stratumZIndex).toBe(1);
+    expect(startZone.entityPlacements.some(p => p.entityKind === 'player_spawn')).toBe(true);
+    expect(startZone.entityPlacements.some(p => p.entityKind === 'merchant')).toBe(true);
+    expect(startZone.entityPlacements.some(p => p.entityKind === 'item')).toBe(true);
+
+    // Social encounter carries explicit Unreal5 / Godot4 non-drop fidelity + advisory
+    const socialEnc = pack.encounters.find(e => e.sourceFrameId === 'parley-enc')!;
+    expect(socialEnc.encounterType).toBe('social');
+    expect(socialEnc.engineFidelity.unreal5).toBe('dialogue_trigger_volume');
+    expect(socialEnc.engineFidelity.godot4).toBe('area2d_interaction_scene');
+    expect(socialEnc.defeatFallbackZoneId).toBe('zone-flooded-crypt-vault');
+    expect(pack.advisories.some(a => a.code === 'ENCOUNTER_TRANSLATED_FOR_ENGINE')).toBe(true);
+
+    // Boss combat encounter stays native across all 3 engine lanes
+    const bossEnc = pack.encounters.find(e => e.sourceFrameId === 'boss-enc')!;
+    expect(bossEnc.encounterType).toBe('boss');
+    expect(bossEnc.difficultyTier).toBe('boss');
+    expect(bossEnc.engineFidelity.unreal5).toBe('native');
+
+    // Cross-zone gates & triggers traced back to source frames
+    expect(pack.gates.length).toBeGreaterThanOrEqual(2);
+    expect(pack.gates.some(g => g.gateKind === 'key_item')).toBe(true);
+    expect(pack.triggers.some(t => t.triggerKind === 'npc_interact' && t.repeatable)).toBe(true);
+    expect(pack.traceability['parley-enc'].encounterIds).toContain(socialEnc.encounterId);
+    expect(JSON.stringify(pack)).not.toContain('parentFrameId');
+  });
 });

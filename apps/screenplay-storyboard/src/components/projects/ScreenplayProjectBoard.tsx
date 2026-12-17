@@ -21,7 +21,7 @@ import {
   type ScreenplayStoryboardProject,
   type ScreenplayTopologyResult,
 } from '@storyboard-os/screenplay-domain';
-import { measureBoardDensity } from '@storyboard-os/core';
+import { canonicalBoardDigest, measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
 import { projectPackFilename } from '@storyboard-os/storage';
 import {
@@ -30,6 +30,7 @@ import {
   PatchReviewDrawer,
   saveLocalJsonFile,
   useProjectHistory,
+  useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
@@ -225,6 +226,19 @@ function ScreenplayProjectBoardInner() {
     [project],
   );
 
+  const activeDigest = useMemo(
+    () => (project ? canonicalBoardDigest(project.storyboard) : null),
+    [project],
+  );
+
+  const folderWatch = useWorkspaceFolderWatch({
+    domain: 'screenplay',
+    projectId: project?.id ?? null,
+    activeBoardDigest: activeDigest,
+    packFilename: project ? projectPackFilename(project.title, `screenplay-${project.id}`) : null,
+    serializePack: () => (projectRef.current ? serializeScreenplayProjectPack(projectRef.current) : null),
+  });
+
   const topology = useMemo(() => {
     if (!density) return undefined;
     return {
@@ -247,6 +261,16 @@ function ScreenplayProjectBoardInner() {
       onRemoveConnection: handleRemoveConnection,
       onOpenPatchReview: () => setShowPatchDrawer(true),
       onSavePackToDisk: handleSavePackToDisk,
+      workspaceWatch: {
+        supported: folderWatch.supported,
+        state: folderWatch.snapshot.state,
+        folderName: folderWatch.snapshot.folderName,
+        pendingCount: folderWatch.snapshot.pendingProposals.length,
+        staleDigestCount: folderWatch.snapshot.staleDigestCount,
+        onLinkFolder: () => { void folderWatch.linkFolder(); },
+        onUnlinkFolder: folderWatch.unlinkFolder,
+        onReauthorizeFolder: () => { void folderWatch.reauthorizeFolder(); },
+      },
     };
   }, [
     density,
@@ -264,6 +288,7 @@ function ScreenplayProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    folderWatch,
   ]);
 
   if (loading) {
@@ -302,9 +327,14 @@ function ScreenplayProjectBoardInner() {
         <PatchReviewDrawer
           domain="screenplay"
           currentBoard={project.storyboard}
-          onAcceptVariant={(nextBoard, variantId) => {
+          pendingProposals={folderWatch.snapshot.pendingProposals}
+          activeProposalIndex={folderWatch.activeProposalIndex}
+          onSelectProposalIndex={folderWatch.setActiveProposalIndex}
+          onDismissProposal={folderWatch.markConsumed}
+          onAcceptVariant={(nextBoard, variantId, proposalId) => {
             const cur = projectRef.current;
             if (!cur) return;
+            if (proposalId) folderWatch.markConsumed(proposalId);
             commit({
               ...cur,
               updatedAt: new Date().toISOString(),

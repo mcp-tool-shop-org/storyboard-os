@@ -36,6 +36,7 @@ export type CompassRunner = (typeof COMPASS_RUNNERS)[number];
 
 export const CREATIVE_STUDIO_SERVER_IDS = [
   'storyboard',
+  'dramaturg',
   'world',
   'voice',
   'humor',
@@ -196,8 +197,19 @@ function buildBackendCatalog(opts: {
       default_timeout: 30.0,
       category: 'creative',
       description:
-        'Storyboard OS (9 C3-safe tools across RPG, Marketing, Cinematic, and Screenplay verticals): inspect, validate, signals (readiness, Forward-DAG/Tarjan SCC, production, table-read), structural diff, 12 Gold templates, C4 Handoff export, Post-C4 compilation (Godot .tres, World Forge, CSV/JSON tasks, Unreal Sequencer, Fountain 1.1, Final Draft .fdx), and contrastive 2..4-variant patch proposals.',
+        'Storyboard OS (10 C3-safe tools + 4 guided prompts across RPG, Marketing, Cinematic, and Screenplay verticals): inspect, bounded causal-cone subgraph inspection, validate, signals (readiness, Forward-DAG/Tarjan SCC, production, table-read), structural diff, 12 Gold templates, C4 Handoff export, Post-C4 compilation (Godot .tres, World Forge v1.1, CSV/JSON tasks, Unreal Sequencer, OpenTimelineIO .otio, Fountain 1.1, Final Draft .fdx), and contrastive 2..4-variant patch proposals with automatic DAG layout.',
       keywords: [...STORYBOARD_COMPASS_KEYWORDS],
+    },
+    dramaturg: {
+      type: 'stdio',
+      command: 'npx',
+      args: ['-y', '@mcptoolshop/sensor-dramaturg'],
+      env: {},
+      default_timeout: 45.0,
+      category: 'creative',
+      description:
+        'Sensor Dramaturg (8 tools, 12 five-layer vertical personas): evidence-grounded subgraph critique, contrastive C3 variant pitching, inspector punch-ups, motif tracking, Taste Engine 4D canon drift checks, and Voice Soundboard ComedicVoiceDirective v2 table-reads over local Ollama.',
+      keywords: ['dramaturg', 'story-doctor', 'critique', 'pitch', 'variants', 'punch-up', 'motif', 'canon', 'table-read', 'writers-room'],
     },
     world: {
       type: 'stdio',
@@ -308,7 +320,7 @@ export function buildStoryboardCompassConfig(
   } else if (mode === 'solo') {
     selectedIds = ['storyboard'];
   } else if (mode === 'creative-worlds') {
-    selectedIds = ['storyboard', 'world', 'voice', 'humor', 'intern'];
+    selectedIds = ['storyboard', 'dramaturg', 'world', 'voice', 'humor', 'intern'];
   } else {
     selectedIds = [...CREATIVE_STUDIO_SERVER_IDS];
   }

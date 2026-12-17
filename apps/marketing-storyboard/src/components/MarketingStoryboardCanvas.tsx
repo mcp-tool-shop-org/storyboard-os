@@ -30,6 +30,7 @@ import {
     type TopologyBannerMessage,
     type TopologyOption,
     type TopologyUndoControls,
+    type TopologyWorkspaceWatchControls,
 } from '@storyboard-os/app-shell';
 import {
     FRAME_TYPE_LABELS,
@@ -202,6 +203,7 @@ interface Props {
         onRemoveConnection: (connectionId: string) => boolean;
         onOpenPatchReview?: () => void;
         onSavePackToDisk?: () => void;
+        workspaceWatch?: TopologyWorkspaceWatchControls;
     };
 }
 
@@ -507,6 +509,7 @@ function MarketingStoryboardCanvasInner({
                             }}
                             onOpenPatchReview={topology.onOpenPatchReview}
                             onSavePackToDisk={topology.onSavePackToDisk}
+                            workspaceWatch={topology.workspaceWatch}
                         />
                     )}
                 </div>

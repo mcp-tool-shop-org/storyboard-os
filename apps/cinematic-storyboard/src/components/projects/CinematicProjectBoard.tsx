@@ -38,7 +38,7 @@ import {
   type CinematicTemplateId,
   type CinematicTopologyResult,
 } from '@storyboard-os/cinematic-domain';
-import { measureBoardDensity } from '@storyboard-os/core';
+import { canonicalBoardDigest, measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
 import { projectPackFilename } from '@storyboard-os/storage';
 import {
@@ -47,6 +47,7 @@ import {
   PatchReviewDrawer,
   saveLocalJsonFile,
   useProjectHistory,
+  useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
@@ -367,6 +368,19 @@ function CinematicProjectBoardInner() {
     [activeSequence],
   );
 
+  const activeDigest = useMemo(
+    () => (activeSequence ? canonicalBoardDigest(activeSequence) : null),
+    [activeSequence],
+  );
+
+  const folderWatch = useWorkspaceFolderWatch({
+    domain: 'cinematic',
+    projectId: project?.id ?? null,
+    activeBoardDigest: activeDigest,
+    packFilename: project ? projectPackFilename(project.title, `cinematic-${project.id}`) : null,
+    serializePack: () => (projectRef.current ? serializeCinematicProjectPack(projectRef.current) : null),
+  });
+
   const topology = useMemo(() => {
     if (!density) return undefined;
     return {
@@ -389,6 +403,16 @@ function CinematicProjectBoardInner() {
       onRemoveConnection: handleRemoveConnection,
       onOpenPatchReview: () => setShowPatchDrawer(true),
       onSavePackToDisk: handleSavePackToDisk,
+      workspaceWatch: {
+        supported: folderWatch.supported,
+        state: folderWatch.snapshot.state,
+        folderName: folderWatch.snapshot.folderName,
+        pendingCount: folderWatch.snapshot.pendingProposals.length,
+        staleDigestCount: folderWatch.snapshot.staleDigestCount,
+        onLinkFolder: () => { void folderWatch.linkFolder(); },
+        onUnlinkFolder: folderWatch.unlinkFolder,
+        onReauthorizeFolder: () => { void folderWatch.reauthorizeFolder(); },
+      },
     };
   }, [
     density,
@@ -406,6 +430,7 @@ function CinematicProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    folderWatch,
   ]);
 
   if (loading) return <StateScreen text="Loading sequence…" />;
@@ -450,9 +475,14 @@ function CinematicProjectBoardInner() {
           domain="cinematic"
           currentBoard={activeSequence}
           expectedStoryboardId={activeSequence.id}
-          onAcceptVariant={(nextBoard, variantId) => {
+          pendingProposals={folderWatch.snapshot.pendingProposals}
+          activeProposalIndex={folderWatch.activeProposalIndex}
+          onSelectProposalIndex={folderWatch.setActiveProposalIndex}
+          onDismissProposal={folderWatch.markConsumed}
+          onAcceptVariant={(nextBoard, variantId, proposalId) => {
             const current = projectRef.current;
             if (!current) return;
+            if (proposalId) folderWatch.markConsumed(proposalId);
             const updated: CinematicStoryboardProject = {
               ...current,
               updatedAt: new Date().toISOString(),
