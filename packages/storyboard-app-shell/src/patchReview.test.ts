@@ -293,6 +293,9 @@ describe('fsaBridge (progressive File System Access API)', () => {
 
     let currentPerm: FsaPermissionState = 'granted';
     let throwOnValues: Error | null = null;
+    let activeWritableCount = 0;
+    let maxConcurrentWritables = 0;
+    let totalWritableCommits = 0;
 
     const mockDir: FileSystemDirectoryHandleLike = {
       kind: 'directory',
@@ -340,13 +343,18 @@ describe('fsaBridge (progressive File System Access API)', () => {
             };
           },
           async createWritable() {
+            activeWritableCount += 1;
+            maxConcurrentWritables = Math.max(maxConcurrentWritables, activeWritableCount);
             return {
               write: async data => {
+                await new Promise(resolve => setTimeout(resolve, 5));
                 pendingBytes =
                   typeof data === 'string' ? data : new TextDecoder().decode(data);
               },
               close: async () => {
-                setDiskFile(name, pendingBytes, 77777);
+                totalWritableCommits += 1;
+                activeWritableCount -= 1;
+                setDiskFile(name, pendingBytes, 77777 + totalWritableCommits);
               },
             };
           },
@@ -475,10 +483,27 @@ describe('fsaBridge (progressive File System Access API)', () => {
     expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-older']);
 
     expect(await watcher.saveBoardToWorkspace('board.storyboard.json', '{"pack":true}', digestB)).toBe(true);
-    expect(files.get('board.storyboard.json')?.lastModified).toBe(77777);
+    expect(files.get('board.storyboard.json')?.lastModified).toBe(77778);
     // On digestB, prop-stale becomes active and prop-older becomes stale!
     expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-stale']);
     expect(watcher.getSnapshot().staleDigestCount).toBe(1);
+
+    // Rapid concurrent Undo burst (5 saves fired simultaneously): single-flight coalescer serializes
+    // createWritable() (maxConcurrentWritables === 1), drops intermediate states, and settles on final digestA!
+    totalWritableCommits = 0;
+    maxConcurrentWritables = 0;
+    const burstResults = await Promise.all([
+      watcher.saveBoardToWorkspace('board.storyboard.json', '{"step":1}', 'digest-step-1'),
+      watcher.saveBoardToWorkspace('board.storyboard.json', '{"step":2}', 'digest-step-2'),
+      watcher.saveBoardToWorkspace('board.storyboard.json', '{"step":3}', 'digest-step-3'),
+      watcher.saveBoardToWorkspace('board.storyboard.json', '{"step":4}', 'digest-step-4'),
+      watcher.saveBoardToWorkspace('board.storyboard.json', '{"step":5}', digestA),
+    ]);
+    expect(burstResults).toEqual([true, true, true, true, true]);
+    expect(maxConcurrentWritables).toBe(1);
+    expect(totalWritableCommits).toBe(2); // in-flight step 1 + coalesced final step 5
+    expect(files.get('board.storyboard.json')?.text).toBe('{"step":5}');
+    expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-older']);
 
     // Simulate Undo restoring digestA -> prop-older re-activates immediately from cache!
     watcher.setActiveBoard('proj-1', digestA);
@@ -583,7 +608,26 @@ describe('fsaBridge (progressive File System Access API)', () => {
     await watcher3.linkDirectory(failingSaveDir);
     expect(await watcher3.saveBoardToWorkspace('x.json', '{}', digestB)).toBe(false);
     expect(watcher3.getSnapshot().state).toBe('PERMISSION_PROMPT_REQUIRED');
+
+    // Non-permission IO failure during saveBoardToWorkspace -> ERROR_BACKOFF
+    const ioErrorSaveDir: FileSystemDirectoryHandleLike = {
+      ...mockDir,
+      async getFileHandle() {
+        throw new Error('disk full');
+      },
+    };
+    const watcher4 = createWorkspaceFolderWatcher({
+      projectId: 'proj-1',
+      domain: 'screenplay',
+      activeBoardDigest: digestA,
+    });
+    await watcher4.linkDirectory(ioErrorSaveDir);
+    expect(await watcher4.saveBoardToWorkspace('x.json', '{}', digestB)).toBe(false);
+    expect(watcher4.getSnapshot().state).toBe('ERROR_BACKOFF');
+    expect(watcher4.getSnapshot().lastError).toBe('disk full');
+
     watcher2.dispose();
     watcher3.dispose();
+    watcher4.dispose();
   });
 });
