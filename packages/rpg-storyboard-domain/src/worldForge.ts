@@ -203,12 +203,25 @@ export interface WorldForgePack {
 export type WorldForgePackV1_1 = WorldForgePack;
 
 function slugify(raw: string, fallback: string): string {
-  const cleaned = raw
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 48);
-  return cleaned.length > 0 ? cleaned : fallback;
+  const capped = raw.slice(0, 128).toLowerCase();
+  let out = '';
+  let prevDash = true;
+  for (let i = 0; i < capped.length; i++) {
+    const c = capped.charCodeAt(i);
+    const isAlnum = (c >= 97 && c <= 122) || (c >= 48 && c <= 57);
+    if (isAlnum) {
+      out += capped[i];
+      prevDash = false;
+      if (out.length >= 48) break;
+    } else if (!prevDash) {
+      out += '-';
+      prevDash = true;
+    }
+  }
+  while (out.endsWith('-')) {
+    out = out.slice(0, -1);
+  }
+  return out.length > 0 ? out : fallback;
 }
 
 function hashDigest64(text: string): string {
@@ -237,22 +250,38 @@ function inferZoneMode(text: string): WorldForgeZoneBinding['mode'] {
 
 function extractExplicitZoneTag(beat: HandoffBeat): { zoneId: string; label: string } | null {
   for (const ann of beat.annotations) {
-    const m = /^(?:zone|location|area)\s*:\s*(.+)$/i.exec(ann.text.trim());
-    if (m && m[1].trim().length > 0) {
-      const label = m[1].trim();
-      return { zoneId: `zone-${slugify(label, beat.id)}`, label };
+    const trimmed = ann.text.trim();
+    const colonIdx = trimmed.indexOf(':');
+    if (colonIdx > 0) {
+      const key = trimmed.slice(0, colonIdx).trim().toLowerCase();
+      const label = trimmed.slice(colonIdx + 1).trim();
+      if ((key === 'zone' || key === 'location' || key === 'area') && label.length > 0) {
+        return { zoneId: `zone-${slugify(label, beat.id)}`, label };
+      }
     }
   }
   for (const asset of beat.requiredAssets) {
-    const m1 = /^zone:([a-zA-Z0-9_-]+)$/i.exec(asset.trim());
-    if (m1) {
-      const slug = slugify(m1[1], beat.id);
-      return { zoneId: `zone-${slug}`, label: m1[1] };
+    const trimmed = asset.trim();
+    if (trimmed.toLowerCase().startsWith('zone:')) {
+      const rest = trimmed.slice(5).trim().split(/\s+/)[0] ?? '';
+      if (rest.length > 0 && /^[a-zA-Z0-9_-]+$/.test(rest)) {
+        const slug = slugify(rest, beat.id);
+        return { zoneId: `zone-${slug}`, label: rest };
+      }
     }
-    const m2 = /zones\/([a-zA-Z0-9_-]+)/i.exec(asset.trim());
-    if (m2) {
-      const slug = slugify(m2[1], beat.id);
-      return { zoneId: `zone-${slug}`, label: m2[1] };
+    const zonesIdx = trimmed.toLowerCase().indexOf('zones/');
+    if (zonesIdx >= 0) {
+      const after = trimmed.slice(zonesIdx + 6);
+      let seg = '';
+      for (let i = 0; i < after.length; i++) {
+        const ch = after[i];
+        if (/[a-zA-Z0-9_-]/.test(ch)) seg += ch;
+        else break;
+      }
+      if (seg.length > 0) {
+        const slug = slugify(seg, beat.id);
+        return { zoneId: `zone-${slug}`, label: seg };
+      }
     }
   }
   return null;
@@ -262,10 +291,21 @@ function extractFlagTokens(lines: readonly string[]): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const line of lines) {
-    const trimmed = line.trim();
+    const trimmed = line.trim().slice(0, 200);
     if (!trimmed) continue;
-    const eqMatch = /^([a-zA-Z0-9_.:-]+)\s*(?:=|==|!=|>=|<=|:)/.exec(trimmed);
-    const token = eqMatch ? eqMatch[1] : slugify(trimmed, 'flag');
+    let splitIdx = -1;
+    for (let i = 0; i < trimmed.length; i++) {
+      const ch = trimmed[i];
+      if (ch === '=' || ch === '!' || ch === '>' || ch === '<' || ch === ':') {
+        splitIdx = i;
+        break;
+      }
+    }
+    const lhs = splitIdx > 0 ? trimmed.slice(0, splitIdx).trim() : '';
+    const token =
+      lhs.length > 0 && /^[a-zA-Z0-9_.:-]+$/.test(lhs)
+        ? lhs
+        : slugify(trimmed, 'flag');
     if (!seen.has(token)) {
       seen.add(token);
       out.push(token);
@@ -274,13 +314,28 @@ function extractFlagTokens(lines: readonly string[]): string[] {
   return out;
 }
 
+const ITEM_PREFIXES = new Set(['item', 'key', 'seal', 'token', 'relic', 'pass']);
+
 function extractItemTokens(lines: readonly string[]): string[] {
   const items: string[] = [];
   for (const line of lines) {
-    const m = /\b(?:item|key|seal|token|relic|pass)[:_\s-]+([a-zA-Z0-9_-]+)/i.exec(line);
-    if (m) {
-      const id = `item-${slugify(m[1], 'key')}`;
-      if (!items.includes(id)) items.push(id);
+    const capped = line.slice(0, 200);
+    const tokens = capped.split(/[^a-zA-Z0-9:_-]+/);
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (!tok) continue;
+      const colonIdx = tok.indexOf(':');
+      if (colonIdx > 0) {
+        const prefix = tok.slice(0, colonIdx).toLowerCase();
+        const val = tok.slice(colonIdx + 1);
+        if (ITEM_PREFIXES.has(prefix) && val.length > 0) {
+          const id = `item-${slugify(val, 'key')}`;
+          if (!items.includes(id)) items.push(id);
+        }
+      } else if (ITEM_PREFIXES.has(tok.toLowerCase()) && tokens[i + 1]) {
+        const id = `item-${slugify(tokens[i + 1], 'key')}`;
+        if (!items.includes(id)) items.push(id);
+      }
     }
   }
   return items;
