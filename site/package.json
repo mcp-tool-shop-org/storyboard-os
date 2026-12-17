@@ -9,10 +9,10 @@
     "preview": "astro preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@mcptoolshop/site-theme": "^2.2.0",
-    "@tailwindcss/vite": "^4.2.0",
-    "astro": "^7.3.8",
-    "tailwindcss": "^4.2.0",
+    "@mcptoolshop/site-theme": "^2.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5",
     "@astrojs/starlight": "^0.42.6"
   }
 }
