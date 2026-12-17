@@ -31,6 +31,7 @@ import {
     type CinematicFrameType,
     type CinematicFrameProgress,
 } from '@storyboard-os/cinematic-domain';
+import { pickBadgeTextColor } from '@storyboard-os/app-shell';
 import { humanizeReason } from '../lib/humanizeReason';
 
 // ─── Type display config ──────────────────────────────────────────────────────
@@ -126,7 +127,7 @@ export default function CinematicFrameInspector({
                     <span style={{
                         display: 'inline-block', padding: '2px 8px', borderRadius: 4,
                         background: accent, fontSize: 10, fontWeight: 700,
-                        color: '#fff', letterSpacing: '0.08em', textTransform: 'uppercase',
+                        color: pickBadgeTextColor(accent), letterSpacing: '0.08em', textTransform: 'uppercase',
                         alignSelf: 'flex-start',
                     }}>
                         {TYPE_LABELS[frame.type]}

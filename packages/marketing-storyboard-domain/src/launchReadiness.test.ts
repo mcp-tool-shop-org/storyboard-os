@@ -266,6 +266,93 @@ describe('getCampaignCriticalPath', () => {
         expect(path.length).toBeGreaterThan(3);
         expect(path).toContain('launch-announcement'); // launch_event
     });
+
+    it('selects the deeper launch_event when multiple parallel launch_event beats have unequal dependency depth (#76)', () => {
+        const frames = [
+            makeFrame({ id: 'aud-short', type: 'audience', content: {} }),
+            makeFrame({ id: 'launch-shallow', type: 'launch_event', content: {} }),
+            makeFrame({ id: 'aud-deep', type: 'audience', content: {} }),
+            makeFrame({ id: 'msg-deep', type: 'message', content: {} }),
+            makeFrame({ id: 'appr-deep', type: 'approval', content: {} }),
+            makeFrame({ id: 'launch-deep', type: 'launch_event', content: {} }),
+            makeFrame({ id: 'meas-deep', type: 'measurement', content: {} }),
+        ];
+        const conns = [
+            { id: 'c1', fromFrameId: 'aud-short', toFrameId: 'launch-shallow', type: 'sequence' as const },
+            { id: 'c2', fromFrameId: 'aud-deep', toFrameId: 'msg-deep', type: 'sequence' as const },
+            { id: 'c3', fromFrameId: 'msg-deep', toFrameId: 'appr-deep', type: 'consequence' as const },
+            { id: 'c4', fromFrameId: 'appr-deep', toFrameId: 'launch-deep', type: 'consequence' as const },
+            { id: 'c5', fromFrameId: 'launch-deep', toFrameId: 'meas-deep', type: 'sequence' as const },
+        ];
+        const path = getCampaignCriticalPath(makeCampaign(frames, conns));
+        expect(path).toEqual(['aud-deep', 'msg-deep', 'appr-deep', 'launch-deep', 'meas-deep']);
+    });
+
+    it('breaks ties deterministically by declaration order when parallel launch_event beats have equal depth (#76)', () => {
+        const frames = [
+            makeFrame({ id: 'aud-a', type: 'audience', content: {} }),
+            makeFrame({ id: 'msg-a', type: 'message', content: {} }),
+            makeFrame({ id: 'launch-a', type: 'launch_event', content: {} }),
+            makeFrame({ id: 'aud-b', type: 'audience', content: {} }),
+            makeFrame({ id: 'msg-b', type: 'message', content: {} }),
+            makeFrame({ id: 'launch-b', type: 'launch_event', content: {} }),
+        ];
+        const conns = [
+            { id: 'c1', fromFrameId: 'aud-a', toFrameId: 'msg-a', type: 'sequence' as const },
+            { id: 'c2', fromFrameId: 'msg-a', toFrameId: 'launch-a', type: 'sequence' as const },
+            { id: 'c3', fromFrameId: 'aud-b', toFrameId: 'msg-b', type: 'sequence' as const },
+            { id: 'c4', fromFrameId: 'msg-b', toFrameId: 'launch-b', type: 'sequence' as const },
+        ];
+        const pathForward = getCampaignCriticalPath(makeCampaign(frames, conns));
+        expect(pathForward).toEqual(['aud-a', 'msg-a', 'launch-a']);
+
+        // Reversing the two parallel launch branches flips deterministic tie-winner to launch-b
+        const reversedFrames = [frames[3], frames[4], frames[5], frames[0], frames[1], frames[2]];
+        const pathReversed = getCampaignCriticalPath(makeCampaign(reversedFrames, conns));
+        expect(pathReversed).toEqual(['aud-b', 'msg-b', 'launch-b']);
+    });
+
+    it('handles zero launch_event beats cleanly across connected graphs and pre-launch cycles without throwing (#76)', () => {
+        const readySpec = {
+            objective: 'obj',
+            audienceSegment: 'seg',
+            customerStateBefore: ['s0'],
+            customerStateAfter: ['s1'],
+            testCriteria: ['tc'],
+            implementationChecklist: ['ic'],
+        };
+        const noLaunchCampaign = makeCampaign(
+            [
+                makeFrame({ id: 'aud', type: 'audience', content: readySpec }),
+                makeFrame({ id: 'msg', type: 'message', content: { ...readySpec, messageClaim: 'claim' } }),
+                makeFrame({ id: 'conv', type: 'conversion', content: { ...readySpec, conversionGoal: 'signup' } }),
+            ],
+            [
+                { id: 'c1', fromFrameId: 'aud', toFrameId: 'msg', type: 'sequence' as const },
+                { id: 'c2', fromFrameId: 'msg', toFrameId: 'conv', type: 'sequence' as const },
+            ],
+        );
+        expect(getCampaignCriticalPath(noLaunchCampaign)).toEqual([]);
+        const readiness = getCampaignLaunchReadiness(noLaunchCampaign);
+        expect(readiness.criticalPathFrameIds).toEqual([]);
+        expect(readiness.level).toBe('ready');
+
+        // Zero launch_event with a pre-launch cycle still safely terminates and flags blocked
+        const cyclicNoLaunch = makeCampaign(
+            [
+                makeFrame({ id: 'm1', type: 'message', content: { ...readySpec, messageClaim: 'c1' } }),
+                makeFrame({ id: 'm2', type: 'message', content: { ...readySpec, messageClaim: 'c2' } }),
+            ],
+            [
+                { id: 'c1', fromFrameId: 'm1', toFrameId: 'm2', type: 'sequence' as const },
+                { id: 'c2', fromFrameId: 'm2', toFrameId: 'm1', type: 'sequence' as const },
+            ],
+        );
+        expect(getCampaignCriticalPath(cyclicNoLaunch)).toEqual([]);
+        const cyclicReadiness = getCampaignLaunchReadiness(cyclicNoLaunch);
+        expect(cyclicReadiness.level).toBe('blocked');
+        expect(cyclicReadiness.dependencyCycleFrameIds.sort()).toEqual(['m1', 'm2']);
+    });
 });
 
 // ─── getApprovalGateSignals ───────────────────────────────────────────────────
@@ -380,5 +467,46 @@ describe('getMeasurementLoopSignals', () => {
         expect(signals[0].frameId).toBe('launch-measurement');
         expect(signals[0].hasMetrics).toBe(true);
         expect(signals[0].isLoop).toBe(true);
+    });
+
+    it('distinguishes closed vs missing feedback loop edges and plural open-loop readiness summaries (#76)', () => {
+        const readySpec = {
+            objective: 'obj',
+            audienceSegment: 'seg',
+            customerStateBefore: ['s0'],
+            customerStateAfter: ['s1'],
+            testCriteria: ['tc'],
+            implementationChecklist: ['ic'],
+        };
+        const frames: StoryboardFrame[] = [
+            makeFrame({ id: 'launch', type: 'launch_event', content: { ...readySpec, requiredAssets: ['deck'] } }),
+            makeFrame({ id: 'meas-closed', type: 'measurement', content: { ...readySpec, metrics: ['m1'] } }),
+            makeFrame({ id: 'meas-open-1', type: 'measurement', content: { ...readySpec, metrics: ['m2'] } }),
+            makeFrame({ id: 'meas-open-2', type: 'measurement', content: { ...readySpec, metrics: ['m3'] } }),
+            makeFrame({ id: 'follow', type: 'follow_up', content: readySpec }),
+        ];
+        // meas-closed has incoming + outgoing (closed); meas-open-1 has incoming only; meas-open-2 has outgoing only
+        const conns = [
+            { id: 'c1', fromFrameId: 'launch', toFrameId: 'meas-closed', type: 'sequence' as const },
+            { id: 'c2', fromFrameId: 'meas-closed', toFrameId: 'follow', type: 'sequence' as const },
+            { id: 'c3', fromFrameId: 'launch', toFrameId: 'meas-open-1', type: 'sequence' as const },
+            { id: 'c4', fromFrameId: 'meas-open-2', toFrameId: 'follow', type: 'sequence' as const },
+        ];
+        const campaign = makeCampaign(frames, conns);
+        const signals = getMeasurementLoopSignals(campaign);
+        expect(signals).toHaveLength(3);
+
+        const closed = signals.find(s => s.frameId === 'meas-closed')!;
+        expect(closed).toMatchObject({ hasMetrics: true, hasIncomingConnection: true, hasOutgoingConnection: true, isLoop: true });
+
+        const openNoOut = signals.find(s => s.frameId === 'meas-open-1')!;
+        expect(openNoOut).toMatchObject({ hasMetrics: true, hasIncomingConnection: true, hasOutgoingConnection: false, isLoop: false });
+
+        const openNoIn = signals.find(s => s.frameId === 'meas-open-2')!;
+        expect(openNoIn).toMatchObject({ hasMetrics: true, hasIncomingConnection: false, hasOutgoingConnection: true, isLoop: false });
+
+        const readiness = getCampaignLaunchReadiness(campaign);
+        expect(readiness.level).toBe('at_risk');
+        expect(readiness.summary).toContain('2 open measurement loops');
     });
 });

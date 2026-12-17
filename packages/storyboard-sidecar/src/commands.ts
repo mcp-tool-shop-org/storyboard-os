@@ -77,6 +77,7 @@ import {
 import {
   CINEMATIC_TEMPLATES,
   compileProductionBriefToGodotResources,
+  compileToOpenTimelineIoJson,
   compileToUnrealSequencerJson,
   createCinematicProject,
   generateCinematicProjectSequenceMarkdown,
@@ -117,6 +118,7 @@ export type CompileTarget =
   | 'tasks-json'
   | 'tasks-csv'
   | 'unreal-sequencer'
+  | 'otio'
   | 'godot-resources'
   | 'fountain'
   | 'fdx';
@@ -617,6 +619,19 @@ export function runCompile(
     }
     content = JSON.stringify(res.artifact, null, 2);
     fidelity = res.fidelity;
+  } else if (domain === 'cinematic' && target === 'otio') {
+    const res = compileToOpenTimelineIoJson(raw, { strict });
+    if (!res.ok) {
+      throw new StoryboardCliError({
+        code: res.issues[0]?.code ?? 'COMPILE_SCHEMA_INVALID',
+        message: res.issues[0]?.message ?? 'OpenTimelineIO (.otio) compilation failed.',
+        hint: res.issues[0]?.hint ?? 'Verify ProductionBrief JSON (formatVersion: 3).',
+        exitCode: EXIT_CODES.VALIDATION_ERROR,
+        details: res.issues,
+      });
+    }
+    content = JSON.stringify(res.artifact, null, 2);
+    fidelity = res.fidelity;
   } else if (domain === 'cinematic' && target === 'godot-resources') {
     try {
       const list = compileProductionBriefToGodotResources(raw);
@@ -659,7 +674,7 @@ export function runCompile(
     throw new StoryboardCliError({
       code: 'CLI_UNSUPPORTED_COMPILE_TARGET',
       message: `Target "${target}" is not supported for domain "${domain}".`,
-      hint: 'Use: rpg(godot-tres|world-forge), marketing(tasks-json|tasks-csv), cinematic(unreal-sequencer|godot-resources), screenplay(fountain|fdx).',
+      hint: 'Use: rpg(godot-tres|world-forge), marketing(tasks-json|tasks-csv), cinematic(unreal-sequencer|otio|godot-resources), screenplay(fountain|fdx).',
       exitCode: EXIT_CODES.USAGE_OR_POLICY,
     });
   }

@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { createBoardViewStorage } from './boardViewStorage';
-import { contrastRatio, normalizeHex } from './colorParity';
+import { contrastRatio, normalizeHex, pickBadgeTextColor, resolveBadgeColors } from './colorParity';
 import { formatRawStoreBackupFilename } from './packFileIo';
 import { resolveDrawerState, type BoardDrawerAction } from './responsiveLayout';
 
@@ -79,6 +79,31 @@ describe('storyboard-app-shell property-based fuzz tests', () => {
         expect(fname.includes('\\')).toBe(false);
       }),
       { numRuns: 200 },
+    );
+  });
+
+  it('WCAG 2.1 AA badge polarity invariant: pickBadgeTextColor and resolveBadgeColors achieve >= 4.5:1 across all sRGB hexes', () => {
+    const rgbArb = fc.tuple(
+      fc.integer({ min: 0, max: 255 }),
+      fc.integer({ min: 0, max: 255 }),
+      fc.integer({ min: 0, max: 255 }),
+    );
+    const variantArb = fc.constantFrom('solid' as const, 'translucent' as const, 'outline' as const);
+
+    fc.assert(
+      fc.property(rgbArb, rgbArb, variantArb, ([r, g, b], [sr, sg, sb], variant) => {
+        const swatch = `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+        const surface = `#${sr.toString(16).padStart(2, '0')}${sg.toString(16).padStart(2, '0')}${sb.toString(16).padStart(2, '0')}`;
+
+        const text = pickBadgeTextColor(swatch);
+        const directCr = contrastRatio(text, swatch)!;
+        expect(directCr).toBeGreaterThanOrEqual(4.5);
+
+        const resolved = resolveBadgeColors(swatch, variant, surface);
+        expect(resolved).not.toBeNull();
+        expect(resolved!.contrastRatio).toBeGreaterThanOrEqual(4.5);
+      }),
+      { numRuns: 400 },
     );
   });
 });

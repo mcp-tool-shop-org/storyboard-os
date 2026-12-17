@@ -63,13 +63,93 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.verify.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Verify deployed landing page, handbook & Pagefind index return 200
+        id: verify
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          url="$PAGE_URL"
+          if [ -z "$url" ]; then
+            echo "::error::deploy-pages did not emit a page_url output"
+            exit 1
+          fi
+          for target in "$url" "${url}handbook/" "${url}handbook/getting-started/" "${url}handbook/sidecar-and-mcp/" "${url}pagefind/pagefind.js"; do
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              status=$(curl -sSL -o /dev/null -w "%{http_code}" --max-time 15 "$target" || echo "000")
+              echo "probe $target (attempt $attempt): HTTP $status"
+              case "$status" in
+                2*) ok=1; break ;;
+              esac
+              sleep $((attempt * 5))
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "::error::Pages verification failed for $target"
+              exit 1
+            fi
+          done
+          echo "page_url=$url" >> "$GITHUB_OUTPUT"
+
+  a11y:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - name: pa11y accessibility audit (WCAG2AA across landing & handbook)
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          base="$PAGE_URL"
+          targets=(
+            "${base}"
+            "${base}handbook/"
+            "${base}handbook/getting-started/"
+            "${base}handbook/architecture/"
+            "${base}handbook/sidecar-and-mcp/"
+            "${base}handbook/reference/"
+          )
+          cat > /tmp/pa11y-ci.json <<'EOF'
+          {
+            "chromeLaunchConfig": {
+              "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            }
+          }
+          EOF
+          failures=()
+          for target in "${targets[@]}"; do
+            ok=0
+            for attempt in 1 2 3; do
+              if npx -y pa11y@9.1.1 --standard WCAG2AA --reporter cli --threshold 0 --config /tmp/pa11y-ci.json "$target"; then
+                ok=1
+                break
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                sleep $((attempt * 10))
+              fi
+            done
+            if [ "$ok" -eq 0 ]; then
+              failures+=("$target")
+            fi
+          done
+          if [ "${#failures[@]}" -gt 0 ]; then
+            echo "::error::pa11y failed on ${#failures[@]} page(s)"
+            exit 1
+          fi

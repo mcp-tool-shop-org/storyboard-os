@@ -72,6 +72,7 @@ const CompileTargetEnum = z.enum([
   'tasks-json',
   'tasks-csv',
   'unreal-sequencer',
+  'otio',
   'godot-resources',
   'fountain',
   'fdx',
@@ -303,7 +304,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     'storyboard_compile',
     {
       title: 'Post-C4 Engine & Script Compiler',
-      description: 'Compile a schema-valid C4 Handoff JSON (never a Project Pack or Patch Proposal) into Godot .tres, World Forge, Marketing tasks/CSV, Unreal Sequencer, Fountain (.fountain), or Final Draft (.fdx).',
+      description: 'Compile a schema-valid C4 Handoff JSON (never a Project Pack or Patch Proposal) into Godot .tres, World Forge, Marketing tasks/CSV, Unreal Sequencer, OpenTimelineIO (.otio), Fountain (.fountain), or Final Draft (.fdx).',
       inputSchema: z.object({
         handoffPath: z.string().min(1),
         domain: DomainEnum,

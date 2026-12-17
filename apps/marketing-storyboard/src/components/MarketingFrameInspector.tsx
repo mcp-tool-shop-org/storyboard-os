@@ -25,6 +25,7 @@ import {
     type MarketingFrameType,
     type FrameProgress,
 } from '@storyboard-os/marketing-domain';
+import { pickBadgeTextColor } from '@storyboard-os/app-shell';
 import { statusColors, statusLabels, textColors, typeScale, spacing } from '@storyboard-os/core';
 import { resolveInspectorContent } from '../lib/frameContent';
 
@@ -120,7 +121,7 @@ export default function MarketingFrameInspector({
                     <span style={{
                         display: 'inline-block', padding: '2px 8px', borderRadius: 4,
                         background: accent, fontSize: 10, fontWeight: 700,
-                        color: '#fff', letterSpacing: '0.08em', textTransform: 'uppercase',
+                        color: pickBadgeTextColor(accent), letterSpacing: '0.08em', textTransform: 'uppercase',
                         alignSelf: 'flex-start',
                     }}>
                         {FRAME_TYPE_LABELS[frame.type]}

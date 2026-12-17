@@ -10,9 +10,20 @@ export {
   normalizeHex,
   relativeLuminance,
   contrastRatio,
+  pickBadgeTextColor,
+  parseHexRgba,
+  compositeOver,
+  resolveBadgeColors,
   verifyLegendCanvasParity,
 } from './colorParity';
-export type { LegendConnectionEntry, ColorParityMismatch } from './colorParity';
+export type {
+  LegendConnectionEntry,
+  ColorParityMismatch,
+  BadgeTextPolarityColor,
+  RgbaChannels,
+  BadgeVisualVariant,
+  ResolvedBadgeColors,
+} from './colorParity';
 
 export {
   DEFAULT_COMPACT_BREAKPOINT,

@@ -12,3 +12,5 @@ site/package-lock.json
 *.tgz
 *.cdx.json
 .swarm/
+coverage/
+junit.xml

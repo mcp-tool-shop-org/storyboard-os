@@ -47,6 +47,7 @@ import {
   HANDBOOK_URL,
   TopologyToolbar,
   ViewControls,
+  pickBadgeTextColor,
   type TopologyUndoControls,
 } from '@storyboard-os/app-shell';
 import FrameInspector from './storyboard/FrameInspector';
@@ -444,7 +445,7 @@ function StoryboardCanvasInner({
           <span style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             width: 24, height: 24, borderRadius: 6,
-            background: statusColors.accent, color: textColors.onError,
+            background: statusColors.accent, color: pickBadgeTextColor(statusColors.accent),
             fontSize: typeScale.xs, fontWeight: 800, letterSpacing: typeScale.tracking.wide,
           }}>
             SO

@@ -268,7 +268,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "storyboard-canvas",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     },
     {
@@ -1165,12 +1165,12 @@
       },
       {
         "commits": 30,
-        "lines": 11582,
+        "lines": 11853,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 30,
-        "lines": 34606,
+        "lines": 34612,
         "path": "atlas/structure.json"
       },
       {
@@ -2154,8 +2154,8 @@
         "path": "packages/storyboard-canvas/src/densityChip.ts"
       },
       {
-        "commits": 6,
-        "lines": 305,
+        "commits": 7,
+        "lines": 334,
         "path": "packages/storyboard-canvas/src/frameText.test.ts"
       },
       {
@@ -2369,8 +2369,8 @@
         "path": "packages/storyboard-mcp/LICENSE"
       },
       {
-        "commits": 2,
-        "lines": 40,
+        "commits": 3,
+        "lines": 42,
         "path": "packages/storyboard-mcp/README.md"
       },
       {
@@ -2494,13 +2494,13 @@
         "path": "packages/storyboard-sidecar/src/commands.ts"
       },
       {
-        "commits": 1,
-        "lines": 213,
+        "commits": 2,
+        "lines": 214,
         "path": "packages/storyboard-sidecar/src/compass.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 479,
+        "commits": 2,
+        "lines": 485,
         "path": "packages/storyboard-sidecar/src/compass.ts"
       },
       {
@@ -2629,13 +2629,13 @@
         "path": "packages/storyboard-storage/vitest.config.ts"
       },
       {
-        "commits": 33,
-        "lines": 16693,
+        "commits": 34,
+        "lines": 16708,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 13,
-        "lines": 145,
+        "commits": 14,
+        "lines": 146,
         "path": "pnpm-workspace.yaml"
       },
       {
@@ -2794,9 +2794,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-13T20:30:28.240Z",
+  "generatedAt": "2026-12-17T15:23:51.690Z",
   "generatedFrom": {
-    "commit": "4b9a203dfc30b6ec23d65173a9650c30962614d4"
+    "commit": "c8aa9a42f3551653aa07897f8adb3c5a29693215"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3392,16 +3392,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-13T15:27:54-05:00",
-    "inScopeFiles": 518,
+    "headDate": "2026-12-16T19:05:05-05:00",
+    "inScopeFiles": 522,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 65,
+    "qualifyingCommits": 67,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-16T20:27:54.000Z",
+    "since": "2026-06-20T00:05:05.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -32,7 +32,7 @@ pnpm add @storyboard-os/marketing-domain
 npm i @storyboard-os/marketing-domain
 ```
 
-Requires Node ≥ 20. Ships ESM + CJS + type declarations.
+Requires Node ≥ 22.13. Ships ESM + CJS + type declarations.
 
 ## Frame types
 
@@ -71,7 +71,7 @@ import {
 - **Readiness model** — `getCampaignBeatStatus(frame)` classifies a beat as `ready | partial | draft | blocked`; `getCampaignReadiness(board)` rolls the beats up into a campaign readiness summary.
 - **Launch readiness** — `getCampaignLaunchReadiness`, `getCampaignCriticalPath`, `getApprovalGateSignals`, and `getMeasurementLoopSignals` surface what blocks launch: gated approvals (blocked vs pending), the critical path to the launch event, and open measurement loops.
 - **Handoff** — `generateCampaignHandoff(board)` returns a `CampaignHandoff`; pass that to `generateCampaignMarkdown(handoff)` (plus the project-level `generateProjectCampaignHandoff` / `…Markdown`) to emit a campaign-implementation brief carrying `HANDOFF_FORMAT_VERSION` for downstream consumers. User text is neutralized before interpolation.
-- **Project helpers** — `createCampaignProject`, `updateFrameContent`, `setChecklistItemComplete`, `getProjectProgress`, … manage a campaign project model for a future app persistence layer. The current marketing-storyboard app is demo-SSG only and does not yet wire these helpers to localStorage.
+- **Project helpers** — `createCampaignProject`, `updateFrameContent`, `setChecklistItemComplete`, `getProjectProgress`, … manage the durable campaign project model. The `marketing-storyboard` app persists authored projects locally in an isolated IndexedDB store (`marketing-sb`) via `@storyboard-os/storage` under `/projects`, while `/campaigns/*` demo and template routes remain zero-storage SSG.
 - **Demo** — `launchRpgStoryboardCampaign` is a complete example campaign for tests and previews.
 
 ## Trust model
@@ -80,4 +80,4 @@ Pure data + functions — no I/O, no network, no persistence. All state (frames,
 
 ---
 
-Part of **[Storyboard OS](https://github.com/mcp-tool-shop-org/storyboard-os)** — a visual story-structure platform with three verticals (`rpg-domain`, `marketing-domain`, `cinematic-domain`) over a shared `core`, `canvas`, and `routing`. See the [handbook](https://mcp-tool-shop-org.github.io/storyboard-os/) for the full architecture.
+Part of **[Storyboard OS](https://github.com/mcp-tool-shop-org/storyboard-os)** — a visual story-structure platform with four verticals (`rpg-domain`, `marketing-domain`, `cinematic-domain`, `screenplay-domain`) over a shared `core`, `storage`, `canvas`, and `routing`, plus an air-gapped CLI `sidecar` and stdio `mcp` server. See the [handbook](https://mcp-tool-shop-org.github.io/storyboard-os/) for the full architecture.

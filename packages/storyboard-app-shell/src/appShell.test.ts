@@ -5,9 +5,13 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createBoardViewStorage } from './boardViewStorage';
 import { formatRawStoreBackupFilename, triggerJsonDownload } from './packFileIo';
 import {
+  compositeOver,
   contrastRatio,
   normalizeHex,
+  parseHexRgba,
+  pickBadgeTextColor,
   relativeLuminance,
+  resolveBadgeColors,
   verifyLegendCanvasParity,
 } from './colorParity';
 import {
@@ -163,6 +167,63 @@ describe('colorParity', () => {
     expect(contrastRatio('#ffffff', '#000000')).toBeCloseTo(21, 5);
     expect(contrastRatio('#f1f5f9', '#0f172a')!).toBeGreaterThan(15);
     expect(contrastRatio('bad', '#000000')).toBeNull();
+  });
+
+  it('picks WCAG AA (>=4.5:1) badge text polarity across vivid, dark, and dead-zone swatches', () => {
+    // Vivid light/warm accents pick dark Zinc #09090b instead of white
+    expect(pickBadgeTextColor('#EAB308')).toBe('#09090b');
+    expect(pickBadgeTextColor('#22C55E')).toBe('#09090b');
+    expect(pickBadgeTextColor('#F97316')).toBe('#09090b');
+    expect(pickBadgeTextColor('#14B8A6')).toBe('#09090b');
+    expect(contrastRatio(pickBadgeTextColor('#EAB308'), '#EAB308')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(pickBadgeTextColor('#22C55E'), '#22C55E')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(pickBadgeTextColor('#F97316'), '#F97316')!).toBeGreaterThanOrEqual(4.5);
+
+    // Deep dark backgrounds pick light Zinc #fafafa
+    expect(pickBadgeTextColor('#0F172A')).toBe('#fafafa');
+    expect(pickBadgeTextColor('#1E1B4B')).toBe('#fafafa');
+    expect(pickBadgeTextColor('not-a-hex')).toBe('#fafafa');
+
+    // Mid-luminance 1.39% Zinc dead-zone (L ~ 0.179) escalates cleanly to #000000 or #ffffff (>=4.58:1)
+    const deadZoneLow = '#767676'; // L ~ 0.1811 -> #000000
+    const deadZoneHigh = '#737373'; // L ~ 0.171 -> #fafafa or #ffffff
+    expect(['#000000', '#ffffff']).toContain(pickBadgeTextColor(deadZoneLow));
+    expect(contrastRatio(pickBadgeTextColor(deadZoneLow), deadZoneLow)!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(pickBadgeTextColor('#747474'), '#747474')!).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(pickBadgeTextColor(deadZoneHigh), deadZoneHigh)!).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('parses RGBA hex variants, composites alpha washes, and resolves solid/translucent/outline badges', () => {
+    expect(parseHexRgba('#abc')).toEqual({ r: 0xaa, g: 0xbb, b: 0xcc, a: 1 });
+    expect(parseHexRgba('#abcf')).toEqual({ r: 0xaa, g: 0xbb, b: 0xcc, a: 1 });
+    expect(parseHexRgba('#22C55E80')!.a).toBeCloseTo(0x80 / 255, 4);
+    expect(parseHexRgba('invalid')).toBeNull();
+    expect(parseHexRgba(42)).toBeNull();
+
+    expect(compositeOver('#ffffff', '#000000', 0.5)).toBe('#808080');
+    expect(compositeOver('#ffffff', '#000000', Number.NaN)).toBe('#FFFFFF');
+    expect(compositeOver('bad', '#000000')).toBeNull();
+
+    const solidYellow = resolveBadgeColors('#EAB308', 'solid');
+    expect(solidYellow).not.toBeNull();
+    expect(solidYellow!.textColor).toBe('#09090b');
+    expect(solidYellow!.contrastRatio).toBeGreaterThanOrEqual(4.5);
+
+    const translucentGreen = resolveBadgeColors('#22C55E', 'translucent', '#0C1220');
+    expect(translucentGreen).not.toBeNull();
+    expect(translucentGreen!.textColor).toBe('#22C55E');
+    expect(translucentGreen!.contrastRatio).toBeGreaterThanOrEqual(4.5);
+
+    // Low-contrast dark swatch on dark surface falls back to light token (>=4.5:1)
+    const darkOnDark = resolveBadgeColors('#1E293B22', 'translucent', '#0C1220');
+    expect(darkOnDark).not.toBeNull();
+    expect(darkOnDark!.contrastRatio).toBeGreaterThanOrEqual(4.5);
+
+    const outlineDark = resolveBadgeColors('#1E293B', 'outline', '#0C1220');
+    expect(outlineDark).not.toBeNull();
+    expect(outlineDark!.contrastRatio).toBeGreaterThanOrEqual(4.5);
+
+    expect(resolveBadgeColors('bad', 'solid')).toBeNull();
   });
 
   it('verifies legend-vs-canvas parity and reports mismatches cleanly', () => {

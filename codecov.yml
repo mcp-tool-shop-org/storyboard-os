@@ -1,18 +1,80 @@
-# Coverage is reported here, never enforced. Both statuses are informational,
-# so no coverage number can block a merge, and neither names a fixed target.
-# The signal read on a pull request is patch coverage: how much of the lines
-# it changed the tests actually ran. The comment carries that and the test
-# results; the repository-wide percentage stays out of it.
+# Blocking Codecov coverage gates aligned with Vitest V8 per-package thresholds
+# (>=80% branches / >=90% statements across all 11 packages; >=80% branches across
+# all 4 app library dirs). Unified LCOV denominator includes partial-branch lines,
+# placing the exact mathematical floor at 85% project (1% threshold) and 80% patch.
 coverage:
+  precision: 2
+  round: down
+  range: "80...100"
   status:
     project:
       default:
-        informational: true
+        target: 85%
+        threshold: 1%
+        informational: false
     patch:
       default:
-        informational: true
+        target: 80%
+        threshold: 2%
+        informational: false
+
+component_management:
+  default_rules:
+    statuses:
+      - type: project
+        target: 85%
+        threshold: 2%
+  individual_components:
+    - component_id: storyboard_core
+      name: "@storyboard-os/core"
+      paths:
+        - packages/storyboard-core/**
+    - component_id: storyboard_routing
+      name: "@storyboard-os/routing"
+      paths:
+        - packages/storyboard-routing/**
+    - component_id: storyboard_storage
+      name: "@storyboard-os/storage"
+      paths:
+        - packages/storyboard-storage/**
+    - component_id: storyboard_canvas
+      name: "@storyboard-os/canvas"
+      paths:
+        - packages/storyboard-canvas/**
+    - component_id: storyboard_app_shell
+      name: "@storyboard-os/app-shell"
+      paths:
+        - packages/storyboard-app-shell/**
+    - component_id: rpg_domain
+      name: "@storyboard-os/rpg-domain"
+      paths:
+        - packages/rpg-storyboard-domain/**
+    - component_id: marketing_domain
+      name: "@storyboard-os/marketing-domain"
+      paths:
+        - packages/marketing-storyboard-domain/**
+    - component_id: cinematic_domain
+      name: "@storyboard-os/cinematic-domain"
+      paths:
+        - packages/cinematic-storyboard-domain/**
+    - component_id: screenplay_domain
+      name: "@storyboard-os/screenplay-domain"
+      paths:
+        - packages/screenplay-storyboard-domain/**
+    - component_id: storyboard_sidecar
+      name: "@storyboard-os/sidecar"
+      paths:
+        - packages/storyboard-sidecar/**
+    - component_id: storyboard_mcp
+      name: "@storyboard-os/mcp"
+      paths:
+        - packages/storyboard-mcp/**
+    - component_id: vertical_apps
+      name: "Vertical Apps (lib)"
+      paths:
+        - apps/*/src/lib/**
 
 comment:
   layout: "condensed_header, condensed_files, condensed_footer"
-  hide_project_coverage: true
+  hide_project_coverage: false
   require_changes: false

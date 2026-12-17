@@ -4,14 +4,12 @@
 
 | Version | Supported |
 |---------|-----------|
-| `1.6.x` (current) | Yes |
-| `1.0.x` – `1.5.x` | Security fixes ship on the latest `1.x` minor line |
+| `1.7.x` (current) | Yes |
+| `1.0.x` – `1.6.x` | Security fixes ship on the latest `1.x` minor line |
 
 ## Reporting a Vulnerability
 
-**Preferred:** Open a private [GitHub Security Advisory](https://github.com/mcp-tool-shop-org/storyboard-os/security/advisories/new).
-
-**Email:** **64996768+mcp-tool-shop@users.noreply.github.com**
+**Report privately:** Open a [GitHub Security Advisory](https://github.com/mcp-tool-shop-org/storyboard-os/security/advisories/new) via GitHub Private Vulnerability Reporting (sole supported intake channel).
 
 Please include:
 - Description of the vulnerability
