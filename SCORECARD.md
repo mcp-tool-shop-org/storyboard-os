@@ -4,9 +4,9 @@
 > [`SHIP_GATE.md`](SHIP_GATE.md) — this file does not invent shipcheck totals.
 
 **Repo:** mcp-tool-shop-org/storyboard-os  
-**Date:** 2026-12-13  
+**Date:** 2026-12-17  
 **Type tags:** `[npm]` (ten `@storyboard-os/*` packages + private `@storyboard-os/app-shell`) · `[cli]` (`@storyboard-os/sidecar`) · `[mcp]` (`@storyboard-os/mcp`) · 4 browser-static apps · docs site  
-**Release line scored:** 1.7.0 (Tool Compass `v2.6.0+` progressive MCP gateway + Full topology CRUD & 50-step Undo/Redo + Screenplay 4th vertical + Air-gapped Sidecar CLI / MCP v2 / Contrastive `PatchReviewDrawer`; OpenSSF Silver 278%)
+**Release line scored:** 1.8.0 (Steering Governor bounded subgraph windowing + 4 guided MCP prompts + 6-stage Kahn DAG auto-layout + zero-egress FSA Link Folder live-watch + WorldForgePack v1.1.0 & OpenTimelineIO `.otio` Post-C4 compilers + OSPS Baseline Level 3 VEX/Support/Security-Insights; OpenSSF Silver 278%)
 
 ## Pre-Remediation Assessment
 
@@ -34,7 +34,7 @@ For the authoritative checkbox gate, see SHIP_GATE.md.
 5. npm Trusted Publishing — `publish.yml` uses environment `npm-publish` and OIDC `id-token`; registry auth still `NODE_AUTH_TOKEN` until Trusted Publisher is bound on npmjs.com.
 6. Handbook catalog-id lag (F-374b0ed0) — closed this treatment: live template ids and `/reels/demo-launch-reel`.
 
-## Post-Remediation (v1.7.0)
+## Post-Remediation (v1.8.0)
 
 Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
 `npx @mcptoolshop/shipcheck@1.0.10 audit` — 28 checked, 6 skipped, 0 unchecked, 100% pass (A–D); all 28 applicable hard & soft gates verified across 10 published packages, 4 browser verticals, CLI sidecar, and MCP v2 server.

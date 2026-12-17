@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-Feature Pass C4 locks **Markdown + schema-validated JSON** as the portable handoff. Godot `.tres`, Unreal Sequencer JSON, Marketing task CSV/JSON, Fountain 1.1 (`.fountain`), and Final Draft v5 (`.fdx`) are **Post-C4 compile adapters** — never the authoring source of truth.
+Feature Pass C4 locks **Markdown + schema-validated JSON** as the portable handoff. Godot `.tres`, World Forge `v1.1.0` (`WorldForgePack`), Unreal Sequencer JSON, OpenTimelineIO (`.otio`), Marketing task CSV/JSON, Fountain 1.1 (`.fountain`), and Final Draft v5 (`.fdx`) are **Post-C4 compile adapters** — never the authoring source of truth.
 
 This page is the on-disk contract. TypeScript call signatures live on [Reference](./reference/). Published schemas are verified byte-identical against package originals by `pnpm run check:docs-commands` (7 triplets).
 
@@ -70,13 +70,13 @@ Lossless **Project Packs** (`.storyboard.json`, `kind: "storyboard-project-pack"
 
 ## Engine-native is an adapter (Post-C4)
 
-Godot `.tres`, Unreal Sequencer Import Manifest JSON, Marketing task CSV/JSON, Fountain 1.1 (`.fountain`), and Final Draft XML v5 (`.fdx`) **compile strictly after** the C4 JSON schema gate (`gateRpgHandoff`, `gateCampaignHandoff`, `gateProductionBrief`, `gateScreenplayHandoff`). Every compile gate rejects `.storyboard.json` Project Packs, `.storyboard-patch.json` proposals, and raw Storyboard graphs with `COMPILE_WRONG_ARTIFACT_KIND`, rejects wrong `formatVersion` discriminators, and returns a structured `CompileResult<T>` with an explicit `CompileFidelityReport`.
+Godot `.tres`, World Forge `v1.1.0` (`WorldForgePack`), Unreal Sequencer Import Manifest JSON, OpenTimelineIO (`.otio`) JSON, Marketing task CSV/JSON, Fountain 1.1 (`.fountain`), and Final Draft XML v5 (`.fdx`) **compile strictly after** the C4 JSON schema gate (`gateRpgHandoff`, `gateCampaignHandoff`, `gateProductionBrief`, `gateScreenplayHandoff`). Every compile gate rejects `.storyboard.json` Project Packs, `.storyboard-patch.json` proposals, and raw Storyboard graphs with `COMPILE_WRONG_ARTIFACT_KIND`, rejects wrong `formatVersion` discriminators, and returns a structured `CompileResult<T>` with an explicit `CompileFidelityReport`.
 
 | Vertical | Post-C4 Compile Gate | Downstream Adapter(s) |
 |---|---|---|
-| RPG (`formatVersion: 1`) | `gateRpgHandoff(raw, opts?)` | `compileRpgToGodotTres(raw, opts?)` (Godot 4 `format=3` `.tres`) |
+| RPG (`formatVersion: 1`) | `gateRpgHandoff(raw, opts?)` | `compileRpgToGodotTres(raw, opts?)` (Godot 4 `format=3` `.tres`), `compileHandoffToWorldForgePack(handoff, opts?)` (`WorldForgePack v1.1.0` spatial zones, triggers, encounters, gates, `playerStart`, and frame traceability) |
 | Marketing (`formatVersion: 1`) | `gateCampaignHandoff(raw, opts?)` | `compileCampaignToTasksJson(raw, opts?)`, `compileCampaignToCsv(raw, opts?)` (RFC 4180 + OWASP formula-neutralized CSV) |
-| Cinematic (`formatVersion: 3`) | `gateProductionBrief(raw, opts?)` | `compileToUnrealSequencerJson(raw, opts?)` (integer-tick UE5 Sequencer Import Manifest JSON) |
+| Cinematic (`formatVersion: 3`) | `gateProductionBrief(raw, opts?)` | `compileToUnrealSequencerJson(raw, opts?)` (integer-tick UE5 Sequencer Import Manifest JSON), `compileToOpenTimelineIoJson(raw, opts?)` (OpenTimelineIO `Timeline.1` `.otio` JSON with `RationalTime.1` frame timing) |
 | Screenplay (`formatVersion: 1`) | `gateScreenplayHandoff(raw, opts?)` | `compileScreenplayToFountain(raw, opts?)` (Fountain 1.1 `.fountain`), `compileScreenplayToFdx(raw, opts?)` (Final Draft XML `Version="5"` `.fdx`) |
 
 Downstream artifacts are never the file the designer authors, never round-tripped back onto the board, and never stored in browser IndexedDB.

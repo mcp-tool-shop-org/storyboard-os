@@ -43,7 +43,7 @@ npx @storyboard-os/sidecar init --domain screenplay --template three_act_feature
 npx @storyboard-os/sidecar handoff ./harbour.storyboard.json --format json \
   --out ./harbour.handoff.json --allow-write
 
-# Compile Post-C4 artifacts (godot-tres | marketing-csv | marketing-tasks | unreal-sequencer | fountain | fdx)
+# Compile Post-C4 artifacts (godot-tres | world-forge | marketing-csv | marketing-tasks | unreal-sequencer | otio | fountain | fdx)
 npx @storyboard-os/sidecar compile ./harbour.storyboard.json --target fdx \
   --out ./harbour.fdx --allow-write
 
