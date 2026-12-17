@@ -47,6 +47,7 @@ overrides:
   # directly by vite (peerDependency accepts ^0.27.0 || ^0.28.0) and by tsup
   # (declares ^0.27.0, but builds and all tests pass against 0.28.x here too).
   esbuild: ^0.28.1 # GHSA-g7r4-m6w7-qqqr — arbitrary file read via dev server on Windows
+  semver: ^7.8.6 # GHSA-rfgr-cjwv-66j6 — node-semver ReDoS in range parsing (fixed in 7.8.6)
   # NOTE: `vite: ^6.4.3` was pinned here for GHSA-fx2h-pf6j-xcff and has been
   # REMOVED. astro 7 depends on vite ^8.0.13, and an override pinning vite 6
   # wins store-wide — astro then builds against a vite it was not written for
