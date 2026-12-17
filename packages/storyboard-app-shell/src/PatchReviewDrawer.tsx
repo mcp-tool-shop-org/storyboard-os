@@ -3,18 +3,20 @@
 
 // ─── storyboard-app-shell / PatchReviewDrawer.tsx ────────────────────────────
 //
-// Feature Pass C3 browser review drawer for `.storyboard-patch.json`
-// Contrastive Patch Proposals (2..4 distinct structural alternatives).
+// Feature Pass C3 + v1.8.0 Steering Governor browser review drawer for
+// `.storyboard-patch.json` Contrastive Patch Proposals (2..4 distinct structural
+// alternatives, optional `personaId` & `stanceLabel` chips, and multi-proposal
+// queue switcher from linked workspace folders).
 //
 // Zero network egress (`connect-src 'none'` preserved): loads patches via
-// progressive `showOpenFilePicker` or `<input type="file">`, diffs each variant
-// side-by-side against the live board, warns when `basePackDigest` is stale,
-// and commits the author's chosen variant as ONE step onto `useProjectHistory`
-// so a single `Ctrl+Z` reverts cleanly.
+// linked `FileSystemDirectoryHandle`, `showOpenFilePicker`, or `<input type="file">`,
+// diffs each variant side-by-side against the live board, warns when
+// `basePackDigest` is stale, and commits the author's chosen variant as ONE step
+// onto `useProjectHistory` so a single `Ctrl+Z` reverts cleanly.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   statusColors,
   textColors,
@@ -22,11 +24,16 @@ import {
   type AnyStoryboardFrame,
   type Storyboard,
 } from '@storyboard-os/core';
+import { resolveBadgeColors } from './colorParity';
 import {
   preparePatchReview,
   type PatchReviewPreparationResult,
 } from './patchReview';
-import { isFileSystemAccessSupported, pickLocalJsonFileWithFsa } from './fsaBridge';
+import {
+  isFileSystemAccessSupported,
+  pickLocalJsonFileWithFsa,
+  type DiscoveredPatchProposal,
+} from './fsaBridge';
 
 export interface PatchReviewDrawerProps<
   TBoard extends Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>,
@@ -34,7 +41,12 @@ export interface PatchReviewDrawerProps<
   readonly domain: string;
   readonly currentBoard: TBoard;
   readonly expectedStoryboardId?: string;
-  readonly onAcceptVariant: (nextBoard: TBoard, variantId: string) => void;
+  /** Optional live-watched pending proposals from `useWorkspaceFolderWatch`. */
+  readonly pendingProposals?: readonly DiscoveredPatchProposal[];
+  readonly activeProposalIndex?: number;
+  readonly onSelectProposalIndex?: (index: number) => void;
+  readonly onDismissProposal?: (proposalId: string) => void;
+  readonly onAcceptVariant: (nextBoard: TBoard, variantId: string, proposalId?: string) => void;
   readonly onClose: () => void;
 }
 
@@ -44,16 +56,37 @@ export function PatchReviewDrawer<
   domain,
   currentBoard,
   expectedStoryboardId,
+  pendingProposals,
+  activeProposalIndex = 0,
+  onSelectProposalIndex,
+  onDismissProposal,
   onAcceptVariant,
   onClose,
 }: PatchReviewDrawerProps<TBoard>) {
-  const [filename, setFilename] = useState<string | null>(null);
+  const [manualFilename, setManualFilename] = useState<string | null>(null);
+  const [manualPatchText, setManualPatchText] = useState<string | null>(null);
   const [review, setReview] = useState<PatchReviewPreparationResult<TBoard> | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  function loadPatchText(text: string, name: string) {
-    setFilename(name);
-    setReview(preparePatchReview(text, currentBoard, domain, expectedStoryboardId));
+  const queuedProposal =
+    !manualPatchText && pendingProposals && pendingProposals.length > 0
+      ? pendingProposals[Math.min(activeProposalIndex, pendingProposals.length - 1)]
+      : undefined;
+
+  const effectiveFilename = manualFilename ?? queuedProposal?.filename ?? null;
+  const effectiveText = manualPatchText ?? queuedProposal?.rawText ?? null;
+
+  useEffect(() => {
+    if (!effectiveText) {
+      setReview(null);
+      return;
+    }
+    setReview(preparePatchReview(effectiveText, currentBoard, domain, expectedStoryboardId));
+  }, [effectiveText, currentBoard, domain, expectedStoryboardId]);
+
+  function loadManualPatchText(text: string, name: string) {
+    setManualFilename(name);
+    setManualPatchText(text);
   }
 
   async function handlePickPatch() {
@@ -63,7 +96,7 @@ export function PatchReviewDrawer<
         extensions: ['.json'],
       });
       if (picked.ok) {
-        loadPatchText(picked.text, picked.filename);
+        loadManualPatchText(picked.text, picked.filename);
         return;
       }
       if (picked.mode === 'cancelled') {
@@ -78,8 +111,19 @@ export function PatchReviewDrawer<
     e.target.value = '';
     if (!file) return;
     const text = await file.text();
-    loadPatchText(text, file.name);
+    loadManualPatchText(text, file.name);
   }
+
+  const personaChipStyle = resolveBadgeColors('#a78bfa', 'translucent', '#0f182a') ?? {
+    backgroundHex: '#1e1b4b',
+    textColor: '#ddd6fe',
+    contrastRatio: 7,
+  };
+  const stanceChipStyle = resolveBadgeColors('#38bdf8', 'outline', '#0f182a') ?? {
+    backgroundHex: '#0f182a',
+    textColor: '#38bdf8',
+    contrastRatio: 7,
+  };
 
   return (
     <div
@@ -97,7 +141,7 @@ export function PatchReviewDrawer<
     >
       <aside
         style={{
-          width: 'min(760px, 94vw)',
+          width: 'min(780px, 94vw)',
           height: '100%',
           background: '#0c1324',
           borderLeft: '1px solid rgba(255,255,255,0.12)',
@@ -114,6 +158,7 @@ export function PatchReviewDrawer<
             display: 'flex',
             alignItems: 'center',
             gap: 10,
+            flexWrap: 'wrap',
           }}
         >
           <div>
@@ -121,10 +166,109 @@ export function PatchReviewDrawer<
               Feature Pass C3 · Contrastive Patch Review
             </div>
             <strong style={{ fontSize: 15 }}>
-              {filename ? filename : 'Load a .storyboard-patch.json proposal'}
+              {effectiveFilename ? effectiveFilename : 'Load a .storyboard-patch.json proposal'}
             </strong>
           </div>
+
+          {!manualPatchText && pendingProposals && pendingProposals.length > 0 && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '3px 8px',
+                borderRadius: 6,
+                background: 'rgba(15,24,42,0.9)',
+                border: '1px solid rgba(167,139,250,0.35)',
+                fontSize: 11,
+              }}
+            >
+              <span>
+                {Math.min(activeProposalIndex + 1, pendingProposals.length)} of {pendingProposals.length} pending
+              </span>
+              {pendingProposals.length > 1 && onSelectProposalIndex && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous pending proposal"
+                    disabled={activeProposalIndex <= 0}
+                    onClick={() => onSelectProposalIndex(Math.max(0, activeProposalIndex - 1))}
+                    style={{
+                      background: 'none',
+                      border: '1px solid rgba(255,255,255,0.16)',
+                      borderRadius: 4,
+                      color: '#e2e8f0',
+                      cursor: activeProposalIndex > 0 ? 'pointer' : 'not-allowed',
+                      opacity: activeProposalIndex > 0 ? 1 : 0.4,
+                      padding: '1px 6px',
+                    }}
+                  >
+                    ◀
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next pending proposal"
+                    disabled={activeProposalIndex >= pendingProposals.length - 1}
+                    onClick={() =>
+                      onSelectProposalIndex(Math.min(pendingProposals.length - 1, activeProposalIndex + 1))
+                    }
+                    style={{
+                      background: 'none',
+                      border: '1px solid rgba(255,255,255,0.16)',
+                      borderRadius: 4,
+                      color: '#e2e8f0',
+                      cursor: activeProposalIndex < pendingProposals.length - 1 ? 'pointer' : 'not-allowed',
+                      opacity: activeProposalIndex < pendingProposals.length - 1 ? 1 : 0.4,
+                      padding: '1px 6px',
+                    }}
+                  >
+                    ▶
+                  </button>
+                </>
+              )}
+              {queuedProposal && onDismissProposal && (
+                <button
+                  type="button"
+                  onClick={() => onDismissProposal(queuedProposal.proposalId)}
+                  style={{
+                    background: 'none',
+                    border: '1px solid rgba(248,113,113,0.35)',
+                    borderRadius: 4,
+                    color: '#fca5a5',
+                    cursor: 'pointer',
+                    fontSize: 10,
+                    fontWeight: 700,
+                    padding: '1px 6px',
+                  }}
+                >
+                  Dismiss
+                </button>
+              )}
+            </div>
+          )}
+
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+            {manualPatchText && pendingProposals && pendingProposals.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setManualFilename(null);
+                  setManualPatchText(null);
+                }}
+                style={{
+                  background: 'rgba(15,24,42,0.9)',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  borderRadius: 5,
+                  color: '#cbd5e1',
+                  fontSize: 12,
+                  fontWeight: 600,
+                  padding: '6px 10px',
+                  cursor: 'pointer',
+                }}
+              >
+                Back to Queue ({pendingProposals.length})
+              </button>
+            )}
             <button
               type="button"
               onClick={() => void handlePickPatch()}
@@ -139,7 +283,7 @@ export function PatchReviewDrawer<
                 cursor: 'pointer',
               }}
             >
-              {filename ? 'Load Different Patch' : 'Open .storyboard-patch.json'}
+              {effectiveFilename ? 'Load Different Patch' : 'Open .storyboard-patch.json'}
             </button>
             <input
               ref={fileInputRef}
@@ -178,9 +322,10 @@ export function PatchReviewDrawer<
                 lineHeight: 1.6,
               }}
             >
-              Generate a contrastive proposal locally with <code>storyboard-os patch propose</code> or{' '}
-              <code>@storyboard-os/mcp</code> (<code>storyboard_propose_patch</code>), then open the{' '}
-              <code>.storyboard-patch.json</code> file here to compare 2–4 alternatives side-by-side. Accepting a variant commits as a single step on the 50-step Undo stack (<code>Ctrl+Z</code> reverts cleanly).
+              Generate a contrastive proposal locally with <code>storyboard-os patch propose</code>,{' '}
+              <code>@storyboard-os/mcp</code> (<code>storyboard_propose_patch</code>), or{' '}
+              <code>@mcptoolshop/sensor-dramaturg</code> (<code>dramaturg_pitch_variants</code>). Link a workspace folder on the toolbar to auto-detect new{' '}
+              <code>.storyboard-patch.json</code> proposals, or open one manually to compare 2–4 alternatives side-by-side. Accepting a variant commits as a single step on the 50-step Undo stack (<code>Ctrl+Z</code> reverts cleanly).
             </div>
           )}
 
@@ -239,6 +384,9 @@ export function PatchReviewDrawer<
                       : sim.densityAfter?.level === 'warn'
                         ? statusColors.partial
                         : statusColors.spec;
+                  const resolvedProposalId =
+                    queuedProposal?.proposalId ?? review.proposal.proposalId;
+
                   return (
                     <section
                       key={sim.variant.variantId}
@@ -252,6 +400,41 @@ export function PatchReviewDrawer<
                         gap: 8,
                       }}
                     >
+                      {(sim.variant.personaId || sim.variant.stanceLabel) && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                          {sim.variant.personaId && (
+                            <span
+                              style={{
+                                fontSize: 10,
+                                fontWeight: 700,
+                                padding: '2px 6px',
+                                borderRadius: 4,
+                                background: personaChipStyle.backgroundHex,
+                                color: personaChipStyle.textColor,
+                                border: '1px solid rgba(167,139,250,0.45)',
+                              }}
+                            >
+                              {sim.variant.personaId}
+                            </span>
+                          )}
+                          {sim.variant.stanceLabel && (
+                            <span
+                              style={{
+                                fontSize: 10,
+                                fontWeight: 700,
+                                padding: '2px 6px',
+                                borderRadius: 4,
+                                background: 'transparent',
+                                color: stanceChipStyle.textColor,
+                                border: `1px solid ${stanceChipStyle.textColor}99`,
+                              }}
+                            >
+                              {sim.variant.stanceLabel}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
                         <strong style={{ fontSize: 14 }}>{sim.variant.label}</strong>
                         <code style={{ fontSize: 10, color: '#a78bfa' }}>{sim.variant.variantId}</code>
@@ -288,7 +471,7 @@ export function PatchReviewDrawer<
                             type="button"
                             onClick={() => {
                               if (sim.resultBoard) {
-                                onAcceptVariant(sim.resultBoard, sim.variant.variantId);
+                                onAcceptVariant(sim.resultBoard, sim.variant.variantId, resolvedProposalId);
                                 onClose();
                               }
                             }}
@@ -325,14 +508,15 @@ export function PatchReviewDrawer<
 }
 
 function Chip({ text, color }: { text: string; color: string }) {
+  const resolved = resolveBadgeColors(color, 'translucent', '#0f182a');
   return (
     <span
       style={{
         padding: '2px 6px',
         borderRadius: 4,
         border: `1px solid ${color}55`,
-        background: `${color}18`,
-        color,
+        background: resolved ? resolved.backgroundHex : `${color}18`,
+        color: resolved ? resolved.textColor : color,
         fontWeight: 700,
       }}
     >

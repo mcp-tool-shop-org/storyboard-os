@@ -433,5 +433,82 @@ describe('@storyboard-os/sidecar CLI (all 9 commands × 4 verticals)', () => {
       'utf8',
     );
     expect(runCli(['patch', 'propose', 'cine-p.json', '--variants', 'bad-env-vars.json'], workDir).exitCode).toBe(EXIT_CODES.VALIDATION_ERROR);
+
+    // Subgraph inspection via CLI (`--focus`, `--hops`, `--status`, `--traversal`) + unpositioned `add_frame` hydration in `patch propose`
+    const rpgFirstId = rpgPack.project.storyboard.frames[0].id;
+    const subPlain = runCli(['inspect', 'rpg-a.json', '--focus', rpgFirstId, '--hops', '2'], workDir);
+    expect(subPlain.exitCode).toBe(EXIT_CODES.OK);
+    expect(subPlain.stdout).toContain('SUBGRAPH (rpg)');
+
+    const subJson = runCli(
+      ['inspect', 'rpg-a.json', '--focus', rpgFirstId, '--hops', '1', '--status', 'ready,partial,draft,blocked', '--traversal', 'undirected', '--max-frames', '5', '--json'],
+      workDir,
+    );
+    expect(subJson.exitCode).toBe(EXIT_CODES.OK);
+    expect(JSON.parse(subJson.stdout).focusFrameIds).toEqual([rpgFirstId]);
+    expect(runCli(['inspect', 'rpg-a.json', '--focus', rpgFirstId, '--hops', '9'], workDir).exitCode).toBe(EXIT_CODES.USAGE_OR_POLICY);
+
+    // Unpositioned add_frame + personaId / stanceLabel in patch propose
+    writeFileSync(
+      join(workDir, 'auto-layout-vars.json'),
+      JSON.stringify([
+        {
+          variantId: 'dramaturg-a',
+          label: 'Insert Tavern Rumor Beat',
+          rationale: 'Anchors player motivation early.',
+          tradeOffs: 'Adds 1 optional beat.',
+          personaId: 'quest-architect',
+          stanceLabel: 'Motivation Hook',
+          operations: [
+            {
+              op: 'add_frame',
+              frame: {
+                id: 'beat-rumor-hook',
+                type: 'npc_beat',
+                title: 'Tavern Rumor',
+                summary: 'Innkeeper warns of vanished courier.',
+              },
+            },
+            {
+              op: 'add_connection',
+              connection: {
+                id: 'c-hook-rumor',
+                fromFrameId: rpgFirstId,
+                toFrameId: 'beat-rumor-hook',
+                type: 'optional',
+              },
+            },
+          ],
+        },
+        {
+          variantId: 'dramaturg-b',
+          label: 'Insert Grimdark Ambush',
+          rationale: 'Raises immediate survival stakes.',
+          tradeOffs: 'Higher early difficulty.',
+          personaId: 'grimdark-lorekeeper',
+          stanceLabel: 'Lethal Escalation',
+          operations: [
+            {
+              op: 'add_frame',
+              frame: {
+                id: 'beat-ambush',
+                type: 'encounter',
+                title: 'Roadside Ambush',
+                summary: 'Scavengers block the bridge.',
+              },
+            },
+          ],
+        },
+      ]),
+      'utf8',
+    );
+    const autoProp = runCli(
+      ['patch', 'propose', 'rpg-a.json', '--variants', 'auto-layout-vars.json', '--json'],
+      workDir,
+    );
+    expect(autoProp.exitCode).toBe(EXIT_CODES.OK);
+    const parsedAutoProp = JSON.parse(autoProp.stdout);
+    expect(parsedAutoProp.variants[0].personaId).toBe('quest-architect');
+    expect(parsedAutoProp.variants[0].operations[0].frame.position.x).toBeTypeOf('number');
   });
 });

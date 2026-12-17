@@ -9,6 +9,7 @@ import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { SCHEMA_ARTIFACT_NAMES } from '@storyboard-os/sidecar';
 import {
+  MCP_PROMPT_NAMES,
   MCP_SERVER_NAME,
   MCP_TOOL_NAMES,
   VERSION,
@@ -57,7 +58,23 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
     const { client, close } = await connectClientServer({ allowWrite: false });
     try {
       const { tools } = await client.listTools();
+      expect(tools).toHaveLength(10);
       expect(tools.map(t => t.name).sort()).toEqual([...MCP_TOOL_NAMES].sort());
+
+      const { prompts } = await client.listPrompts();
+      expect(prompts.map(p => p.name).sort()).toEqual([...MCP_PROMPT_NAMES].sort());
+      for (const promptName of MCP_PROMPT_NAMES) {
+        const pRes = await client.getPrompt({
+          name: promptName,
+          arguments: {
+            packPath: 'demo.storyboard.json',
+            focusFrameId: 'beat-1',
+            focusFrameIds: 'beat-1,beat-2',
+            sequenceId: 'seq-1',
+          },
+        });
+        expect(pRes.messages.length).toBeGreaterThanOrEqual(1);
+      }
 
       // Feature Pass C3: ZERO pack-mutation tool may exist in the MCP tool registry
       for (const tool of tools) {
@@ -217,15 +234,30 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
       expect(compiled.isError).toBeFalsy();
       expect(readFileSync(join(workDir, 'script-a.fountain'), 'utf8')).toContain('Title: Two Notes');
 
-      // 9. propose_patch (Feature Pass C3: 2 distinct contrastive variants; source pack untouched!)
+      // 9. inspect_subgraph + propose_patch (with omitted position/size auto-layout + personaId/stanceLabel; source pack untouched!)
       const packBefore = readFileSync(join(workDir, 'script-a.storyboard.json'), 'utf8');
       const parsedPack = JSON.parse(packBefore) as { project: { storyboard: { frames: Array<{ id: string }> } } };
       const f0 = parsedPack.project.storyboard.frames[0].id;
+
+      const subInsp = await client.callTool({
+        name: 'storyboard_inspect_subgraph',
+        arguments: {
+          packPath: 'script-a.storyboard.json',
+          focusFrameIds: [f0],
+          hopRadius: 2,
+          traversalMode: 'causal_cone',
+        },
+      });
+      expect(subInsp.isError).toBeFalsy();
+      const subBody = subInsp.structuredContent as { canonicalBoardDigest: string; frames: unknown[] };
+      expect(subBody.canonicalBoardDigest).toBe(inspBody.digest);
+      expect(subBody.frames.length).toBeGreaterThan(0);
 
       const proposed = await client.callTool({
         name: 'storyboard_propose_patch',
         arguments: {
           packPath: 'script-a.storyboard.json',
+          proposalId: 'prop-showrunner-1',
           outPath: 'script-a.storyboard-patch.json',
           overwrite: true,
           variants: [
@@ -234,14 +266,29 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
               label: 'Tighter Opening Title',
               rationale: 'Sharpens beat glance label.',
               tradeOffs: 'Shorter title text.',
+              personaId: 'showrunner-doctor',
+              stanceLabel: 'Glance Polish',
               operations: [{ op: 'update_frame_meta', frameId: f0, title: 'Opening: Flat C' }],
             },
             {
               variantId: 'opt-b',
-              label: 'Add Silent Establishing Beat',
-              rationale: 'Slows Act 1 tempo before dialogue.',
+              label: 'Add Unpositioned Establishing Beat',
+              rationale: 'Slows Act 1 tempo before dialogue with auto-layout.',
               tradeOffs: 'Adds 1 beat to page count.',
-              operations: [{ op: 'duplicate_frame', sourceId: f0, newId: 'scn-beat-extra' }],
+              personaId: 'dialogue-punchup',
+              stanceLabel: 'Cold Open Expansion',
+              operations: [
+                {
+                  op: 'add_frame',
+                  frame: {
+                    id: 'scn-auto-layout',
+                    type: 'scene',
+                    title: 'Corridor Waiting Room',
+                    summary: 'Silence before the audition bell.',
+                    content: { slugline: 'INT. CORRIDOR - DAY' },
+                  },
+                },
+              ],
             },
           ],
         },

@@ -22,6 +22,7 @@ import {
   runHandoff,
   runInit,
   runInspect,
+  runInspectSubgraph,
   runPatchApply,
   runPatchPropose,
   runSignals,
@@ -29,6 +30,7 @@ import {
   type CompileTarget,
   type PatchVariantInput,
 } from './commands';
+import type { SubgraphHopRadius, SubgraphTraversalMode } from '@storyboard-os/core';
 import {
   runCompass,
   type CompassClient,
@@ -49,7 +51,7 @@ Usage:
   storyboard-os <command> [args] [options]
 
 Commands:
-  inspect <pack>                                Inspect project pack metadata, density, and digest
+  inspect <pack> [--focus <ids> --hops 1..3]    Inspect project pack metadata or a bounded causal-cone subgraph
   validate <pack>                               Run domain validation (exit 1 if invalid)
   signals <pack>                                Compute domain readiness / launch / production / table-read signals
   diff <packA> <packB>                          Compare frames, connections, and digests across two packs
@@ -148,6 +150,11 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
         local: { type: 'boolean', default: false },
         client: { type: 'string' },
         runner: { type: 'string' },
+        focus: { type: 'string' },
+        hops: { type: 'string' },
+        status: { type: 'string' },
+        traversal: { type: 'string' },
+        'max-frames': { type: 'string' },
       },
     });
 
@@ -182,6 +189,34 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
     switch (cmd) {
       case 'inspect': {
         const file = requirePositional(pos, 1, 'pack');
+        if (opts.focus && opts.focus.trim().length > 0) {
+          const hopNum = opts.hops ? Number.parseInt(opts.hops, 10) : 1;
+          if (![1, 2, 3].includes(hopNum)) {
+            throw new StoryboardCliError({
+              code: 'CLI_INVALID_OPTION',
+              message: `Invalid --hops "${String(opts.hops)}".`,
+              hint: 'Pass 1, 2, or 3.',
+              exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            });
+          }
+          const traversal: SubgraphTraversalMode =
+            opts.traversal === 'undirected' ? 'undirected' : 'causal_cone';
+          const maxFrames = opts['max-frames'] ? Number.parseInt(opts['max-frames'], 10) : undefined;
+          const sub = runInspectSubgraph(sandbox, file, {
+            focusFrameIds: opts.focus.split(',').map(s => s.trim()).filter(Boolean),
+            hopRadius: hopNum as SubgraphHopRadius,
+            traversalMode: traversal,
+            statusFilter: opts.status ? opts.status.split(',').map(s => s.trim()).filter(Boolean) : undefined,
+            maxFrames,
+            sequenceId: opts.seq,
+          });
+          stdoutChunks.push(
+            jsonMode
+              ? JSON.stringify(sub, null, 2)
+              : `SUBGRAPH (${sub.domainId}): ${sub.frames.length}/${sub.totalMatchedFrames} frames, ${sub.connections.length} connections, boardDigest=${sub.canonicalBoardDigest}`,
+          );
+          return { exitCode: EXIT_CODES.OK, stdout: `${stdoutChunks.join('\n')}\n`, stderr: stderrChunks.join('\n') };
+        }
         const res = runInspect(sandbox, file, opts.seq);
         stdoutChunks.push(
           jsonMode

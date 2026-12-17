@@ -2,4 +2,4 @@
 // Copyright (c) 2026 mcp-tool-shop
 
 /** Runtime package version; locked to package.json and server.json. */
-export const VERSION = '1.7.0';
+export const VERSION = '1.8.0';

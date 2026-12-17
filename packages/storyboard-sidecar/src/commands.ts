@@ -25,16 +25,22 @@ import {
   PATCH_PROPOSAL_SCHEMA_VERSION,
   applyPatchOperations,
   canonicalBoardDigest,
+  hydrateVariantOperationsLayout,
+  inspectSubgraph,
   measureBoardDensity,
   validatePatchProposalStructure,
   type AnyStoryboardConnection,
   type AnyStoryboardFrame,
   type BoardDensity,
+  type HydratablePatchOperation,
+  type InspectedSubgraph,
   type PatchOperation,
   type PatchVariant,
   type Storyboard,
   type StoryboardPatchProposal,
   type StoryboardValidationResult,
+  type SubgraphHopRadius,
+  type SubgraphTraversalMode,
 } from '@storyboard-os/core';
 import {
   PROJECT_PACK_KIND,
@@ -51,10 +57,12 @@ import {
   generateMarkdown as generateRpgMarkdown,
   generateProjectHandoff as generateRpgProjectHandoff,
   generateProjectMarkdown as generateRpgProjectMarkdown,
+  getBeatStatus,
   getStoryboardReadiness as getRpgReadiness,
   validateRpgStoryboard,
   type RpgStoryboardProject,
   type Storyboard as RpgStoryboard,
+  type StoryboardFrame as RpgFrame,
   type StoryboardTemplateId as RpgTemplateId,
 } from '@storyboard-os/rpg-domain';
 import {
@@ -270,6 +278,59 @@ export function runInspect(sandbox: WorkspaceSandbox, packPath: string, sequence
     digest: canonicalBoardDigest(ctx.storyboard),
     updatedAt: ctx.pack.project.updatedAt,
   };
+}
+
+export interface RunInspectSubgraphOptions {
+  readonly focusFrameIds: readonly string[];
+  readonly hopRadius?: SubgraphHopRadius;
+  readonly upstreamHops?: 0 | SubgraphHopRadius;
+  readonly downstreamHops?: 0 | SubgraphHopRadius;
+  readonly traversalMode?: SubgraphTraversalMode;
+  readonly includeBranchSiblings?: boolean;
+  readonly statusFilter?: readonly string[];
+  readonly maxFrames?: number;
+  readonly sequenceId?: string;
+}
+
+export function runInspectSubgraph(
+  sandbox: WorkspaceSandbox,
+  packPath: string,
+  options: RunInspectSubgraphOptions,
+): InspectedSubgraph<AnyStoryboardFrame, AnyStoryboardConnection> {
+  if (!Array.isArray(options.focusFrameIds) || options.focusFrameIds.filter(id => id.trim().length > 0).length === 0) {
+    throw new StoryboardCliError({
+      code: 'CLI_MISSING_OPTION',
+      message: 'Subgraph inspection requires at least one non-empty focusFrameId (--focus <id1,id2>).',
+      hint: 'Pass 1 to 20 frame IDs via `focusFrameIds` or `--focus`.',
+      exitCode: EXIT_CODES.USAGE_OR_POLICY,
+    });
+  }
+  const raw = sandbox.readJsonFile(packPath);
+  const ctx = extractPackContext(raw, options.sequenceId);
+
+  return inspectSubgraph(ctx.storyboard, {
+    focusFrameIds: options.focusFrameIds,
+    projectId: ctx.pack.project.id,
+    domainId: ctx.domain,
+    hopRadius: options.hopRadius,
+    upstreamHops: options.upstreamHops,
+    downstreamHops: options.downstreamHops,
+    traversalMode: options.traversalMode,
+    includeBranchSiblings: options.includeBranchSiblings,
+    statusFilter: options.statusFilter,
+    maxFrames: options.maxFrames,
+    stateExtractor: {
+      extractFrameStatus: frame => {
+        if (ctx.domain === 'rpg') {
+          return getBeatStatus(frame as unknown as RpgFrame).level;
+        }
+        const c = (frame.content ?? {}) as Record<string, unknown>;
+        if (typeof c.status === 'string') return c.status;
+        if (typeof c.approvalState === 'string') return c.approvalState;
+        return undefined;
+      },
+    },
+  });
 }
 
 // ─── 2. validate ──────────────────────────────────────────────────────────────
@@ -779,7 +840,9 @@ export interface PatchVariantInput {
   readonly label: string;
   readonly rationale: string;
   readonly tradeOffs: string;
-  readonly operations: readonly PatchOperation[];
+  readonly personaId?: string;
+  readonly stanceLabel?: string;
+  readonly operations: readonly (PatchOperation | HydratablePatchOperation)[];
 }
 
 export interface PatchProposeResult {
@@ -792,6 +855,7 @@ export function runPatchPropose(
   packPath: string,
   options: {
     readonly variants: readonly PatchVariantInput[];
+    readonly proposalId?: string;
     readonly authorNote?: string;
     readonly sequenceId?: string;
     readonly outPath?: string;
@@ -819,7 +883,11 @@ export function runPatchPropose(
 
   for (let i = 0; i < options.variants.length; i++) {
     const v = options.variants[i];
-    const applied = applyPatchOperations(ctx.storyboard, v.operations);
+    const hydratedOps = hydrateVariantOperationsLayout(
+      ctx.storyboard,
+      v.operations as readonly HydratablePatchOperation[],
+    );
+    const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
     if (!applied.ok) {
       throw new StoryboardCliError({
         code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
@@ -848,7 +916,9 @@ export function runPatchPropose(
       label: v.label,
       rationale: v.rationale,
       tradeOffs: v.tradeOffs,
-      operations: v.operations,
+      ...(v.personaId !== undefined ? { personaId: v.personaId } : {}),
+      ...(v.stanceLabel !== undefined ? { stanceLabel: v.stanceLabel } : {}),
+      operations: hydratedOps,
       simulation: {
         valid: domainVal.valid,
         resultBoardDigest: applied.digest,
@@ -863,6 +933,7 @@ export function runPatchPropose(
     $schema: PATCH_PROPOSAL_SCHEMA_ID,
     kind: PATCH_PROPOSAL_KIND,
     schemaVersion: PATCH_PROPOSAL_SCHEMA_VERSION,
+    ...(options.proposalId !== undefined ? { proposalId: options.proposalId } : {}),
     domain: ctx.domain,
     projectId: ctx.pack.project.id,
     ...(ctx.sequenceId ? { targetStoryboardId: ctx.sequenceId } : {}),

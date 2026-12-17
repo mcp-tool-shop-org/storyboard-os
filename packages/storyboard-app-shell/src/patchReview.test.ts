@@ -12,11 +12,17 @@ import {
 } from '@storyboard-os/core';
 import { preparePatchReview } from './patchReview';
 import {
+  createWorkspaceFolderWatcher,
+  isDirectoryAccessSupported,
   isFileSystemAccessSupported,
   pickLocalJsonFileWithFsa,
+  pickWorkspaceDirectoryWithFsa,
   saveLocalJsonFile,
+  type FileSystemDirectoryHandleLike,
   type FileSystemFileHandleLike,
+  type FsaPermissionState,
   type FsaWindowLike,
+  type WorkspaceWatchSnapshot,
 } from './fsaBridge';
 
 function makeBoard(): Storyboard<AnyStoryboardFrame, AnyStoryboardConnection> {
@@ -159,7 +165,9 @@ describe('fsaBridge (progressive File System Access API)', () => {
       },
       async createWritable() {
         return {
-          write: async data => { written.push(data); },
+          write: async data => {
+            written.push(typeof data === 'string' ? data : new TextDecoder().decode(data));
+          },
           close: async () => {},
         };
       },
@@ -259,5 +267,323 @@ describe('fsaBridge (progressive File System Access API)', () => {
       ok: false,
       mode: 'unsupported',
     });
+  });
+
+  it('drives the Link Workspace Folder polling state machine, selfWriteLedger, mtime cache, visibility pause, and permission recovery', async () => {
+    const board = makeBoard();
+    const digestA = canonicalBoardDigest(board);
+    const digestB = '1111222233334444';
+
+    expect(isDirectoryAccessSupported(undefined)).toBe(false);
+    expect(isDirectoryAccessSupported({ isSecureContext: false })).toBe(false);
+    expect(await pickWorkspaceDirectoryWithFsa(undefined)).toEqual({ ok: false, mode: 'unsupported' });
+
+    const files = new Map<
+      string,
+      { text: string; lastModified: number; size: number }
+    >();
+
+    function setDiskFile(name: string, text: string, lastModified: number, sizeOverride?: number) {
+      files.set(name, {
+        text,
+        lastModified,
+        size: sizeOverride ?? Buffer.byteLength(text, 'utf8'),
+      });
+    }
+
+    let currentPerm: FsaPermissionState = 'granted';
+    let throwOnValues: Error | null = null;
+
+    const mockDir: FileSystemDirectoryHandleLike = {
+      kind: 'directory',
+      name: 'my-storyboards',
+      async queryPermission() {
+        return currentPerm;
+      },
+      async requestPermission() {
+        currentPerm = 'granted';
+        return currentPerm;
+      },
+      async *values() {
+        if (throwOnValues) throw throwOnValues;
+        for (const [name, entry] of files.entries()) {
+          yield {
+            kind: 'file',
+            name,
+            async getFile() {
+              return {
+                lastModified: entry.lastModified,
+                size: entry.size,
+                text: async () => entry.text,
+              };
+            },
+            async createWritable() {
+              return {
+                write: async () => {},
+                close: async () => {},
+              };
+            },
+          };
+        }
+      },
+      async getFileHandle(name: string) {
+        let pendingBytes = '';
+        return {
+          kind: 'file',
+          name,
+          async getFile() {
+            const entry = files.get(name) ?? { text: '', lastModified: 9999, size: 0 };
+            return {
+              lastModified: entry.lastModified,
+              size: entry.size,
+              text: async () => entry.text,
+            };
+          },
+          async createWritable() {
+            return {
+              write: async data => {
+                pendingBytes =
+                  typeof data === 'string' ? data : new TextDecoder().decode(data);
+              },
+              close: async () => {
+                setDiskFile(name, pendingBytes, 77777);
+              },
+            };
+          },
+        };
+      },
+    };
+
+    const dirWin: FsaWindowLike = {
+      isSecureContext: true,
+      showDirectoryPicker: async () => mockDir,
+    };
+    expect(isDirectoryAccessSupported(dirWin)).toBe(true);
+
+    // Seed workspace folder with fast-gate decoys (.tmp, dotfile, 0-byte, wrong project, stale digest, and 2 valid matching patches)
+    setDiskFile('.hidden.storyboard-patch.json', '{}', 100);
+    setDiskFile('draft.storyboard-patch.json.tmp', '{}', 100);
+    setDiskFile('midwrite.storyboard-patch.json', '', 100, 0);
+    setDiskFile('corrupt.storyboard-patch.json', '{not-json', 100);
+    setDiskFile(
+      'wrong-proj.storyboard-patch.json',
+      JSON.stringify({
+        kind: PATCH_PROPOSAL_KIND,
+        proposalId: 'prop-wrong',
+        projectId: 'other-proj',
+        domain: 'screenplay',
+        basePackDigest: digestA,
+        createdAt: '2026-12-17T01:00:00Z',
+      }),
+      200,
+    );
+    setDiskFile(
+      'stale.storyboard-patch.json',
+      JSON.stringify({
+        kind: PATCH_PROPOSAL_KIND,
+        proposalId: 'prop-stale',
+        projectId: 'proj-1',
+        domain: 'screenplay',
+        basePackDigest: digestB,
+        createdAt: '2026-12-17T01:00:00Z',
+      }),
+      250,
+    );
+    const validPatchOlder = JSON.stringify({
+      kind: PATCH_PROPOSAL_KIND,
+      schemaVersion: PATCH_PROPOSAL_SCHEMA_VERSION,
+      proposalId: 'prop-older',
+      projectId: 'proj-1',
+      domain: 'screenplay',
+      basePackDigest: digestA,
+      baseUpdatedAt: '2026-12-17T01:00:00Z',
+      createdAt: '2026-12-17T01:02:00Z',
+      variants: [
+        {
+          variantId: 'v1',
+          label: 'Showrunner Escalation',
+          rationale: 'Tighter hook',
+          tradeOffs: 'Faster turn',
+          personaId: 'showrunner-doctor',
+          stanceLabel: 'Act 1 Hook',
+          operations: [{ op: 'update_frame_meta', frameId: 'f1', title: 'Hook A' }],
+        },
+        {
+          variantId: 'v2',
+          label: 'Dialogue Trim',
+          rationale: 'Sharper turn',
+          tradeOffs: 'Shorter scene',
+          personaId: 'dialogue-punchup',
+          stanceLabel: 'Subtext Cut',
+          operations: [{ op: 'update_frame_meta', frameId: 'f2', title: 'Turn B' }],
+        },
+      ],
+    });
+    const validPatchNewer = JSON.stringify({
+      ...JSON.parse(validPatchOlder),
+      proposalId: 'prop-newer',
+      createdAt: '2026-12-17T01:05:00Z',
+    });
+    setDiskFile('a-older.storyboard-patch.json', validPatchOlder, 1000);
+    setDiskFile('b-newer.storyboard-patch.json', validPatchNewer, 2000);
+
+    let visState: 'visible' | 'hidden' = 'visible';
+    const visListeners: Array<() => void> = [];
+    const mockDoc = {
+      get visibilityState() {
+        return visState;
+      },
+      addEventListener(_t: 'visibilitychange', fn: () => void) {
+        visListeners.push(fn);
+      },
+      removeEventListener(_t: 'visibilitychange', fn: () => void) {
+        const idx = visListeners.indexOf(fn);
+        if (idx >= 0) visListeners.splice(idx, 1);
+      },
+    };
+
+    const snapshots: WorkspaceWatchSnapshot[] = [];
+    const watcher = createWorkspaceFolderWatcher({
+      projectId: 'proj-1',
+      domain: 'screenplay',
+      activeBoardDigest: digestA,
+      pollIntervalMs: 5000,
+      win: dirWin,
+      doc: mockDoc,
+      onSnapshotChange: s => snapshots.push(s),
+    });
+
+    expect(await watcher.linkDirectory()).toBe(true);
+    const snap1 = watcher.getSnapshot();
+    expect(snap1.state).toBe('WATCHING');
+    expect(snap1.folderName).toBe('my-storyboards');
+    // Newer mtime surfaces first!
+    expect(snap1.pendingProposals.map(p => p.proposalId)).toEqual(['prop-newer', 'prop-older']);
+    expect(snap1.staleDigestCount).toBe(1);
+    expect(snap1.wrongProjectCount).toBe(1);
+
+    // Verify queued proposals carry personaId & stanceLabel through preparePatchReview cleanly
+    const queuedReview = preparePatchReview(snap1.pendingProposals[0].rawText, board, 'screenplay');
+    expect(queuedReview.ok).toBe(true);
+    if (queuedReview.ok) {
+      expect(queuedReview.variants[0].variant.personaId).toBe('showrunner-doctor');
+      expect(queuedReview.variants[0].variant.stanceLabel).toBe('Act 1 Hook');
+    }
+
+    // Consuming a proposal suppresses it permanently in session; saving board advances digest and flips remaining to stale, whileUndo back to digestA re-activates prop-older!
+    watcher.markProposalConsumed('prop-newer');
+    expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-older']);
+
+    expect(await watcher.saveBoardToWorkspace('board.storyboard.json', '{"pack":true}', digestB)).toBe(true);
+    expect(files.get('board.storyboard.json')?.lastModified).toBe(77777);
+    // On digestB, prop-stale becomes active and prop-older becomes stale!
+    expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-stale']);
+    expect(watcher.getSnapshot().staleDigestCount).toBe(1);
+
+    // Simulate Undo restoring digestA -> prop-older re-activates immediately from cache!
+    watcher.setActiveBoard('proj-1', digestA);
+    expect(watcher.getSnapshot().pendingProposals.map(p => p.proposalId)).toEqual(['prop-older']);
+
+    // Visibility hidden -> PAUSED_HIDDEN; visible -> WATCHING
+    visState = 'hidden';
+    visListeners.forEach(fn => fn());
+    expect(watcher.getSnapshot().state).toBe('PAUSED_HIDDEN');
+    visState = 'visible';
+    visListeners.forEach(fn => fn());
+    expect(watcher.getSnapshot().state).toBe('WATCHING');
+
+    // Permission revocation -> PERMISSION_PROMPT_REQUIRED -> reauthorize -> WATCHING
+    currentPerm = 'prompt';
+    await watcher.scanNow();
+    expect(watcher.getSnapshot().state).toBe('PERMISSION_PROMPT_REQUIRED');
+    expect(await watcher.reauthorize()).toBe(true);
+    expect(watcher.getSnapshot().state).toBe('WATCHING');
+
+    // 5x NotFoundError unlinks directory cleanly
+    const nf = new Error('folder deleted');
+    nf.name = 'NotFoundError';
+    throwOnValues = nf;
+    for (let i = 0; i < 5; i++) {
+      await watcher.scanNow();
+    }
+    expect(watcher.getSnapshot().state).toBe('UNLINKED');
+
+    watcher.unlink();
+    watcher.dispose();
+    expect(snapshots.length).toBeGreaterThan(4);
+
+    // Cover pickWorkspaceDirectoryWithFsa abort, denied, and generic error branches + saveBoardToWorkspace error branches
+    const abortDirWin: FsaWindowLike = {
+      isSecureContext: true,
+      showDirectoryPicker: async () => {
+        const e = new Error('abort');
+        e.name = 'AbortError';
+        throw e;
+      },
+    };
+    expect(await pickWorkspaceDirectoryWithFsa(abortDirWin)).toEqual({ ok: false, mode: 'cancelled' });
+
+    const secDirWin: FsaWindowLike = {
+      isSecureContext: true,
+      showDirectoryPicker: async () => {
+        const e = new Error('denied');
+        e.name = 'SecurityError';
+        throw e;
+      },
+    };
+    expect(await pickWorkspaceDirectoryWithFsa(secDirWin)).toEqual({ ok: false, mode: 'denied' });
+
+    const errDirWin: FsaWindowLike = {
+      isSecureContext: true,
+      showDirectoryPicker: async () => {
+        throw new Error('unexpected');
+      },
+    };
+    expect(await pickWorkspaceDirectoryWithFsa(errDirWin)).toEqual({ ok: false, mode: 'unsupported' });
+
+    // Watcher denied link, transient error recovery, file eviction, and saveBoardToWorkspace permission/IO errors
+    const watcher2 = createWorkspaceFolderWatcher({
+      projectId: 'proj-1',
+      domain: 'screenplay',
+      activeBoardDigest: digestA,
+      win: secDirWin,
+    });
+    expect(await watcher2.linkDirectory()).toBe(false);
+    expect(watcher2.getSnapshot().state).toBe('PERMISSION_PROMPT_REQUIRED');
+    expect(await watcher2.reauthorize()).toBe(false);
+
+    // Link with explicit handle, delete a patch file from disk to trigger cache eviction, test transient error + recovery, and save failure
+    throwOnValues = null;
+    currentPerm = 'granted';
+    expect(await watcher2.linkDirectory(mockDir)).toBe(true);
+    files.delete('a-older.storyboard-patch.json');
+    await watcher2.scanNow();
+
+    throwOnValues = new Error('transient disk busy');
+    await watcher2.scanNow();
+    expect(watcher2.getSnapshot().state).toBe('ERROR_BACKOFF');
+    throwOnValues = null;
+    await watcher2.scanNow();
+    expect(watcher2.getSnapshot().state).toBe('WATCHING');
+
+    // Failing getFileHandle during saveBoardToWorkspace
+    const failingSaveDir: FileSystemDirectoryHandleLike = {
+      ...mockDir,
+      async getFileHandle() {
+        const e = new Error('write revoked');
+        e.name = 'NotAllowedError';
+        throw e;
+      },
+    };
+    const watcher3 = createWorkspaceFolderWatcher({
+      projectId: 'proj-1',
+      domain: 'screenplay',
+      activeBoardDigest: digestA,
+    });
+    await watcher3.linkDirectory(failingSaveDir);
+    expect(await watcher3.saveBoardToWorkspace('x.json', '{}', digestB)).toBe(false);
+    expect(watcher3.getSnapshot().state).toBe('PERMISSION_PROMPT_REQUIRED');
+    watcher2.dispose();
+    watcher3.dispose();
   });
 });

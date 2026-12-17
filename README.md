@@ -80,12 +80,12 @@ Across all four verticals, an author can build a complete project from start to 
 | `@storyboard-os/routing` | Symmetric URL construction and zero-throw route parsing (`parseBoardRoute` / `parseProjectRoute`). Zero runtime deps. |
 | `@storyboard-os/storage` | Domain-agnostic IndexedDB project store with serialized async write queue, `localStorage` fallback/migration, corrupt-record quarantine, and `.storyboard.json` Project Packs guarded against handoffs (`HANDOFF_NOT_PROJECT_PACK`) and patch proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`). Zero runtime deps. |
 | `@storyboard-os/canvas` | Konva canvas renderer: frames, connections, `ViewportHandle`, `findSpawnPosition`, `boardKey` autoFit, C2 glance badges, ARIA listbox. Pure Konva + React peers. |
-| `@storyboard-os/rpg-domain` | RPG game-authoring contract: 7 frame types, 3 templates, readiness model, topological handoff (`formatVersion: 1`), Post-C4 Godot `.tres` compiler, Tollhouse Ledger demo quest. |
+| `@storyboard-os/rpg-domain` | RPG game-authoring contract: 7 frame types, 3 templates, readiness model, topological handoff (`formatVersion: 1`), Post-C4 Godot `.tres` & World Forge `v1.1` spatial compilers, Tollhouse Ledger demo quest. |
 | `@storyboard-os/marketing-domain` | Marketing campaign-implementation contract: 9 frame types, Pre-Launch Forward Projection + Tarjan SCC cycle detection, approval gates, measurement loops, `formatVersion: 1` handoff, Post-C4 OWASP-safe CSV/JSON task compilers. |
 | `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, multi-sequence undoable reels, `formatVersion: 3` Production Brief, Post-C4 Unreal Sequencer & OpenTimelineIO (`.otio`) JSON compilers. |
 | `@storyboard-os/screenplay-domain` | Screenplay structure contract: 8 frame types, 7 dramatic connection types, Table-Read signals, dual dialogue, script timing, 3 templates, `formatVersion: 1` handoff, Post-C4 Fountain 1.1 & Final Draft v5 (`.fdx`) compilers. |
 | `@storyboard-os/sidecar` | Air-gapped Node `>=22.13` CLI (`storyboard-os`) with `WorkspaceSandbox` confinement, structured exit codes (`0` through `3`), and 10 commands across all four verticals (including `compass` gateway generation). Zero external npm deps. |
-| `@storyboard-os/mcp` | Stdio-only MCP v2 server (`storyboard-os-mcp`, Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os`) exposing 9 C3-safe tools with 4-hint `ToolAnnotations`, read-only resources, and zero pack-mutation tool in code. |
+| `@storyboard-os/mcp` | Stdio-only MCP v2 server (`storyboard-os-mcp`, Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os`) exposing 10 C3-safe tools with 4-hint `ToolAnnotations`, 4 guided prompts, read-only resources, and zero pack-mutation tool in code. |
 
 *(Internal workspace `packages/storyboard-app-shell` is `"private": true` and consolidates shared React chrome, 50-step `useProjectHistory`, `TopologyToolbar`, `PatchReviewDrawer`, and progressive File System Access helpers for the four Astro apps.)*
 
@@ -124,7 +124,7 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1601 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1610 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
@@ -134,7 +134,7 @@ pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
 pnpm dev:marketing    # starts marketing-storyboard
 pnpm dev:cinematic    # starts cinematic-storyboard
 pnpm dev:screenplay   # starts screenplay-storyboard
-pnpm test             # runs all package + app tests (1601 tests)
+pnpm test             # runs all package + app tests (1610 tests)
 pnpm build            # builds all 4 apps (107 pages)
 pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
@@ -171,7 +171,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1601 tests, 107 pages, 10 published packages, 4 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1610 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm build                      # pages built (count from Astro output)
@@ -180,8 +180,8 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.7.0 — Tool Compass v2.6.0+ progressive MCP gateway, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
-1601/1601 tests passing
+v1.8.0 — Steering Governor (bounded subgraph windowing, DAG auto-layout, 4 guided MCP prompts, zero-egress FSA folder live-watch, World Forge v1.1 spatial bindings)
+1610/1610 tests passing
 107/107 pages built
 10 published packages · 4 apps
 ```
@@ -200,6 +200,7 @@ v1.7.0 — Tool Compass v2.6.0+ progressive MCP gateway, Screenplay 4th vertical
 | v1.5.0 | Private `@storyboard-os/app-shell` parity, symmetric routing parser, Post-C4 compile adapters (Godot `.tres`, Marketing CSV/JSON, Unreal Sequencer JSON), OpenSSF Silver | ✅ |
 | v1.6.0 | Tier-0 graph CRUD & 50-step Undo/Redo (`TopologyToolbar`), Marketing Forward-DAG + Tarjan SCC, undoable Cinematic reels, **Screenplay fourth vertical** (Table-Read + Fountain 1.1 & Final Draft `.fdx`), **@storyboard-os/sidecar** CLI, **@storyboard-os/mcp** v2 stdio server + Official MCP Registry `server.json`, and browser **PatchReviewDrawer** + progressive FSA bridge | ✅ |
 | v1.7.0 | **Tool Compass `v2.6.0+` progressive MCP gateway** — `WorkspaceSandbox`-confined `storyboard-os compass` CLI (`creative-worlds` / `solo` / `full-creative` presets, Intel NPU `127.0.0.1:11491` profile, C3 read-only defaults) and `@storyboard-os/mcp` client snippet builders | ✅ |
+| v1.8.0 | **Internal OS Steering Governor** — bounded `inspectSubgraph` (`storyboard_inspect_subgraph`), deterministic Kahn DAG + Tarjan SCC + AABB auto-layout on unpositioned `add_frame` C3 patches, 4 guided MCP prompts, persona/stance chips & multi-proposal queue in `PatchReviewDrawer`, zero-egress Chromium `"Link Folder"` live-watch (`connect-src 'none'` preserved), and `WorldForgePack v1.1.0` spatial bindings | ✅ |
 
 ---
 

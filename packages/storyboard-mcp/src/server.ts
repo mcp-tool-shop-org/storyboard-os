@@ -6,20 +6,24 @@
 // Air-gapped stdio-only MCP v2 server (`io.github.mcp-tool-shop-org/storyboard-os`).
 //
 // Invariants enforced in code:
-//   - Zero network egress (no HTTP/TCP listeners, `openWorldHint: false` on all 9 tools)
+//   - Zero network egress (no HTTP/TCP listeners, `openWorldHint: false` on all 10 tools)
 //   - WorkspaceSandbox realpath confinement inside `workspaceDir`
 //   - Feature Pass C3: ZERO pack-mutation tool exists in the MCP tool registry;
 //     agents propose contrastive 2..4-variant `.storyboard-patch.json` files
 //     for explicit human review and commit onto the browser Undo stack
 //   - Read-only by default unless launched with `allowWrite: true` (`--allow-write`)
-//   - All 9 tools declare `inputSchema`, `outputSchema` (`structuredContent`), and
-//     non-contradictory 4-hint `ToolAnnotations`
+//   - All 10 tools declare `inputSchema`, `outputSchema` (`structuredContent`), and
+//     non-contradictory 4-hint `ToolAnnotations`, plus 4 guided Steering Governor prompts
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import type { PatchOperation } from '@storyboard-os/core';
+import type {
+  HydratablePatchOperation,
+  SubgraphHopRadius,
+  SubgraphTraversalMode,
+} from '@storyboard-os/core';
 import {
   SCHEMA_ARTIFACT_NAMES,
   WorkspaceSandbox,
@@ -30,6 +34,7 @@ import {
   runHandoff,
   runInit,
   runInspect,
+  runInspectSubgraph,
   runPatchPropose,
   runSignals,
   runValidate,
@@ -44,6 +49,7 @@ export const MCP_SERVER_NAME = 'io.github.mcp-tool-shop-org/storyboard-os';
 
 export const MCP_TOOL_NAMES = [
   'storyboard_inspect',
+  'storyboard_inspect_subgraph',
   'storyboard_validate',
   'storyboard_signals',
   'storyboard_diff',
@@ -55,6 +61,15 @@ export const MCP_TOOL_NAMES = [
 ] as const;
 
 export type McpToolName = (typeof MCP_TOOL_NAMES)[number];
+
+export const MCP_PROMPT_NAMES = [
+  'storyboard_audit_readiness',
+  'storyboard_unblock_gates',
+  'storyboard_branch_contrast',
+  'storyboard_table_read_prep',
+] as const;
+
+export type McpPromptName = (typeof MCP_PROMPT_NAMES)[number];
 
 export interface StoryboardMcpServerOptions {
   /** Root directory confining all file reads and optional writes. */
@@ -97,6 +112,8 @@ const PatchVariantInputSchema = z.object({
   label: z.string().min(1),
   rationale: z.string().min(1),
   tradeOffs: z.string().min(1),
+  personaId: z.string().min(1).max(64).optional(),
+  stanceLabel: z.string().min(1).max(40).optional(),
   operations: z.array(PatchOperationSchema).min(1),
 });
 
@@ -141,7 +158,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
     {
       instructions:
-        'Air-gapped Storyboard OS MCP server. All file operations stay confined inside the configured workspace. To suggest edits to a user project pack, ALWAYS use storyboard_propose_patch with 2 to 4 genuinely distinct contrastive variants; never mutate .storyboard.json packs directly (Feature Pass C3). When pairing Storyboard OS with sibling creative/voice/world servers, run `storyboard-os compass` to generate a Tool Compass (v2.6+) progressive discovery gateway config.',
+        'Air-gapped Storyboard OS MCP server (10 C3-safe tools + 4 guided prompts). All file operations stay confined inside the configured workspace. On large boards (25+ frames), call storyboard_inspect_subgraph first to inspect a bounded causal cone before pitching edits. To suggest edits, ALWAYS use storyboard_propose_patch with 2 to 4 genuinely distinct contrastive variants (add_frame operations may omit position and size — the deterministic DAG layout governor hydrates collision-free coordinates automatically); never mutate .storyboard.json packs directly (Feature Pass C3).',
     },
   );
 
@@ -174,7 +191,66 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 2. storyboard_validate ─────────────────────────────────────────────────
+  // ── 2. storyboard_inspect_subgraph (Steering Governor v1.8.0) ──────────────
+  server.registerTool(
+    'storyboard_inspect_subgraph',
+    {
+      title: 'Inspect Bounded Storyboard Subgraph (Causal Cone)',
+      description:
+        'Slice a bounded 1..3-hop causal cone (plus immediate branch siblings, upstream entry conditions, and downstream state consumers) around 1..20 focusFrameIds without flooding context. Emits full-board canonicalBoardDigest ready for storyboard_propose_patch.',
+      inputSchema: z.object({
+        packPath: z.string().min(1).describe('Path to a .storyboard.json Project Pack inside the workspace.'),
+        focusFrameIds: z.array(z.string().min(1)).min(1).max(20).describe('1 to 20 focus frame IDs anchoring the subgraph cone.'),
+        hopRadius: z.number().int().min(1).max(3).optional().describe('Hop radius (1..3, default: 1).'),
+        upstreamHops: z.number().int().min(0).max(3).optional().describe('Override upstream reverse-BFS hop radius (0..3).'),
+        downstreamHops: z.number().int().min(0).max(3).optional().describe('Override downstream forward-BFS hop radius (0..3).'),
+        traversalMode: z.enum(['causal_cone', 'undirected']).optional().describe('Default: causal_cone.'),
+        includeBranchSiblings: z.boolean().optional().describe('Include 1-hop sibling branches of direct parent choice nodes (default: true).'),
+        statusFilter: z.array(z.string().min(1)).optional().describe('Optional status allowlist for non-focus frames (post-traversal, never path-severing).'),
+        maxFrames: z.number().int().min(1).max(100).optional().describe('Maximum frames returned (default: 40, max: 100).'),
+        sequenceId: z.string().min(1).optional().describe('Optional sequence ID for Cinematic multi-sequence packs.'),
+      }),
+      outputSchema: GenericRecordOutput,
+      annotations: {
+        title: 'Inspect Bounded Storyboard Subgraph (Causal Cone)',
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async ({
+      packPath,
+      focusFrameIds,
+      hopRadius,
+      upstreamHops,
+      downstreamHops,
+      traversalMode,
+      includeBranchSiblings,
+      statusFilter,
+      maxFrames,
+      sequenceId,
+    }) => {
+      try {
+        const res = runInspectSubgraph(sandbox, packPath, {
+          focusFrameIds,
+          hopRadius: hopRadius as SubgraphHopRadius | undefined,
+          upstreamHops: upstreamHops as 0 | SubgraphHopRadius | undefined,
+          downstreamHops: downstreamHops as 0 | SubgraphHopRadius | undefined,
+          traversalMode: traversalMode as SubgraphTraversalMode | undefined,
+          includeBranchSiblings,
+          statusFilter,
+          maxFrames,
+          sequenceId,
+        });
+        return toolSuccess({ ...res });
+      } catch (err) {
+        return toolFailure(err);
+      }
+    },
+  );
+
+  // ── 3. storyboard_validate ─────────────────────────────────────────────────
   server.registerTool(
     'storyboard_validate',
     {
@@ -203,7 +279,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 3. storyboard_signals ──────────────────────────────────────────────────
+  // ── 4. storyboard_signals ──────────────────────────────────────────────────
   server.registerTool(
     'storyboard_signals',
     {
@@ -232,7 +308,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 4. storyboard_diff ─────────────────────────────────────────────────────
+  // ── 5. storyboard_diff ─────────────────────────────────────────────────────
   server.registerTool(
     'storyboard_diff',
     {
@@ -262,7 +338,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 5. storyboard_handoff ──────────────────────────────────────────────────
+  // ── 6. storyboard_handoff ──────────────────────────────────────────────────
   server.registerTool(
     'storyboard_handoff',
     {
@@ -299,12 +375,12 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 6. storyboard_compile ──────────────────────────────────────────────────
+  // ── 7. storyboard_compile ──────────────────────────────────────────────────
   server.registerTool(
     'storyboard_compile',
     {
       title: 'Post-C4 Engine & Script Compiler',
-      description: 'Compile a schema-valid C4 Handoff JSON (never a Project Pack or Patch Proposal) into Godot .tres, World Forge, Marketing tasks/CSV, Unreal Sequencer, OpenTimelineIO (.otio), Fountain (.fountain), or Final Draft (.fdx).',
+      description: 'Compile a schema-valid C4 Handoff JSON (never a Project Pack or Patch Proposal) into Godot .tres, World Forge v1.1, Marketing tasks/CSV, Unreal Sequencer, OpenTimelineIO (.otio), Fountain (.fountain), or Final Draft (.fdx).',
       inputSchema: z.object({
         handoffPath: z.string().min(1),
         domain: DomainEnum,
@@ -338,7 +414,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 7. storyboard_list_templates ───────────────────────────────────────────
+  // ── 8. storyboard_list_templates ───────────────────────────────────────────
   server.registerTool(
     'storyboard_list_templates',
     {
@@ -362,7 +438,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 8. storyboard_init_pack ────────────────────────────────────────────────
+  // ── 9. storyboard_init_pack ────────────────────────────────────────────────
   server.registerTool(
     'storyboard_init_pack',
     {
@@ -402,16 +478,17 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     },
   );
 
-  // ── 9. storyboard_propose_patch (Feature Pass C3 — ZERO direct mutation!) ──
+  // ── 10. storyboard_propose_patch (Feature Pass C3 — ZERO direct mutation!) ─
   server.registerTool(
     'storyboard_propose_patch',
     {
       title: 'Propose Contrastive Storyboard Patch (Feature Pass C3)',
       description:
-        'Dry-run simulate and generate a Feature Pass C3 .storyboard-patch.json Contrastive Patch Proposal with 2 to 4 distinct structural alternatives for human review. Never mutates the source Project Pack.',
+        'Dry-run simulate, auto-layout unpositioned add_frame nodes via deterministic Kahn DAG + AABB collision sweep, and generate a Feature Pass C3 .storyboard-patch.json Contrastive Patch Proposal (2..4 variants with optional personaId & stanceLabel) for human review. Never mutates the source Project Pack.',
       inputSchema: z.object({
         packPath: z.string().min(1),
         variants: z.array(PatchVariantInputSchema).min(2).max(4),
+        proposalId: z.string().min(1).max(80).optional(),
         authorNote: z.string().optional(),
         sequenceId: z.string().min(1).optional(),
         outPath: z.string().min(1).optional(),
@@ -426,17 +503,20 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         openWorldHint: false,
       },
     },
-    async ({ packPath, variants, authorNote, sequenceId, outPath, overwrite }) => {
+    async ({ packPath, variants, proposalId, authorNote, sequenceId, outPath, overwrite }) => {
       try {
         const normalizedVariants: PatchVariantInput[] = variants.map(v => ({
           variantId: v.variantId,
           label: v.label,
           rationale: v.rationale,
           tradeOffs: v.tradeOffs,
-          operations: v.operations as unknown as readonly PatchOperation[],
+          ...(v.personaId !== undefined ? { personaId: v.personaId } : {}),
+          ...(v.stanceLabel !== undefined ? { stanceLabel: v.stanceLabel } : {}),
+          operations: v.operations as unknown as readonly HydratablePatchOperation[],
         }));
         const res = runPatchPropose(sandbox, packPath, {
           variants: normalizedVariants,
+          proposalId,
           authorNote,
           sequenceId,
           outPath,
@@ -447,6 +527,116 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         return toolFailure(err);
       }
     },
+  );
+
+  // ── 4 Guided Steering Governor Prompts ─────────────────────────────────────
+
+  server.registerPrompt(
+    'storyboard_audit_readiness',
+    {
+      title: 'Audit Storyboard Readiness & Critical Path',
+      description: 'Guided 3-step readiness, validation, and risk-signal audit for any Storyboard OS Project Pack.',
+      argsSchema: {
+        packPath: z.string().min(1).describe('Path to the .storyboard.json Project Pack.'),
+        sequenceId: z.string().min(1).optional().describe('Optional sequence ID for Cinematic packs.'),
+      },
+    },
+    ({ packPath, sequenceId }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text:
+              `Audit the Storyboard OS Project Pack at "${packPath}"${sequenceId ? ` (sequenceId: "${sequenceId}")` : ''}:\n` +
+              `1. Call \`storyboard_inspect\` to record domain, frameCount, density, and canonicalBoardDigest.\n` +
+              `2. Call \`storyboard_validate\` and \`storyboard_signals\` to surface structural violations, blocked gates, SCC loops, or missing specs.\n` +
+              `3. Summarize the top blockers with exact frame/connection IDs and recommend whether the board is ready for \`storyboard_handoff\` + \`storyboard_compile\`.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'storyboard_unblock_gates',
+    {
+      title: 'Unblock Storyboard Gates with Contrastive C3 Variants',
+      description: 'Inspect blocked beats/gates in a bounded causal cone and propose 2..4 contrastive C3 fixes.',
+      argsSchema: {
+        packPath: z.string().min(1).describe('Path to the .storyboard.json Project Pack.'),
+        focusFrameIds: z.string().optional().describe('Comma-separated blocked frame IDs (optional; discovered via storyboard_signals if omitted).'),
+      },
+    },
+    ({ packPath, focusFrameIds }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text:
+              `Unblock domain gates in "${packPath}":\n` +
+              `1. ${focusFrameIds ? `Start with focus frames [${focusFrameIds}].` : 'Call `storyboard_signals` to identify blocked or partial frame IDs.'}\n` +
+              `2. Call \`storyboard_inspect_subgraph\` (hopRadius=2, traversalMode="causal_cone") around the blocked frame IDs to inspect upstream entry conditions and downstream state consumers.\n` +
+              `3. Call \`storyboard_propose_patch\` with 2 to 4 genuinely distinct C3 structural alternatives (keep card titles <=80 chars and summaries <=140 chars single-line per C2; omit position/size on add_frame to let the auto-layout governor place nodes cleanly).`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'storyboard_branch_contrast',
+    {
+      title: 'Pitch Contrastive Narrative / Campaign Branches',
+      description: 'Slice the causal cone around a choice/pivot node and pitch 2..4 persona-tagged C3 structural branches.',
+      argsSchema: {
+        packPath: z.string().min(1).describe('Path to the .storyboard.json Project Pack.'),
+        focusFrameId: z.string().min(1).describe('Pivot or choice frame ID to branch from.'),
+      },
+    },
+    ({ packPath, focusFrameId }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text:
+              `Design contrastive structural branches from frame "${focusFrameId}" in "${packPath}":\n` +
+              `1. Call \`storyboard_inspect_subgraph\` with focusFrameIds=["${focusFrameId}"], hopRadius=2, includeBranchSiblings=true.\n` +
+              `2. If \`@mcptoolshop/sensor-dramaturg\` is connected, run \`dramaturg_critique_subgraph\` and \`dramaturg_pitch_variants\`; otherwise draft 2 to 4 contrastive variants tagged with \`personaId\` and \`stanceLabel\`.\n` +
+              `3. Submit the variants to \`storyboard_propose_patch\` so the author can compare them side-by-side in the PatchReviewDrawer without mutating the pack directly.`,
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    'storyboard_table_read_prep',
+    {
+      title: 'Prepare Table-Read & Engine Compilation Pipeline',
+      description: 'Verify table-read / production readiness, export C4 Handoff JSON, and compile downstream scripts or cues.',
+      argsSchema: {
+        packPath: z.string().min(1).describe('Path to the .storyboard.json Project Pack.'),
+        sequenceId: z.string().min(1).optional().describe('Optional sequence ID for Cinematic packs.'),
+      },
+    },
+    ({ packPath, sequenceId }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text:
+              `Prepare "${packPath}"${sequenceId ? ` (sequence "${sequenceId}")` : ''} for table-read and Post-C4 compilation:\n` +
+              `1. Call \`storyboard_signals\` and \`storyboard_validate\` to confirm zero blocking issues.\n` +
+              `2. Export the C4 Handoff JSON via \`storyboard_handoff\` (never feed a Project Pack directly to compilers).\n` +
+              `3. Compile the Handoff JSON via \`storyboard_compile\` (Fountain / Final Draft .fdx for Screenplay, OpenTimelineIO .otio / Unreal Sequencer for Cinematic, World Forge v1.1 / Godot .tres for RPG, or Tasks JSON/CSV for Marketing), and optionally pair with \`dramaturg_table_read\` + Voice Soundboard \`voice_dialogue\`.`,
+          },
+        },
+      ],
+    }),
   );
 
   // ── Read-Only MCP Resources ────────────────────────────────────────────────

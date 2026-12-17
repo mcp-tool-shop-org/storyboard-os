@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-17
+
+### Internal OS Steering Governor, Zero-Egress Folder Live-Watch, WCAG 2.1 AA Contrast Polarity, OpenTimelineIO (`.otio`) & World Forge `v1.1.0` Spatial Bindings (PRs #94–#95)
+
+Tests: **1,585 → 1,610** across **100** files (15/15 test workspaces passing enforced V8 coverage thresholds). Packages: **10** published `@storyboard-os/*` packages (`1.8.0` synchronized) + Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os@1.8.0`. Dependabot alerts: **0**.
+
+### Added
+
+- **Steering Governor Bounded Subgraph Windowing (`@storyboard-os/core`, `@storyboard-os/sidecar`, `@storyboard-os/mcp`):**
+  - Added zero-dependency `inspectSubgraph(board, options)` (`causal_cone` split directed BFS + 1-hop branch siblings or `undirected` spatial mode, non-severing post-traversal `statusFilter`, deterministic role-priority truncation, full-board `canonicalBoardDigest` + memoization `subgraphDigest`, upstream entry conditions, and downstream state consumers).
+  - Exposed via `storyboard-os inspect <pack> --focus <ids> --hops 1..3` and **10th MCP tool** `storyboard_inspect_subgraph` (`readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false`).
+- **Deterministic 6-Stage DAG Auto-Layout & C3 Persona Metadata (`@storyboard-os/core`):**
+  - Added `autoLayoutFrames`, `hydrateVariantOperationsLayout`, and `hydratePatchProposalLayout` (parent-cluster normalization, cycle-safe Tarjan SCC condensation, Kahn longest-path layering, 2-pass barycenter crossing reduction, incremental vs. full placement, and 8px-snapped AABB collision sweep) allowing `add_frame` operations in `storyboard_propose_patch` to omit `position` and `size`.
+  - Extended `PatchVariant` (`storyboard-patch.schema.json` triplet) with optional `personaId` (`^[a-z0-9]+(?:[-_][a-z0-9]+)*$`) and `stanceLabel` (`1..40` single-line chars), plus `proposalId`.
+- **4 Guided MCP Prompts & Companion Sidekick Compass Registration (`@storyboard-os/mcp`, `@storyboard-os/sidecar`):**
+  - Registered `storyboard_audit_readiness`, `storyboard_unblock_gates`, `storyboard_branch_contrast`, and `storyboard_table_read_prep` on `@storyboard-os/mcp`.
+  - Registered `dramaturg` (`@mcptoolshop/sensor-dramaturg`) in `CREATIVE_STUDIO_SERVER_IDS` and `creative-worlds` / `full-creative` Tool Compass presets.
+- **Zero-Egress Chromium `"Link Folder"` Live-Watch & Multi-Proposal Queue (`@storyboard-os/app-shell` + all 4 vertical apps):**
+  - Added `createWorkspaceFolderWatcher` and `useWorkspaceFolderWatch` (`UNLINKED | LINKING | WATCHING | PAUSED_HIDDEN | SAVING_BOARD | ERROR_BACKOFF | PERMISSION_PROMPT_REQUIRED`, single-flight `1500 ms` `setTimeout`, `visibilitychange` pause + `0ms` resume, post-close OS `(lastModified, size, digest)` `selfWriteLedger`, `2 MB` patch ceiling, `(lastModified DESC, createdAt DESC, filename ASC)` queue switcher, `consumedProposalIds`, and Undo digest-restore re-activation) while keeping `connect-src 'none'` CSP intact.
+  - Upgraded `PatchReviewDrawer` with WCAG 2.1 AA `[personaId]` / `[stanceLabel]` chips and `1 of N pending` switcher, and `TopologyToolbar` with live folder watch & pending badge indicators across RPG, Marketing, Cinematic, and Screenplay boards.
+- **Post-C4 OpenTimelineIO (`.otio`) & `WorldForgePack v1.1.0` Spatial Bindings (`#94`, `#95`):**
+  - Added zero-dependency `compileToOpenTimelineIoJson` (`Timeline.1` / `Stack.1` / `Track.1` / `Clip.1` / `Marker.2` / `RationalTime.1`) in `@storyboard-os/cinematic-domain` (`--target otio`, closing `#77`), plus `#74` (`nest-density.fuzz.test.ts`) and `#76` (`launchReadiness.test.ts`).
+  - Expanded `compileHandoffToWorldForgePack` (`schemaVersion: '1.1.0'`) in `@storyboard-os/rpg-domain` with `zones` (2.5D strata + `player_spawn` / `npc` / `merchant` / `item` / `enemy` placements), `triggers`, `encounters` (`engineFidelity` across AI RPG Engine, Unreal 5, Godot 4), `gates`, `playerStart`, `traceability`, and `advisories` while keeping v1.7.0 top-level fields 100% backward-compatible.
+  - Enforced WCAG 2.1 AA badge contrast polarity (`pickBadgeTextColor` + `resolveBadgeColors` with `1.39%` dead-zone escalation), blocking `codecov.yml` (`85%` project / `80%` patch), SHA-pinned `codeql.yml`, CycloneDX SBOM CI dry-run, and `pa11y` `WCAG2AA` GitHub Pages verification (`#94`).
+
 ## [1.7.0] - 2026-12-13
 
 ### Tool Compass `v2.6.0+` Progressive MCP Gateway & Client Snippet Integration (PR #91 + Release)

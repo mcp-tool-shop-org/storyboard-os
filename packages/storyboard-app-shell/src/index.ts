@@ -73,6 +73,7 @@ export type {
   TopologyOption,
   TopologyBannerMessage,
   TopologyUndoControls,
+  TopologyWorkspaceWatchControls,
   TopologyToolbarProps,
 } from './TopologyToolbar';
 
@@ -83,18 +84,39 @@ export type {
 } from './patchReview';
 
 export {
+  WORKSPACE_WATCH_POLL_MS,
+  MAX_PATCH_FILE_BYTES,
   isFileSystemAccessSupported,
+  isDirectoryAccessSupported,
   pickLocalJsonFileWithFsa,
+  pickWorkspaceDirectoryWithFsa,
   saveLocalJsonFile,
+  createWorkspaceFolderWatcher,
 } from './fsaBridge';
 export type {
   FileSystemWritableLike,
+  FileLikeSnapshot,
   FileSystemFileHandleLike,
+  FsaPermissionState,
+  FileSystemDirectoryHandleLike,
   FsaWindowLike,
+  VisibilityDocumentLike,
   PickLocalJsonResult,
   OpenLocalJsonResult,
   SaveLocalJsonResult,
+  PickWorkspaceDirectoryResult,
+  WorkspaceWatchState,
+  DiscoveredPatchProposal,
+  WorkspaceWatchSnapshot,
+  WorkspaceFolderWatcherOptions,
+  WorkspaceFolderWatcher,
 } from './fsaBridge';
+
+export { useWorkspaceFolderWatch } from './useWorkspaceFolderWatch';
+export type {
+  UseWorkspaceFolderWatchOptions,
+  WorkspaceWatchControls,
+} from './useWorkspaceFolderWatch';
 
 export { PatchReviewDrawer } from './PatchReviewDrawer';
 export type { PatchReviewDrawerProps } from './PatchReviewDrawer';

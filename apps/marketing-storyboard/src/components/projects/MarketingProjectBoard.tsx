@@ -29,7 +29,7 @@ import {
   type MarketingStoryboardProject,
   type MarketingTopologyResult,
 } from '@storyboard-os/marketing-domain';
-import { measureBoardDensity } from '@storyboard-os/core';
+import { canonicalBoardDigest, measureBoardDensity } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
 import { projectPackFilename } from '@storyboard-os/storage';
 import {
@@ -38,6 +38,7 @@ import {
   PatchReviewDrawer,
   saveLocalJsonFile,
   useProjectHistory,
+  useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
   type TopologyBannerMessage,
 } from '@storyboard-os/app-shell';
@@ -233,6 +234,19 @@ function MarketingProjectBoardInner() {
     [project],
   );
 
+  const activeDigest = useMemo(
+    () => (project ? canonicalBoardDigest(project.storyboard) : null),
+    [project],
+  );
+
+  const folderWatch = useWorkspaceFolderWatch({
+    domain: 'marketing',
+    projectId: project?.id ?? null,
+    activeBoardDigest: activeDigest,
+    packFilename: project ? projectPackFilename(project.title, `marketing-${project.id}`) : null,
+    serializePack: () => (projectRef.current ? serializeMarketingProjectPack(projectRef.current) : null),
+  });
+
   const topology = useMemo(() => {
     if (!density) return undefined;
     return {
@@ -255,6 +269,16 @@ function MarketingProjectBoardInner() {
       onRemoveConnection: handleRemoveConnection,
       onOpenPatchReview: () => setShowPatchDrawer(true),
       onSavePackToDisk: handleSavePackToDisk,
+      workspaceWatch: {
+        supported: folderWatch.supported,
+        state: folderWatch.snapshot.state,
+        folderName: folderWatch.snapshot.folderName,
+        pendingCount: folderWatch.snapshot.pendingProposals.length,
+        staleDigestCount: folderWatch.snapshot.staleDigestCount,
+        onLinkFolder: () => { void folderWatch.linkFolder(); },
+        onUnlinkFolder: folderWatch.unlinkFolder,
+        onReauthorizeFolder: () => { void folderWatch.reauthorizeFolder(); },
+      },
     };
   }, [
     density,
@@ -272,6 +296,7 @@ function MarketingProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    folderWatch,
   ]);
 
   if (loading) {
@@ -310,9 +335,14 @@ function MarketingProjectBoardInner() {
         <PatchReviewDrawer
           domain="marketing"
           currentBoard={project.storyboard}
-          onAcceptVariant={(nextBoard, variantId) => {
+          pendingProposals={folderWatch.snapshot.pendingProposals}
+          activeProposalIndex={folderWatch.activeProposalIndex}
+          onSelectProposalIndex={folderWatch.setActiveProposalIndex}
+          onDismissProposal={folderWatch.markConsumed}
+          onAcceptVariant={(nextBoard, variantId, proposalId) => {
             const current = projectRef.current;
             if (!current) return;
+            if (proposalId) folderWatch.markConsumed(proposalId);
             commit({
               ...current,
               updatedAt: new Date().toISOString(),

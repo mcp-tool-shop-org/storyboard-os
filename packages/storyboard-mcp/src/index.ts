@@ -7,10 +7,12 @@ export { VERSION } from './version';
 export {
   MCP_SERVER_NAME,
   MCP_TOOL_NAMES,
+  MCP_PROMPT_NAMES,
   createStoryboardMcpServer,
 } from './server';
 export type {
   McpToolName,
+  McpPromptName,
   StoryboardMcpServerOptions,
 } from './server';
 

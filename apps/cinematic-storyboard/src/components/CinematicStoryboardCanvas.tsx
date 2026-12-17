@@ -32,6 +32,7 @@ import {
     type TopologyBannerMessage,
     type TopologyOption,
     type TopologyUndoControls,
+    type TopologyWorkspaceWatchControls,
 } from '@storyboard-os/app-shell';
 import {
     getCinematicFrameBadges,
@@ -162,6 +163,7 @@ interface Props {
         onRemoveConnection: (connectionId: string) => boolean;
         onOpenPatchReview?: () => void;
         onSavePackToDisk?: () => void;
+        workspaceWatch?: TopologyWorkspaceWatchControls;
     };
 }
 
@@ -526,6 +528,7 @@ function CinematicStoryboardCanvasInner({
                             }}
                             onOpenPatchReview={topology.onOpenPatchReview}
                             onSavePackToDisk={topology.onSavePackToDisk}
+                            workspaceWatch={topology.workspaceWatch}
                         />
                     )}
                 </div>

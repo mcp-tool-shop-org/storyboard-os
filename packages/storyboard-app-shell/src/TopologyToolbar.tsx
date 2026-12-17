@@ -13,6 +13,7 @@
 import { useState } from 'react';
 import type React from 'react';
 import { statusColors, textColors, type BoardDensity } from '@storyboard-os/core';
+import type { WorkspaceWatchState } from './fsaBridge';
 
 export interface TopologyOption<TValue extends string = string> {
   readonly value: TValue;
@@ -31,6 +32,17 @@ export interface TopologyUndoControls {
   readonly redoDepth: number;
   readonly onUndo: () => void;
   readonly onRedo: () => void;
+}
+
+export interface TopologyWorkspaceWatchControls {
+  readonly supported: boolean;
+  readonly state: WorkspaceWatchState;
+  readonly folderName: string | null;
+  readonly pendingCount: number;
+  readonly staleDigestCount: number;
+  readonly onLinkFolder: () => void;
+  readonly onUnlinkFolder: () => void;
+  readonly onReauthorizeFolder: () => void;
 }
 
 export interface TopologyToolbarProps<
@@ -68,6 +80,8 @@ export interface TopologyToolbarProps<
   readonly onOpenPatchReview?: () => void;
   /** Optional progressive File System Access / Blob pack saver. */
   readonly onSavePackToDisk?: () => void;
+  /** Optional v1.8.0 zero-egress File System Access directory live-watch controls. */
+  readonly workspaceWatch?: TopologyWorkspaceWatchControls;
 }
 
 const SELECT: React.CSSProperties = {
@@ -138,6 +152,7 @@ export function TopologyToolbar<
   onDeleteSelected,
   onOpenPatchReview,
   onSavePackToDisk,
+  workspaceWatch,
 }: TopologyToolbarProps<TFrameType, TConnType>) {
   const [frameType, setFrameType] = useState<TFrameType>(
     defaultFrameType ?? frameTypeOptions[0]?.value,
@@ -333,7 +348,7 @@ export function TopologyToolbar<
           </span>
         )}
 
-        {(onOpenPatchReview || onSavePackToDisk) && (
+        {(onOpenPatchReview || onSavePackToDisk || (workspaceWatch && workspaceWatch.supported)) && (
           <span
             style={{
               display: 'inline-flex',
@@ -349,9 +364,9 @@ export function TopologyToolbar<
                 type="button"
                 onClick={onOpenPatchReview}
                 title="Open a .storyboard-patch.json contrastive proposal for side-by-side review"
-                style={BTN}
+                style={workspaceWatch && workspaceWatch.pendingCount > 0 ? BTN_ACCENT : BTN}
               >
-                Review Patch
+                Review Patch{workspaceWatch && workspaceWatch.pendingCount > 0 ? ` (${workspaceWatch.pendingCount})` : ''}
               </button>
             )}
             {onSavePackToDisk && (
@@ -363,6 +378,36 @@ export function TopologyToolbar<
               >
                 Save Pack
               </button>
+            )}
+            {workspaceWatch && workspaceWatch.supported && (
+              workspaceWatch.state === 'PERMISSION_PROMPT_REQUIRED' ? (
+                <button
+                  type="button"
+                  onClick={workspaceWatch.onReauthorizeFolder}
+                  title="Workspace folder permission expired; click to re-authorize read/write access"
+                  style={BTN_DANGER}
+                >
+                  Re-authorize Folder
+                </button>
+              ) : workspaceWatch.state === 'UNLINKED' || workspaceWatch.state === 'LINKING' ? (
+                <button
+                  type="button"
+                  onClick={workspaceWatch.onLinkFolder}
+                  title="Link a local workspace folder (zero-egress File System Access API) to auto-detect .storyboard-patch.json proposals and sync .storyboard.json"
+                  style={BTN}
+                >
+                  Link Folder
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={workspaceWatch.onUnlinkFolder}
+                  title={`Watching "${workspaceWatch.folderName ?? 'folder'}" (${workspaceWatch.state}${workspaceWatch.staleDigestCount > 0 ? ` · ${workspaceWatch.staleDigestCount} stale` : ''}) — click to unlink`}
+                  style={BTN_ACCENT}
+                >
+                  ● {workspaceWatch.folderName ?? 'Linked'}
+                </button>
+              )
             )}
           </span>
         )}

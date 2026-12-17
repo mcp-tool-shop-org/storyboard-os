@@ -36,7 +36,7 @@ import type { FrameBasicsPatch } from '../../lib/storyboard/project';
 import type { StoryboardFrameType, StoryboardConnectionType } from '../../lib/storyboard/schema';
 import { addBeatBlocked, densityBanner, topologyOpBanner, type TopologyBanner } from '../../lib/storyboard/topology';
 import StoryboardCanvas, { type SaveStatus } from '../StoryboardCanvas';
-import { measureBoardDensity, textColors } from '@storyboard-os/core';
+import { canonicalBoardDigest, measureBoardDensity, textColors } from '@storyboard-os/core';
 import { findSpawnPosition } from '@storyboard-os/canvas';
 import { projectPackFilename } from '@storyboard-os/storage';
 import {
@@ -44,6 +44,7 @@ import {
   PatchReviewDrawer,
   saveLocalJsonFile,
   useProjectHistory,
+  useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
 } from '@storyboard-os/app-shell';
 import CorruptStoreRecovery from './CorruptStoreRecovery';
@@ -251,6 +252,17 @@ function ProjectBoardInner() {
     () => (project ? measureBoardDensity(project.storyboard) : undefined),
     [project],
   );
+  const activeDigest = useMemo(
+    () => (project ? canonicalBoardDigest(project.storyboard) : null),
+    [project],
+  );
+  const folderWatch = useWorkspaceFolderWatch({
+    domain: 'rpg',
+    projectId: project?.id ?? null,
+    activeBoardDigest: activeDigest,
+    packFilename: project ? projectPackFilename(project.title, `rpg-${project.id}`) : null,
+    serializePack: () => (projectRef.current ? serializeRpgProjectPack(projectRef.current) : null),
+  });
   const banner = useMemo(
     () => topoBanner ?? (density ? densityBanner(density) : null),
     [topoBanner, density],
@@ -277,6 +289,16 @@ function ProjectBoardInner() {
       onRemoveConnection: handleRemoveConnection,
       onOpenPatchReview: () => setShowPatchDrawer(true),
       onSavePackToDisk: handleSavePackToDisk,
+      workspaceWatch: {
+        supported: folderWatch.supported,
+        state: folderWatch.snapshot.state,
+        folderName: folderWatch.snapshot.folderName,
+        pendingCount: folderWatch.snapshot.pendingProposals.length,
+        staleDigestCount: folderWatch.snapshot.staleDigestCount,
+        onLinkFolder: () => { void folderWatch.linkFolder(); },
+        onUnlinkFolder: folderWatch.unlinkFolder,
+        onReauthorizeFolder: () => { void folderWatch.reauthorizeFolder(); },
+      },
     };
   }, [
     density,
@@ -294,6 +316,7 @@ function ProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    folderWatch,
   ]);
 
   // ── Render states ──────────────────────────────────────────────────────────
@@ -342,9 +365,14 @@ function ProjectBoardInner() {
         <PatchReviewDrawer
           domain="rpg"
           currentBoard={project.storyboard}
-          onAcceptVariant={(nextBoard, variantId) => {
+          pendingProposals={folderWatch.snapshot.pendingProposals}
+          activeProposalIndex={folderWatch.activeProposalIndex}
+          onSelectProposalIndex={folderWatch.setActiveProposalIndex}
+          onDismissProposal={folderWatch.markConsumed}
+          onAcceptVariant={(nextBoard, variantId, proposalId) => {
             const current = projectRef.current;
             if (!current) return;
+            if (proposalId) folderWatch.markConsumed(proposalId);
             commit({
               ...current,
               updatedAt: new Date().toISOString(),

@@ -17,6 +17,9 @@ Zero external npm dependencies (Node `>=22.13` built-ins only). Every file path 
 # Inspect pack metadata, domain, frame/connection counts, and canonical digest
 npx @storyboard-os/sidecar inspect ./quest.storyboard.json --json
 
+# Slice a bounded 1..3-hop causal-cone subgraph around focus frames on large boards
+npx @storyboard-os/sidecar inspect ./quest.storyboard.json --focus beat-choice-1 --hops 2 --json
+
 # Run structural + domain validation across any of the 4 verticals
 npx @storyboard-os/sidecar validate ./quest.storyboard.json --json
 
@@ -81,8 +84,9 @@ npx @storyboard-os/mcp --workspace ./my-storyboards --allow-write
 
 Every tool declares `inputSchema`, `outputSchema` (`structuredContent`), and non-contradictory 4-hint `ToolAnnotations`:
 
-- **Read-only tools:** `storyboard_inspect`, `storyboard_validate`, `storyboard_signals`, `storyboard_diff`, `storyboard_list_templates`
-- **Export & proposal tools (write only when `--allow-write` is enabled):** `storyboard_handoff`, `storyboard_compile`, `storyboard_init_pack`, `storyboard_propose_patch`
+- **Read-only tools (6):** `storyboard_inspect`, `storyboard_inspect_subgraph`, `storyboard_validate`, `storyboard_signals`, `storyboard_diff`, `storyboard_list_templates`
+- **Export & proposal tools (4 — write only when `--allow-write` is enabled):** `storyboard_handoff`, `storyboard_compile` (incl. OpenTimelineIO `.otio` and World Forge `v1.1.0`), `storyboard_init_pack`, `storyboard_propose_patch` (auto-hydrates omitted `position`/`size` on `add_frame` via deterministic Kahn DAG + AABB collision sweep; supports `personaId` & `stanceLabel`)
+- **Guided MCP prompts (4):** `storyboard_audit_readiness`, `storyboard_unblock_gates`, `storyboard_branch_contrast`, `storyboard_table_read_prep`
 - **Read-only resources:** `storyboard://templates` and `storyboard://schemas/{artifact}`
 - **Intentionally absent:** There is **no** pack-mutating `apply_patch` tool in `@storyboard-os/mcp`. An AI agent can inspect packs, run diagnostics, and propose 2–4 distinct structural alternatives as `.storyboard-patch.json` — only the human author commits a variant.
 
@@ -104,11 +108,10 @@ npx @storyboard-os/sidecar compass --mode full-creative --embedder npu \
 
 ## Browser round-trip (`PatchReviewDrawer` & File System Access)
 
-1. Export or save your project from any vertical `/projects/board` using **Save Pack** (uses Chromium's progressive `showSaveFilePicker` handle retention in secure contexts and falls back cleanly to Blob downloads elsewhere).
-2. Run `storyboard-os` or connect your MCP client to `@storyboard-os/mcp --workspace <folder>` to inspect signals or generate a `.storyboard-patch.json` proposal with 2–4 contrastive variants.
-3. Click **Review Patch** on the board toolbar to open **`PatchReviewDrawer`**:
-   - Loads `.storyboard-patch.json` via `showOpenFilePicker` or `<input type="file">` with zero network calls.
-   - Verifies domain, Cinematic `targetStoryboardId` (when targeting a sequence), and `basePackDigest` (displaying a staleness banner if the board changed since simulation).
-   - Displays Variant A / B / C / D side-by-side with rationale, trade-offs, live re-simulated frame/connection diffs, and post-patch density.
+1. Export or save your project from any vertical `/projects/board` using **Save Pack** — or click **Link Folder** (Chromium secure contexts via `showDirectoryPicker`) to watch a local directory single-flight every `1500 ms` (pausing automatically when the browser tab is hidden and preserving strict `connect-src 'none'` CSP with zero sockets).
+2. Run `storyboard-os`, `@storyboard-os/mcp --workspace <folder>`, or `@mcptoolshop/sensor-dramaturg` to inspect bounded causal cones (`storyboard_inspect_subgraph`) and generate `.storyboard-patch.json` proposals with 2–4 contrastive variants.
+3. Click **Review Patch** (which highlights pending queue counts when a folder is linked) to open **`PatchReviewDrawer`**:
+   - Displays incoming proposals from the linked folder (`1 of N pending` queue switcher) or loads `.storyboard-patch.json` manually via `showOpenFilePicker` / `<input type="file">`.
+   - Renders WCAG 2.1 AA `[personaId]` and `[stanceLabel]` badges above each variant alongside live re-simulated diffs and post-patch density.
    - Clicking **Accept & Commit to Undo Stack** commits the chosen variant as a **single** step on `useProjectHistory` so one `Ctrl+Z` reverts the entire patch cleanly.
 4. Dropping a `.storyboard-patch.json` into **Import Pack** is explicitly blocked with `PATCH_PROPOSAL_REQUIRES_REVIEW` so proposals can never overwrite a project without side-by-side review.

@@ -28,7 +28,7 @@ The list is grouped by file. For each location, the table shows what string to g
 |---|---|---|
 | Quick Start code block | `pnpm test       # runs all package` | test count |
 | Quick Start code block | `pnpm build      # builds all 4 apps` | page count, app count |
-| Status block | `1601/1601 tests passing` | test count |
+| Status block | `1610/1610 tests passing` | test count |
 | Status block | `107/107 pages built` | page count |
 | Status block | `10 published packages · 4 apps` | package count, app count |
 
@@ -48,9 +48,9 @@ CHANGELOG entries are **historical** by design — they record the snapshot **at
 | Section | Grep | Values |
 |---|---|---|
 | `hero.badge` | `Open source · v` (now sourced from root `package.json`) | version |
-| `hero.previews` → Verify card | `1601 tests · 107 pages · 4 apps` | test count, page count, app count |
-| `sections[0].features[last]` → title | `1601 tests, four verticals` | test count |
-| `sections[2].cards` → Verify before ship | `1601 tests + full build` and `10 packages · 4 apps · 107 pages` | all four |
+| `hero.previews` → Verify card | `1610 tests · 107 pages · 4 apps` | test count, page count, app count |
+| `sections[0].features[last]` → title | `1610 tests, four verticals` | test count |
+| `sections[2].cards` → Verify before ship | `1610 tests + full build` and `10 packages · 4 apps · 107 pages` | all four |
 
 The version badge auto-reads from root `package.json` via a JSON import at build time — bump `package.json` `version` and the hero badge follows automatically. Other snapshots in this file still require manual updates; AUTOGEN-NOTE comments above each block document the verify commands.
 
@@ -58,7 +58,7 @@ The version badge auto-reads from root `package.json` via a JSON import at build
 
 | Section | Grep | Values |
 |---|---|---|
-| "Verify the build" prose | `Runs all 1601 tests + builds all 107 pages` | test count, page count |
+| "Verify the build" prose | `Runs all 1610 tests + builds all 107 pages` | test count, page count |
 
 ### Phase closeout docs — `docs/*-closeout.md`
 

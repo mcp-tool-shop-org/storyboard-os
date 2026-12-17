@@ -137,3 +137,35 @@ export type {
   PatchProposalValidationResult,
   ApplyPatchResult,
 } from './patchProposal';
+
+export { inspectSubgraph } from './inspectSubgraph';
+export type {
+  SubgraphHopRadius,
+  SubgraphTraversalMode,
+  SubgraphNodeRole,
+  SubgraphStateExtractor,
+  InspectSubgraphOptions,
+  UpstreamEntryCondition,
+  DownstreamStateConsumer,
+  AnnotatedSubgraphFrame,
+  InspectedSubgraph,
+} from './inspectSubgraph';
+
+export {
+  autoLayoutFrames,
+  hydrateVariantOperationsLayout,
+  hydratePatchProposalLayout,
+} from './autoLayout';
+export type {
+  FramePoint,
+  FrameSize,
+  FrameRect,
+  MinimalLayoutFrame,
+  MinimalLayoutConnection,
+  AutoLayoutOptions,
+  AutoLayoutResult,
+  HydratableAddFrameDraft,
+  HydratablePatchOperation,
+  HydratablePatchVariant,
+  HydratablePatchProposal,
+} from './autoLayout';
