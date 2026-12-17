@@ -84,6 +84,10 @@
           "path": ".github/scripts/publish-package.sh"
         },
         {
+          "hash": "c1fe5e050edcf19384b84cbadc38601eb594cd75a5d2bb5aaa6f1c087df34286",
+          "path": ".github/security-insights.yml"
+        },
+        {
           "hash": "e02825a0bb74e1093ba73c86d6dff3005093fd30242649aea61ea413a5662703",
           "path": ".github/workflows/ci.yml"
         },
@@ -3816,12 +3820,16 @@
           "path": "docs/schemas/storyboard.schema.json"
         },
         {
-          "hash": "86cd160ac7fa9defed0c3ce396fb18240fc32c0eb9bbbfd68c88d2af8ed9544e",
+          "hash": "cc08fe5656d98e20fa6c523aff65bffa5a99b2aec8b9ae4a9c4ebb34875619d4",
           "path": "docs/snapshot-checklist.md"
         },
         {
           "hash": "e16789d06d7a96c53528232c49cf1701d4f0b1790513b2999c8b01d20facf982",
           "path": "docs/v1.6-execution-plan.md"
+        },
+        {
+          "hash": "683f970fa44f4185803ac9c267cf6d220ed463b7109365061803a16461aa38bb",
+          "path": "docs/vex/openvex.json"
         }
       ],
       "globs": [
@@ -7225,35 +7233,35 @@
           "path": "LICENSE"
         },
         {
-          "hash": "20a004d0531b67f912a3e112590c1a516212800e98a086c5739a6712137e92ef",
+          "hash": "c044d17061429886fa1499c4aafe5c7a2f110a710a694ee9f0598fefe7a4ce6b",
           "path": "README.es.md"
         },
         {
-          "hash": "0e288c0b4f706491777b64ca57e3c43d99390dec9505e19a239fa5638e4e6c73",
+          "hash": "7ed8cea26dcdc8f43c66b173870a9dedee9d9db57b7ebbb25dd683efe5733197",
           "path": "README.fr.md"
         },
         {
-          "hash": "425087f3355d75977898310339e49c15bd45e43c5d1d9c4e3abc60a529b86dd0",
+          "hash": "0e0cfa5ea46e4a3194fc7a5c64b9989cf48b67368b8ab23c9affdaa377e4acd6",
           "path": "README.hi.md"
         },
         {
-          "hash": "1c23871b53ee3eef2280c6726050e1610db4992fba69c1196ba6cbda71793c2e",
+          "hash": "32152fced7c2be9be434b79f8db6ad0eef89a48047fbc554005112ed206456b2",
           "path": "README.it.md"
         },
         {
-          "hash": "4c6b0229cd8ce3b8e0a9a232e0ef9c237c4378a4026267563c4906508b0df891",
+          "hash": "7603343914c48c904dd17529baea7b3edcf0ee4ed1613e7e96f6d02bd70776ee",
           "path": "README.ja.md"
         },
         {
-          "hash": "4cc9b70b4275a6e79ff62d822c4c2ee812034358a1f3ab45fafd26fb38a4359c",
+          "hash": "690da26d4e5c7984c15d821a4ed403b96707b3236a0f874ec738f32340a9f0bc",
           "path": "README.md"
         },
         {
-          "hash": "ad01a6efeab113ea1097303a2b31d0d6479458b38505483379d7976c4f1434cc",
+          "hash": "be4af38597e685489e8b2e7c824ec11dafe3c3340d506c44f41d524c144c212b",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "2dd8e463945d17bd8db03fc503fdd6b32e98a7b18f55968b9fe92ab75e988a8c",
+          "hash": "3d73e7215f1eaf67211b3ec9c76faff469d3ca9ae891cfa39a6e9929da759e9f",
           "path": "README.zh.md"
         },
         {
@@ -7261,16 +7269,20 @@
           "path": "ROADMAP.md"
         },
         {
-          "hash": "a0010fe8a4d34924ce9e11fbb6ce40c6819dd100838dd0e600983a1a805d9a2f",
+          "hash": "a78a2f86aa9e9b7867f4d78ae4622676993da01c61f32bd2259a1ca0f78f8dde",
           "path": "SCORECARD.md"
         },
         {
-          "hash": "eeb3d32cf6b9c4fef57b6fa865b3910ee51b6b6e5647581d5266fda49bfb730d",
+          "hash": "8ae80dce0e0900f1edd97089e848dbb9555a354b2eb996aa0dc224995b1d5569",
           "path": "SECURITY.md"
         },
         {
           "hash": "56ead491813b9dbef3ea7e21b79ac42f8a51f577e4a5e1e8af3a3da6ac7b9f12",
           "path": "SHIP_GATE.md"
+        },
+        {
+          "hash": "91333feee32ee10342aa95669eb2c723bdd2f2aa0f0697cbe73426186aa8400e",
+          "path": "SUPPORT.md"
         },
         {
           "hash": "32ee0a7b17c4b2443d24d00757524e0ccbf1b17ed10b0b8411416d6b85325270",
@@ -11045,7 +11057,7 @@
           "exports": [
             "compileHandoffToWorldForgePack"
           ],
-          "hash": "bd8c89424e15bb5eff98f9cdcb8b1974495594828b7f510d1d382405007a853c",
+          "hash": "17adc24422ffbafa730c81fa2071f03518d11baee4a5f6ede1f45439ef349e1b",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
@@ -13797,11 +13809,11 @@
           "path": "site/src/content/docs/handbook/cinematic-storyboard.md"
         },
         {
-          "hash": "1ae88b62ffd093bc34670261a646ad1281b6404c86a7b1b000cd36cb8689a1de",
+          "hash": "c7b6ee3d33122d6fc64ed4e44f031083c7f4ba7a7ab40be335ad3bf0202d76f8",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "1b0a80667a330c309bad5fbf0847aac648768bf79349e36d4fd979662f88d885",
+          "hash": "39511a596860125bb20c05230420c19a4c0bb2ae0700d711a62c3237d7505a18",
           "path": "site/src/content/docs/handbook/handoff-json.md"
         },
         {
@@ -13821,7 +13833,7 @@
           "path": "site/src/content/docs/handbook/screenplay-storyboard.md"
         },
         {
-          "hash": "1f74fd46f97dccd22f1d049dbdd9834169959a8c91acfac2e56431ce5dc1642e",
+          "hash": "e021d20d1b68dbd052aedaf5ac7fed90979b516b1ea49ef83674f6f0d90c2d13",
           "path": "site/src/content/docs/handbook/sidecar-and-mcp.md"
         },
         {
@@ -13934,7 +13946,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ba1c8f3e43322e04a8489c1bca1f7b7c713054982df23540df16f7eb84475fea",
+          "hash": "116bee5e531c6f5b1810d9bf1d31ce45a963427fa18056a1bb1b371051c69894",
           "importNames": [
             {
               "form": "import",
@@ -14577,25 +14589,25 @@
             {
               "in": "runSingleFlightScan",
               "kind": "catch",
-              "line": 533
+              "line": 535
             },
             {
               "in": "runSingleFlightScan",
               "kind": "catch",
-              "line": 556
+              "line": 558
             },
             {
               "in": "reauthorize",
               "kind": "catch",
-              "line": 671
+              "line": 674
             },
             {
               "in": "saveBoardToWorkspace",
               "kind": "catch",
-              "line": 729
+              "line": 746
             }
           ],
-          "hash": "53b5c5770dc9121f104155cbd1887136b61ab642142458c10d01df43c122c3ee",
+          "hash": "b4e2e15f9a1d485e701e8e9bd86fc7c8ff5392a1c3a32431935a3615ae4e90e1",
           "importNames": [
             {
               "form": "import",
@@ -14737,7 +14749,7 @@
           "path": "packages/storyboard-app-shell/src/packFileIo.ts"
         },
         {
-          "hash": "2ec300ccbc95ecdd8627e5e8224afebad9af8e20208e62913cc1bdfaaacb5d71",
+          "hash": "94d5b19b298139c4c1cab97b552f5b4c367d685017b17aca361fce2d4e02c717",
           "importNames": [
             {
               "form": "import",
@@ -23382,8 +23394,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "981edbcca5770ce57e9dcdc2fd5db1d8dffaa442",
-    "tracked": 522
+    "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
+    "tracked": 525
   },
   "landings": [
     {

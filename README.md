@@ -124,7 +124,7 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1610 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1611 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
@@ -134,7 +134,7 @@ pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
 pnpm dev:marketing    # starts marketing-storyboard
 pnpm dev:cinematic    # starts cinematic-storyboard
 pnpm dev:screenplay   # starts screenplay-storyboard
-pnpm test             # runs all package + app tests (1610 tests)
+pnpm test             # runs all package + app tests (1611 tests)
 pnpm build            # builds all 4 apps (107 pages)
 pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
@@ -171,7 +171,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1610 tests, 107 pages, 10 published packages, 4 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1611 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm build                      # pages built (count from Astro output)
@@ -181,7 +181,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ```
 v1.8.0 — Steering Governor (bounded subgraph windowing, DAG auto-layout, 4 guided MCP prompts, zero-egress FSA folder live-watch, World Forge v1.1 spatial bindings)
-1610/1610 tests passing
+1611/1611 tests passing
 107/107 pages built
 10 published packages · 4 apps
 ```

@@ -1,0 +1,74 @@
+header:
+  schema-version: 1.0.0
+  expiration-date: '2027-12-17T00:00:00.000Z'
+  last-updated: '2026-12-17'
+  last-reviewed: '2026-12-17'
+  project-url: https://github.com/mcp-tool-shop-org/storyboard-os
+  project-release: '1.8.0'
+  changelog: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/CHANGELOG.md
+  license: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/LICENSE
+project-lifecycle:
+  status: active
+  bug-fixes-only: false
+  core-maintainers:
+    - https://github.com/mcp-tool-shop
+contribution-policy:
+  accepts-pull-requests: true
+  accepts-automated-pull-requests: true
+  contributing-policy: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/CONTRIBUTING.md
+  code-of-conduct: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/CODE_OF_CONDUCT.md
+documentation:
+  quickstart-guide: https://mcp-tool-shop-org.github.io/storyboard-os/handbook/getting-started/
+  detailed-guide: https://mcp-tool-shop-org.github.io/storyboard-os/handbook/
+  signature-verification: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/SECURITY.md#verifying-releases-provenance--sbom
+distribution-points:
+  - https://www.npmjs.com/package/@storyboard-os/mcp
+  - https://github.com/mcp-tool-shop-org/storyboard-os/releases
+security-artifacts:
+  threat-model:
+    threat-model-created: true
+    evidence-url:
+      - https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/SECURITY.md#security-assurance-case
+  self-assessment:
+    self-assessment-created: true
+    evidence-url:
+      - https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/SCORECARD.md
+      - https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/SHIP_GATE.md
+security-testing:
+  - tool-type: sast
+    tool-name: CodeQL
+    tool-url: https://codeql.github.com/
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+  - tool-type: sca
+    tool-name: Dependabot & pnpm audit
+    tool-url: https://docs.github.com/en/code-security/dependabot
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+  - tool-type: fuzzer
+    tool-name: fast-check
+    tool-url: https://fast-check.dev/
+    integration:
+      ad-hoc: false
+      ci: true
+      before-release: true
+security-contacts:
+  - type: url
+    value: https://github.com/mcp-tool-shop-org/storyboard-os/security/advisories/new
+    primary: true
+vulnerability-reporting:
+  accepts-vulnerability-reports: true
+  security-policy: https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/SECURITY.md
+  bug-bounty-available: false
+dependencies:
+  third-party-packages: true
+  dependencies-lists:
+    - https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/pnpm-lock.yaml
+  sbom:
+    - sbom-format: CycloneDX
+      sbom-file: https://github.com/mcp-tool-shop-org/storyboard-os/releases/latest/download/storyboard-os.cdx.json
+      sbom-Creation: release

@@ -65,7 +65,7 @@ The table below maps Storyboard OS's primary security claims and trust boundarie
 | Security Claim | Threat / Trust Boundary | Implemented Controls | Automated Verification Evidence |
 |---|---|---|---|
 | **Zero runtime network egress (both planes)** | Untrusted authored data exfiltrated via fetch/XHR/beacons, localhost bridges, or MCP network calls | Static HTML/JS output; zero telemetry SDKs; `<meta http-equiv="Content-Security-Policy">` (`connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`) on all 33 vertical `.astro` pages; stdio-only MCP v2 server (`openWorldHint: false`); GitHub Pages TLS 1.2+ / HSTS | `pnpm build` across all 4 apps (107 pages); `check:site-dist`; `packages/storyboard-mcp/src/server.test.ts`; CodeQL JS/TS analysis on every PR and `main` |
-| **XSS & markup-injection resistance** | Malicious strings planted via browser storage, crafted `.storyboard.json` packs, or compiled `.fountain`/`.fdx`/`.csv`/`.tres` artifacts | Plain-text React/Konva rendering (zero raw HTML injection); OWASP Spreadsheet Formula Injection neutralization in Marketing CSV; XML 1.0 illegal control-char & surrogate stripping with zero `<!DOCTYPE>` in Final Draft `.fdx`; linear-time Fountain delimiter escaper; validation seawalls before hydration | 1,580 Vitest tests across 95 files; `compile.fuzz.test.ts` + domain `*.fuzz.test.ts`; CodeQL JS/TS + Actions static analysis; enforced V8 coverage (`>= 80%` branches / `>= 90%` statements on all 11 packages; `>= 80%` branches on all 4 app libraries) |
+| **XSS & markup-injection resistance** | Malicious strings planted via browser storage, crafted `.storyboard.json` packs, or compiled `.fountain`/`.fdx`/`.csv`/`.tres` artifacts | Plain-text React/Konva rendering (zero raw HTML injection); OWASP Spreadsheet Formula Injection neutralization in Marketing CSV; XML 1.0 illegal control-char & surrogate stripping with zero `<!DOCTYPE>` in Final Draft `.fdx`; linear-time Fountain delimiter escaper; validation seawalls before hydration | 1,611 Vitest tests across 95+ files; `compile.fuzz.test.ts` + domain `*.fuzz.test.ts`; CodeQL JS/TS + Actions static analysis; enforced V8 coverage (`>= 80%` branches / `>= 90%` statements on all 11 packages; `>= 80%` branches on all 4 app libraries) |
 | **C3 & C4 authority boundaries** | Silent AI board auto-wiring, confusion between one-way Handoff JSONs (`formatVersion: 1 \| 3`), Contrastive Patch Proposals (`.storyboard-patch.json`), and lossless Project Packs (`schemaVersion: 1`), or cross-vertical pack injection | `parseProjectPack()` rejects handoffs (`HANDOFF_NOT_PROJECT_PACK`), patch proposals (`PATCH_PROPOSAL_REQUIRES_REVIEW`), and domain mismatches; Post-C4 compile gates reject Project Packs (`COMPILE_WRONG_ARTIFACT_KIND`); `@storyboard-os/mcp` exposes zero pack-mutating tool in code; `PatchReviewDrawer` requires explicit human choice of `2..4` variants onto the 50-step Undo stack | `packages/storyboard-storage/src/storage.test.ts` + `storage.fuzz.test.ts`; `packages/storyboard-core/src/graph.fuzz.test.ts`; `packages/storyboard-app-shell/src/patchReview.test.ts`; `packages/storyboard-mcp/src/server.test.ts`; all 4 apps' `projectStorage.test.ts` |
 | **Local CLI/MCP filesystem confinement** | Path traversal (`../`), symlink escape, NUL byte injection, accidental reads/writes to `.git/`, `.env*`, or `node_modules/`, oversized JSON DoS, or secret leakage in stderr logs | `WorkspaceSandbox` resolves canonical paths via `fs.realpath`, blocks traversal/symlink escapes and sensitive directories/files, enforces a 10 MiB payload cap, defaults read-only (`--allow-write` & `--allow-overwrite` opt-in), redacts token/key patterns on stderr, and masks stack traces unless `--debug` | `packages/storyboard-sidecar/src/sidecar.test.ts` + `confinement-and-c3.fuzz.test.ts` (`fast-check`); `packages/storyboard-mcp/src/server.test.ts` |
 | **Parser crash, ReDoS & browser store resilience** | Crafted/truncated JSON, corrupt IndexedDB records, `QuotaExceededError`, or future schema versions crashing the UI or corrupting sibling projects | No-throw validators across all packages; linear-time sanitizers; corrupt-record quarantine; `STORE_CORRUPT` write refusal; `NEWER_SCHEMA` soft-sanitize; non-destructive one-time RPG `localStorage` migration | 10-package `fast-check` property-based fuzz suites; `fake-indexeddb` integration & failure-injection tests; CodeQL ReDoS queries |
@@ -88,7 +88,7 @@ npm audit signatures
 Inspect a package's OIDC publisher identity and SLSA provenance predicate directly on npm:
 
 ```bash
-npm view @storyboard-os/core@1.7.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
+npm view @storyboard-os/core@1.8.0 --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log({ _npmUser: d._npmUser, attestations: d.dist.attestations });"
 ```
 
 Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and `predicateType: "https://slsa.dev/provenance/v1"`.
@@ -98,17 +98,21 @@ Expected values: `_npmUser: "GitHub Actions <npm-oidc-no-reply@github.com>"` and
 Download `storyboard-os.cdx.json` from the matching [GitHub Release](https://github.com/mcp-tool-shop-org/storyboard-os/releases) (or via GitHub CLI):
 
 ```bash
-gh release download v1.7.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
+gh release download v1.8.0 --repo mcp-tool-shop-org/storyboard-os --pattern "storyboard-os.cdx.json"
 ```
 
 ### 3. Reproduce a release build from the signed git tag
 
 ```bash
-git clone --branch v1.7.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
+git clone --branch v1.8.0 --depth 1 https://github.com/mcp-tool-shop-org/storyboard-os.git
 cd storyboard-os
 pnpm install --frozen-lockfile
 pnpm run verify
 ```
+
+### 4. Vulnerability Exploitability eXchange (VEX) Policy
+
+Machine-readable OpenVEX v0.2.0 exploitability statements live at [`docs/vex/openvex.json`](docs/vex/openvex.json) (see also [`.github/security-insights.yml`](.github/security-insights.yml) and [`SUPPORT.md`](SUPPORT.md)). Whenever a transitive advisory is triaged as `not_affected` (for example, build-only devDependencies absent from the zero-dependency runtime tarballs), an OpenVEX statement with an explicit `justification` (`component_not_present` or `vulnerable_code_not_in_execute_path`) is recorded in `docs/vex/openvex.json`; affected runtime advisories ship a patched minor/patch release within the SLAs above.
 
 ---
 

@@ -119,44 +119,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 5,
+      "added": 3,
       "assigned": 0,
-      "changed": 61,
+      "changed": 18,
       "moved": 0,
-      "parts": 18,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-core/src/autoLayout.test.ts and packages/storyboard-core/src/inspectSubgraph.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-core/src/autoLayout.test.ts",
-          "packages/storyboard-core/src/inspectSubgraph.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-core/src/autoLayout.test.ts and packages/storyboard-core/src/inspectSubgraph.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/storyboard-core/src/autoLayout.test.ts",
-          "packages/storyboard-core/src/inspectSubgraph.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "5 files added and 61 changed content, across 18 parts.",
+        "sentence": "Nothing structural changed since 2026-12-17; 3 files added and 18 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c8aa9a42f3551653aa07897f8adb3c5a29693215",
-      "generatedAt": "2026-12-17T15:23:51.690Z"
+      "commit": "981edbcca5770ce57e9dcdc2fd5db1d8dffaa442",
+      "generatedAt": "2026-12-17T16:07:52.398Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -192,10 +174,10 @@
   ],
   "changesTogetherNote": [
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "981edbcca5770ce57e9dcdc2fd5db1d8dffaa442",
+  "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
   "defaultBranch": "main",
   "derived": "20 parts, mostly TypeScript (308 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
@@ -962,7 +944,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-17T16:07:52.398Z",
+  "generatedAt": "2026-12-17T18:28:31.381Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "65 reads go to a path their caller passes, not to this repository.",
