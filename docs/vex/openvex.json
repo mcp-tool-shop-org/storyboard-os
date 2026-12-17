@@ -9,23 +9,23 @@
     {
       "vulnerability": {
         "name": "OSPS-BASELINE-VEX-BASELINE",
-        "description": "Baseline OpenVEX v0.2.0 document establishing machine-readable exploitability statements for @storyboard-os/* packages (v1.8.0). Zero known exploitable runtime vulnerabilities exist as of 2026-12-17."
+        "description": "Baseline OpenVEX v0.2.0 document establishing machine-readable exploitability statements for @storyboard-os/* packages (v1.8.1). Zero known exploitable runtime vulnerabilities exist as of 2026-12-17."
       },
       "products": [
-        { "@id": "pkg:npm/%40storyboard-os/core@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/routing@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/storage@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/canvas@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/rpg-domain@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/marketing-domain@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/cinematic-domain@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/screenplay-domain@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/sidecar@1.8.0" },
-        { "@id": "pkg:npm/%40storyboard-os/mcp@1.8.0" }
+        { "@id": "pkg:npm/%40storyboard-os/core@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/routing@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/storage@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/canvas@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/rpg-domain@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/marketing-domain@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/cinematic-domain@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/screenplay-domain@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/sidecar@1.8.1" },
+        { "@id": "pkg:npm/%40storyboard-os/mcp@1.8.1" }
       ],
       "status": "not_affected",
       "justification": "vulnerable_code_not_present",
-      "impact_statement": "Verified via unsuppressed pnpm audit --audit-level=moderate, CodeQL JS/TS static analysis, CycloneDX SBOM inspection, and SLSA v1 OIDC provenance on v1.8.0."
+      "impact_statement": "Verified via unsuppressed pnpm audit --audit-level=moderate, CodeQL JS/TS static analysis, CycloneDX SBOM inspection, and SLSA v1 OIDC provenance on v1.8.1."
     }
   ]
 }

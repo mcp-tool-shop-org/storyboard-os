@@ -119,26 +119,46 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 4,
       "assigned": 0,
-      "changed": 18,
+      "changed": 31,
       "moved": 0,
-      "parts": 6,
+      "parts": 15,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/storyboard-app-shell/src/saltglassPhase5.test.ts, packages/storyboard-mcp/src/saltglassC4.test.ts and packages/storyboard-storage/src/coalesce.saltglass.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "packages/storyboard-storage/src/coalesce.saltglass.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/saltglassPhase5.test.ts, packages/storyboard-mcp/src/saltglassC4.test.ts and packages/storyboard-storage/src/coalesce.saltglass.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
+          "packages/storyboard-mcp/src/saltglassC4.test.ts",
+          "packages/storyboard-storage/src/coalesce.saltglass.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-17; 3 files added and 18 changed content.",
+        "sentence": "4 files added and 31 changed content, across 15 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "981edbcca5770ce57e9dcdc2fd5db1d8dffaa442",
-      "generatedAt": "2026-12-17T16:07:52.398Z"
+      "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
+      "generatedAt": "2026-12-17T18:28:31.381Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -177,9 +197,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
+  "commit": "852db90f075db565aae99867edeac292706219af",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (308 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (312 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -259,7 +279,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -274,7 +294,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-routing",
@@ -289,7 +309,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -357,6 +377,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
+        "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -379,19 +400,21 @@
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
+        "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts",
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 96,
-      "runsMore": 165,
+      "runsCount": 99,
+      "runsMore": 168,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -477,7 +500,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-canvas",
@@ -492,7 +515,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "storyboard-routing",
@@ -507,7 +530,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 0,
-          "files": 9
+          "files": 11
         }
       ],
       "runs": [
@@ -575,6 +598,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
+        "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
         "packages/storyboard-canvas/src/canvas.fuzz.test.ts",
         "packages/storyboard-canvas/src/densityChip.test.ts",
@@ -597,17 +621,19 @@
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
+        "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 94,
-      "runsMore": 162,
+      "runsCount": 97,
+      "runsMore": 165,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -751,7 +777,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 4,
-          "files": 7
+          "files": 8
         }
       ],
       "runs": [
@@ -807,7 +833,7 @@
         {
           "boundary": "storyboard-storage",
           "depth": 3,
-          "files": 7
+          "files": 8
         }
       ],
       "runs": [
@@ -944,7 +970,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-17T18:28:31.381Z",
+  "generatedAt": "2026-12-17T20:23:18.020Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "65 reads go to a path their caller passes, not to this repository.",
@@ -990,19 +1016,19 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 100,
+  "testFiles": 103,
   "testedBy": {
     "cinematic-storyboard-domain": 22,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 13,
+    "storyboard-app-shell": 14,
     "storyboard-canvas": 14,
-    "storyboard-core": 59,
-    "storyboard-mcp": 1,
+    "storyboard-core": 60,
+    "storyboard-mcp": 2,
     "storyboard-routing": 3,
-    "storyboard-sidecar": 4,
-    "storyboard-storage": 6
+    "storyboard-sidecar": 5,
+    "storyboard-storage": 7
   },
   "testedCodeParts": 11,
   "unnamedWrites": 4,

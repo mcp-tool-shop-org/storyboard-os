@@ -124,7 +124,7 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1611 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1624 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
@@ -134,7 +134,7 @@ pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
 pnpm dev:marketing    # starts marketing-storyboard
 pnpm dev:cinematic    # starts cinematic-storyboard
 pnpm dev:screenplay   # starts screenplay-storyboard
-pnpm test             # runs all package + app tests (1611 tests)
+pnpm test             # runs all package + app tests (1624 tests)
 pnpm build            # builds all 4 apps (107 pages)
 pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
@@ -171,7 +171,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1611 tests, 107 pages, 10 published packages, 4 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1624 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm build                      # pages built (count from Astro output)
@@ -180,8 +180,8 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
      See docs/snapshot-checklist.md for every doc location that holds these. -->
 
 ```
-v1.8.0 — Steering Governor (bounded subgraph windowing, DAG auto-layout, 4 guided MCP prompts, zero-egress FSA folder live-watch, World Forge v1.1 spatial bindings)
-1611/1611 tests passing
+v1.8.1 — Single-flight IndexedDB Rapid-Undo write coalescing + Project Saltglass cross-vertical verification suites
+1624/1624 tests passing
 107/107 pages built
 10 published packages · 4 apps
 ```
@@ -201,6 +201,7 @@ v1.8.0 — Steering Governor (bounded subgraph windowing, DAG auto-layout, 4 gui
 | v1.6.0 | Tier-0 graph CRUD & 50-step Undo/Redo (`TopologyToolbar`), Marketing Forward-DAG + Tarjan SCC, undoable Cinematic reels, **Screenplay fourth vertical** (Table-Read + Fountain 1.1 & Final Draft `.fdx`), **@storyboard-os/sidecar** CLI, **@storyboard-os/mcp** v2 stdio server + Official MCP Registry `server.json`, and browser **PatchReviewDrawer** + progressive FSA bridge | ✅ |
 | v1.7.0 | **Tool Compass `v2.6.0+` progressive MCP gateway** — `WorkspaceSandbox`-confined `storyboard-os compass` CLI (`creative-worlds` / `solo` / `full-creative` presets, Intel NPU `127.0.0.1:11491` profile, C3 read-only defaults) and `@storyboard-os/mcp` client snippet builders | ✅ |
 | v1.8.0 | **Internal OS Steering Governor** — bounded `inspectSubgraph` (`storyboard_inspect_subgraph`), deterministic Kahn DAG + Tarjan SCC + AABB auto-layout on unpositioned `add_frame` C3 patches, 4 guided MCP prompts, persona/stance chips & multi-proposal queue in `PatchReviewDrawer`, zero-egress Chromium `"Link Folder"` live-watch (`connect-src 'none'` preserved), and `WorldForgePack v1.1.0` spatial bindings | ✅ |
+| v1.8.1 | **Single-Flight IndexedDB Write Coalescing & Project Saltglass Verification** — zero-delay `createSingleFlightWriteQueue` (1-In-Flight + 1-Latest-Pending-Slot cutting Rapid-Undo IDB writes by 72.0%) plus end-to-end Saltglass storage, WCAG 2.1 AA / cyclic DAG / 50-step Undo, and 4-vertical Post-C4 MCP compile suites | ✅ |
 
 ---
 
