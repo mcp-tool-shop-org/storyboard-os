@@ -356,6 +356,8 @@ export function createWorkspaceFolderWatcher(
   let dirHandle: FileSystemDirectoryHandleLike | null = null;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let scanInFlight: Promise<WorkspaceWatchSnapshot> | null = null;
+  let saveInFlight: Promise<boolean> | null = null;
+  let pendingSave: { filename: string; canonicalJsonText: string; digest: string } | null = null;
   let consecutiveErrors = 0;
   let lastError: string | null = null;
   let disposed = false;
@@ -638,6 +640,7 @@ export function createWorkspaceFolderWatcher(
 
     unlink(): void {
       clearTimer();
+      pendingSave = null;
       dirHandle = null;
       seenPatches.clear();
       selfWriteLedger.clear();
@@ -698,49 +701,69 @@ export function createWorkspaceFolderWatcher(
       if (!dirHandle || disposed) return false;
       if (state === 'PERMISSION_PROMPT_REQUIRED' || state === 'UNLINKED') return false;
 
+      pendingSave = { filename, canonicalJsonText, digest };
+      if (saveInFlight) {
+        return saveInFlight;
+      }
+
       const prevState = state;
       clearTimer();
       state = 'SAVING_BOARD';
       emit();
 
-      try {
-        const boardFileHandle = await dirHandle.getFileHandle(filename, { create: true });
-        const bytes = new TextEncoder().encode(canonicalJsonText);
-        const writable = await boardFileHandle.createWritable();
-        await writable.write(bytes);
-        await writable.close();
+      saveInFlight = (async () => {
+        try {
+          while (pendingSave !== null) {
+            const next = pendingSave;
+            pendingSave = null;
+            if (!dirHandle || disposed) return false;
 
-        // Record exact post-close OS-assigned mtime + byte size + digest to prevent self-trigger loops
-        const committedFile = await boardFileHandle.getFile();
-        selfWriteLedger.set(boardFileHandle.name, {
-          lastModified: typeof committedFile.lastModified === 'number' ? committedFile.lastModified : 0,
-          size: typeof committedFile.size === 'number' ? committedFile.size : bytes.byteLength,
-          digest,
-        });
+            const boardFileHandle = await dirHandle.getFileHandle(next.filename, { create: true });
+            const bytes = new TextEncoder().encode(next.canonicalJsonText);
+            const writable = await boardFileHandle.createWritable();
+            await writable.write(bytes);
+            await writable.close();
 
-        activeBoardDigest = digest;
-        recomputeQueuesFromCache();
-        state = doc?.visibilityState === 'hidden' ? 'PAUSED_HIDDEN' : 'WATCHING';
-        emit();
-        if (state === 'WATCHING') {
-          scheduleNext(pollMs);
-        }
-        return true;
-      } catch (err) {
-        if (isPermissionError(err)) {
-          state = 'PERMISSION_PROMPT_REQUIRED';
-          lastError = 'Permission required to auto-save Project Pack into linked folder.';
+            // Record exact post-close OS-assigned mtime + byte size + digest to prevent self-trigger loops
+            const committedFile = await boardFileHandle.getFile();
+            selfWriteLedger.set(boardFileHandle.name, {
+              lastModified:
+                typeof committedFile.lastModified === 'number' ? committedFile.lastModified : 0,
+              size: typeof committedFile.size === 'number' ? committedFile.size : bytes.byteLength,
+              digest: next.digest,
+            });
+
+            activeBoardDigest = next.digest;
+          }
+
+          recomputeQueuesFromCache();
+          state = doc?.visibilityState === 'hidden' ? 'PAUSED_HIDDEN' : 'WATCHING';
           emit();
+          if (state === 'WATCHING') {
+            scheduleNext(pollMs);
+          }
+          return true;
+        } catch (err) {
+          pendingSave = null;
+          if (isPermissionError(err)) {
+            state = 'PERMISSION_PROMPT_REQUIRED';
+            lastError = 'Permission required to auto-save Project Pack into linked folder.';
+            emit();
+            return false;
+          }
+          state = prevState === 'PAUSED_HIDDEN' ? 'PAUSED_HIDDEN' : 'ERROR_BACKOFF';
+          lastError = err instanceof Error ? err.message : String(err);
+          emit();
+          if (state === 'ERROR_BACKOFF') {
+            scheduleNext(pollMs * 2);
+          }
           return false;
+        } finally {
+          saveInFlight = null;
         }
-        state = prevState === 'PAUSED_HIDDEN' ? 'PAUSED_HIDDEN' : 'ERROR_BACKOFF';
-        lastError = err instanceof Error ? err.message : String(err);
-        emit();
-        if (state === 'ERROR_BACKOFF') {
-          scheduleNext(pollMs * 2);
-        }
-        return false;
-      }
+      })();
+
+      return saveInFlight;
     },
 
     async scanNow(): Promise<WorkspaceWatchSnapshot> {
@@ -749,6 +772,7 @@ export function createWorkspaceFolderWatcher(
 
     dispose(): void {
       disposed = true;
+      pendingSave = null;
       clearTimer();
       doc?.removeEventListener?.('visibilitychange', handleVisibilityChange);
     },
