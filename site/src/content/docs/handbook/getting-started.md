@@ -35,11 +35,11 @@ Only one `pnpm dev*` process is needed for the vertical you are trying. All four
 pnpm verify
 ```
 
-<!-- AUTOGEN-NOTE: Snapshot values (1585 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1601 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every doc location that holds these snapshots. -->
 
-Runs all 1585 tests + builds all 107 pages across all four apps. This is the gate before any commit.
+Runs all 1601 tests + builds all 107 pages across all four apps. This is the gate before any commit.
 
 ---
 

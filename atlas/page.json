@@ -119,26 +119,51 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 4,
       "assigned": 0,
-      "changed": 3,
+      "changed": 34,
       "moved": 0,
-      "parts": 2,
+      "parts": 14,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts and packages/storyboard-core/src/nest-density.fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
+          "packages/storyboard-core/src/nest-density.fuzz.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CodeQL (.github/workflows/codeql.yml) is a new door. It starts on a pull request to main; on a schedule (`23 4 * * 1`), Monday at 04:23 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/codeql.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts and packages/storyboard-core/src/nest-density.fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
+          "packages/storyboard-core/src/nest-density.fuzz.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-13; 3 files changed content.",
+        "sentence": "4 files added and 34 changed content, across 14 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "fb98536d09f76e055276e8bc7465a9c2b6629208",
-      "generatedAt": "2026-12-13T20:27:08.481Z"
+      "commit": "4b9a203dfc30b6ec23d65173a9650c30962614d4",
+      "generatedAt": "2026-12-13T20:30:28.240Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -177,9 +202,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4b9a203dfc30b6ec23d65173a9650c30962614d4",
+  "commit": "c8aa9a42f3551653aa07897f8adb3c5a29693215",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (300 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 6 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (303 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -219,7 +244,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 37
+          "files": 39
         },
         {
           "boundary": "marketing-storyboard",
@@ -269,7 +294,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-mcp",
@@ -311,6 +336,7 @@
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
         "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+        "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
         "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
         "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
         "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
@@ -370,6 +396,7 @@
         "packages/storyboard-core/src/density.test.ts",
         "packages/storyboard-core/src/graph.fuzz.test.ts",
         "packages/storyboard-core/src/graph.test.ts",
+        "packages/storyboard-core/src/nest-density.fuzz.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
         "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
@@ -386,8 +413,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 92,
-      "runsMore": 161,
+      "runsCount": 94,
+      "runsMore": 163,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -438,7 +465,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 0,
-          "files": 37
+          "files": 39
         },
         {
           "boundary": "marketing-storyboard",
@@ -483,7 +510,7 @@
         {
           "boundary": "storyboard-core",
           "depth": 0,
-          "files": 20
+          "files": 21
         },
         {
           "boundary": "storyboard-mcp",
@@ -525,6 +552,7 @@
         "packages/cinematic-storyboard-domain/src/beatStatus.test.ts",
         "packages/cinematic-storyboard-domain/src/cardBeat.test.ts",
         "packages/cinematic-storyboard-domain/src/cinematic.fuzz.test.ts",
+        "packages/cinematic-storyboard-domain/src/compileOpenTimelineIo.test.ts",
         "packages/cinematic-storyboard-domain/src/compileUnrealSequencer.test.ts",
         "packages/cinematic-storyboard-domain/src/contentGuards.test.ts",
         "packages/cinematic-storyboard-domain/src/frameSignals.test.ts",
@@ -584,6 +612,7 @@
         "packages/storyboard-core/src/density.test.ts",
         "packages/storyboard-core/src/graph.fuzz.test.ts",
         "packages/storyboard-core/src/graph.test.ts",
+        "packages/storyboard-core/src/nest-density.fuzz.test.ts",
         "packages/storyboard-core/src/nest.test.ts",
         "packages/storyboard-core/src/patchProposal.test.ts",
         "packages/storyboard-core/src/schema.lockstep.test.ts",
@@ -598,8 +627,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 90,
-      "runsMore": 158,
+      "runsCount": 92,
+      "runsMore": 160,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -645,6 +674,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 6 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/codeql.yml",
+      "id": ".github/workflows/codeql.yml",
+      "landings": [],
+      "name": "CodeQL",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "scans code with CodeQL"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main",
+        "on a schedule (`23 4 * * 1`), Monday at 04:23 UTC",
         "or by hand"
       ]
     },
@@ -700,7 +752,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 4,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -751,7 +803,7 @@
         {
           "boundary": "cinematic-storyboard-domain",
           "depth": 3,
-          "files": 21
+          "files": 22
         },
         {
           "boundary": "marketing-storyboard-domain",
@@ -913,7 +965,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-13T20:30:28.240Z",
+  "generatedAt": "2026-12-17T15:23:51.690Z",
   "limits": [
     "4 writes and 10 reads use paths built at run time and are not named here.",
     "24 reads go to a path their caller passes, not to this repository.",
@@ -956,15 +1008,15 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 96,
+  "testFiles": 98,
   "testedBy": {
-    "cinematic-storyboard-domain": 21,
+    "cinematic-storyboard-domain": 22,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 12,
+    "storyboard-app-shell": 13,
     "storyboard-canvas": 14,
-    "storyboard-core": 55,
+    "storyboard-core": 57,
     "storyboard-mcp": 1,
     "storyboard-routing": 3,
     "storyboard-sidecar": 4,

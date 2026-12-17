@@ -163,6 +163,17 @@ jobs:
       - name: Assert site dist artifacts
         run: pnpm run check:site-dist
 
+      - name: Dry-run CycloneDX SBOM generation
+        run: |
+          pnpm exec cyclonedx-npm \
+            --ignore-npm-errors \
+            --omit dev \
+            --output-format JSON \
+            --output-file /tmp/storyboard-os.cdx.json
+          test -s /tmp/storyboard-os.cdx.json
+          jq -e '.bomFormat == "CycloneDX"' /tmp/storyboard-os.cdx.json >/dev/null
+          rm -f /tmp/storyboard-os.cdx.json
+
       - name: Shipcheck gates
         run: |
           npx --yes @mcptoolshop/shipcheck@1.0.10 audit

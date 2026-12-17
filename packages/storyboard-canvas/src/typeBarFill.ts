@@ -13,6 +13,7 @@
 const TYPE_BAR_OPACITY = 0.85;
 const TYPE_BAR_LIGHT = '#ffffff';
 const TYPE_BAR_DARK = '#0b1120'; // surfaces.bgPage
+const TYPE_BAR_BLACK = '#000000';
 const AA_NORMAL = 4.5;
 
 function parseHex(hex: string): [number, number, number] | null {
@@ -70,5 +71,10 @@ export function typeBarLabelFill(accent: string, bg: string): string {
   const bar = composite(accentRgb, bgRgb, TYPE_BAR_OPACITY);
   const white = parseHex(TYPE_BAR_LIGHT)!;
   const navy = parseHex(TYPE_BAR_DARK)!;
-  return contrastRatio(white, bar) >= AA_NORMAL ? TYPE_BAR_LIGHT : TYPE_BAR_DARK;
+  const crWhite = contrastRatio(white, bar);
+  const crNavy = contrastRatio(navy, bar);
+  if (crWhite >= AA_NORMAL) return TYPE_BAR_LIGHT;
+  if (crNavy >= AA_NORMAL) return TYPE_BAR_DARK;
+  // Dead-zone escalation (L_bar in (0.1833, 0.1994)): escalate to pure #000000 (>= 4.66:1)
+  return TYPE_BAR_BLACK;
 }

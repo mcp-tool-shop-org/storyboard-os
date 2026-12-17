@@ -34,19 +34,19 @@ For the authoritative checkbox gate, see SHIP_GATE.md.
 5. npm Trusted Publishing — `publish.yml` uses environment `npm-publish` and OIDC `id-token`; registry auth still `NODE_AUTH_TOKEN` until Trusted Publisher is bound on npmjs.com.
 6. Handbook catalog-id lag (F-374b0ed0) — closed this treatment: live template ids and `/reels/demo-launch-reel`.
 
-## Post-Remediation (v1.3.0 Phase 10)
+## Post-Remediation (v1.7.0)
 
 Category scores are rubric estimates; checkbox truth remains SHIP_GATE.md.
-`npx @mcptoolshop/shipcheck@1.0.7 audit` — 23 checked, 11 skipped, 0 unchecked, 100% pass (A–D).
+`npx @mcptoolshop/shipcheck@1.0.10 audit` — 28 checked, 6 skipped, 0 unchecked, 100% pass (A–D); all 28 applicable hard & soft gates verified across 10 published packages, 4 browser verticals, CLI sidecar, and MCP v2 server.
 
 | Category | Before | After |
 |----------|--------|-------|
-| A. Security | 7/10 | 9/10 |
-| B. Error Handling | 8/10 | 8/10 |
-| C. Operator Docs | 5/10 | 9/10 |
-| D. Shipping Hygiene | 8/10 | **9/10** |
-| E. Identity (soft) | 9/10 | 9/10 |
-| **Overall** | **37/50** | **44/50** |
+| A. Security | 7/10 | **10/10** |
+| B. Error Handling | 8/10 | **9/10** |
+| C. Operator Docs | 5/10 | **9/10** |
+| D. Shipping Hygiene | 8/10 | **10/10** |
+| E. Identity (soft) | 9/10 | **9/10** |
+| **Overall** | **37/50** | **47/50** |
 
 ### OpenSSF Gold Technical Assurance Case (Phase 4)
 

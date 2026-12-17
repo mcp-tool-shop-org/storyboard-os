@@ -105,12 +105,14 @@ export function parseCompileInput(
 export function detectWrongArtifactKind(
   data: Record<string, unknown>,
 ): CompileGateIssue | null {
-  if (data.kind === 'storyboard-project-pack') {
+  if (data.kind === 'storyboard-project-pack' || data.kind === 'storyboard-patch-proposal') {
     return {
       code: 'COMPILE_WRONG_ARTIFACT_KIND',
       path: '/kind',
       message:
-        'Received a lossless .storyboard.json Project Pack instead of a downstream Handoff JSON artifact.',
+        data.kind === 'storyboard-patch-proposal'
+          ? 'Received a Feature Pass C3 .storyboard-patch.json Contrastive Patch Proposal instead of a downstream Handoff JSON artifact.'
+          : 'Received a lossless .storyboard.json Project Pack instead of a downstream Handoff JSON artifact.',
       hint: 'Generate a Handoff JSON export (formatVersion 1 or 3) from the project first, then pass that handoff to the compile adapter.',
       retryable: false,
     };

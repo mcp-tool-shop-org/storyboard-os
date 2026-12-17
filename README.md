@@ -26,7 +26,7 @@ A visual story-structure authoring platform for implementable narrative — ques
 |---|---|
 | `rpg-storyboard` | RPG quest / game narrative — implementation-ready authoring + Godot `.tres` |
 | `marketing-storyboard` | Campaign launch — Forward-DAG critical path, Tarjan SCC cycle detection, approval gates + CSV/JSON tasks |
-| `cinematic-storyboard` | Trailer / cutscene / explainer — production storyboarding, undoable custom reels + Unreal Sequencer JSON |
+| `cinematic-storyboard` | Trailer / cutscene / explainer — production storyboarding, undoable custom reels + Unreal Sequencer & OpenTimelineIO (`.otio`) JSON |
 | `screenplay-storyboard` | Screenplay structure — Table-Read signals, dual dialogue, page eighths + Fountain 1.1 & Final Draft `.fdx` |
 
 All four are products, not demos. None imports from the others.
@@ -67,7 +67,7 @@ Across all four verticals, an author can build a complete project from start to 
 | **Inline spec & progress tracking** | Edit all domain spec fields inline; check off checklists and test criteria in `project.progress` without mutating spec strings |
 | **Derived board signals** | RPG readiness (`STATE`/`SPEC`), Marketing Forward-DAG critical path + Tarjan SCC (`MARKETING_DEPENDENCY_CYCLE`), Cinematic production signals + undoable reels, Screenplay Table-Read signals (`P`) |
 | **Lossless Project Packs** | Export/import `.storyboard.json` (`schemaVersion: 1`) with progressive Chromium File System Access API support (`Save Pack`) and strict C3/C4 import seawalls |
-| **Portable C4 Handoffs & Post-C4 Compilers** | Regenerate live Markdown + schema-validated JSON (`formatVersion` 1 or 3), then compile strictly post-C4 to Godot 4, OWASP-safe CSV/JSON, Unreal Sequencer JSON, Fountain 1.1, or Final Draft v5 |
+| **Portable C4 Handoffs & Post-C4 Compilers** | Regenerate live Markdown + schema-validated JSON (`formatVersion` 1 or 3), then compile strictly post-C4 to Godot 4, OWASP-safe CSV/JSON, Unreal Sequencer & OpenTimelineIO (`.otio`) JSON, Fountain 1.1, or Final Draft v5 |
 | **Air-gapped CLI Sidecar & MCP v2** | Inspect, validate, signal-check, diff, compile, and propose 2–4 contrastive `.storyboard-patch.json` variants via `storyboard-os` or stdio-only `@storyboard-os/mcp`, then review and commit in browser `PatchReviewDrawer` |
 
 ---
@@ -82,7 +82,7 @@ Across all four verticals, an author can build a complete project from start to 
 | `@storyboard-os/canvas` | Konva canvas renderer: frames, connections, `ViewportHandle`, `findSpawnPosition`, `boardKey` autoFit, C2 glance badges, ARIA listbox. Pure Konva + React peers. |
 | `@storyboard-os/rpg-domain` | RPG game-authoring contract: 7 frame types, 3 templates, readiness model, topological handoff (`formatVersion: 1`), Post-C4 Godot `.tres` compiler, Tollhouse Ledger demo quest. |
 | `@storyboard-os/marketing-domain` | Marketing campaign-implementation contract: 9 frame types, Pre-Launch Forward Projection + Tarjan SCC cycle detection, approval gates, measurement loops, `formatVersion: 1` handoff, Post-C4 OWASP-safe CSV/JSON task compilers. |
-| `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, multi-sequence undoable reels, `formatVersion: 3` Production Brief, Post-C4 Unreal Sequencer JSON compiler. |
+| `@storyboard-os/cinematic-domain` | Cinematic production contract: 9 shot types, structured camera language, VFX/audio/continuity signals, multi-sequence undoable reels, `formatVersion: 3` Production Brief, Post-C4 Unreal Sequencer & OpenTimelineIO (`.otio`) JSON compilers. |
 | `@storyboard-os/screenplay-domain` | Screenplay structure contract: 8 frame types, 7 dramatic connection types, Table-Read signals, dual dialogue, script timing, 3 templates, `formatVersion: 1` handoff, Post-C4 Fountain 1.1 & Final Draft v5 (`.fdx`) compilers. |
 | `@storyboard-os/sidecar` | Air-gapped Node `>=22.13` CLI (`storyboard-os`) with `WorkspaceSandbox` confinement, structured exit codes (`0` through `3`), and 10 commands across all four verticals (including `compass` gateway generation). Zero external npm deps. |
 | `@storyboard-os/mcp` | Stdio-only MCP v2 server (`storyboard-os-mcp`, Official MCP Registry `io.github.mcp-tool-shop-org/storyboard-os`) exposing 9 C3-safe tools with 4-hint `ToolAnnotations`, read-only resources, and zero pack-mutation tool in code. |
@@ -124,7 +124,7 @@ See [`docs/architecture.md`](docs/architecture.md) for full detail.
 
 ## Quick Start
 
-<!-- AUTOGEN-NOTE: Snapshot values (1585 tests, 107 pages) below are manually updated.
+<!-- AUTOGEN-NOTE: Snapshot values (1601 tests, 107 pages) below are manually updated.
      Verify with: pnpm test (test count), pnpm build (page count).
      See docs/snapshot-checklist.md for every location that holds these snapshots. -->
 
@@ -134,7 +134,7 @@ pnpm dev              # starts rpg-storyboard at 127.0.0.1:4321
 pnpm dev:marketing    # starts marketing-storyboard
 pnpm dev:cinematic    # starts cinematic-storyboard
 pnpm dev:screenplay   # starts screenplay-storyboard
-pnpm test             # runs all package + app tests (1585 tests)
+pnpm test             # runs all package + app tests (1601 tests)
 pnpm build            # builds all 4 apps (107 pages)
 pnpm verify           # SPDX + docs + build + versions + pack + check + test + apps
 ```
@@ -171,7 +171,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ## Status
 
-<!-- AUTOGEN-NOTE: Snapshot values below (1585 tests, 107 pages, 10 published packages, 4 apps) are
+<!-- AUTOGEN-NOTE: Snapshot values below (1601 tests, 107 pages, 10 published packages, 4 apps) are
      manually updated. Verify with:
        pnpm test                       # tests passing
        pnpm build                      # pages built (count from Astro output)
@@ -181,7 +181,7 @@ See [`SECURITY.md`](SECURITY.md) for the full Assurance Case, provenance verific
 
 ```
 v1.7.0 — Tool Compass v2.6.0+ progressive MCP gateway, Screenplay 4th vertical, Air-gapped Sidecar CLI & MCP v2
-1585/1585 tests passing
+1601/1601 tests passing
 107/107 pages built
 10 published packages · 4 apps
 ```

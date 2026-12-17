@@ -2,9 +2,9 @@
 @import "@mcptoolshop/site-theme/styles/theme.css";
 @source "../../node_modules/@mcptoolshop/site-theme";
 
-/* Brand violet — not site-theme mint. Handbook uses the same hue. */
+/* Brand violet — not site-theme mint. #a78bfa achieves >=5.47:1 on #27272a (WCAG AA). */
 @theme {
-  --color-accent: #8b5cf6;
+  --color-accent: #a78bfa;
 }
 
 /* BaseLayout only accepts a string letter-tile; swap it for the board-icon. */

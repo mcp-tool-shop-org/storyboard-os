@@ -68,7 +68,7 @@ describe('@storyboard-os/sidecar CLI (all 9 commands × 4 verticals)', () => {
     }> = [
       { domain: 'rpg', template: 'quest_flow', targets: ['godot-tres', 'world-forge'] },
       { domain: 'marketing', template: 'product_launch', targets: ['tasks-json', 'tasks-csv'] },
-      { domain: 'cinematic', template: 'trailer_flow', targets: ['unreal-sequencer', 'godot-resources'] },
+      { domain: 'cinematic', template: 'trailer_flow', targets: ['unreal-sequencer', 'otio', 'godot-resources'] },
       { domain: 'screenplay', template: 'three_act_feature', targets: ['fountain', 'fdx'] },
     ];
 
@@ -237,6 +237,9 @@ describe('@storyboard-os/sidecar CLI (all 9 commands × 4 verticals)', () => {
     expect(() =>
       runCompile(sandbox, 'dummy.json', { domain: 'rpg', target: 'fountain' }),
     ).toThrow(/not supported/);
+    expect(() =>
+      runCompile(sandbox, 'dummy.json', { domain: 'cinematic', target: 'otio' }),
+    ).toThrow(/formatVersion/);
 
     // Invalid domain board returns exit code 1 from validate
     runInit(sandbox, {

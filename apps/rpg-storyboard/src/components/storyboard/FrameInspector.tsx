@@ -23,6 +23,7 @@ import {
   type MissingSpecReason,
   type CombatSpec,
 } from '@storyboard-os/rpg-domain';
+import { resolveBadgeColors } from '@storyboard-os/app-shell';
 import { statusColors, statusLabels, textColors } from '@storyboard-os/core';
 import type { FrameProgress } from '../../lib/storyboard/project';
 import { frameRoute } from '../../lib/storyboard/routes';
@@ -159,7 +160,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
             display: 'inline-block', padding: '2px 8px', borderRadius: 4,
             background: `${accent}22`, border: `1px solid ${accent}44`,
             fontSize: 10, fontWeight: 700,
-            color: accent, letterSpacing: '0.08em', textTransform: 'uppercase',
+            color: resolveBadgeColors(accent, 'translucent', '#0c1220')?.textColor ?? accent, letterSpacing: '0.08em', textTransform: 'uppercase',
             alignSelf: 'flex-start',
           }}>
             {typeLabel}

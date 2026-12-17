@@ -198,3 +198,18 @@ export type {
   UnrealSequencerMarker,
   UnrealSequencerManifest,
 } from './compileUnrealSequencer';
+
+export { compileToOpenTimelineIoJson } from './compileOpenTimelineIo';
+export type {
+  OpenTimelineIoCompileOptions,
+  OtioRationalTime,
+  OtioTimeRange,
+  OtioMarkerColor,
+  OtioMarker,
+  OtioExternalReference,
+  OtioMissingReference,
+  OtioMediaReference,
+  OtioClip,
+  OtioTrack,
+  OpenTimelineIoDocument,
+} from './compileOpenTimelineIo';

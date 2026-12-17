@@ -32,7 +32,7 @@ pnpm add @storyboard-os/cinematic-domain
 npm i @storyboard-os/cinematic-domain
 ```
 
-Requires Node ≥ 20. Ships ESM + CJS + type declarations.
+Requires Node ≥ 22.13. Ships ESM + CJS + type declarations.
 
 ## Frame types
 
@@ -63,6 +63,7 @@ import {
   validateProductionBrief, serializeProductionBriefJson,
   visibleCinematicBoard,
   compileProductionBriefToSequencerShots, compileProductionBriefToGodotResources,
+  compileToUnrealSequencerJson, compileToOpenTimelineIoJson,
   cardBeatLine,
   storyboardOsLaunchTrailer,
 } from '@storyboard-os/cinematic-domain';
@@ -76,7 +77,7 @@ import productionBriefSchema from '@storyboard-os/cinematic-domain/schema/produc
 - **Production signals** — `getSequenceProductionSignals(board)` surfaces sequence **health**, **VFX** and **audio** burden, **camera-complexity** hotspots, **continuity risk**, **blocked shots**, and a **duration rollup** — the "where is the pain" view for a producer.
 - **Handoff** — two-step: `const brief = generateProductionBrief(board)` then `generateProductionMarkdown(brief)`. The markdown helper takes a `ProductionBrief`, not a `Storyboard`. Briefs carry `HANDOFF_FORMAT_VERSION` and `$schema`. `generateProductionBrief` and `serializeProductionBriefJson` run `validateProductionBrief` against the published 2020-12 schema (`./schema/production-brief.json`). Markdown is the human twin; do not treat `.tres`/`.uasset` as the contract.
 - **Nest** — optional `parentSequenceId` groups shots under a `sequence` header (one nest level). `visibleCinematicBoard(board, { expandedIds, typeFilter })` is the default canvas set: sequence headers + ungrouped shots; expand reveals children; cutaway/reaction fans collapse under the parent shot. Type filter is a visible-set (inspector/Signals), not extra cards. Density of that set is `measureBoardDensity` (~50 warn / ~100 over).
-- **Engine adapters** — `compileProductionBriefToSequencerShots` and `compileProductionBriefToGodotResources` map a *validated* ProductionBrief to `{ name, durationSeconds, camera, continuity, vfx, audio }` DTOs. They are **adapters, not the source of truth**: no file I/O, no Unreal/Godot plugins, and they do not replace Markdown/JSON export.
+- **Engine & NLE adapters** — `compileToUnrealSequencerJson` and `compileToOpenTimelineIoJson` compile a *schema-gated* `formatVersion: 3` ProductionBrief (`gateProductionBrief`) into deterministic Unreal Sequencer or OpenTimelineIO (`.otio`) JSON with `CompileFidelityReport` notices, while `compileProductionBriefToSequencerShots` and `compileProductionBriefToGodotResources` map shots to lightweight `{ name, durationSeconds, camera, continuity, vfx, audio }` DTOs. They are **adapters, not the source of truth**: no file I/O, no Unreal/Godot plugins, and they do not replace Markdown/JSON export.
 - **Card beat** — `cardBeatLine(frame)` is the one implementable line for the Konva card (intent, else truncated summary). Inspector keeps the full spec.
 - **Demo** — `storyboardOsLaunchTrailer` is a complete example sequence for tests and previews.
 
@@ -86,4 +87,4 @@ Pure data + functions — no I/O, no network, no persistence. All state (frames,
 
 ---
 
-Part of **[Storyboard OS](https://github.com/mcp-tool-shop-org/storyboard-os)** — a visual story-structure platform with three verticals (`rpg-domain`, `marketing-domain`, `cinematic-domain`) over a shared `core`, `canvas`, and `routing`. See the [handbook](https://mcp-tool-shop-org.github.io/storyboard-os/) for the full architecture.
+Part of **[Storyboard OS](https://github.com/mcp-tool-shop-org/storyboard-os)** — a visual story-structure platform with four verticals (`rpg-domain`, `marketing-domain`, `cinematic-domain`, `screenplay-domain`) over a shared `core`, `storage`, `canvas`, and `routing`, plus an air-gapped CLI `sidecar` and stdio `mcp` server. See the [handbook](https://mcp-tool-shop-org.github.io/storyboard-os/) for the full architecture.

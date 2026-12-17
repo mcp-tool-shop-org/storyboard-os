@@ -21,4 +21,11 @@ describe('typeBarLabelFill', () => {
   it('falls back to white when a color is not hex', () => {
     expect(typeBarLabelFill('rebeccapurple', '#0e1018')).toBe(WHITE);
   });
+
+  it('escalates to pure #000000 inside the mid-luminance dead-zone where both #ffffff and #0b1120 fall below 4.5:1', () => {
+    // Composited bar ~ #797979 (L ~ 0.191): white is ~4.36:1 (<4.5), navy #0b1120 is ~4.35:1 (<4.5), #000000 is ~4.82:1 (>=4.5)
+    expect(typeBarLabelFill('#8b8b8b', '#101010')).toBe('#000000');
+    // Dark accent bar uses white (>=4.5:1)
+    expect(typeBarLabelFill('#1e293b', '#0e1018')).toBe(WHITE);
+  });
 });
