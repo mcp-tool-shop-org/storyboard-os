@@ -112,7 +112,7 @@ pnpm run verify
 
 ### 4. Vulnerability Exploitability eXchange (VEX) Policy
 
-Machine-readable OpenVEX v0.2.0 exploitability statements live at [`vex/openvex.json`](vex/openvex.json) (see also [`.github/security-insights.yml`](.github/security-insights.yml) and [`SUPPORT.md`](SUPPORT.md)). Whenever a transitive advisory is triaged as `not_affected` (for example, build-only devDependencies absent from the zero-dependency runtime tarballs), an OpenVEX statement with an explicit `justification` (`component_not_present` or `vulnerable_code_not_in_execute_path`) is recorded in `vex/openvex.json`; affected runtime advisories ship a patched minor/patch release within the SLAs above.
+Machine-readable OpenVEX v0.2.0 exploitability statements live at [`docs/vex/openvex.json`](docs/vex/openvex.json) (see also [`.github/security-insights.yml`](.github/security-insights.yml) and [`SUPPORT.md`](SUPPORT.md)). Whenever a transitive advisory is triaged as `not_affected` (for example, build-only devDependencies absent from the zero-dependency runtime tarballs), an OpenVEX statement with an explicit `justification` (`component_not_present` or `vulnerable_code_not_in_execute_path`) is recorded in `docs/vex/openvex.json`; affected runtime advisories ship a patched minor/patch release within the SLAs above.
 
 ---
 
