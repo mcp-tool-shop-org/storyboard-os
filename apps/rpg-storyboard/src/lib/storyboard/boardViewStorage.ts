@@ -11,7 +11,7 @@ import { createBoardViewStorage, type BoardViewState } from '@storyboard-os/app-
 
 export type { BoardViewState };
 
-const rpgBoardViewStorage = createBoardViewStorage('rpg-sb');
+export const rpgBoardViewStorage = createBoardViewStorage('rpg-sb');
 
 /** Load a previously persisted view, or null when missing/invalid. */
 export function loadBoardView(boardId: string): BoardViewState | null {

@@ -19,16 +19,17 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
     StoryboardCanvas as KonvaBoard,
-    createDeferredViewSaver,
     type CanvasFrame,
     type ViewportHandle,
-    type ViewState,
 } from '@storyboard-os/canvas';
 import {
     ErrorBoundary,
     TopologyToolbar,
     ViewControls,
-    createBoardViewStorage,
+    useBoardShortcuts,
+    useEditPanelSession,
+    usePersistedBoardView,
+    type EditPanelSessionControls,
     type TopologyBannerMessage,
     type TopologyOption,
     type TopologyUndoControls,
@@ -80,15 +81,15 @@ import {
     MARKETING_SLATE_LINE,
     MARKETING_SLATE_LINE_DIM,
 } from '../lib/marketingCanvasConfig';
+import { marketingBoardViewStorage } from '../lib/boardViewStorage';
 import MarketingFrameInspector from './MarketingFrameInspector';
-import MarketingBeatEditPanel from './projects/MarketingBeatEditPanel';
+import MarketingBeatEditPanel, { type MarketingBeatEditPanelHandle } from './projects/MarketingBeatEditPanel';
 
 const SLATE_LINE = MARKETING_SLATE_LINE;
 const SLATE_LINE_DIM = MARKETING_SLATE_LINE_DIM;
 const CONNECTION_TYPE_COLORS = MARKETING_CONNECTION_COLORS;
 const LEGEND = MARKETING_LEGEND;
 const BADGE_LEGEND = MARKETING_BADGE_LEGEND;
-const marketingBoardViewStorage = createBoardViewStorage('marketing-sb');
 
 export { MARKETING_BADGE_LEGEND };
 
@@ -184,6 +185,12 @@ interface Props {
     projectProgress?: ProjectProgress;
     progressSummary?: ProjectProgressSummary;
     saveStatus?: MarketingSaveStatus;
+    /** Optional sessionStorage key override for viewport persistence (defaults to `storyboard.id`). */
+    viewStorageKey?: string;
+    /** Shared edit-panel session controller (owned by MarketingProjectBoard). */
+    editSession?: EditPanelSessionControls;
+    /** Monotonic history revision from `useProjectHistory().revision`. */
+    boardRevision?: number;
     topology?: {
         addDisabled?: boolean;
         density?: BoardDensity;
@@ -223,44 +230,63 @@ function MarketingStoryboardCanvasInner({
     projectProgress,
     progressSummary,
     saveStatus,
+    viewStorageKey,
+    editSession,
+    boardRevision,
     topology,
 }: Props) {
     const handoffHref = customHandoffHref ?? `/campaigns/${storyboard.id}/handoff`;
+    const boardViewKey = viewStorageKey ?? storyboard.id;
+
+    const {
+        initialViewState,
+        autoFit,
+        scale,
+        handleViewStateChange,
+    } = usePersistedBoardView({
+        storage: marketingBoardViewStorage,
+        boardKey: boardViewKey,
+    });
+
+    const fallbackEditSession = useEditPanelSession();
+    const activeEditSession = editSession ?? fallbackEditSession;
+    const {
+        editingFrameId,
+        pendingAction,
+        openEdit,
+        setDirty,
+        requestCloseOrAction,
+        confirmDiscard,
+        confirmSave,
+        cancelPendingAction,
+        finishEdit,
+        handleFrameDeleted,
+    } = activeEditSession;
+
     const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
     const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
-    const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
     const [connectArmed, setConnectArmed] = useState(false);
     const [connectFromId, setConnectFromId] = useState<string | null>(null);
     const [connectToId, setConnectToId] = useState<string | null>(null);
-    const [scale, setScale] = useState(1);
 
     const canvasRef = useRef<ViewportHandle | null>(null);
-    const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
-    if (viewSaverRef.current === null) {
-        viewSaverRef.current = createDeferredViewSaver((id, view) =>
-            marketingBoardViewStorage.save(id, view),
-        );
-    }
+    const editPanelRef = useRef<MarketingBeatEditPanelHandle | null>(null);
 
-    const handleViewStateChange = useCallback(
-        (v: ViewState) => {
-            setScale(v.scale);
-            viewSaverRef.current!.schedule(storyboard.id, v);
-        },
-        [storyboard.id],
-    );
+    const selectedFrameIdRef = useRef(selectedFrameId);
+    selectedFrameIdRef.current = selectedFrameId;
+    const selectedConnectionIdRef = useRef(selectedConnectionId);
+    selectedConnectionIdRef.current = selectedConnectionId;
+    const editingFrameIdRef = useRef(editingFrameId);
+    editingFrameIdRef.current = editingFrameId;
+    const pendingActionRef = useRef(pendingAction);
+    pendingActionRef.current = pendingAction;
 
+    // Clear stale edit session if the edited frame disappeared (e.g. Undo of addFrame or patch removal).
     useEffect(() => {
-        const saver = viewSaverRef.current!;
-        const flushPending = () => saver.flush();
-        window.addEventListener('pagehide', flushPending);
-        window.addEventListener('beforeunload', flushPending);
-        return () => {
-            window.removeEventListener('pagehide', flushPending);
-            window.removeEventListener('beforeunload', flushPending);
-            saver.flush();
-        };
-    }, [storyboard.id]);
+        if (editingFrameId && !storyboard.frames.some(f => f.id === editingFrameId)) {
+            handleFrameDeleted(editingFrameId);
+        }
+    }, [editingFrameId, handleFrameDeleted, storyboard.frames]);
 
     const handleSelectFrame = useCallback((id: string | null) => {
         if (connectArmed && id) {
@@ -271,16 +297,53 @@ function MarketingStoryboardCanvasInner({
             }
             return;
         }
-        setSelectedFrameId(id);
-        setSelectedConnectionId(null);
-        setEditingFrameId(null);
-    }, [connectArmed, connectFromId]);
+        if (id === null && selectedFrameIdRef.current === null && editingFrameIdRef.current === null) {
+            return;
+        }
+        if (id !== null && id === editingFrameIdRef.current) {
+            return;
+        }
+        requestCloseOrAction(
+            () => {
+                setSelectedFrameId(id);
+                setSelectedConnectionId(null);
+            },
+            id === null ? 'Close beat editor' : 'Select another beat',
+        );
+    }, [connectArmed, connectFromId, requestCloseOrAction]);
 
     const handleSelectConnection = useCallback((id: string | null) => {
-        setSelectedConnectionId(id);
-        setSelectedFrameId(null);
-        setEditingFrameId(null);
-    }, []);
+        if (id === null && selectedConnectionIdRef.current === null) {
+            return;
+        }
+        requestCloseOrAction(
+            () => {
+                setSelectedConnectionId(id);
+                if (id !== null) {
+                    setSelectedFrameId(null);
+                }
+            },
+            id === null ? 'Close connection panel' : 'Select connection',
+        );
+    }, [requestCloseOrAction]);
+
+    const handleEditSave = useCallback(
+        (basics: FrameBasicsPatch, content: Partial<MarketingFrameContent>) => {
+            if (editingFrameId && onBeatChange) {
+                onBeatChange(editingFrameId, basics, content);
+            }
+            finishEdit();
+        },
+        [editingFrameId, onBeatChange, finishEdit],
+    );
+
+    const handleEditCancel = useCallback(() => {
+        requestCloseOrAction(() => {}, 'Close beat editor');
+    }, [requestCloseOrAction]);
+
+    const handleConfirmSave = useCallback(() => {
+        confirmSave(() => editPanelRef.current?.save() ?? false);
+    }, [confirmSave]);
 
     // ── Marketing badge + readiness computation ────────────────────────────────
     const launchReadiness = useMemo(
@@ -340,6 +403,10 @@ function MarketingStoryboardCanvasInner({
         ? storyboard.frames.find(f => f.id === selectedFrameId) ?? null
         : null;
 
+    const editingFrame = editingFrameId
+        ? storyboard.frames.find(f => f.id === editingFrameId) ?? null
+        : null;
+
     const selectedConnection = selectedConnectionId
         ? storyboard.connections.find(c => c.id === selectedConnectionId) ?? null
         : null;
@@ -352,37 +419,51 @@ function MarketingStoryboardCanvasInner({
         ? storyboard.frames.find(f => f.id === selectedConnection.toFrameId)
         : null;
 
-    // ── Keyboard shortcuts ─────────────────────────────────────────────────────
-    useEffect(() => {
-        function handleKeyDown(e: KeyboardEvent) {
-            const tag = (e.target as HTMLElement)?.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-            switch (e.key) {
-                case 'f':
-                case 'F':
-                    canvasRef.current?.fitToFrames();
-                    break;
-                case '0':
-                    canvasRef.current?.resetView();
-                    break;
-                case '+':
-                case '=':
-                    canvasRef.current?.zoomIn();
-                    break;
-                case '-':
-                    canvasRef.current?.zoomOut();
-                    break;
-                case 'Escape':
-                    setSelectedFrameId(null);
-                    setSelectedConnectionId(null);
-                    break;
+    // ── Unified keyboard shortcuts (guarded against inputs & modal drawers) ────
+    useBoardShortcuts({
+        canvasRef,
+        isEditing: editingFrameId !== null,
+        onCancelConnect: () => {
+            setConnectArmed(false);
+            setConnectFromId(null);
+            setConnectToId(null);
+        },
+        onClearSelection: () => {
+            if (pendingActionRef.current !== null) {
+                cancelPendingAction();
+                return;
             }
-        }
-
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+            if (
+                editingFrameIdRef.current === null &&
+                selectedFrameIdRef.current === null &&
+                selectedConnectionIdRef.current === null
+            ) {
+                return;
+            }
+            requestCloseOrAction(() => {
+                setSelectedFrameId(null);
+                setSelectedConnectionId(null);
+            }, 'Close beat editor');
+        },
+        onDeleteSelected: topology
+            ? () => {
+                if (selectedConnectionId) {
+                    if (topology.onRemoveConnection(selectedConnectionId)) {
+                        setSelectedConnectionId(null);
+                    }
+                    return true;
+                }
+                if (selectedFrameId) {
+                    if (topology.onRemoveFrame(selectedFrameId)) {
+                        handleFrameDeleted(selectedFrameId);
+                        setSelectedFrameId(null);
+                    }
+                    return true;
+                }
+                return false;
+            }
+            : undefined,
+    });
 
     return (
         <div style={{ position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', background: '#0f172a' }}>
@@ -468,7 +549,7 @@ function MarketingStoryboardCanvasInner({
                 }}>
                     <KonvaBoard
                         ref={canvasRef}
-                        boardKey={storyboard.id}
+                        boardKey={boardViewKey}
                         frames={canvasFrames}
                         connections={storyboard.connections}
                         config={MARKETING_CANVAS_CONFIG}
@@ -478,7 +559,8 @@ function MarketingStoryboardCanvasInner({
                         onSelectConnection={handleSelectConnection}
                         onFramePositionChange={onFramePositionChange}
                         onViewStateChange={handleViewStateChange}
-                        autoFit
+                        initialViewState={initialViewState}
+                        autoFit={autoFit}
                     />
 
                     {/* Viewport controls */}
@@ -503,11 +585,13 @@ function MarketingStoryboardCanvasInner({
                             connectFromId={connectFromId}
                             connectToId={connectToId}
                             onArmConnect={armed => {
-                                setConnectArmed(armed);
                                 if (!armed) {
+                                    setConnectArmed(false);
                                     setConnectFromId(null);
                                     setConnectToId(null);
+                                    return;
                                 }
+                                requestCloseOrAction(() => setConnectArmed(true), 'Start wiring connection');
                             }}
                             onConnectFromChange={setConnectFromId}
                             onConnectToChange={setConnectToId}
@@ -520,16 +604,20 @@ function MarketingStoryboardCanvasInner({
                             onAddConnection={topology.onAddConnection}
                             onDeleteSelected={() => {
                                 if (selectedConnectionId) {
-                                    if (topology.onRemoveConnection(selectedConnectionId)) {
-                                        setSelectedConnectionId(null);
-                                    }
+                                    requestCloseOrAction(() => {
+                                        if (topology.onRemoveConnection(selectedConnectionId)) {
+                                            setSelectedConnectionId(null);
+                                        }
+                                    }, 'Delete connection');
                                     return;
                                 }
                                 if (selectedFrameId) {
-                                    if (topology.onRemoveFrame(selectedFrameId)) {
-                                        setSelectedFrameId(null);
-                                        setEditingFrameId(null);
-                                    }
+                                    requestCloseOrAction(() => {
+                                        if (topology.onRemoveFrame(selectedFrameId)) {
+                                            handleFrameDeleted(selectedFrameId);
+                                            setSelectedFrameId(null);
+                                        }
+                                    }, 'Delete beat');
                                 }
                             }}
                             onOpenPatchReview={topology.onOpenPatchReview}
@@ -540,20 +628,24 @@ function MarketingStoryboardCanvasInner({
                 </div>
 
                 {/* Inline beat editor (authored project boards only) */}
-                {selectedFrame && editingFrameId === selectedFrame.id && onBeatChange ? (
+                {editingFrame && onBeatChange ? (
                     <MarketingBeatEditPanel
-                        frame={selectedFrame}
-                        onSave={(basics, content) => {
-                            onBeatChange(selectedFrame.id, basics, content);
-                            setEditingFrameId(null);
-                        }}
-                        onCancel={() => setEditingFrameId(null)}
+                        ref={editPanelRef}
+                        frame={editingFrame}
+                        revision={boardRevision}
+                        onDirtyChange={setDirty}
+                        pendingAction={pendingAction}
+                        onConfirmSave={handleConfirmSave}
+                        onConfirmDiscard={confirmDiscard}
+                        onCancelPendingAction={cancelPendingAction}
+                        onSave={handleEditSave}
+                        onCancel={handleEditCancel}
                     />
                 ) : selectedFrame ? (
                     <MarketingFrameInspector
                         frame={selectedFrame}
                         onClose={() => setSelectedFrameId(null)}
-                        onEditBeat={onBeatChange ? () => setEditingFrameId(selectedFrame.id) : undefined}
+                        onEditBeat={onBeatChange ? () => openEdit(selectedFrame.id) : undefined}
                         frameProgress={projectProgress?.frames[selectedFrame.id]}
                         onProgressChange={
                             onProgressChange
@@ -567,7 +659,7 @@ function MarketingStoryboardCanvasInner({
                     Pending approvals count as an issue: they must surface here even when
                     nothing is hard-blocked (AP-006 #4). Open measurement loops also gate
                     visibility so a clean-but-unlooped campaign still mounts the panel. */}
-                {!selectedFrame && !selectedConnection && shouldShowLaunchBlockersPanel({
+                {!selectedFrame && !editingFrame && !selectedConnection && shouldShowLaunchBlockersPanel({
                     blockedFrameIds: launchReadiness.blockedFrameIds,
                     missingMeasurementFrameIds: launchReadiness.missingMeasurementFrameIds,
                     pendingApprovals: approvalCategories.pending,
