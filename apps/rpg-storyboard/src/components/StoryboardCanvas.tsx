@@ -18,14 +18,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
-import Konva from 'konva';
 import {
   StoryboardCanvas as KonvaBoard,
-  createDeferredViewSaver,
   type StoryboardCanvasConfig,
   type CanvasFrame,
   type ViewportHandle,
-  type ViewState,
   DEFAULT_CONNECTION_STYLE,
 } from '@storyboard-os/canvas';
 import {
@@ -40,7 +37,7 @@ import {
 import { statusColors, statusLabels, surfaces, textColors, typeScale, spacing, type BoardDensity } from '@storyboard-os/core';
 import type { Storyboard, StoryboardFrameType, StoryboardConnectionType } from '../lib/storyboard/schema';
 import type { FrameBasicsPatch, FrameProgress, ProjectProgress, ProjectProgressSummary } from '../lib/storyboard/project';
-import { loadBoardView, saveBoardView } from '../lib/storyboard/boardViewStorage';
+import { rpgBoardViewStorage } from '../lib/storyboard/boardViewStorage';
 import type { TopologyBanner } from '../lib/storyboard/topology';
 import { CONNECTION_TYPE_OPTIONS, FRAME_TYPE_OPTIONS } from '../lib/storyboard/topology';
 import {
@@ -49,12 +46,16 @@ import {
   TopologyToolbar,
   ViewControls,
   pickBadgeTextColor,
+  useBoardShortcuts,
+  useEditPanelSession,
+  usePersistedBoardView,
+  type EditPanelSessionControls,
   type TopologyUndoControls,
   type TopologyWorkspaceWatchControls,
 } from '@storyboard-os/app-shell';
 import FrameInspector from './storyboard/FrameInspector';
 import FanControls from './storyboard/FanControls';
-import BeatEditPanel from './projects/BeatEditPanel';
+import BeatEditPanel, { type BeatEditPanelHandle } from './projects/BeatEditPanel';
 
 // ─── RPG canvas config ────────────────────────────────────────────────────────
 // choice and consequence connections use heavier strokes to visually distinguish
@@ -181,6 +182,10 @@ interface Props {
    * the storyboard id.
    */
   viewStorageKey?: string;
+  /** Shared edit-panel session controller (owned by ProjectBoard). */
+  editSession?: EditPanelSessionControls;
+  /** Monotonic history revision from `useProjectHistory().revision`. */
+  boardRevision?: number;
   /**
    * Manual topology authoring (project boards only). Omit on read-only
    * template previews. C3: handlers must not propose or auto-wire edges.
@@ -220,16 +225,40 @@ function StoryboardCanvasInner({
   saveStatus,
   handoffHref,
   viewStorageKey,
+  editSession,
+  boardRevision,
   topology,
 }: Props) {
   const resolvedHandoffHref = handoffHref ?? `/storyboards/${storyboard.id}/handoff`;
   const boardViewKey = viewStorageKey ?? storyboard.id;
-  const persistedView = useMemo(() => loadBoardView(boardViewKey), [boardViewKey]);
+
+  const {
+    initialViewState,
+    autoFit,
+    scale,
+    handleViewStateChange,
+  } = usePersistedBoardView({
+    storage: rpgBoardViewStorage,
+    boardKey: boardViewKey,
+  });
+
+  const fallbackEditSession = useEditPanelSession();
+  const activeEditSession = editSession ?? fallbackEditSession;
+  const {
+    editingFrameId,
+    pendingAction,
+    openEdit,
+    setDirty,
+    requestCloseOrAction,
+    confirmDiscard,
+    confirmSave,
+    cancelPendingAction,
+    finishEdit,
+    handleFrameDeleted,
+  } = activeEditSession;
 
   const [selectedFrameId, setSelectedFrameId]           = useState<string | null>(null);
   const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
-  const [editingFrameId, setEditingFrameId]             = useState<string | null>(null);
-  const [scale, setScale]                               = useState(persistedView?.scale ?? 1);
   const [connectArmed, setConnectArmed]                 = useState(false);
   const [connectFromId, setConnectFromId]               = useState<string | null>(null);
   const [connectToId, setConnectToId]                   = useState<string | null>(null);
@@ -238,68 +267,23 @@ function StoryboardCanvasInner({
   const [readinessFilter, setReadinessFilter]           = useState<BeatStatusLevel | 'all'>('all');
 
   const canvasRef = useRef<ViewportHandle | null>(null);
-  const boardAreaRef = useRef<HTMLDivElement | null>(null);
-  const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
-  if (viewSaverRef.current === null) {
-    viewSaverRef.current = createDeferredViewSaver((id, view) => saveBoardView(id, view));
-  }
-  // Skip persisting the first autoFit callback so a fresh board does not lock
-  // the autofit framing into sessionStorage before the user adjusts anything.
-  const skipPersistCount = useRef(persistedView ? 0 : 1);
+  const editPanelRef = useRef<BeatEditPanelHandle | null>(null);
 
-  const handleViewStateChange = useCallback(
-    (v: ViewState) => {
-      setScale(v.scale);
-      if (skipPersistCount.current > 0) {
-        skipPersistCount.current -= 1;
-        return;
-      }
-      viewSaverRef.current!.schedule(boardViewKey, v);
-    },
-    [boardViewKey],
-  );
+  const selectedFrameIdRef = useRef(selectedFrameId);
+  selectedFrameIdRef.current = selectedFrameId;
+  const selectedConnectionIdRef = useRef(selectedConnectionId);
+  selectedConnectionIdRef.current = selectedConnectionId;
+  const editingFrameIdRef = useRef(editingFrameId);
+  editingFrameIdRef.current = editingFrameId;
+  const pendingActionRef = useRef(pendingAction);
+  pendingActionRef.current = pendingAction;
 
-  // Flush pending deferred viewport persistence before page unload, board swap, or unmount.
+  // Clear stale edit session if the edited frame disappeared (e.g. Undo of addFrame or patch removal).
   useEffect(() => {
-    const saver = viewSaverRef.current!;
-    const flushPending = () => saver.flush();
-    window.addEventListener('pagehide', flushPending);
-    window.addEventListener('beforeunload', flushPending);
-    return () => {
-      window.removeEventListener('pagehide', flushPending);
-      window.removeEventListener('beforeunload', flushPending);
-      saver.flush();
-    };
-  }, [boardViewKey]);
-
-  // Restore persisted zoom/pan after the Konva Stage mounts. Canvas does not
-  // yet expose initialViewState/setView (core-infra), so we apply the transform
-  // imperatively on the Stage that lives inside our board area. Interactions
-  // read from the Stage, so subsequent pan/zoom stay consistent.
-  useEffect(() => {
-    if (!persistedView) return;
-    let cancelled = false;
-    let attempts = 0;
-
-    const tryApply = () => {
-      if (cancelled) return;
-      const root = boardAreaRef.current;
-      const stage = Konva.stages.find(s => (root ? root.contains(s.container()) : false));
-      if (!stage) {
-        if (attempts++ < 60) requestAnimationFrame(tryApply);
-        return;
-      }
-      stage.scale({ x: persistedView.scale, y: persistedView.scale });
-      stage.position({ x: persistedView.x, y: persistedView.y });
-      stage.batchDraw();
-      setScale(persistedView.scale);
-    };
-
-    requestAnimationFrame(tryApply);
-    return () => {
-      cancelled = true;
-    };
-  }, [persistedView, boardViewKey]);
+    if (editingFrameId && !storyboard.frames.some(f => f.id === editingFrameId)) {
+      handleFrameDeleted(editingFrameId);
+    }
+  }, [editingFrameId, handleFrameDeleted, storyboard.frames]);
 
   const handleSelectFrame = useCallback((id: string | null) => {
     if (connectArmed && id) {
@@ -315,32 +299,59 @@ function StoryboardCanvasInner({
       }
       return;
     }
-    setSelectedFrameId(id);
-    // Selecting a different frame cancels any open edit
-    setEditingFrameId(null);
-  }, [connectArmed, connectFromId]);
+    if (id === null && selectedFrameIdRef.current === null && editingFrameIdRef.current === null) {
+      return;
+    }
+    if (id !== null && id === editingFrameIdRef.current) {
+      return;
+    }
+    requestCloseOrAction(
+      () => {
+        setSelectedFrameId(id);
+        setSelectedConnectionId(null);
+      },
+      id === null ? 'Close beat editor' : 'Select another beat',
+    );
+  }, [connectArmed, connectFromId, requestCloseOrAction]);
 
   const handleSelectConnection = useCallback((id: string | null) => {
-    setSelectedConnectionId(id);
-  }, []);
+    if (id === null && selectedConnectionIdRef.current === null) {
+      return;
+    }
+    requestCloseOrAction(
+      () => {
+        setSelectedConnectionId(id);
+        if (id !== null) {
+          setSelectedFrameId(null);
+        }
+      },
+      id === null ? 'Close connection panel' : 'Select connection',
+    );
+  }, [requestCloseOrAction]);
 
   const handleEditClick = useCallback(() => {
-    setEditingFrameId(selectedFrameId);
-  }, [selectedFrameId]);
+    if (selectedFrameId) {
+      openEdit(selectedFrameId);
+    }
+  }, [selectedFrameId, openEdit]);
 
   const handleEditSave = useCallback(
     (basics: FrameBasicsPatch, content: Partial<FrameContent>, annotations: FrameAnnotation[]) => {
       if (editingFrameId && onFrameContentChange) {
         onFrameContentChange(editingFrameId, basics, content, annotations);
       }
-      setEditingFrameId(null);
+      finishEdit();
     },
-    [editingFrameId, onFrameContentChange],
+    [editingFrameId, onFrameContentChange, finishEdit],
   );
 
   const handleEditCancel = useCallback(() => {
-    setEditingFrameId(null);
-  }, []);
+    requestCloseOrAction(() => {}, 'Close beat editor');
+  }, [requestCloseOrAction]);
+
+  const handleConfirmSave = useCallback(() => {
+    confirmSave(() => editPanelRef.current?.save() ?? false);
+  }, [confirmSave]);
 
   // ── Nest choice fans + optional type/readiness filter (F-b0fe9ec9) ────────
   // Core visibleFrames is preferred inside visibleRpgBoard when present.
@@ -375,6 +386,10 @@ function StoryboardCanvasInner({
     ? storyboard.frames.find(f => f.id === selectedFrameId) ?? null
     : null;
 
+  const editingFrame = editingFrameId
+    ? storyboard.frames.find(f => f.id === editingFrameId) ?? null
+    : null;
+
   const selectedConnection = selectedConnectionId
     ? storyboard.connections.find(c => c.id === selectedConnectionId) ?? null
     : null;
@@ -393,56 +408,51 @@ function StoryboardCanvasInner({
     ? (projectProgress.frames[selectedFrameId] ?? EMPTY_FP)
     : undefined;
 
-  // ── Keyboard shortcuts ─────────────────────────────────────────────────────
-  // f → fit    0 → reset    +/= → zoom in    - → zoom out    Escape → deselect
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      // Don't intercept when user is typing in an input/textarea
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-      switch (e.key) {
-        case 'f':
-        case 'F':
-          canvasRef.current?.fitToFrames();
-          break;
-        case '0':
-          canvasRef.current?.resetView();
-          break;
-        case '+':
-        case '=':
-          canvasRef.current?.zoomIn();
-          break;
-        case '-':
-          canvasRef.current?.zoomOut();
-          break;
-        case 'Escape':
-          setSelectedFrameId(null);
-          setSelectedConnectionId(null);
-          setConnectArmed(false);
-          setConnectFromId(null);
-          setConnectToId(null);
-          break;
-        case 'Delete':
-          if (!topology || editingFrameId) break;
+  // ── Unified keyboard shortcuts (guarded against inputs & modal drawers) ────
+  useBoardShortcuts({
+    canvasRef,
+    isEditing: editingFrameId !== null,
+    onCancelConnect: () => {
+      setConnectArmed(false);
+      setConnectFromId(null);
+      setConnectToId(null);
+    },
+    onClearSelection: () => {
+      if (pendingActionRef.current !== null) {
+        cancelPendingAction();
+        return;
+      }
+      if (
+        editingFrameIdRef.current === null &&
+        selectedFrameIdRef.current === null &&
+        selectedConnectionIdRef.current === null
+      ) {
+        return;
+      }
+      requestCloseOrAction(() => {
+        setSelectedFrameId(null);
+        setSelectedConnectionId(null);
+      }, 'Close beat editor');
+    },
+    onDeleteSelected: topology
+      ? () => {
           if (selectedConnectionId) {
-            e.preventDefault();
             if (topology.onRemoveConnection(selectedConnectionId)) {
               setSelectedConnectionId(null);
             }
-          } else if (selectedFrameId) {
-            e.preventDefault();
+            return true;
+          }
+          if (selectedFrameId) {
             if (topology.onRemoveFrame(selectedFrameId)) {
+              handleFrameDeleted(selectedFrameId);
               setSelectedFrameId(null);
             }
+            return true;
           }
-          break;
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [topology, editingFrameId, selectedFrameId, selectedConnectionId]);
+          return false;
+        }
+      : undefined,
+  });
 
   return (
     <div style={{ position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', background: surfaces.bgChrome }}>
@@ -530,7 +540,6 @@ function StoryboardCanvasInner({
 
         {/* Canvas area — fills all remaining space, clip overflow */}
         <div
-          ref={boardAreaRef}
           style={{
             flex: 1,
             overflow: 'hidden',
@@ -543,7 +552,7 @@ function StoryboardCanvasInner({
         >
           <KonvaBoard
             ref={canvasRef}
-            boardKey={storyboard.id}
+            boardKey={boardViewKey}
             frames={canvasFrames}
             connections={boardView.connections}
             config={RPG_CANVAS_CONFIG}
@@ -553,11 +562,8 @@ function StoryboardCanvasInner({
             onSelectConnection={handleSelectConnection}
             onViewStateChange={handleViewStateChange}
             onFramePositionChange={onFramePositionChange}
-            autoFit={!persistedView}
-            // Forward-compat: when canvas honors initialViewState, restore is declarative.
-            {...(persistedView
-              ? { initialViewState: persistedView as ViewState }
-              : {})}
+            initialViewState={initialViewState}
+            autoFit={autoFit}
           />
 
           {/* Viewport controls — absolutely positioned over canvas */}
@@ -599,11 +605,13 @@ function StoryboardCanvasInner({
               connectFromId={connectFromId}
               connectToId={connectToId}
               onArmConnect={armed => {
-                setConnectArmed(armed);
                 if (!armed) {
+                  setConnectArmed(false);
                   setConnectFromId(null);
                   setConnectToId(null);
+                  return;
                 }
+                requestCloseOrAction(() => setConnectArmed(true), 'Start wiring connection');
               }}
               onConnectFromChange={setConnectFromId}
               onConnectToChange={setConnectToId}
@@ -618,16 +626,20 @@ function StoryboardCanvasInner({
               onAddConnection={topology.onAddConnection}
               onDeleteSelected={() => {
                 if (selectedConnectionId) {
-                  if (topology.onRemoveConnection(selectedConnectionId)) {
-                    setSelectedConnectionId(null);
-                  }
+                  requestCloseOrAction(() => {
+                    if (topology.onRemoveConnection(selectedConnectionId)) {
+                      setSelectedConnectionId(null);
+                    }
+                  }, 'Delete connection');
                   return;
                 }
                 if (selectedFrameId) {
-                  if (topology.onRemoveFrame(selectedFrameId)) {
-                    setSelectedFrameId(null);
-                    setEditingFrameId(null);
-                  }
+                  requestCloseOrAction(() => {
+                    if (topology.onRemoveFrame(selectedFrameId)) {
+                      handleFrameDeleted(selectedFrameId);
+                      setSelectedFrameId(null);
+                    }
+                  }, 'Delete beat');
                 }
               }}
               onOpenPatchReview={topology.onOpenPatchReview}
@@ -638,16 +650,23 @@ function StoryboardCanvasInner({
         </div>
 
         {/* Beat edit panel — shown when editing a frame (project boards only) */}
-        {editingFrameId && selectedFrame && onFrameContentChange && (
+        {editingFrame && onFrameContentChange && (
           <BeatEditPanel
-            frame={selectedFrame}
+            ref={editPanelRef}
+            frame={editingFrame}
+            revision={boardRevision}
+            onDirtyChange={setDirty}
+            pendingAction={pendingAction}
+            onConfirmSave={handleConfirmSave}
+            onConfirmDiscard={confirmDiscard}
+            onCancelPendingAction={cancelPendingAction}
             onSave={handleEditSave}
             onCancel={handleEditCancel}
           />
         )}
 
         {/* Frame inspector — shown when a frame is selected and not in edit mode */}
-        {selectedFrame && !editingFrameId && (
+        {selectedFrame && !editingFrame && (
           <FrameInspector
             frame={selectedFrame}
             storyboardId={storyboard.id}
@@ -656,8 +675,8 @@ function StoryboardCanvasInner({
             onDeleteClick={topology && selectedFrameId
               ? () => {
                   if (topology.onRemoveFrame(selectedFrameId)) {
+                    handleFrameDeleted(selectedFrameId);
                     setSelectedFrameId(null);
-                    setEditingFrameId(null);
                   }
                 }
               : undefined}
