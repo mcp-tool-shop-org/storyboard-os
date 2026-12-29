@@ -25,6 +25,20 @@ import {
   type ScreenplayHandoff,
 } from './handoff';
 
+export function isScreenplayHandoff(data: unknown): data is ScreenplayHandoff {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) return false;
+  const rec = data as Record<string, unknown>;
+  if (rec.formatVersion !== HANDOFF_FORMAT_VERSION) return false;
+  if (typeof rec.storyboardId !== 'string' || typeof rec.title !== 'string' || typeof rec.generatedAt !== 'string') {
+    return false;
+  }
+  if (typeof rec.readiness !== 'object' || rec.readiness === null || Array.isArray(rec.readiness)) return false;
+  const tr = rec.tableRead;
+  if (typeof tr !== 'object' || tr === null || Array.isArray(tr)) return false;
+  if (!Array.isArray((tr as Record<string, unknown>).blockedFrameIds)) return false;
+  return Array.isArray(rec.beats);
+}
+
 /**
  * Pure, no-throw Post-C4 compile gate for ScreenplayHandoff (`formatVersion: 1`).
  */
@@ -101,7 +115,21 @@ export function gateScreenplayHandoff(
     return { ok: false, issues };
   }
 
-  const handoff = data as unknown as ScreenplayHandoff;
+  if (!isScreenplayHandoff(data)) {
+    return {
+      ok: false,
+      issues: [
+        {
+          code: 'COMPILE_SCHEMA_INVALID',
+          path: '/',
+          message: 'Screenplay handoff failed structural verification.',
+          hint: 'Ensure the ScreenplayHandoff matches screenplay-handoff.json before compiling.',
+          retryable: false,
+        },
+      ],
+    };
+  }
+  const handoff = data;
   if (options?.strict && handoff.tableRead.blockedFrameIds.length > 0) {
     return {
       ok: false,

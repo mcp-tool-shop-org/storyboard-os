@@ -6,7 +6,7 @@ import * as fc from 'fast-check';
 import { createStoryboardFromTemplate } from './templates';
 import { generateHandoff, generateProjectHandoff } from './handoff';
 import { createProject } from './project';
-import { compileRpgToGodotTres, gateRpgHandoff } from './compileGate';
+import { compileRpgToGodotTres, gateRpgHandoff, isRpgSchemaValidHandoff } from './compileGate';
 import { VERSION } from './version';
 
 describe('RPG Post-C4 compileGate & compileRpgToGodotTres', () => {
@@ -63,6 +63,24 @@ describe('RPG Post-C4 compileGate & compileRpgToGodotTres', () => {
     const badShape = compileRpgToGodotTres({ formatVersion: 1, id: 'x' });
     expect(badShape.ok).toBe(false);
     if (!badShape.ok) expect(badShape.issues[0].code).toBe('COMPILE_SCHEMA_INVALID');
+
+    expect(isRpgSchemaValidHandoff(null)).toBe(false);
+    expect(isRpgSchemaValidHandoff([])).toBe(false);
+    expect(isRpgSchemaValidHandoff({ formatVersion: 2 })).toBe(false);
+    expect(isRpgSchemaValidHandoff({ formatVersion: 1, title: 'T' })).toBe(false);
+    expect(isRpgSchemaValidHandoff({ formatVersion: 1, title: 'T', generatedAt: 'now', readiness: null })).toBe(false);
+    expect(isRpgSchemaValidHandoff({ formatVersion: 1, title: 'T', generatedAt: 'now', readiness: {}, beats: [] })).toBe(false);
+    expect(
+      isRpgSchemaValidHandoff({
+        formatVersion: 1,
+        title: 'T',
+        generatedAt: 'now',
+        readiness: {},
+        beats: [],
+        blockedBeatIds: [],
+        partialBeatIds: [],
+      }),
+    ).toBe(false);
   });
 
   it('refuses blocked beats in strict mode and escapes injection characters in .tres fuzzing', () => {

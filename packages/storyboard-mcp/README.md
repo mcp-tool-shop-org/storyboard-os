@@ -9,9 +9,10 @@ Air-gapped local stdio MCP v2 server (`storyboard-os-mcp`) for [Storyboard OS](h
 - **Feature Pass C3 Enforcement in Code:** Exposes **zero** pack-mutation tool. Agents inspect, validate, analyze signals, export handoffs, compile Post-C4 artifacts, and generate **contrastive `.storyboard-patch.json` proposals (`2..4` distinct variants)** for explicit human review and single-click commit onto the browser Undo stack.
 - **Read-Only by Default:** Passing `--allow-write` is required before any tool writes files inside `--workspace`; passing `--allow-overwrite` (alongside `--allow-write`) is required to overwrite existing files.
 
-## Tools (9)
+## Tools (10)
 
 - `storyboard_inspect`
+- `storyboard_inspect_subgraph`
 - `storyboard_validate`
 - `storyboard_signals`
 - `storyboard_diff`
@@ -20,6 +21,13 @@ Air-gapped local stdio MCP v2 server (`storyboard-os-mcp`) for [Storyboard OS](h
 - `storyboard_list_templates`
 - `storyboard_init_pack`
 - `storyboard_propose_patch`
+
+## Prompts (4)
+
+- `storyboard_audit_readiness` — 3-step readiness, validation, and risk-signal audit for any Project Pack
+- `storyboard_unblock_gates` — slice blocked beats/gates in a bounded causal cone and propose 2..4 contrastive C3 fixes
+- `storyboard_branch_contrast` — slice around a choice/pivot node and pitch 2..4 persona-tagged C3 structural branches
+- `storyboard_table_read_prep` — verify table-read/production readiness, export C4 Handoff JSON, and compile downstream scripts or cues
 
 ## Resources
 

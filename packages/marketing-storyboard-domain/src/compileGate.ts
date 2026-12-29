@@ -34,6 +34,23 @@ export function isProjectCampaignHandoff(
   return 'projectId' in handoff && typeof handoff.projectId === 'string';
 }
 
+export function isMarketingCompilableHandoff(data: unknown): data is MarketingCompilableHandoff {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) return false;
+  const rec = data as Record<string, unknown>;
+  if (rec.formatVersion !== HANDOFF_FORMAT_VERSION) return false;
+  if (typeof rec.generatedAt !== 'string') return false;
+  if (typeof rec.readiness !== 'object' || rec.readiness === null || Array.isArray(rec.readiness)) return false;
+  if (!Array.isArray(rec.beats) || !Array.isArray(rec.blockedIds)) return false;
+  const isProject =
+    typeof rec.projectId === 'string' &&
+    typeof rec.projectTitle === 'string' &&
+    typeof rec.progress === 'object' &&
+    rec.progress !== null &&
+    !Array.isArray(rec.progress);
+  const isCampaign = typeof rec.id === 'string' && typeof rec.title === 'string';
+  return isProject || isCampaign;
+}
+
 /**
  * No-throw Post-C4 compile gate for Marketing `CampaignHandoff` and
  * `ProjectCampaignHandoff` (`formatVersion: 1`).
@@ -114,7 +131,21 @@ export function gateCampaignHandoff(
     return { ok: false, issues };
   }
 
-  const handoff = data as unknown as MarketingCompilableHandoff;
+  if (!isMarketingCompilableHandoff(data)) {
+    return {
+      ok: false,
+      issues: [
+        {
+          code: 'COMPILE_SCHEMA_INVALID',
+          path: '/',
+          message: 'Marketing campaign handoff failed structural verification.',
+          hint: 'Regenerate the campaign handoff JSON from a valid Marketing storyboard.',
+          retryable: false,
+        },
+      ],
+    };
+  }
+  const handoff = data;
   if (options?.strict && handoff.blockedIds.length > 0) {
     return {
       ok: false,

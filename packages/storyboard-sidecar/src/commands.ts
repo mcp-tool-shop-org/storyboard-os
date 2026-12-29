@@ -35,6 +35,7 @@ import {
   type HydratablePatchOperation,
   type InspectedSubgraph,
   type PatchOperation,
+  type PatchProposalIssue,
   type PatchVariant,
   type Storyboard,
   type StoryboardPatchProposal,
@@ -47,14 +48,13 @@ import {
   exportProjectPack,
   isRecord,
   type ProjectPack,
+  type StoredProjectBase,
 } from '@storyboard-os/storage';
 import {
   STORYBOARD_TEMPLATES as RPG_TEMPLATES,
   compileHandoffToWorldForgePack,
   compileRpgToGodotTres,
   createProject as createRpgProject,
-  generateHandoff as generateRpgHandoff,
-  generateMarkdown as generateRpgMarkdown,
   generateProjectHandoff as generateRpgProjectHandoff,
   generateProjectMarkdown as generateRpgProjectMarkdown,
   getBeatStatus,
@@ -62,7 +62,6 @@ import {
   validateRpgStoryboard,
   type RpgStoryboardProject,
   type Storyboard as RpgStoryboard,
-  type StoryboardFrame as RpgFrame,
   type StoryboardTemplateId as RpgTemplateId,
 } from '@storyboard-os/rpg-domain';
 import {
@@ -70,8 +69,6 @@ import {
   compileCampaignToCsv,
   compileCampaignToTasksJson,
   createCampaignProject,
-  generateCampaignHandoff,
-  generateCampaignMarkdown,
   generateProjectCampaignHandoff,
   generateProjectCampaignMarkdown,
   getApprovalGateSignals,
@@ -90,7 +87,6 @@ import {
   createCinematicProject,
   generateCinematicProjectSequenceMarkdown,
   generateProductionBrief,
-  generateProductionMarkdown,
   getProjectSequence,
   getSequenceProductionSignals,
   validateCinematicStoryboard,
@@ -105,8 +101,6 @@ import {
   createScreenplayProject,
   generateProjectScreenplayHandoff,
   generateProjectScreenplayMarkdown,
-  generateScreenplayHandoff,
-  generateScreenplayMarkdown,
   getScreenplayReadiness,
   getScreenplayTableReadSignals,
   validateScreenplayStoryboard,
@@ -131,11 +125,125 @@ export type CompileTarget =
   | 'fountain'
   | 'fdx';
 
-export interface LoadedPackContext {
-  readonly domain: SidecarDomain;
-  readonly pack: ProjectPack<Record<string, unknown> & { id: string; title: string; createdAt: string; updatedAt: string }>;
-  readonly storyboard: Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>;
-  readonly sequenceId?: string;
+export type SidecarProject =
+  | RpgStoryboardProject
+  | MarketingStoryboardProject
+  | CinematicStoryboardProject
+  | ScreenplayStoryboardProject;
+
+export interface RpgLoadedPackContext {
+  readonly domain: 'rpg';
+  readonly pack: ProjectPack<RpgStoryboardProject>;
+  readonly storyboard: RpgStoryboard;
+  readonly sequenceId?: undefined;
+}
+
+export interface MarketingLoadedPackContext {
+  readonly domain: 'marketing';
+  readonly pack: ProjectPack<MarketingStoryboardProject>;
+  readonly storyboard: MarketingStoryboard;
+  readonly sequenceId?: undefined;
+}
+
+export interface CinematicLoadedPackContext {
+  readonly domain: 'cinematic';
+  readonly pack: ProjectPack<CinematicStoryboardProject>;
+  readonly storyboard: CinematicStoryboard;
+  readonly sequenceId: string;
+}
+
+export interface ScreenplayLoadedPackContext {
+  readonly domain: 'screenplay';
+  readonly pack: ProjectPack<ScreenplayStoryboardProject>;
+  readonly storyboard: ScreenplayStoryboard;
+  readonly sequenceId?: undefined;
+}
+
+export type LoadedPackContext =
+  | RpgLoadedPackContext
+  | MarketingLoadedPackContext
+  | CinematicLoadedPackContext
+  | ScreenplayLoadedPackContext;
+
+function isStoryboardContainer(value: unknown): value is {
+  id: string;
+  frames: unknown[];
+  connections: unknown[];
+} {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    Array.isArray(value.frames) &&
+    Array.isArray(value.connections)
+  );
+}
+
+function isRpgStoryboard(value: unknown): value is RpgStoryboard {
+  return isStoryboardContainer(value);
+}
+
+function isMarketingStoryboard(value: unknown): value is MarketingStoryboard {
+  return isStoryboardContainer(value);
+}
+
+function isCinematicStoryboard(value: unknown): value is CinematicStoryboard {
+  return isStoryboardContainer(value);
+}
+
+function isScreenplayStoryboard(value: unknown): value is ScreenplayStoryboard {
+  return isStoryboardContainer(value);
+}
+
+function isRpgProject(value: unknown): value is RpgStoryboardProject {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    isRpgStoryboard(value.storyboard)
+  );
+}
+
+function isMarketingProject(value: unknown): value is MarketingStoryboardProject {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    isMarketingStoryboard(value.storyboard)
+  );
+}
+
+function isCinematicProject(value: unknown): value is CinematicStoryboardProject {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    Array.isArray(value.storyboards) &&
+    Array.isArray(value.reelSequenceIds) &&
+    value.storyboards.every(isCinematicStoryboard) &&
+    value.reelSequenceIds.every(id => typeof id === 'string')
+  );
+}
+
+function isScreenplayProject(value: unknown): value is ScreenplayStoryboardProject {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    isScreenplayStoryboard(value.storyboard)
+  );
+}
+
+function isProjectPackFor<TProject extends StoredProjectBase>(
+  raw: unknown,
+  domain: SidecarDomain,
+  isProject: (value: unknown) => value is TProject,
+): raw is ProjectPack<TProject> {
+  return (
+    isRecord(raw) &&
+    raw.kind === PROJECT_PACK_KIND &&
+    raw.domain === domain &&
+    isProject(raw.project)
+  );
 }
 
 export function assertDomain(raw: string | undefined): SidecarDomain {
@@ -180,63 +288,101 @@ export function extractPackContext(raw: unknown, sequenceId?: string): LoadedPac
     });
   }
 
-  let storyboard: Storyboard<AnyStoryboardFrame, AnyStoryboardConnection> | undefined;
-  let resolvedSeqId: string | undefined;
+  switch (domain) {
+    case 'cinematic': {
+      if (!isProjectPackFor(raw, 'cinematic', isCinematicProject)) {
+        throw new StoryboardCliError({
+          code: 'CLI_INVALID_PROJECT_PACK',
+          message: 'Cinematic Project Pack is missing valid project.storyboards or project.reelSequenceIds arrays.',
+          hint: 'Ensure the pack was exported from a compatible Storyboard OS Cinematic vertical.',
+          exitCode: EXIT_CODES.VALIDATION_ERROR,
+        });
+      }
+      const seq = getProjectSequence(raw.project, sequenceId);
+      if (!seq) {
+        throw new StoryboardCliError({
+          code: 'CLI_SEQUENCE_NOT_FOUND',
+          message: 'Cinematic project pack contains no sequences.',
+          hint: 'Add at least one sequence before running sidecar commands.',
+          exitCode: EXIT_CODES.VALIDATION_ERROR,
+        });
+      }
+      if (sequenceId && seq.id !== sequenceId) {
+        throw new StoryboardCliError({
+          code: 'CLI_SEQUENCE_NOT_FOUND',
+          message: `Sequence "${sequenceId}" does not exist in this cinematic project.`,
+          hint: 'Run `storyboard-os inspect` to list available sequence IDs.',
+          exitCode: EXIT_CODES.USAGE_OR_POLICY,
+        });
+      }
+      return {
+        domain: 'cinematic',
+        pack: raw,
+        storyboard: seq,
+        sequenceId: seq.id,
+      };
+    }
 
-  if (domain === 'cinematic') {
-    const seq = getProjectSequence(project as unknown as CinematicStoryboardProject, sequenceId);
-    if (!seq) {
-      throw new StoryboardCliError({
-        code: 'CLI_SEQUENCE_NOT_FOUND',
-        message: 'Cinematic project pack contains no sequences.',
-        hint: 'Add at least one sequence before running sidecar commands.',
-        exitCode: EXIT_CODES.VALIDATION_ERROR,
-      });
+    case 'rpg': {
+      if (!isProjectPackFor(raw, 'rpg', isRpgProject)) {
+        throw new StoryboardCliError({
+          code: 'CLI_INVALID_PROJECT_PACK',
+          message: 'Project Pack for domain "rpg" is missing project.storyboard.frames/connections.',
+          hint: 'Ensure the pack was exported from a compatible Storyboard OS vertical.',
+          exitCode: EXIT_CODES.VALIDATION_ERROR,
+        });
+      }
+      return {
+        domain: 'rpg',
+        pack: raw,
+        storyboard: raw.project.storyboard,
+      };
     }
-    if (sequenceId && seq.id !== sequenceId) {
-      throw new StoryboardCliError({
-        code: 'CLI_SEQUENCE_NOT_FOUND',
-        message: `Sequence "${sequenceId}" does not exist in this cinematic project.`,
-        hint: 'Run `storyboard-os inspect` to list available sequence IDs.',
-        exitCode: EXIT_CODES.USAGE_OR_POLICY,
-      });
+
+    case 'marketing': {
+      if (!isProjectPackFor(raw, 'marketing', isMarketingProject)) {
+        throw new StoryboardCliError({
+          code: 'CLI_INVALID_PROJECT_PACK',
+          message: 'Project Pack for domain "marketing" is missing project.storyboard.frames/connections.',
+          hint: 'Ensure the pack was exported from a compatible Storyboard OS vertical.',
+          exitCode: EXIT_CODES.VALIDATION_ERROR,
+        });
+      }
+      return {
+        domain: 'marketing',
+        pack: raw,
+        storyboard: raw.project.storyboard,
+      };
     }
-    storyboard = seq as unknown as Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>;
-    resolvedSeqId = seq.id;
-  } else {
-    const sb = project.storyboard;
-    if (!isRecord(sb) || !Array.isArray(sb.frames) || !Array.isArray(sb.connections)) {
-      throw new StoryboardCliError({
-        code: 'CLI_INVALID_PROJECT_PACK',
-        message: `Project Pack for domain "${domain}" is missing project.storyboard.frames/connections.`,
-        hint: 'Ensure the pack was exported from a compatible Storyboard OS vertical.',
-        exitCode: EXIT_CODES.VALIDATION_ERROR,
-      });
+
+    case 'screenplay': {
+      if (!isProjectPackFor(raw, 'screenplay', isScreenplayProject)) {
+        throw new StoryboardCliError({
+          code: 'CLI_INVALID_PROJECT_PACK',
+          message: 'Project Pack for domain "screenplay" is missing project.storyboard.frames/connections.',
+          hint: 'Ensure the pack was exported from a compatible Storyboard OS vertical.',
+          exitCode: EXIT_CODES.VALIDATION_ERROR,
+        });
+      }
+      return {
+        domain: 'screenplay',
+        pack: raw,
+        storyboard: raw.project.storyboard,
+      };
     }
-    storyboard = sb as unknown as Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>;
   }
-
-  return {
-    domain,
-    pack: raw as unknown as LoadedPackContext['pack'],
-    storyboard,
-    sequenceId: resolvedSeqId,
-  };
 }
 
-function validateBoardForDomain(
-  domain: SidecarDomain,
-  storyboard: Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>,
-): StoryboardValidationResult {
-  switch (domain) {
+function validateContextBoard(ctx: LoadedPackContext): StoryboardValidationResult {
+  switch (ctx.domain) {
     case 'rpg':
-      return validateRpgStoryboard(storyboard as unknown as RpgStoryboard);
+      return validateRpgStoryboard(ctx.storyboard);
     case 'marketing':
-      return validateMarketingStoryboard(storyboard as unknown as MarketingStoryboard);
+      return validateMarketingStoryboard(ctx.storyboard);
     case 'cinematic':
-      return validateCinematicStoryboard(storyboard as unknown as CinematicStoryboard);
+      return validateCinematicStoryboard(ctx.storyboard);
     case 'screenplay':
-      return validateScreenplayStoryboard(storyboard as unknown as ScreenplayStoryboard);
+      return validateScreenplayStoryboard(ctx.storyboard);
   }
 }
 
@@ -262,7 +408,7 @@ export function runInspect(sandbox: WorkspaceSandbox, packPath: string, sequence
   const density = measureBoardDensity(ctx.storyboard);
   const sequenceIds =
     ctx.domain === 'cinematic'
-      ? (ctx.pack.project as unknown as CinematicStoryboardProject).storyboards.map(s => s.id)
+      ? ctx.pack.project.storyboards.map(s => s.id)
       : undefined;
 
   return {
@@ -308,7 +454,7 @@ export function runInspectSubgraph(
   const raw = sandbox.readJsonFile(packPath);
   const ctx = extractPackContext(raw, options.sequenceId);
 
-  return inspectSubgraph(ctx.storyboard, {
+  const sharedOpts = {
     focusFrameIds: options.focusFrameIds,
     projectId: ctx.pack.project.id,
     domainId: ctx.domain,
@@ -319,18 +465,39 @@ export function runInspectSubgraph(
     includeBranchSiblings: options.includeBranchSiblings,
     statusFilter: options.statusFilter,
     maxFrames: options.maxFrames,
-    stateExtractor: {
-      extractFrameStatus: frame => {
-        if (ctx.domain === 'rpg') {
-          return getBeatStatus(frame as unknown as RpgFrame).level;
-        }
-        const c = (frame.content ?? {}) as Record<string, unknown>;
-        if (typeof c.status === 'string') return c.status;
-        if (typeof c.approvalState === 'string') return c.approvalState;
-        return undefined;
-      },
-    },
-  });
+  };
+
+  const extractGenericStatus = (frame: AnyStoryboardFrame): string | undefined => {
+    if (!isRecord(frame.content)) return undefined;
+    if (typeof frame.content.status === 'string') return frame.content.status;
+    if (typeof frame.content.approvalState === 'string') return frame.content.approvalState;
+    return undefined;
+  };
+
+  switch (ctx.domain) {
+    case 'rpg':
+      return inspectSubgraph(ctx.storyboard, {
+        ...sharedOpts,
+        stateExtractor: {
+          extractFrameStatus: frame => getBeatStatus(frame).level,
+        },
+      });
+    case 'marketing':
+      return inspectSubgraph(ctx.storyboard, {
+        ...sharedOpts,
+        stateExtractor: { extractFrameStatus: extractGenericStatus },
+      });
+    case 'cinematic':
+      return inspectSubgraph(ctx.storyboard, {
+        ...sharedOpts,
+        stateExtractor: { extractFrameStatus: extractGenericStatus },
+      });
+    case 'screenplay':
+      return inspectSubgraph(ctx.storyboard, {
+        ...sharedOpts,
+        stateExtractor: { extractFrameStatus: extractGenericStatus },
+      });
+  }
 }
 
 // ─── 2. validate ──────────────────────────────────────────────────────────────
@@ -347,7 +514,7 @@ export interface ValidateResult {
 export function runValidate(sandbox: WorkspaceSandbox, packPath: string, sequenceId?: string): ValidateResult {
   const raw = sandbox.readJsonFile(packPath);
   const ctx = extractPackContext(raw, sequenceId);
-  const val = validateBoardForDomain(ctx.domain, ctx.storyboard);
+  const val = validateContextBoard(ctx);
   return {
     domain: ctx.domain,
     projectId: ctx.pack.project.id,
@@ -377,31 +544,27 @@ export function runSignals(sandbox: WorkspaceSandbox, packPath: string, sequence
   switch (ctx.domain) {
     case 'rpg':
       signals = {
-        readiness: getRpgReadiness(ctx.storyboard as unknown as RpgStoryboard),
+        readiness: getRpgReadiness(ctx.storyboard),
       };
       break;
-    case 'marketing': {
-      const sb = ctx.storyboard as unknown as MarketingStoryboard;
+    case 'marketing':
       signals = {
-        launchReadiness: getCampaignLaunchReadiness(sb),
-        approvalGates: getApprovalGateSignals(sb),
-        measurementLoops: getMeasurementLoopSignals(sb),
+        launchReadiness: getCampaignLaunchReadiness(ctx.storyboard),
+        approvalGates: getApprovalGateSignals(ctx.storyboard),
+        measurementLoops: getMeasurementLoopSignals(ctx.storyboard),
       };
       break;
-    }
     case 'cinematic':
       signals = {
-        productionSignals: getSequenceProductionSignals(ctx.storyboard as unknown as CinematicStoryboard),
+        productionSignals: getSequenceProductionSignals(ctx.storyboard),
       };
       break;
-    case 'screenplay': {
-      const sb = ctx.storyboard as unknown as ScreenplayStoryboard;
+    case 'screenplay':
       signals = {
-        readiness: getScreenplayReadiness(sb),
-        tableRead: getScreenplayTableReadSignals(sb),
+        readiness: getScreenplayReadiness(ctx.storyboard),
+        tableRead: getScreenplayTableReadSignals(ctx.storyboard),
       };
       break;
-    }
   }
 
   return {
@@ -446,8 +609,10 @@ export function runDiff(
     });
   }
 
-  const framesA = new Map(a.storyboard.frames.map(f => [f.id, f]));
-  const framesB = new Map(b.storyboard.frames.map(f => [f.id, f]));
+  const rawFramesA: readonly AnyStoryboardFrame[] = a.storyboard.frames;
+  const rawFramesB: readonly AnyStoryboardFrame[] = b.storyboard.frames;
+  const framesA = new Map(rawFramesA.map(f => [f.id, f]));
+  const framesB = new Map(rawFramesB.map(f => [f.id, f]));
   const addedFrameIds: string[] = [];
   const removedFrameIds: string[] = [];
   const modifiedFrameIds: string[] = [];
@@ -461,8 +626,10 @@ export function runDiff(
     if (!framesB.has(id)) removedFrameIds.push(id);
   }
 
-  const connsA = new Map(a.storyboard.connections.map(c => [c.id, c]));
-  const connsB = new Map(b.storyboard.connections.map(c => [c.id, c]));
+  const rawConnsA: readonly AnyStoryboardConnection[] = a.storyboard.connections;
+  const rawConnsB: readonly AnyStoryboardConnection[] = b.storyboard.connections;
+  const connsA = new Map(rawConnsA.map(c => [c.id, c]));
+  const connsB = new Map(rawConnsB.map(c => [c.id, c]));
   const addedConnectionIds: string[] = [];
   const removedConnectionIds: string[] = [];
   const modifiedConnectionIds: string[] = [];
@@ -522,41 +689,28 @@ export function runHandoff(
 
   switch (ctx.domain) {
     case 'rpg': {
-      const proj = ctx.pack.project as unknown as RpgStoryboardProject;
-      const rpgHandoff = generateRpgProjectHandoff(proj);
+      const rpgHandoff = generateRpgProjectHandoff(ctx.pack.project);
       handoffObj = rpgHandoff;
       markdownText = generateRpgProjectMarkdown(rpgHandoff);
       break;
     }
     case 'marketing': {
-      const proj = ctx.pack.project as unknown as MarketingStoryboardProject;
-      const mktHandoff = generateProjectCampaignHandoff(proj);
+      const mktHandoff = generateProjectCampaignHandoff(ctx.pack.project);
       handoffObj = mktHandoff;
       markdownText = generateProjectCampaignMarkdown(mktHandoff);
       break;
     }
     case 'cinematic': {
-      const proj = ctx.pack.project as unknown as CinematicStoryboardProject;
-      const seq = ctx.storyboard as unknown as CinematicStoryboard;
-      handoffObj = generateProductionBrief(seq);
+      handoffObj = generateProductionBrief(ctx.storyboard);
       formatVersion = 3;
-      markdownText = generateCinematicProjectSequenceMarkdown(proj, seq.id);
+      markdownText = generateCinematicProjectSequenceMarkdown(ctx.pack.project, ctx.storyboard.id);
       break;
     }
     case 'screenplay': {
-      const proj = ctx.pack.project as unknown as ScreenplayStoryboardProject;
-      handoffObj = generateProjectScreenplayHandoff(proj);
-      markdownText = generateProjectScreenplayMarkdown(proj);
+      handoffObj = generateProjectScreenplayHandoff(ctx.pack.project);
+      markdownText = generateProjectScreenplayMarkdown(ctx.pack.project);
       break;
     }
-  }
-
-  // Fallback check if standalone markdown requested
-  if (!markdownText) {
-    if (ctx.domain === 'rpg') markdownText = generateRpgMarkdown(generateRpgHandoff(ctx.storyboard as unknown as RpgStoryboard));
-    else if (ctx.domain === 'marketing') markdownText = generateCampaignMarkdown(generateCampaignHandoff(ctx.storyboard as unknown as MarketingStoryboard));
-    else if (ctx.domain === 'cinematic') markdownText = generateProductionMarkdown(generateProductionBrief(ctx.storyboard as unknown as CinematicStoryboard));
-    else markdownText = generateScreenplayMarkdown(generateScreenplayHandoff(ctx.storyboard as unknown as ScreenplayStoryboard));
   }
 
   const content = format === 'markdown' ? markdownText : JSON.stringify(handoffObj, null, 2);
@@ -850,6 +1004,60 @@ export interface PatchProposeResult {
   readonly writtenPath?: string;
 }
 
+type VariantSimulationStepResult =
+  | {
+      readonly ok: true;
+      readonly hydratedOps: readonly PatchOperation[];
+      readonly digest: string;
+      readonly valid: boolean;
+      readonly deltaFrames: number;
+      readonly deltaConnections: number;
+      readonly densityLevelAfter: BoardDensity['level'];
+    }
+  | {
+      readonly ok: false;
+      readonly issues: readonly PatchProposalIssue[];
+    };
+
+function simulateDomainBoard<
+  TFrame extends AnyStoryboardFrame,
+  TConn extends AnyStoryboardConnection,
+  TBoard extends Storyboard<TFrame, TConn>,
+>(
+  board: TBoard,
+  operations: readonly HydratablePatchOperation[],
+  validateBoard: (sb: TBoard) => StoryboardValidationResult,
+): VariantSimulationStepResult {
+  const hydratedOps = hydrateVariantOperationsLayout(board, operations);
+  const applied = applyPatchOperations(board, hydratedOps);
+  if (!applied.ok) return { ok: false, issues: applied.issues };
+  return {
+    ok: true,
+    hydratedOps,
+    digest: applied.digest,
+    valid: validateBoard(applied.storyboard).valid,
+    deltaFrames: applied.storyboard.frames.length - board.frames.length,
+    deltaConnections: applied.storyboard.connections.length - board.connections.length,
+    densityLevelAfter: measureBoardDensity(applied.storyboard).level,
+  };
+}
+
+function simulateVariantForContext(
+  ctx: LoadedPackContext,
+  operations: readonly HydratablePatchOperation[],
+): VariantSimulationStepResult {
+  switch (ctx.domain) {
+    case 'rpg':
+      return simulateDomainBoard(ctx.storyboard, operations, validateRpgStoryboard);
+    case 'marketing':
+      return simulateDomainBoard(ctx.storyboard, operations, validateMarketingStoryboard);
+    case 'cinematic':
+      return simulateDomainBoard(ctx.storyboard, operations, validateCinematicStoryboard);
+    case 'screenplay':
+      return simulateDomainBoard(ctx.storyboard, operations, validateScreenplayStoryboard);
+  }
+}
+
 export function runPatchPropose(
   sandbox: WorkspaceSandbox,
   packPath: string,
@@ -883,33 +1091,26 @@ export function runPatchPropose(
 
   for (let i = 0; i < options.variants.length; i++) {
     const v = options.variants[i];
-    const hydratedOps = hydrateVariantOperationsLayout(
-      ctx.storyboard,
-      v.operations as readonly HydratablePatchOperation[],
-    );
-    const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
-    if (!applied.ok) {
+    const sim = simulateVariantForContext(ctx, v.operations as readonly HydratablePatchOperation[]);
+    if (!sim.ok) {
       throw new StoryboardCliError({
-        code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-        message: `Variant "${v.variantId}" simulation failed: ${applied.issues[0]?.message ?? 'invalid operation'}`,
+        code: sim.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
+        message: `Variant "${v.variantId}" simulation failed: ${sim.issues[0]?.message ?? 'invalid operation'}`,
         hint: 'Fix the patch operations or card prose length (C2: title <=80, summary <=140 single-line).',
         exitCode: EXIT_CODES.VALIDATION_ERROR,
-        details: applied.issues,
+        details: sim.issues,
       });
     }
 
-    if (seenResultDigests.has(applied.digest)) {
+    if (seenResultDigests.has(sim.digest)) {
       throw new StoryboardCliError({
         code: 'C3_IDENTICAL_VARIANT_OUTCOMES',
-        message: `Variant "${v.variantId}" produces the exact same board digest (${applied.digest}) as another variant.`,
+        message: `Variant "${v.variantId}" produces the exact same board digest (${sim.digest}) as another variant.`,
         hint: 'Feature Pass C3 requires every proposed variant to produce a genuinely distinct structural outcome.',
         exitCode: EXIT_CODES.VALIDATION_ERROR,
       });
     }
-    seenResultDigests.add(applied.digest);
-
-    const domainVal = validateBoardForDomain(ctx.domain, applied.storyboard);
-    const densityAfter = measureBoardDensity(applied.storyboard);
+    seenResultDigests.add(sim.digest);
 
     simulatedVariants.push({
       variantId: v.variantId,
@@ -918,13 +1119,13 @@ export function runPatchPropose(
       tradeOffs: v.tradeOffs,
       ...(v.personaId !== undefined ? { personaId: v.personaId } : {}),
       ...(v.stanceLabel !== undefined ? { stanceLabel: v.stanceLabel } : {}),
-      operations: hydratedOps,
+      operations: sim.hydratedOps,
       simulation: {
-        valid: domainVal.valid,
-        resultBoardDigest: applied.digest,
-        deltaFrames: applied.storyboard.frames.length - ctx.storyboard.frames.length,
-        deltaConnections: applied.storyboard.connections.length - ctx.storyboard.connections.length,
-        densityLevelAfter: densityAfter.level,
+        valid: sim.valid,
+        resultBoardDigest: sim.digest,
+        deltaFrames: sim.deltaFrames,
+        deltaConnections: sim.deltaConnections,
+        densityLevelAfter: sim.densityLevelAfter,
       },
     });
   }
@@ -975,8 +1176,126 @@ export interface PatchApplyResult {
   readonly digestBefore: string;
   readonly digestAfter: string;
   readonly valid: boolean;
-  readonly pack: ProjectPack<Record<string, unknown> & { id: string; title: string; createdAt: string; updatedAt: string }>;
+  readonly pack: ProjectPack<SidecarProject>;
   readonly writtenPath?: string;
+}
+
+function applyAndValidateDomainBoard<
+  TFrame extends AnyStoryboardFrame,
+  TConn extends AnyStoryboardConnection,
+  TBoard extends Storyboard<TFrame, TConn>,
+>(
+  domain: SidecarDomain,
+  board: TBoard,
+  operations: readonly PatchOperation[],
+  variantId: string,
+  validateBoard: (sb: TBoard) => StoryboardValidationResult,
+): { readonly storyboard: TBoard; readonly digestAfter: string } {
+  const applied = applyPatchOperations(board, operations);
+  if (!applied.ok) {
+    throw new StoryboardCliError({
+      code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
+      message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
+      hint: 'Inspect the proposal operations against the current pack state.',
+      exitCode: EXIT_CODES.VALIDATION_ERROR,
+      details: applied.issues,
+    });
+  }
+  const domainVal = validateBoard(applied.storyboard);
+  if (!domainVal.valid) {
+    throw new StoryboardCliError({
+      code: 'PATCH_RESULT_INVALID_BOARD',
+      message: `Applying variant "${variantId}" produced an invalid ${domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
+      hint: 'Fix the proposed operations so the resulting board passes domain validation.',
+      exitCode: EXIT_CODES.VALIDATION_ERROR,
+      details: domainVal.errors,
+    });
+  }
+  return { storyboard: applied.storyboard, digestAfter: applied.digest };
+}
+
+function applyVariantAndBuildPack(
+  ctx: LoadedPackContext,
+  operations: readonly PatchOperation[],
+  variantId: string,
+  now: string,
+): { readonly digestAfter: string; readonly nextPack: PatchApplyResult['pack'] } {
+  switch (ctx.domain) {
+    case 'rpg': {
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateRpgStoryboard,
+      );
+      return {
+        digestAfter,
+        nextPack: {
+          ...ctx.pack,
+          exportedAt: now,
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
+        },
+      };
+    }
+    case 'marketing': {
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateMarketingStoryboard,
+      );
+      return {
+        digestAfter,
+        nextPack: {
+          ...ctx.pack,
+          exportedAt: now,
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
+        },
+      };
+    }
+    case 'cinematic': {
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateCinematicStoryboard,
+      );
+      return {
+        digestAfter,
+        nextPack: {
+          ...ctx.pack,
+          exportedAt: now,
+          project: {
+            ...ctx.pack.project,
+            updatedAt: now,
+            storyboards: ctx.pack.project.storyboards.map(s =>
+              s.id === ctx.storyboard.id ? storyboard : s,
+            ),
+          },
+        },
+      };
+    }
+    case 'screenplay': {
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateScreenplayStoryboard,
+      );
+      return {
+        digestAfter,
+        nextPack: {
+          ...ctx.pack,
+          exportedAt: now,
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
+        },
+      };
+    }
+  }
 }
 
 export function runPatchApply(
@@ -1033,49 +1352,8 @@ export function runPatchApply(
     });
   }
 
-  const applied = applyPatchOperations(ctx.storyboard, chosen.operations);
-  if (!applied.ok) {
-    throw new StoryboardCliError({
-      code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-      message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
-      hint: 'Inspect the proposal operations against the current pack state.',
-      exitCode: EXIT_CODES.VALIDATION_ERROR,
-      details: applied.issues,
-    });
-  }
-
-  const domainVal = validateBoardForDomain(ctx.domain, applied.storyboard);
-  if (!domainVal.valid) {
-    throw new StoryboardCliError({
-      code: 'PATCH_RESULT_INVALID_BOARD',
-      message: `Applying variant "${chosen.variantId}" produced an invalid ${ctx.domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
-      hint: 'Fix the proposed operations so the resulting board passes domain validation.',
-      exitCode: EXIT_CODES.VALIDATION_ERROR,
-      details: domainVal.errors,
-    });
-  }
-
   const now = new Date().toISOString();
-  const nextProject =
-    ctx.domain === 'cinematic'
-      ? {
-          ...ctx.pack.project,
-          updatedAt: now,
-          storyboards: (ctx.pack.project as unknown as CinematicStoryboardProject).storyboards.map(s =>
-            s.id === ctx.storyboard.id ? applied.storyboard : s,
-          ),
-        }
-      : {
-          ...ctx.pack.project,
-          updatedAt: now,
-          storyboard: applied.storyboard,
-        };
-
-  const nextPack: PatchApplyResult['pack'] = {
-    ...ctx.pack,
-    exportedAt: now,
-    project: nextProject,
-  };
+  const { digestAfter, nextPack } = applyVariantAndBuildPack(ctx, chosen.operations, chosen.variantId, now);
 
   let writtenPath: string | undefined;
   if (options.outPath) {
@@ -1090,7 +1368,7 @@ export function runPatchApply(
     domain: ctx.domain,
     variantId: chosen.variantId,
     digestBefore: currentDigest,
-    digestAfter: applied.digest,
+    digestAfter,
     valid: true,
     pack: nextPack,
     ...(writtenPath ? { writtenPath } : {}),
