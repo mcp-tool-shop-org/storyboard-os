@@ -1,4 +1,4 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
-export const VERSION = '1.8.1';
+export const VERSION = '1.9.0';

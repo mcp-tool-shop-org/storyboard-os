@@ -1,7 +1,7 @@
 {
   "name": "@storyboard-os/canvas",
-  "version": "1.8.1",
-  "description": "Domain-configurable Konva canvas renderer — frames, connections, selection, drag, type badges, connection labels.",
+  "version": "1.9.0",
+  "description": "Domain-configurable Konva canvas renderer \u2014 frames, connections, selection, drag, type badges, connection labels.",
   "license": "MIT",
   "type": "module",
   "exports": {

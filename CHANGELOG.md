@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-28
+
+### Strict Handoff & Typed MCP Contracts, Per-Project IndexedDB v2, Memoized Canvas, & CI/Site Verification (PRs #102–#104)
+
+### Added
+
+- **Dedicated `ProjectCampaignHandoff` Schema & Typed MCP Contracts (`@storyboard-os/marketing-domain`, `@storyboard-os/core`, `@storyboard-os/sidecar`, `@storyboard-os/mcp`, #102):** Added strict JSON Schema 2020-12 `project-campaign-handoff.schema.json` (mirrored to `docs/schemas/` and `site/public/schemas/`), stamped its `$schema` URI in `generateProjectCampaignHandoff`, added `validateProjectCampaignHandoff` + compile-gate support, replaced generic passthrough MCP tool outputs with per-tool Zod v4 `outputSchema`s and discriminated 9-op `PatchOperationSchema` contracts across all 10 MCP tools, fixed ESM `getNodeRequire().resolve` in `storyboard-sidecar/src/schemas.ts`, and exposed opt-in `--allow-overwrite` in `server.json` and Tool Compass config.
+- **CI, Site, DOM & Packed CLI/MCP Verification (`.github/`, `site/`, `@storyboard-os/app-shell`, #103):** Scoped audits to `pnpm audit --prod --audit-level=high`, added Dependabot security grouping and lockfile overrides (`postcss-selector-parser`, `domutils`), wired `astro check` and CodeQL-clean linear HTML verifier `site/scripts/verify-site.mjs` (fixing 35 handbook links and 6 type errors), renamed JSX-free app-shell hooks to `.ts` with mounted `happy-dom` + React Testing Library tests, and added `dist/cli.js` tarball + live CLI/MCP subprocess smoke gates.
+
+### Performance
+
+- **Per-Project IndexedDB v2 Storage & Memoized rAF Canvas (`@storyboard-os/storage`, `@storyboard-os/canvas`, `apps/*`, #104):** Checked project IDs before full structural validation, upgraded IndexedDB to v2 per-project records with lossless v1 migration and keyed single-flight write coalescing (`O(1)` steady-state saves across `N=5` vs `N=50`), wrapped `StoryboardCanvas`, `FrameCard`, and `AccessibleFrameList` in `React.memo`, indexed frame lookups via `Map`, and coalesced wheel viewport updates via `requestAnimationFrame` with deferred storage writes (`0` `FrameCard` re-renders across 120 pan/zoom ticks).
+
 ## [1.8.1] - 2026-12-17
 
 ### Single-Flight IndexedDB Rapid-Undo Write Coalescing & Project Saltglass Verification Suites
