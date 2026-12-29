@@ -46,6 +46,7 @@ import {
   ErrorBoundary,
   PatchReviewDrawer,
   saveLocalJsonFile,
+  useEditPanelSession,
   useProjectHistory,
   useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
@@ -64,6 +65,8 @@ import CinematicStoryboardCanvas, { type CinematicSaveStatus } from '../Cinemati
 interface CinematicHistoryScope {
   readonly activeSequenceId: string;
 }
+
+const INITIAL_HISTORY_SCOPE: CinematicHistoryScope = { activeSequenceId: '' };
 
 function syncSequenceUrl(projectId: string, seqId: string) {
   if (typeof window !== 'undefined') {
@@ -90,6 +93,8 @@ function CinematicProjectBoardInner() {
 
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
+  const editSession = useEditPanelSession();
+  const { requestCloseOrAction, handleFrameDeleted } = editSession;
 
   const persistAsync = useCallback((updated: CinematicStoryboardProject) => {
     setSaveStatus('saving');
@@ -107,7 +112,7 @@ function CinematicProjectBoardInner() {
   }, []);
 
   const history = useProjectHistory<CinematicStoryboardProject | null, CinematicHistoryScope>(null, {
-    initialScope: { activeSequenceId: '' },
+    initialScope: INITIAL_HISTORY_SCOPE,
     onChange: (updated, scope) => {
       if (!updated) return;
       persistAsync(updated);
@@ -170,11 +175,14 @@ function CinematicProjectBoardInner() {
   );
 
   const switchSequence = useCallback((seqId: string) => {
-    setActiveSeqId(seqId);
-    setTopoBanner(null);
-    const current = projectRef.current;
-    if (current) syncSequenceUrl(current.id, seqId);
-  }, [projectRef]);
+    if (seqId === activeSeqId) return;
+    requestCloseOrAction(() => {
+      setActiveSeqId(seqId);
+      setTopoBanner(null);
+      const current = projectRef.current;
+      if (current) syncSequenceUrl(current.id, seqId);
+    }, 'Switch sequence');
+  }, [activeSeqId, projectRef, requestCloseOrAction]);
 
   const handlePositionChange = useCallback(
     (frameId: string, position: { x: number; y: number }) => {
@@ -241,8 +249,12 @@ function CinematicProjectBoardInner() {
   const handleRemoveShot = useCallback((frameId: string): boolean => {
     const current = projectRef.current;
     if (!current || !activeSequence) return false;
-    return applyShotTopology(removeCinematicShot(current, activeSequence.id, frameId));
-  }, [activeSequence, applyShotTopology, projectRef]);
+    const removed = applyShotTopology(removeCinematicShot(current, activeSequence.id, frameId));
+    if (removed) {
+      handleFrameDeleted(frameId);
+    }
+    return removed;
+  }, [activeSequence, applyShotTopology, handleFrameDeleted, projectRef]);
 
   const handleAddConnection = useCallback((input: {
     fromFrameId: string;
@@ -290,16 +302,18 @@ function CinematicProjectBoardInner() {
   // ── Undoable Reel sequence CRUD ────────────────────────────────────────────
 
   const handleAddSequence = useCallback(() => {
-    const current = projectRef.current;
-    if (!current) return;
-    const { project: updated, sequence } = addSequenceToProject(current, {
-      templateId: addTemplate,
-      title: addTitle.trim() || undefined,
-    });
-    setAddTitle('');
-    setReelBanner(null);
-    commit(updated, undefined, { activeSequenceId: sequence.id });
-  }, [addTemplate, addTitle, commit, projectRef]);
+    requestCloseOrAction(() => {
+      const current = projectRef.current;
+      if (!current) return;
+      const { project: updated, sequence } = addSequenceToProject(current, {
+        templateId: addTemplate,
+        title: addTitle.trim() || undefined,
+      });
+      setAddTitle('');
+      setReelBanner(null);
+      commit(updated, undefined, { activeSequenceId: sequence.id });
+    }, 'Add sequence');
+  }, [addTemplate, addTitle, commit, projectRef, requestCloseOrAction]);
 
   const handleRenameSequenceSubmit = useCallback((seqId: string) => {
     const current = projectRef.current;
@@ -316,16 +330,18 @@ function CinematicProjectBoardInner() {
   }, [activeSeqId, commit, projectRef, renameDraft]);
 
   const handleDuplicateSequence = useCallback((seqId: string) => {
-    const current = projectRef.current;
-    if (!current) return;
-    const res = duplicateCinematicSequence(current, seqId);
-    if (!res.ok) {
-      setReelBanner(res.message);
-      return;
-    }
-    setReelBanner(null);
-    commit(res.project, undefined, { activeSequenceId: res.sequenceId });
-  }, [commit, projectRef]);
+    requestCloseOrAction(() => {
+      const current = projectRef.current;
+      if (!current) return;
+      const res = duplicateCinematicSequence(current, seqId);
+      if (!res.ok) {
+        setReelBanner(res.message);
+        return;
+      }
+      setReelBanner(null);
+      commit(res.project, undefined, { activeSequenceId: res.sequenceId });
+    }, 'Duplicate sequence');
+  }, [commit, projectRef, requestCloseOrAction]);
 
   const handleMoveReel = useCallback(
     (index: number, delta: -1 | 1) => {
@@ -344,18 +360,25 @@ function CinematicProjectBoardInner() {
 
   const handleRemoveSequence = useCallback(
     (seqId: string) => {
-      const current = projectRef.current;
-      if (!current) return;
-      const res = deleteCinematicSequence(current, seqId);
-      if (!res.ok) {
-        setReelBanner(res.message);
-        return;
+      const runRemove = () => {
+        const current = projectRef.current;
+        if (!current) return;
+        const res = deleteCinematicSequence(current, seqId);
+        if (!res.ok) {
+          setReelBanner(res.message);
+          return;
+        }
+        setReelBanner(null);
+        const nextActive = seqId === activeSeqId ? res.sequenceId : activeSeqId;
+        commit(res.project, undefined, { activeSequenceId: nextActive });
+      };
+      if (seqId === activeSeqId) {
+        requestCloseOrAction(runRemove, 'Remove active sequence');
+      } else {
+        runRemove();
       }
-      setReelBanner(null);
-      const nextActive = seqId === activeSeqId ? res.sequenceId : activeSeqId;
-      commit(res.project, undefined, { activeSequenceId: nextActive });
     },
-    [activeSeqId, commit, projectRef],
+    [activeSeqId, commit, projectRef, requestCloseOrAction],
   );
 
   const progressSummary = useMemo(
@@ -401,7 +424,9 @@ function CinematicProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
-      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onOpenPatchReview: () => {
+        requestCloseOrAction(() => setShowPatchDrawer(true), 'Open patch review');
+      },
       onSavePackToDisk: handleSavePackToDisk,
       workspaceWatch: {
         supported: folderWatch.supported,
@@ -431,6 +456,7 @@ function CinematicProjectBoardInner() {
     handleRemoveConnection,
     handleSavePackToDisk,
     folderWatch,
+    requestCloseOrAction,
   ]);
 
   if (loading) return <StateScreen text="Loading sequence…" />;
@@ -452,6 +478,9 @@ function CinematicProjectBoardInner() {
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <CinematicStoryboardCanvas
         storyboard={activeSequence}
+        boardKey={`${project.id}:${activeSequence.id}`}
+        boardRevision={history.revision}
+        editSession={editSession}
         handoffHref={`/projects/handoff?id=${project.id}&seq=${activeSequence.id}`}
         backHref="/projects"
         backLabel="Projects"
@@ -521,7 +550,9 @@ function CinematicProjectBoardInner() {
             </div>
             <button
               type="button"
-              onClick={() => setShowReelDrawer(false)}
+              onClick={() => {
+                requestCloseOrAction(() => setShowReelDrawer(false), 'Close reel drawer');
+              }}
               aria-label="Close reel drawer"
               style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 18, cursor: 'pointer' }}
             >

@@ -29,6 +29,7 @@ import {
   ErrorBoundary,
   PatchReviewDrawer,
   saveLocalJsonFile,
+  useEditPanelSession,
   useProjectHistory,
   useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
@@ -55,6 +56,8 @@ function ScreenplayProjectBoardInner() {
 
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const saveSeqRef = useRef(0);
+  const editSession = useEditPanelSession();
+  const { requestCloseOrAction, handleFrameDeleted } = editSession;
 
   const persistAsync = useCallback((updated: ScreenplayStoryboardProject) => {
     setSaveStatus('saving');
@@ -170,8 +173,12 @@ function ScreenplayProjectBoardInner() {
   const handleRemoveFrame = useCallback((frameId: string): boolean => {
     const cur = projectRef.current;
     if (!cur) return false;
-    return applyTopology(removeScreenplayFrame(cur, frameId));
-  }, [applyTopology, projectRef]);
+    const removed = applyTopology(removeScreenplayFrame(cur, frameId));
+    if (removed) {
+      handleFrameDeleted(frameId);
+    }
+    return removed;
+  }, [applyTopology, handleFrameDeleted, projectRef]);
 
   const handleAddConnection = useCallback((input: {
     fromFrameId: string;
@@ -259,7 +266,9 @@ function ScreenplayProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
-      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onOpenPatchReview: () => {
+        requestCloseOrAction(() => setShowPatchDrawer(true), 'Open patch review');
+      },
       onSavePackToDisk: handleSavePackToDisk,
       workspaceWatch: {
         supported: folderWatch.supported,
@@ -289,6 +298,7 @@ function ScreenplayProjectBoardInner() {
     handleRemoveConnection,
     handleSavePackToDisk,
     folderWatch,
+    requestCloseOrAction,
   ]);
 
   if (loading) {
@@ -312,6 +322,9 @@ function ScreenplayProjectBoardInner() {
     <>
       <ScreenplayStoryboardCanvas
         storyboard={project.storyboard}
+        boardKey={`${project.id}:${project.storyboard.id}`}
+        boardRevision={history.revision}
+        editSession={editSession}
         handoffHref={`/projects/handoff?id=${encodeURIComponent(project.id)}`}
         backHref="/projects"
         backLabel="Projects"
