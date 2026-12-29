@@ -43,7 +43,12 @@ export {
 } from './commands';
 export type {
   SidecarDomain,
+  SidecarProject,
   CompileTarget,
+  RpgLoadedPackContext,
+  MarketingLoadedPackContext,
+  CinematicLoadedPackContext,
+  ScreenplayLoadedPackContext,
   LoadedPackContext,
   InspectResult,
   RunInspectSubgraphOptions,

@@ -43,6 +43,7 @@ import {
   ErrorBoundary,
   PatchReviewDrawer,
   saveLocalJsonFile,
+  useEditPanelSession,
   useProjectHistory,
   useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
@@ -92,7 +93,9 @@ function ProjectBoardInner() {
       if (updated) persistAsync(updated);
     },
   });
-  const { project, projectRef, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
+  const { project, projectRef, revision, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
+  const editSession = useEditPanelSession();
+  const { handleFrameDeleted, requestCloseOrAction } = editSession;
 
   // ── Load project from IndexedDB (or localStorage fallback) on mount ────────
   useEffect(() => {
@@ -202,8 +205,10 @@ function ProjectBoardInner() {
   const handleRemoveFrame = useCallback((frameId: string): boolean => {
     const current = projectRef.current;
     if (!current) return false;
-    return applyTopology(removeFrame(current, frameId));
-  }, [applyTopology, projectRef]);
+    const ok = applyTopology(removeFrame(current, frameId));
+    if (ok) handleFrameDeleted(frameId);
+    return ok;
+  }, [applyTopology, projectRef, handleFrameDeleted]);
 
   const handleAddConnection = useCallback((input: {
     fromFrameId: string;
@@ -287,7 +292,9 @@ function ProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
-      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onOpenPatchReview: () => {
+        requestCloseOrAction(() => setShowPatchDrawer(true), 'Open patch review');
+      },
       onSavePackToDisk: handleSavePackToDisk,
       workspaceWatch: {
         supported: folderWatch.supported,
@@ -316,6 +323,7 @@ function ProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    requestCloseOrAction,
     folderWatch,
   ]);
 
@@ -359,6 +367,8 @@ function ProjectBoardInner() {
         saveStatus={saveStatus}
         handoffHref={`/projects/handoff?id=${project.id}`}
         viewStorageKey={project.id}
+        editSession={editSession}
+        boardRevision={revision}
         topology={topology}
       />
       {showPatchDrawer && (

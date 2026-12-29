@@ -9,7 +9,7 @@
 // whose completion progress is reconciled by text in @storyboard-os/marketing-domain.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useState } from 'react';
+import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 import {
   FRAME_TYPE_LABELS,
   type StoryboardFrame,
@@ -17,209 +17,504 @@ import {
   type FrameBasicsPatch,
 } from '@storyboard-os/marketing-domain';
 import { textColors, typeScale, spacing } from '@storyboard-os/core';
-import { resolveInspectorContent } from '../../lib/frameContent';
+import {
+  useRevisionResync,
+  type PendingEditSessionAction,
+} from '@storyboard-os/app-shell';
+import {
+  buildMarketingBeatFormSnapshot,
+  buildMarketingBeatSavePayload,
+  marketingBeatSnapshotsEqual,
+  type MarketingBeatFormSnapshot,
+} from '../../lib/beatEditForm';
 
-function linesToArray(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
-}
-
-function arrayToLines(items?: string[]): string {
-  return (items ?? []).join('\n');
+export interface MarketingBeatEditPanelHandle {
+  save(): boolean;
 }
 
 interface Props {
   frame: StoryboardFrame;
+  /** Monotonic history revision from `useProjectHistory().revision`. */
+  revision?: number;
+  /** Called whenever local draft dirty state changes. */
+  onDirtyChange?: (dirty: boolean) => void;
+  /** Queued action blocked by unsaved dirty edits (from `useEditPanelSession`). */
+  pendingAction?: PendingEditSessionAction | null;
+  onConfirmSave?: () => void;
+  onConfirmDiscard?: () => void;
+  onCancelPendingAction?: () => void;
   onSave: (basics: FrameBasicsPatch, content: Partial<MarketingFrameContent>) => void;
   onCancel: () => void;
 }
 
-export default function MarketingBeatEditPanel({ frame, onSave, onCancel }: Props) {
-  const initial = resolveInspectorContent(frame);
-
-  const [title, setTitle] = useState(frame.title);
-  const [summary, setSummary] = useState(frame.summary);
-  const [objective, setObjective] = useState(initial.objective ?? '');
-  const [audienceSegment, setAudienceSegment] = useState(initial.audienceSegment ?? '');
-  const [channel, setChannel] = useState(initial.channel ?? '');
-  const [messageClaim, setMessageClaim] = useState(initial.messageClaim ?? '');
-  const [conversionGoal, setConversionGoal] = useState(initial.conversionGoal ?? '');
-  const [customerStateBefore, setCustomerStateBefore] = useState(arrayToLines(initial.customerStateBefore));
-  const [customerStateAfter, setCustomerStateAfter] = useState(arrayToLines(initial.customerStateAfter));
-  const [proofPoints, setProofPoints] = useState(arrayToLines(initial.proofPoints));
-  const [objectionsHandled, setObjectionsHandled] = useState(arrayToLines(initial.objectionsHandled));
-  const [requiredAssets, setRequiredAssets] = useState(arrayToLines(initial.requiredAssets));
-  const [approvalRequirements, setApprovalRequirements] = useState(arrayToLines(initial.approvalRequirements));
-  const [launchDependencies, setLaunchDependencies] = useState(arrayToLines(initial.launchDependencies));
-  const [metrics, setMetrics] = useState(arrayToLines(initial.metrics));
-  const [implementationChecklist, setImplementationChecklist] = useState(arrayToLines(initial.implementationChecklist));
-  const [testCriteria, setTestCriteria] = useState(arrayToLines(initial.testCriteria));
-  const [ownerNotes, setOwnerNotes] = useState(initial.ownerNotes ?? '');
-
-  function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const trimmedTitle = title.trim() || frame.title;
-    onSave(
-      { title: trimmedTitle, summary: summary.trim() },
-      {
-        objective: objective.trim() || undefined,
-        audienceSegment: audienceSegment.trim() || undefined,
-        channel: channel.trim() || undefined,
-        messageClaim: messageClaim.trim() || undefined,
-        conversionGoal: conversionGoal.trim() || undefined,
-        customerStateBefore: linesToArray(customerStateBefore),
-        customerStateAfter: linesToArray(customerStateAfter),
-        proofPoints: linesToArray(proofPoints),
-        objectionsHandled: linesToArray(objectionsHandled),
-        requiredAssets: linesToArray(requiredAssets),
-        approvalRequirements: linesToArray(approvalRequirements),
-        launchDependencies: linesToArray(launchDependencies),
-        metrics: linesToArray(metrics),
-        implementationChecklist: linesToArray(implementationChecklist),
-        testCriteria: linesToArray(testCriteria),
-        ownerNotes: ownerNotes.trim() || undefined,
-      },
+const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
+  function MarketingBeatEditPanel(
+    {
+      frame,
+      revision,
+      onDirtyChange,
+      pendingAction,
+      onConfirmSave,
+      onConfirmDiscard,
+      onCancelPendingAction,
+      onSave,
+      onCancel,
+    },
+    ref,
+  ) {
+    const [baseline, setBaseline] = useState<MarketingBeatFormSnapshot>(() =>
+      buildMarketingBeatFormSnapshot(frame),
     );
-  }
+    const [draft, setDraft] = useState<MarketingBeatFormSnapshot>(() =>
+      buildMarketingBeatFormSnapshot(frame),
+    );
 
-  return (
-    <aside
-      aria-label={`Edit beat: ${frame.title}`}
-      style={{
-        position: 'absolute',
-        top: 48,
-        right: 0,
-        bottom: 0,
-        width: spacing.panelWidth.wide,
-        maxWidth: '42vw',
-        background: '#0c1220',
-        borderLeft: '1px solid rgba(255,255,255,0.09)',
-        display: 'flex',
-        flexDirection: 'column',
-        zIndex: 25,
-      }}
-    >
-      <div
-        style={{
-          padding: '12px 18px',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 10,
-          flexShrink: 0,
-        }}
-      >
-        <div>
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 700,
-              letterSpacing: typeScale.tracking.wide,
-              textTransform: 'uppercase',
-              color: '#94a3b8',
-            }}
-          >
-            Edit {FRAME_TYPE_LABELS[frame.type]} Beat
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={onCancel}
-          aria-label="Cancel beat editing"
-          style={{
-            background: 'none',
-            border: 'none',
-            color: textColors.muted,
-            cursor: 'pointer',
-            fontSize: 20,
-            lineHeight: 1,
-          }}
-        >
-          ×
-        </button>
-      </div>
+    const frameRef = useRef(frame);
+    frameRef.current = frame;
+    const baselineRef = useRef(baseline);
+    baselineRef.current = baseline;
+    const draftRef = useRef(draft);
+    draftRef.current = draft;
+    const onDirtyChangeRef = useRef(onDirtyChange);
+    onDirtyChangeRef.current = onDirtyChange;
 
-      <form
-        onSubmit={handleSubmit}
+    const isDirty = !marketingBeatSnapshotsEqual(draft, baseline);
+
+    const resyncFromFrame = useCallback(() => {
+      const next = buildMarketingBeatFormSnapshot(frameRef.current);
+      baselineRef.current = next;
+      draftRef.current = next;
+      setBaseline(next);
+      setDraft(next);
+      onDirtyChangeRef.current?.(false);
+    }, []);
+
+    const {
+      hasExternalRevisionConflict,
+      acceptExternalRevision,
+      keepLocalDraft,
+    } = useRevisionResync({
+      revision,
+      isDirty,
+      onResync: resyncFromFrame,
+      resetKey: frame.id,
+    });
+
+    const handleKeepDraft = useCallback(() => {
+      keepLocalDraft();
+      const nextBaseline = buildMarketingBeatFormSnapshot(frameRef.current);
+      baselineRef.current = nextBaseline;
+      setBaseline(nextBaseline);
+      onDirtyChangeRef.current?.(!marketingBeatSnapshotsEqual(draftRef.current, nextBaseline));
+    }, [keepLocalDraft]);
+
+    const updateField = useCallback(
+      <K extends keyof MarketingBeatFormSnapshot>(
+        key: K,
+        value: MarketingBeatFormSnapshot[K],
+      ) => {
+        const next: MarketingBeatFormSnapshot = { ...draftRef.current, [key]: value };
+        draftRef.current = next;
+        setDraft(next);
+        onDirtyChangeRef.current?.(!marketingBeatSnapshotsEqual(next, baselineRef.current));
+      },
+      [],
+    );
+
+    const handleSave = useCallback((): boolean => {
+      const payload = buildMarketingBeatSavePayload(draftRef.current, frameRef.current);
+      onSave(payload.basics, payload.content);
+      return true;
+    }, [onSave]);
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        save: handleSave,
+      }),
+      [handleSave],
+    );
+
+    function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
+      e.preventDefault();
+      handleSave();
+    }
+
+    function handleKeyDown(e: React.KeyboardEvent<HTMLElement>) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (pendingAction && onCancelPendingAction) {
+          onCancelPendingAction();
+        } else {
+          onCancel();
+        }
+      }
+    }
+
+    return (
+      <aside
+        aria-label={`Edit beat: ${frame.title}`}
+        onKeyDown={handleKeyDown}
         style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '14px 18px 24px',
+          position: 'absolute',
+          top: 48,
+          right: 0,
+          bottom: 0,
+          width: spacing.panelWidth.wide,
+          maxWidth: '42vw',
+          background: '#0c1220',
+          borderLeft: '1px solid rgba(255,255,255,0.09)',
           display: 'flex',
           flexDirection: 'column',
-          gap: 12,
+          zIndex: 25,
         }}
       >
-        <Field label="Title">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} style={INPUT} required />
-        </Field>
-        <Field label="Summary">
-          <textarea value={summary} onChange={(e) => setSummary(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Objective">
-          <textarea value={objective} onChange={(e) => setObjective(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Audience Segment">
-          <input value={audienceSegment} onChange={(e) => setAudienceSegment(e.target.value)} style={INPUT} />
-        </Field>
-        <Field label="Channel">
-          <input value={channel} onChange={(e) => setChannel(e.target.value)} style={INPUT} />
-        </Field>
-        <Field label="Message Claim">
-          <textarea value={messageClaim} onChange={(e) => setMessageClaim(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Conversion Goal">
-          <input value={conversionGoal} onChange={(e) => setConversionGoal(e.target.value)} style={INPUT} />
-        </Field>
-        <Field label="Customer State Before (one per line)">
-          <textarea value={customerStateBefore} onChange={(e) => setCustomerStateBefore(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Customer State After (one per line)">
-          <textarea value={customerStateAfter} onChange={(e) => setCustomerStateAfter(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Proof Points (one per line)">
-          <textarea value={proofPoints} onChange={(e) => setProofPoints(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Objections Handled (one per line)">
-          <textarea value={objectionsHandled} onChange={(e) => setObjectionsHandled(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Required Assets (one per line)">
-          <textarea value={requiredAssets} onChange={(e) => setRequiredAssets(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Approval Requirements (one per line)">
-          <textarea value={approvalRequirements} onChange={(e) => setApprovalRequirements(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Launch Dependencies (one per line)">
-          <textarea value={launchDependencies} onChange={(e) => setLaunchDependencies(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Metrics (one per line)">
-          <textarea value={metrics} onChange={(e) => setMetrics(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-        <Field label="Implementation Checklist (one per line)">
-          <textarea value={implementationChecklist} onChange={(e) => setImplementationChecklist(e.target.value)} rows={3} style={TEXTAREA} />
-        </Field>
-        <Field label="Test Criteria (one per line)">
-          <textarea value={testCriteria} onChange={(e) => setTestCriteria(e.target.value)} rows={3} style={TEXTAREA} />
-        </Field>
-        <Field label="Owner Notes">
-          <textarea value={ownerNotes} onChange={(e) => setOwnerNotes(e.target.value)} rows={2} style={TEXTAREA} />
-        </Field>
-
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', paddingTop: 8 }}>
-          <button type="button" onClick={onCancel} style={CANCEL_BTN}>
-            Cancel
-          </button>
-          <button type="submit" style={SAVE_BTN}>
-            Save Beat
+        <div
+          style={{
+            padding: '12px 18px',
+            borderBottom: '1px solid rgba(255,255,255,0.07)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            flexShrink: 0,
+          }}
+        >
+          <div>
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: typeScale.tracking.wide,
+                textTransform: 'uppercase',
+                color: '#94a3b8',
+              }}
+            >
+              Edit {FRAME_TYPE_LABELS[frame.type]} Beat
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Cancel beat editing"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: textColors.muted,
+              cursor: 'pointer',
+              fontSize: 20,
+              lineHeight: 1,
+            }}
+          >
+            ×
           </button>
         </div>
-      </form>
-    </aside>
-  );
-}
+
+        {/* ── Unsaved changes confirmation banner ─────────────────────────── */}
+        {pendingAction && (
+          <div
+            role="alert"
+            aria-label="Unsaved changes confirmation"
+            data-testid="unsaved-edit-guard"
+            style={{
+              padding: '12px 18px',
+              background: 'rgba(249,115,22,0.14)',
+              borderBottom: '1px solid rgba(249,115,22,0.4)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              flexShrink: 0,
+            }}
+          >
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#fed7aa', lineHeight: 1.4 }}>
+              Unsaved changes — {pendingAction.label}
+            </div>
+            <div style={{ fontSize: 11, color: '#fdba74', lineHeight: 1.4 }}>
+              Save or discard your edits before continuing.
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={onConfirmSave}
+                style={{
+                  padding: '6px 10px',
+                  background: '#22C55E',
+                  color: '#052e16',
+                  border: 'none',
+                  borderRadius: 5,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Save &amp; Continue
+              </button>
+              <button
+                type="button"
+                onClick={onConfirmDiscard}
+                style={{
+                  padding: '6px 10px',
+                  background: 'rgba(239,68,68,0.18)',
+                  color: '#fca5a5',
+                  border: '1px solid rgba(239,68,68,0.45)',
+                  borderRadius: 5,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Discard Changes
+              </button>
+              <button
+                type="button"
+                onClick={onCancelPendingAction}
+                style={{
+                  padding: '6px 10px',
+                  background: 'rgba(255,255,255,0.06)',
+                  color: '#cbd5e1',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  borderRadius: 5,
+                  fontSize: 11,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Keep Editing
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ── External board revision conflict banner (e.g. Ctrl+Z Undo) ─── */}
+        {hasExternalRevisionConflict && (
+          <div
+            role="alert"
+            aria-label="External board change conflict"
+            data-testid="revision-conflict-banner"
+            style={{
+              padding: '12px 18px',
+              background: 'rgba(139,92,246,0.16)',
+              borderBottom: '1px solid rgba(139,92,246,0.45)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              flexShrink: 0,
+            }}
+          >
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#ddd6fe', lineHeight: 1.4 }}>
+              Board updated while you have unsaved edits
+            </div>
+            <div style={{ fontSize: 11, color: '#c4b5fd', lineHeight: 1.4 }}>
+              Reload the reverted board values or keep editing your local draft.
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={acceptExternalRevision}
+                style={{
+                  padding: '6px 10px',
+                  background: '#8B5CF6',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 5,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Reload Reverted Values
+              </button>
+              <button
+                type="button"
+                onClick={handleKeepDraft}
+                style={{
+                  padding: '6px 10px',
+                  background: 'rgba(255,255,255,0.06)',
+                  color: '#cbd5e1',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  borderRadius: 5,
+                  fontSize: 11,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Keep Draft
+              </button>
+            </div>
+          </div>
+        )}
+
+        <form
+          onSubmit={handleSubmit}
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            padding: '14px 18px 24px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+          }}
+        >
+          <Field label="Title">
+            <input
+              aria-label="Title"
+              value={draft.title}
+              onChange={(e) => updateField('title', e.target.value)}
+              style={INPUT}
+              required
+            />
+          </Field>
+          <Field label="Summary">
+            <textarea
+              aria-label="Summary"
+              value={draft.summary}
+              onChange={(e) => updateField('summary', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Objective">
+            <textarea
+              value={draft.objective}
+              onChange={(e) => updateField('objective', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Audience Segment">
+            <input
+              value={draft.audienceSegment}
+              onChange={(e) => updateField('audienceSegment', e.target.value)}
+              style={INPUT}
+            />
+          </Field>
+          <Field label="Channel">
+            <input
+              value={draft.channel}
+              onChange={(e) => updateField('channel', e.target.value)}
+              style={INPUT}
+            />
+          </Field>
+          <Field label="Message Claim">
+            <textarea
+              value={draft.messageClaim}
+              onChange={(e) => updateField('messageClaim', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Conversion Goal">
+            <input
+              value={draft.conversionGoal}
+              onChange={(e) => updateField('conversionGoal', e.target.value)}
+              style={INPUT}
+            />
+          </Field>
+          <Field label="Customer State Before (one per line)">
+            <textarea
+              value={draft.customerStateBefore}
+              onChange={(e) => updateField('customerStateBefore', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Customer State After (one per line)">
+            <textarea
+              value={draft.customerStateAfter}
+              onChange={(e) => updateField('customerStateAfter', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Proof Points (one per line)">
+            <textarea
+              value={draft.proofPoints}
+              onChange={(e) => updateField('proofPoints', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Objections Handled (one per line)">
+            <textarea
+              value={draft.objectionsHandled}
+              onChange={(e) => updateField('objectionsHandled', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Required Assets (one per line)">
+            <textarea
+              value={draft.requiredAssets}
+              onChange={(e) => updateField('requiredAssets', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Approval Requirements (one per line)">
+            <textarea
+              value={draft.approvalRequirements}
+              onChange={(e) => updateField('approvalRequirements', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Launch Dependencies (one per line)">
+            <textarea
+              value={draft.launchDependencies}
+              onChange={(e) => updateField('launchDependencies', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Metrics (one per line)">
+            <textarea
+              value={draft.metrics}
+              onChange={(e) => updateField('metrics', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Implementation Checklist (one per line)">
+            <textarea
+              value={draft.implementationChecklist}
+              onChange={(e) => updateField('implementationChecklist', e.target.value)}
+              rows={3}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Test Criteria (one per line)">
+            <textarea
+              value={draft.testCriteria}
+              onChange={(e) => updateField('testCriteria', e.target.value)}
+              rows={3}
+              style={TEXTAREA}
+            />
+          </Field>
+          <Field label="Owner Notes">
+            <textarea
+              value={draft.ownerNotes}
+              onChange={(e) => updateField('ownerNotes', e.target.value)}
+              rows={2}
+              style={TEXTAREA}
+            />
+          </Field>
+
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', paddingTop: 8 }}>
+            <button type="button" onClick={onCancel} style={CANCEL_BTN}>
+              Cancel
+            </button>
+            <button type="submit" style={SAVE_BTN}>
+              Save Beat
+            </button>
+          </div>
+        </form>
+      </aside>
+    );
+  },
+);
+
+export default MarketingBeatEditPanel;
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (

@@ -36,6 +36,25 @@ export function isProjectHandoff(handoff: SchemaValidHandoff): handoff is Projec
   return handoff.$schema === PROJECT_HANDOFF_SCHEMA_ID;
 }
 
+export function isRpgSchemaValidHandoff(data: unknown): data is SchemaValidHandoff {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) return false;
+  const rec = data as Record<string, unknown>;
+  if (rec.formatVersion !== 1) return false;
+  if (typeof rec.title !== 'string' || typeof rec.generatedAt !== 'string') return false;
+  if (typeof rec.readiness !== 'object' || rec.readiness === null || Array.isArray(rec.readiness)) return false;
+  if (!Array.isArray(rec.beats) || !Array.isArray(rec.blockedBeatIds) || !Array.isArray(rec.partialBeatIds)) {
+    return false;
+  }
+  const isProject =
+    typeof rec.projectId === 'string' &&
+    typeof rec.storyboardId === 'string' &&
+    typeof rec.progress === 'object' &&
+    rec.progress !== null &&
+    !Array.isArray(rec.progress);
+  const isQuest = typeof rec.id === 'string';
+  return isProject || isQuest;
+}
+
 /**
  * Fail closed unless `input` is schema-valid QuestHandoff or ProjectHandoff JSON.
  * Detects project envelopes by `$schema` so a project payload is not run
@@ -154,7 +173,21 @@ export function gateRpgHandoff(
     };
   }
 
-  const handoff = data as unknown as SchemaValidHandoff;
+  if (!isRpgSchemaValidHandoff(data)) {
+    return {
+      ok: false,
+      issues: [
+        {
+          code: 'COMPILE_SCHEMA_INVALID',
+          path: '/',
+          message: 'RPG handoff failed structural verification.',
+          hint: 'Regenerate the handoff JSON from a valid RPG storyboard.',
+          retryable: false,
+        },
+      ],
+    };
+  }
+  const handoff = data;
   if (options?.strict) {
     const blocked = handoff.beats.filter(b => b.status === 'blocked');
     if (blocked.length > 0) {

@@ -37,6 +37,7 @@ import {
   ErrorBoundary,
   PatchReviewDrawer,
   saveLocalJsonFile,
+  useEditPanelSession,
   useProjectHistory,
   useWorkspaceFolderWatch,
   type FileSystemFileHandleLike,
@@ -84,7 +85,9 @@ function MarketingProjectBoardInner() {
       if (updated) persistAsync(updated);
     },
   });
-  const { project, projectRef, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
+  const { project, projectRef, revision, commit, reset, undo, redo, canUndo, canRedo, undoDepth, redoDepth } = history;
+  const editSession = useEditPanelSession();
+  const { handleFrameDeleted, requestCloseOrAction } = editSession;
 
   useEffect(() => {
     let cancelled = false;
@@ -178,8 +181,10 @@ function MarketingProjectBoardInner() {
   const handleRemoveFrame = useCallback((frameId: string): boolean => {
     const current = projectRef.current;
     if (!current) return false;
-    return applyTopology(removeMarketingFrame(current, frameId));
-  }, [applyTopology, projectRef]);
+    const ok = applyTopology(removeMarketingFrame(current, frameId));
+    if (ok) handleFrameDeleted(frameId);
+    return ok;
+  }, [applyTopology, projectRef, handleFrameDeleted]);
 
   const handleAddConnection = useCallback((input: {
     fromFrameId: string;
@@ -267,7 +272,9 @@ function MarketingProjectBoardInner() {
       onAddConnection: handleAddConnection,
       onUpdateConnection: handleUpdateConnection,
       onRemoveConnection: handleRemoveConnection,
-      onOpenPatchReview: () => setShowPatchDrawer(true),
+      onOpenPatchReview: () => {
+        requestCloseOrAction(() => setShowPatchDrawer(true), 'Open patch review');
+      },
       onSavePackToDisk: handleSavePackToDisk,
       workspaceWatch: {
         supported: folderWatch.supported,
@@ -296,6 +303,7 @@ function MarketingProjectBoardInner() {
     handleUpdateConnection,
     handleRemoveConnection,
     handleSavePackToDisk,
+    requestCloseOrAction,
     folderWatch,
   ]);
 
@@ -329,6 +337,8 @@ function MarketingProjectBoardInner() {
         projectProgress={project.progress}
         progressSummary={progressSummary}
         saveStatus={saveStatus}
+        editSession={editSession}
+        boardRevision={revision}
         topology={topology}
       />
       {showPatchDrawer && (
