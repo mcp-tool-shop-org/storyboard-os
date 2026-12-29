@@ -39,6 +39,40 @@ export interface IdbMigrateToV2Payload {
   meta?: StoreMeta;
 }
 
+export interface IdbProjectsByIdsResult {
+  legacyEnvelope: unknown;
+  header: unknown;
+  projects: Map<string, unknown>;
+}
+
+export interface PreHydrationCommitResult {
+  headerWritten: boolean;
+  headerSchemaVersion?: number;
+}
+
+function isReadableLegacyEnvelope(value: unknown): boolean {
+  if (Array.isArray(value)) return true;
+  if (typeof value === 'object' && value !== null) {
+    const rec = value as Record<string, unknown>;
+    return (
+      typeof rec.schemaVersion === 'number' &&
+      Number.isFinite(rec.schemaVersion) &&
+      Array.isArray(rec.projects)
+    );
+  }
+  return false;
+}
+
+function makeStoreCorruptError(): Error & { code: 'STORE_CORRUPT' } {
+  return Object.assign(
+    new Error(
+      'Browser storage is corrupt and cannot be updated safely. ' +
+        'Open Projects to export what you can, then clear site data for this origin and re-import.',
+    ),
+    { name: 'StoreCorruptError', code: 'STORE_CORRUPT' as const },
+  );
+}
+
 function isValidStoreHeader(value: unknown): value is StoreHeader {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   const rec = value as Record<string, unknown>;
@@ -227,6 +261,148 @@ export function idbCommitProjectDeltas(
 
     return () => undefined;
   });
+}
+
+/**
+ * Safely persist per-project deltas queued BEFORE `hydrate()` completes.
+ * Inspects the existing `'envelope'` and `'header'` records inside the same
+ * `readwrite` transaction so pre-hydration writes NEVER wipe sibling projects,
+ * quarantined entries, v1 legacy envelopes, or corrupt store roots:
+ *   - Corrupt v1 envelope or corrupt v2 header → aborts with `STORE_CORRUPT`
+ *   - Valid v2 header → writes ONLY the per-ID deltas to `'projects'`
+ *   - Valid v1 legacy envelope → stages per-ID deltas in `'projects'` while
+ *     leaving `'envelope'` untouched for `hydrate()` to migrate + overlay
+ *   - Empty database → writes deltas to `'projects'` and optionally initializes
+ *     `'header'` when `fallbackHeaderIfEmpty` is supplied
+ */
+export function idbCommitPreHydrationDeltas(
+  factory: IDBFactory,
+  dbName: string,
+  deltas: ReadonlyMap<string, ProjectDelta>,
+  fallbackHeaderIfEmpty?: StoreHeader,
+): Promise<PreHydrationCommitResult> {
+  return withTransaction<PreHydrationCommitResult>(
+    factory,
+    dbName,
+    [STORE_NAME, PROJECTS_STORE_NAME],
+    'readwrite',
+    (tx, fail) => {
+      const store = tx.objectStore(STORE_NAME);
+      const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+      let legacyEnvelope: unknown;
+      let header: unknown;
+      let remainingReads = 2;
+      let headerWritten = false;
+      let headerSchemaVersion: number | undefined;
+
+      const applyDeltas = () => {
+        for (const delta of deltas.values()) {
+          const req =
+            delta.kind === 'put'
+              ? projectsStore.put(delta.project, delta.id)
+              : projectsStore.delete(delta.id);
+          attachReqError(req, fail);
+        }
+      };
+
+      const abortCorrupt = () => {
+        fail(makeStoreCorruptError());
+        try {
+          tx.abort();
+        } catch {
+          // Ignore if transaction already ended.
+        }
+      };
+
+      const applyAfterInspect = () => {
+        remainingReads -= 1;
+        if (remainingReads > 0) return;
+
+        if (legacyEnvelope !== undefined) {
+          if (!isReadableLegacyEnvelope(legacyEnvelope)) {
+            abortCorrupt();
+            return;
+          }
+          applyDeltas();
+          return;
+        }
+
+        if (header !== undefined) {
+          if (!isValidStoreHeader(header)) {
+            abortCorrupt();
+            return;
+          }
+          applyDeltas();
+          return;
+        }
+
+        applyDeltas();
+        if (fallbackHeaderIfEmpty) {
+          attachReqError(store.put(fallbackHeaderIfEmpty, HEADER_KEY), fail);
+          headerWritten = true;
+          headerSchemaVersion = fallbackHeaderIfEmpty.schemaVersion;
+        }
+      };
+
+      const envReq = store.get(ENVELOPE_KEY);
+      envReq.onsuccess = () => {
+        legacyEnvelope = envReq.result;
+        applyAfterInspect();
+      };
+      attachReqError(envReq, fail);
+
+      const headerReq = store.get(HEADER_KEY);
+      headerReq.onsuccess = () => {
+        header = headerReq.result;
+        applyAfterInspect();
+      };
+      attachReqError(headerReq, fail);
+
+      return () => ({ headerWritten, headerSchemaVersion });
+    },
+  );
+}
+
+/**
+ * Fetch specific project records by ID alongside the v2 header and legacy
+ * envelope sentinel in ONE `readonly` transaction (used for O(k) cross-tab sync).
+ */
+export function idbReadProjectsByIds(
+  factory: IDBFactory,
+  dbName: string,
+  ids: ReadonlyArray<string>,
+): Promise<IdbProjectsByIdsResult> {
+  return withTransaction<IdbProjectsByIdsResult>(
+    factory,
+    dbName,
+    [STORE_NAME, PROJECTS_STORE_NAME],
+    'readonly',
+    (tx, fail) => {
+      const store = tx.objectStore(STORE_NAME);
+      const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+      let legacyEnvelope: unknown;
+      let header: unknown;
+      const projects = new Map<string, unknown>();
+
+      const envReq = store.get(ENVELOPE_KEY);
+      envReq.onsuccess = () => { legacyEnvelope = envReq.result; };
+      attachReqError(envReq, fail);
+
+      const headerReq = store.get(HEADER_KEY);
+      headerReq.onsuccess = () => { header = headerReq.result; };
+      attachReqError(headerReq, fail);
+
+      for (const id of new Set(ids)) {
+        const req = projectsStore.get(id);
+        req.onsuccess = () => { projects.set(id, req.result); };
+        attachReqError(req, fail);
+      }
+
+      return () => ({ legacyEnvelope, header, projects });
+    },
+  );
 }
 
 /**

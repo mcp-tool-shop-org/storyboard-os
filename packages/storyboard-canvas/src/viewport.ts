@@ -69,6 +69,42 @@ function isFiniteView(v: ViewState): boolean {
   return Number.isFinite(v.scale) && Number.isFinite(v.x) && Number.isFinite(v.y);
 }
 
+/**
+ * Validate and normalize an external ViewState (e.g. restored from sessionStorage
+ * or passed as `initialViewState`). Returns `null` when `v` is nullish or has
+ * any non-finite field or non-positive scale; otherwise returns a fresh
+ * ViewState with `scale` clamped to `[MIN_SCALE, MAX_SCALE]`.
+ */
+export function sanitizeViewState(
+  v: ViewState | null | undefined,
+): ViewState | null {
+  if (!v || typeof v !== 'object') return null;
+  if (!isFiniteView(v) || v.scale <= 0) return null;
+  return {
+    scale: clampScale(v.scale),
+    x: v.x,
+    y: v.y,
+  };
+}
+
+/**
+ * Clamp an imperative `setView` target to valid viewport bounds.
+ * Returns `null` when any field is non-finite (protecting the Konva Stage from
+ * NaN/Infinity transforms); otherwise returns a fresh ViewState with `scale`
+ * clamped to `[MIN_SCALE, MAX_SCALE]`.
+ */
+export function clampViewState(
+  v: ViewState | null | undefined,
+): ViewState | null {
+  if (!v || typeof v !== 'object') return null;
+  if (!isFiniteView(v)) return null;
+  return {
+    scale: clampScale(v.scale),
+    x: v.x,
+    y: v.y,
+  };
+}
+
 // ─── Core math ────────────────────────────────────────────────────────────────
 
 /**

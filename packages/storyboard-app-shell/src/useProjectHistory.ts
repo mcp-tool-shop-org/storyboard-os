@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   DEFAULT_UNDO_LIMIT,
   createHistoryState,
+  isModalDialogOpen,
   matchHistoryShortcut,
   pushHistory,
   redoHistory,
@@ -35,6 +36,11 @@ export interface ProjectHistoryControls<TProject, TScope = undefined> {
   readonly project: TProject;
   readonly scope: TScope;
   readonly projectRef: { readonly current: TProject };
+  /**
+   * Monotonic counter starting at 0 that increments by +1 on every `commit`,
+   * `reset`, and state-changing `undo` / `redo`.
+   */
+  readonly revision: number;
   readonly canUndo: boolean;
   readonly canRedo: boolean;
   readonly undoDepth: number;
@@ -58,17 +64,25 @@ export function useProjectHistory<TProject, TScope = undefined>(
     historyRef.current = createHistoryState(initialProject, initialScope, limit);
   }
   const projectRef = useRef<TProject>(historyRef.current.present.project);
+  const revisionRef = useRef<number>(0);
   const onChangeRef = useRef(options?.onChange);
   onChangeRef.current = options?.onChange;
 
-  const [state, setState] = useState<HistoryState<TProject, TScope>>(historyRef.current);
+  const [snapshot, setSnapshot] = useState<{
+    readonly state: HistoryState<TProject, TScope>;
+    readonly revision: number;
+  }>(() => ({
+    state: historyRef.current!,
+    revision: 0,
+  }));
 
   const commit = useCallback(
     (next: TProject, commitOpts?: CommitOptions, nextScope?: TScope) => {
       const updated = pushHistory(historyRef.current!, next, commitOpts, nextScope);
       historyRef.current = updated;
       projectRef.current = updated.present.project;
-      setState(updated);
+      revisionRef.current += 1;
+      setSnapshot({ state: updated, revision: revisionRef.current });
       onChangeRef.current?.(updated.present.project, updated.present.scope, 'commit');
     },
     [],
@@ -79,7 +93,8 @@ export function useProjectHistory<TProject, TScope = undefined>(
     if (!res.changed) return null;
     historyRef.current = res.state;
     projectRef.current = res.state.present.project;
-    setState(res.state);
+    revisionRef.current += 1;
+    setSnapshot({ state: res.state, revision: revisionRef.current });
     onChangeRef.current?.(res.state.present.project, res.state.present.scope, 'undo');
     return res.state.present.project;
   }, []);
@@ -89,7 +104,8 @@ export function useProjectHistory<TProject, TScope = undefined>(
     if (!res.changed) return null;
     historyRef.current = res.state;
     projectRef.current = res.state.present.project;
-    setState(res.state);
+    revisionRef.current += 1;
+    setSnapshot({ state: res.state, revision: revisionRef.current });
     onChangeRef.current?.(res.state.present.project, res.state.present.scope, 'redo');
     return res.state.present.project;
   }, []);
@@ -103,7 +119,8 @@ export function useProjectHistory<TProject, TScope = undefined>(
       );
       historyRef.current = fresh;
       projectRef.current = fresh.present.project;
-      setState(fresh);
+      revisionRef.current += 1;
+      setSnapshot({ state: fresh, revision: revisionRef.current });
     },
     [initialScope, limit],
   );
@@ -111,6 +128,9 @@ export function useProjectHistory<TProject, TScope = undefined>(
   useEffect(() => {
     if (!bindShortcuts || typeof window === 'undefined') return;
     function handleKeyDown(e: KeyboardEvent) {
+      if (isModalDialogOpen(typeof document !== 'undefined' ? document : null)) {
+        return;
+      }
       const action = matchHistoryShortcut(
         e,
         typeof document !== 'undefined' ? document.activeElement : undefined,
@@ -128,13 +148,14 @@ export function useProjectHistory<TProject, TScope = undefined>(
   }, [bindShortcuts, undo, redo]);
 
   return {
-    project: state.present.project,
-    scope: state.present.scope,
+    project: snapshot.state.present.project,
+    scope: snapshot.state.present.scope,
     projectRef,
-    canUndo: state.past.length > 0,
-    canRedo: state.future.length > 0,
-    undoDepth: state.past.length,
-    redoDepth: state.future.length,
+    revision: snapshot.revision,
+    canUndo: snapshot.state.past.length > 0,
+    canRedo: snapshot.state.future.length > 0,
+    undoDepth: snapshot.state.past.length,
+    redoDepth: snapshot.state.future.length,
     commit,
     undo,
     redo,

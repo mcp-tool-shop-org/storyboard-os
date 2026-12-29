@@ -54,6 +54,7 @@ export {
   resetHistory,
   isEditableKeyboardTarget,
   matchHistoryShortcut,
+  isModalDialogOpen,
 } from './history';
 export type {
   CommitOptions,
@@ -120,3 +121,20 @@ export type {
 
 export { PatchReviewDrawer } from './PatchReviewDrawer';
 export type { PatchReviewDrawerProps } from './PatchReviewDrawer';
+
+export { useEditPanelSession, useRevisionResync } from './useEditPanelSession';
+export type {
+  PendingEditSessionAction,
+  EditPanelSessionControls,
+  UseRevisionResyncOptions,
+  RevisionResyncControls,
+} from './useEditPanelSession';
+
+export { useBoardShortcuts } from './useBoardShortcuts';
+export type { UseBoardShortcutsOptions } from './useBoardShortcuts';
+
+export { usePersistedBoardView } from './usePersistedBoardView';
+export type {
+  UsePersistedBoardViewOptions,
+  PersistedBoardViewControls,
+} from './usePersistedBoardView';

@@ -30,7 +30,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { StoreEnvelope, WriteResult } from './types';
-import { isQuotaError, safeErrorMessage } from './validate';
+import { isQuotaError, isRecord, safeErrorMessage } from './validate';
 
 export interface SingleFlightWriteQueueMetrics {
   /** Total `enqueue()` calls received since creation or `reset()`. */
@@ -68,6 +68,14 @@ export interface KeyedWriteBatch<TDelta> {
   readonly deltas: ReadonlyMap<string, TDelta>;
 }
 
+export interface KeyedSingleFlightWriteQueueOptions<TDelta> {
+  /**
+   * Optional hook invoked synchronously after each committed/failed batch
+   * settles, BEFORE waiter promises or `flush()` resolve.
+   */
+  onSettled?: (batch: KeyedWriteBatch<TDelta>, result: WriteResult) => void;
+}
+
 export interface KeyedSingleFlightWriteQueue<TDelta> {
   /**
    * Enqueue a delta for a specific key (e.g. project ID).
@@ -103,6 +111,13 @@ async function runCommit(commitFn: () => Promise<void>): Promise<WriteResult> {
     await commitFn();
     return { ok: true };
   } catch (err) {
+    if (isRecord(err) && err.code === 'STORE_CORRUPT') {
+      return {
+        ok: false,
+        code: 'STORE_CORRUPT',
+        message: safeErrorMessage(err),
+      };
+    }
     if (isQuotaError(err)) {
       return {
         ok: false,
@@ -197,6 +212,7 @@ export function createSingleFlightWriteQueue<TEnvelope = StoreEnvelope>(
 
 export function createKeyedSingleFlightWriteQueue<TDelta>(
   writeBatchToIdb: (batch: KeyedWriteBatch<TDelta>) => Promise<void>,
+  options?: KeyedSingleFlightWriteQueueOptions<TDelta>,
 ): KeyedSingleFlightWriteQueue<TDelta> {
   let pendingSlot: KeyedPendingSlot<TDelta> | null = null;
   let inFlightPromise: Promise<void> | null = null;
@@ -212,11 +228,13 @@ export function createKeyedSingleFlightWriteQueue<TDelta>(
         const batch = pendingSlot;
         pendingSlot = null;
 
-        const result = await runCommit(() => writeBatchToIdb({ deltas: batch.deltas }));
+        const keyBatch: KeyedWriteBatch<TDelta> = { deltas: batch.deltas };
+        const result = await runCommit(() => writeBatchToIdb(keyBatch));
         committedCount += 1;
         if (batch.superseded > 0) {
           coalescedCount += batch.superseded;
         }
+        options?.onSettled?.(keyBatch, result);
         for (const resolve of batch.waiters) {
           resolve(result);
         }
