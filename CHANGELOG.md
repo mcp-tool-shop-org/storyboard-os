@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-29
+
+### Storage Cross-Tab Sync & Write Guards, Modal Drawer & Unified Vertical App UX Hooks, MCP/Sidecar Lifecycle & Contract Hardening (PRs #109–#113)
+
+### Fixed
+
+- **Pre-Hydration Write Guard, `BroadcastChannel` Cross-Tab Sync & Error Surface (`@storyboard-os/storage`, #109):** Added `idbCommitPreHydrationDeltas` and `idbReadProjectsByIds` so pre-hydration synchronous and asynchronous saves/deletes never wipe sibling IndexedDB records or mark an unhydrated cache as hydrated; added `BroadcastChannel` cross-tab delta synchronization (`onExternalChange`, `dispose`) and `getLastWriteError()` / `onPersistenceError()` listeners surfacing `QUOTA_EXCEEDED`, `WRITE_FAILED`, and `STORE_CORRUPT`.
+- **Modal `PatchReviewDrawer`, Edit Panel Dirty Guards, Undo Revision Resync & Unified Shortcuts/Viewport Restore (`@storyboard-os/canvas`, `@storyboard-os/app-shell`, `apps/*`, #110, #112, #113):** Added declarative `initialViewState` and imperative `ViewportHandle.setView` in `@storyboard-os/canvas`; enforced `aria-modal="true"`, Escape/backdrop dismissal, Tab/Shift+Tab focus trap, and connected-opener focus restoration in `PatchReviewDrawer` (`isModalDialogOpen` blocking global undo and board shortcuts behind the drawer); added monotonic `useProjectHistory.revision` plus shared `useEditPanelSession`, `useRevisionResync`, `useBoardShortcuts`, and `usePersistedBoardView` hooks adopted across all four vertical apps (RPG, Marketing, Cinematic, Screenplay), fixing silent beat-edit discards, stale Undo form values, Marketing/Cinematic/Screenplay shortcut and viewport-restore drift, a `CinematicProjectBoard` history-reset render bug, and removing the unreferenced 628-line RPG `demo-project.json`.
+- **MCP CLI Lifecycle, Protocol Error, Secret Redaction, Tool Annotations & Zero Double-Casts (`@storyboard-os/mcp`, `@storyboard-os/sidecar`, domain `compileGate.ts`, #111):** Wrapped `storyboard-os-mcp` `parseArgs` with clean stderr exit-`2` handling and `-V` support, wired idempotent stdio EOF / `transport.onclose` / `SIGINT` / `SIGTERM` teardown (`server.close()`), guarded `storyboard_list_templates`, added linear-time `O(n)` URL/header/token redaction to `toolFailure`, threw `ProtocolError(InvalidParams)` for unknown `storyboard://schemas/{artifact}` resources, corrected `readOnlyHint`/`destructiveHint` annotations and README tool/prompt parity, enforced strict `--traversal`/`--max-frames`/`--format` validation (`CLI_INVALID_OPTION`, exit `2`), and replaced all `as unknown as` double-casts in `commands.ts` and all four domain `compileGate.ts` modules with typed runtime guards.
+
 ## [1.9.0] - 2026-12-28
 
 ### Strict Handoff & Typed MCP Contracts, Per-Project IndexedDB v2, Memoized Canvas, & CI/Site Verification (PRs #102–#104)

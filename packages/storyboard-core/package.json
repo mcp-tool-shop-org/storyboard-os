@@ -1,6 +1,6 @@
 {
   "name": "@storyboard-os/core",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Generic storyboard primitives \u2014 frame, connection, annotation, template, validation. No domain-specific content.",
   "license": "MIT",
   "type": "module",
