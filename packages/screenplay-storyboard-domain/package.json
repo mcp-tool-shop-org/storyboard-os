@@ -1,6 +1,6 @@
 {
   "name": "@storyboard-os/screenplay-domain",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Screenplay & script-breakdown storyboard domain contract \u2014 scene/beat/dialogue types, table-read readiness signals, Gold templates, and C4 handoff.",
   "license": "MIT",
   "type": "module",
