@@ -18,6 +18,7 @@ export type {
   SingleFlightWriteQueue,
   SingleFlightWriteQueueMetrics,
   KeyedSingleFlightWriteQueue,
+  KeyedSingleFlightWriteQueueOptions,
   KeyedWriteBatch,
 } from './coalescedWriteQueue';
 
@@ -52,7 +53,9 @@ export {
 export {
   IDB_SCHEMA_VERSION,
   idbReadStartupState,
+  idbReadProjectsByIds,
   idbCommitProjectDeltas,
+  idbCommitPreHydrationDeltas,
   idbMigrateToV2,
   idbReadEnvelope,
   idbWriteEnvelope,
@@ -60,11 +63,20 @@ export {
   idbWriteMeta,
   idbDeleteDatabase,
 } from './idb';
-export type { IdbStartupState, IdbMigrateToV2Payload } from './idb';
+export type {
+  IdbStartupState,
+  IdbMigrateToV2Payload,
+  IdbProjectsByIdsResult,
+  PreHydrationCommitResult,
+} from './idb';
 
 export type {
   StoredProjectBase,
   WriteResult,
+  WriteErrorResult,
+  BroadcastChannelLike,
+  StorageSyncMessage,
+  ExternalChangeEvent,
   ReadWarningCode,
   ReadWarning,
   ProjectValidationIssue,
