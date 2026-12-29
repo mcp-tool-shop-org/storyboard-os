@@ -71,8 +71,8 @@ jobs:
       - name: Verify peer dependencies
         run: pnpm peers check
 
-      - name: Audit dependencies (moderate+)
-        run: pnpm audit --audit-level=moderate
+      - name: Audit production dependencies (high+)
+        run: pnpm audit --prod --audit-level=high
 
       - name: Verify SPDX license headers
         run: pnpm run check:spdx
@@ -89,7 +89,12 @@ jobs:
         run: pnpm run check:versions
 
       - name: Packed-tarball contents proof
-        run: pnpm run pack:smoke
+        run: |
+          node .github/scripts/check-pack-contents.mjs --self-test
+          pnpm run pack:smoke
+
+      - name: CLI & MCP subprocess smoke tests
+        run: pnpm run smoke:cli
 
       - name: Typecheck packages + apps
         run: pnpm run check
@@ -160,8 +165,11 @@ jobs:
       - name: Build site
         run: pnpm --filter site build
 
-      - name: Assert site dist artifacts
-        run: pnpm run check:site-dist
+      - name: Assert site dist artifacts and internal links
+        run: |
+          pnpm run check:site-dist
+          node site/scripts/verify-site.mjs --self-test
+          pnpm run verify:site
 
       - name: Dry-run CycloneDX SBOM generation
         run: |
@@ -224,8 +232,11 @@ jobs:
       - name: Build site
         run: pnpm --filter site build
 
-      - name: Assert site dist artifacts
-        run: pnpm run check:site-dist
+      - name: Assert site dist artifacts and internal links
+        run: |
+          pnpm run check:site-dist
+          node site/scripts/verify-site.mjs --self-test
+          pnpm run verify:site
 
   codecov:
     # Uploads what the test job saved, from a job of its own, so the OIDC

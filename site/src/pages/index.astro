@@ -22,7 +22,6 @@ const ogImage = new URL(`${base}og.png`, Astro.site ?? Astro.url).href;
   brandName={config.brandName}
   repoUrl={config.repoUrl}
   packageUrl={config.packageUrl}
-  npmUrl={config.npmUrl}
   footerText={config.footerText}
   nav={config.sections.map(s => ({ href: `#${s.id}`, label: s.title }))}
 >

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note
-This page is the **rpg-storyboard** authoring loop (`/projects`, Edit Beat, IndexedDB persist via `@storyboard-os/storage`, `.storyboard.json` Project Pack import/export). Marketing: [Marketing campaigns](./marketing-storyboard/). Cinematic: [Cinematic sequences](./cinematic-storyboard/). First-run URLs: [Getting Started](./getting-started/).
+This page is the **rpg-storyboard** authoring loop (`/projects`, Edit Beat, IndexedDB persist via `@storyboard-os/storage`, `.storyboard.json` Project Pack import/export). Marketing: [Marketing campaigns](../marketing-storyboard/). Cinematic: [Cinematic sequences](../cinematic-storyboard/). First-run URLs: [Getting Started](../getting-started/).
 :::
 
 ## The full authoring loop
@@ -29,9 +29,9 @@ The canvas shows implementation readiness at a glance:
 | `SPEC` | Green | Full spec depth — notes, assets, tests, checklist present |
 | `PARTIAL` | Orange | Some spec but incomplete — spec score 1–2 |
 | `DRAFT` | Gray | No spec depth; exists structurally only |
-| `BLOCKED` | Red | Domain violation — see [Readiness Model](./reference/#implementation-readiness) |
+| `BLOCKED` | Red | Domain violation — see [Readiness Model](../reference/#implementation-readiness) |
 
-A glance tells you which beats still need work before handoff. The card itself is only type badge, title, one implementable line, and readiness — full spec fields belong in the inspector, not on the Konva card. See [Card vs inspector](./architecture/#card-vs-inspector).
+A glance tells you which beats still need work before handoff. The card itself is only type badge, title, one implementable line, and readiness — full spec fields belong in the inspector, not on the Konva card. See [Card vs inspector](../architecture/#card-vs-inspector).
 
 ### 3. Rearrange the board
 
@@ -39,7 +39,7 @@ Drag any frame to reposition it. Position saves automatically — the save statu
 
 ### 4. Edit a beat
 
-Click a frame → **Edit Beat ✎**. The inline edit form (inspector, not the Konva card) opens with all spec fields. These fields do **not** belong on the board card — [Card vs inspector](./architecture/#card-vs-inspector).
+Click a frame → **Edit Beat ✎**. The inline edit form (inspector, not the Konva card) opens with all spec fields. These fields do **not** belong on the board card — [Card vs inspector](../architecture/#card-vs-inspector).
 
 **Identity**
 - `Title` — the beat's name on the board
@@ -121,7 +121,7 @@ Click **Handoff →** in the header. The project handoff page (`/projects/handof
 
 **Download as Markdown** — developer-readable, GitHub-renderable, can go straight into a dev ticket or wiki.
 
-**Download as JSON** — schema-validated portable contract (`formatVersion` 1). Shape: [Handoff JSON contract](./handoff-json/). Engine-native (`.tres`) is an adapter after this JSON, not the source of truth.
+**Download as JSON** — schema-validated portable contract (`formatVersion` 1). Shape: [Handoff JSON contract](../handoff-json/). Engine-native (`.tres`) is an adapter after this JSON, not the source of truth.
 
 ---
 
