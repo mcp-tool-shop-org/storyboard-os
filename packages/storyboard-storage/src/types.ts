@@ -26,6 +26,35 @@ export type WriteResult =
   /** Store root is corrupt — refuse to write so sibling projects are not wiped. */
   | { ok: false; code: 'STORE_CORRUPT'; message: string };
 
+/** Failed WriteResult variant surfaced by `getLastWriteError()` and `onPersistenceError()`. */
+export type WriteErrorResult = Extract<WriteResult, { ok: false }>;
+
+/** Minimal BroadcastChannel-compatible interface for cross-tab storage synchronization. */
+export interface BroadcastChannelLike {
+  readonly name?: string;
+  postMessage(message: unknown): void;
+  close(): void;
+  onmessage?: ((event: { data: unknown }) => void) | null;
+  addEventListener?: (type: 'message', listener: (event: { data: unknown }) => void) => void;
+  removeEventListener?: (type: 'message', listener: (event: { data: unknown }) => void) => void;
+}
+
+/** Compact cross-tab sync payload broadcast after a committed IndexedDB delta batch. */
+export interface StorageSyncMessage {
+  type: 'delta';
+  tabId: string;
+  dbName: string;
+  ids: string[];
+}
+
+/** Event delivered to `onExternalChange` subscribers after syncing remote tab changes. */
+export interface ExternalChangeEvent<TProject extends StoredProjectBase = StoredProjectBase> {
+  dbName: string;
+  sourceTabId: string;
+  ids: string[];
+  projects: TProject[];
+}
+
 /** Structured warning codes surfaced on read, migration, or Project Pack import. */
 export type ReadWarningCode =
   | 'STORE_UNREADABLE'
@@ -179,6 +208,18 @@ export interface ProjectStoreOptions<TProject extends StoredProjectBase> {
   indexedDB?: IDBFactory | null;
   /** Optional explicit Storage implementation (defaults to globalThis.localStorage). */
   storage?: Storage | null;
+  /**
+   * Optional explicit BroadcastChannel-compatible instance for cross-tab sync.
+   * Pass `null` to disable cross-tab synchronization. When omitted (along with
+   * `createBroadcastChannel`), automatically uses `globalThis.BroadcastChannel`
+   * if available (graceful no-op when undefined).
+   */
+  broadcastChannel?: BroadcastChannelLike | null;
+  /**
+   * Optional BroadcastChannel factory invoked with `storyboard-os:storage:${dbName}`.
+   * Ignored if `broadcastChannel` is explicitly provided.
+   */
+  createBroadcastChannel?: (channelName: string) => BroadcastChannelLike | null;
 }
 
 export interface ProjectStore<TProject extends StoredProjectBase> {
@@ -208,6 +249,26 @@ export interface ProjectStore<TProject extends StoredProjectBase> {
   getProject(id: string): TProject | undefined;
   /** Warning produced by the most recent read or hydration, or null when clean. */
   getLastReadWarning(): ReadWarning | null;
+  /**
+   * Most recent failed persistence WriteResult (from sync or async writes),
+   * cleared on the next successful write or `resetCache()`.
+   */
+  getLastWriteError(): WriteErrorResult | null;
+  /**
+   * Subscribe to persistence write errors (including failures from queued
+   * synchronous `saveProject` / `deleteProject` calls). Returns an unsubscribe function.
+   */
+  onPersistenceError(listener: (error: WriteErrorResult) => void): () => void;
+  /**
+   * Subscribe to external cross-tab IndexedDB changes synced via BroadcastChannel.
+   * Returns an unsubscribe function.
+   */
+  onExternalChange(listener: (event: ExternalChangeEvent<TProject>) => void): () => void;
+  /**
+   * Close the BroadcastChannel and detach sync/error listeners cleanly.
+   * Safe to call multiple times.
+   */
+  dispose(): void;
 
   /**
    * Synchronous upsert: updates the in-memory cache immediately (avoiding stale
