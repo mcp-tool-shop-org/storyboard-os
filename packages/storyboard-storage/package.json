@@ -1,7 +1,7 @@
 {
   "name": "@storyboard-os/storage",
-  "version": "1.8.1",
-  "description": "Domain-agnostic browser project store — IndexedDB with serialized write queue, zero-data-loss localStorage migration, schema versioning, quarantine, and Project Pack import/export.",
+  "version": "1.9.0",
+  "description": "Domain-agnostic browser project store \u2014 IndexedDB with serialized write queue, zero-data-loss localStorage migration, schema versioning, quarantine, and Project Pack import/export.",
   "license": "MIT",
   "type": "module",
   "exports": {
