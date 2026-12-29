@@ -39,7 +39,7 @@ GitHub companion: [`docs/marketing-storyboard.md`](https://github.com/mcp-tool-s
 | `follow_up` | Post-launch continuation. Re-engagement, nurture. |
 | `measurement` | How success is measured. Metrics, feedback loops. |
 
-Every frame carries `objective`, `audienceSegment`, `customerStateBefore`, `customerStateAfter`, `testCriteria`, `implementationChecklist`. Type-specific fields add domain depth. Full field lists stay in the inspector — see [Card vs inspector](./architecture/#card-vs-inspector).
+Every frame carries `objective`, `audienceSegment`, `customerStateBefore`, `customerStateAfter`, `testCriteria`, `implementationChecklist`. Type-specific fields add domain depth. Full field lists stay in the inspector — see [Card vs inspector](../architecture/#card-vs-inspector).
 
 ## Connection types
 
@@ -94,11 +94,11 @@ The panel mounts when any of those are present. Click a listed beat to select it
 
 ### 5. Navigate
 
-Pointer gestures and keyboard work on every vertical. The **board list** (top-left, ARIA listbox) is the accessible equivalent of the Konva stage — Arrow Up/Down through frames **and** connections, Enter/Space to activate. Full table: [Getting Started](./getting-started/#navigate-the-board).
+Pointer gestures and keyboard work on every vertical. The **board list** (top-left, ARIA listbox) is the accessible equivalent of the Konva stage — Arrow Up/Down through frames **and** connections, Enter/Space to activate. Full table: [Getting Started](../getting-started/#navigate-the-board).
 
 ### 6. Export a campaign brief
 
-Open **`/campaigns/campaign-01/handoff`** (or **Handoff →** on the board). Download **Markdown** (execution-team document) or **JSON** (schema-validated machine contract). JSON shape: [Handoff JSON contract](./handoff-json/).
+Open **`/campaigns/campaign-01/handoff`** (or **Handoff →** on the board). Download **Markdown** (execution-team document) or **JSON** (schema-validated machine contract). JSON shape: [Handoff JSON contract](../handoff-json/).
 
 There is no live project store — Markdown and JSON are generated from the authored demo or template board at build time.
 

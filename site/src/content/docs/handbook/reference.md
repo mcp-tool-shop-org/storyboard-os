@@ -21,7 +21,7 @@ Seven types. Each names a specific function in a playable RPG quest or scene.
 
 **Encounter grain (Feature Pass C1):** `encounter` stays quest-logic — a high-stakes obstacle on the quest graph (combat, puzzle, or social conflict). It is **not** a first-class motion frame. Do **not** add a 4-beat combat frame type (anticipation / hit / follow-through / recovery) to the canvas vocabulary. `combatSpec` is an optional **later attachment** on an encounter if/when it ships (those four beats plus Resource-shaped fields live on the attachment, not as new frame types). This pass does not spec those attachment fields beyond that grain lock.
 
-Godot `.tres` (and any other engine-native resource) is a **compile adapter** after the portable handoff JSON — never the authoring source of truth. See [Handoff JSON contract](./handoff-json/).
+Godot `.tres` (and any other engine-native resource) is a **compile adapter** after the portable handoff JSON — never the authoring source of truth. See [Handoff JSON contract](../handoff-json/).
 
 **Domain rules (enforced by `validateRpgStoryboard`):**
 - `choice` and `consequence` frames must carry at least one `stateChanges` entry
@@ -463,4 +463,4 @@ The Konva stage takes pointer gestures (pan, zoom, drag). The **board list** (`A
 | `Enter` / `Space` | Activate the focused frame (select + center) or connection |
 | `Arrow Left` / `Arrow Right` / `Home` / `End` | Also move within the board list |
 
-Operator tables with pointer gestures: [Getting Started](./getting-started/#navigate-the-board), [Authoring Workflow](./usage/).
+Operator tables with pointer gestures: [Getting Started](../getting-started/#navigate-the-board), [Authoring Workflow](../usage/).

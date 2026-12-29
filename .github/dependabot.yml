@@ -6,6 +6,12 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     groups:
+      # Group concurrent workspace security advisories (including site/) into one PR
+      # so lockfile overrides and transitive updates resolve cleanly together.
+      storyboard-os-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       # Patch/minor stay mergeable even if a major bump conflicts the lockfile.
       storyboard-os-patch-minor:
         patterns:

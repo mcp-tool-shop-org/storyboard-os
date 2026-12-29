@@ -12,7 +12,7 @@ The board answers one question cold: **What makes this sequence hard to shoot, a
 Production signals are derived from spec completeness and graph structure — not from manually assigned status, timelines, or external tracking.
 
 :::note
-GitHub companion: [`docs/cinematic-storyboard.md`](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/cinematic-storyboard.md). Grouping many sequences is a **playlist / reel**, not an RPG project — [Cinematic playlist](./cinematic-playlist/).
+GitHub companion: [`docs/cinematic-storyboard.md`](https://github.com/mcp-tool-shop-org/storyboard-os/blob/main/docs/cinematic-storyboard.md). Grouping many sequences is a **playlist / reel**, not an RPG project — [Cinematic playlist](../cinematic-playlist/).
 :::
 
 ## What it is not
@@ -41,7 +41,7 @@ GitHub companion: [`docs/cinematic-storyboard.md`](https://github.com/mcp-tool-s
 | `audio` | A frame defined primarily by its audio design (music hit, ambient, foley). |
 | `edit_beat` | A pacing marker — timing, rhythm, montage, or editorial structure. |
 
-Every frame carries `intent`, `visualDescription`, camera language, `durationEstimate`, `continuityRequirements`, `requiredAssets`, VFX/audio, `editNotes`, `implementationChecklist`, `testCriteria`. Type-specific blocking fields enforce domain depth. Full lists stay in the inspector — [Card vs inspector](./architecture/#card-vs-inspector).
+Every frame carries `intent`, `visualDescription`, camera language, `durationEstimate`, `continuityRequirements`, `requiredAssets`, VFX/audio, `editNotes`, `implementationChecklist`, `testCriteria`. Type-specific blocking fields enforce domain depth. Full lists stay in the inspector — [Card vs inspector](../architecture/#card-vs-inspector).
 
 ## Connection types
 
@@ -60,7 +60,7 @@ Continuity **connections** feed the continuity-risk signal.
 
 ## Authoring loop (`/projects`, `/sequences` & `/reels`)
 
-Author durable multi-sequence projects and custom reels locally at **`/projects`** (persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, with lossless `.storyboard.json` Project Pack import/export, inline shot editing across all 9 frame types, and live `formatVersion` 3 production briefs at `/projects/handoff?id=...`). Sequences remain the authored unit; custom reels store an ordered `reelSequenceIds` playlist. Static SSG demo routes (`/sequences/*`, `/reels/demo-launch-reel`) remain zero-storage reference boards — see [Cinematic playlist](./cinematic-playlist/).
+Author durable multi-sequence projects and custom reels locally at **`/projects`** (persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, with lossless `.storyboard.json` Project Pack import/export, inline shot editing across all 9 frame types, and live `formatVersion` 3 production briefs at `/projects/handoff?id=...`). Sequences remain the authored unit; custom reels store an ordered `reelSequenceIds` playlist. Static SSG demo routes (`/sequences/*`, `/reels/demo-launch-reel`) remain zero-storage reference boards — see [Cinematic playlist](../cinematic-playlist/).
 
 ### 1. Open a sequence
 
@@ -99,11 +99,11 @@ On-card surface is type badge, title, one implementable line (intent when presen
 
 ### 4. Navigate
 
-Pointer gestures and keyboard work on every vertical. The **board list** (top-left, ARIA listbox) is the accessible equivalent of the Konva stage — Arrow Up/Down through frames **and** connections, Enter/Space to activate. Full table: [Getting Started](./getting-started/#navigate-the-board).
+Pointer gestures and keyboard work on every vertical. The **board list** (top-left, ARIA listbox) is the accessible equivalent of the Konva stage — Arrow Up/Down through frames **and** connections, Enter/Space to activate. Full table: [Getting Started](../getting-started/#navigate-the-board).
 
 ### 5. Export a production brief
 
-Open **`/sequences/demo-launch-trailer/handoff`** (or **Handoff →**). Download **Markdown** (editor / animator / producer document) or **JSON** (schema-validated shot list). JSON `formatVersion` is **3** (structured camera) — [Handoff JSON contract](./handoff-json/).
+Open **`/sequences/demo-launch-trailer/handoff`** (or **Handoff →**). Download **Markdown** (editor / animator / producer document) or **JSON** (schema-validated shot list). JSON `formatVersion` is **3** (structured camera) — [Handoff JSON contract](../handoff-json/).
 
 Engine-native files (Godot `.tres`, Unreal `.uasset`) are **compile adapters** after this JSON, never the authoring source.
 

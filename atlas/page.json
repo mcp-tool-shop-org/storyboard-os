@@ -119,44 +119,93 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 5,
       "assigned": 0,
-      "changed": 31,
-      "moved": 0,
-      "parts": 15,
-      "removed": 0,
+      "changed": 30,
+      "moved": 1,
+      "parts": 11,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-app-shell/src/saltglassPhase5.test.ts, packages/storyboard-mcp/src/saltglassC4.test.ts and packages/storyboard-storage/src/coalesce.saltglass.test.ts.",
+        "sentence": "CI now also runs .github/scripts/smoke-cli-mcp.mjs, packages/storyboard-app-shell/src/components.dom.test.tsx, packages/storyboard-app-shell/src/hooks.dom.test.ts and 1 more.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
-          "packages/storyboard-mcp/src/saltglassC4.test.ts",
-          "packages/storyboard-storage/src/coalesce.saltglass.test.ts"
+          ".github/scripts/smoke-cli-mcp.mjs",
+          "packages/storyboard-app-shell/src/components.dom.test.tsx",
+          "packages/storyboard-app-shell/src/hooks.dom.test.ts",
+          "site/scripts/verify-site.mjs"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/saltglassPhase5.test.ts, packages/storyboard-mcp/src/saltglassC4.test.ts and packages/storyboard-storage/src/coalesce.saltglass.test.ts.",
+        "sentence": "Deploy site to GitHub Pages now also runs site/scripts/verify-site.mjs.",
+        "subjects": [
+          ".github/workflows/pages.yml",
+          "site/scripts/verify-site.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/components.dom.test.tsx and packages/storyboard-app-shell/src/hooks.dom.test.ts.",
         "subjects": [
           ".github/workflows/publish.yml",
-          "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
-          "packages/storyboard-mcp/src/saltglassC4.test.ts",
-          "packages/storyboard-storage/src/coalesce.saltglass.test.ts"
+          "packages/storyboard-app-shell/src/components.dom.test.tsx",
+          "packages/storyboard-app-shell/src/hooks.dom.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-mcp/ is now also read by .github/scripts/smoke-cli-mcp.mjs.",
+        "subjects": [
+          "packages/storyboard-mcp/",
+          ".github/scripts/smoke-cli-mcp.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-mcp/package.json is now also read by .github/scripts/smoke-cli-mcp.mjs.",
+        "subjects": [
+          "packages/storyboard-mcp/package.json",
+          ".github/scripts/smoke-cli-mcp.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-sidecar/ is now also read by .github/scripts/smoke-cli-mcp.mjs.",
+        "subjects": [
+          "packages/storyboard-sidecar/",
+          ".github/scripts/smoke-cli-mcp.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "sequence",
+        "sentence": ".github/scripts/check-pack-contents.mjs now starts at `verifyPackageContents`; it started at `packedPathsFromListing`.",
+        "subjects": [
+          ".github/scripts/check-pack-contents.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 31 changed content, across 15 parts.",
+        "sentence": "5 files added, 1 removed, 1 moved and 30 changed content, across 11 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ca9388ef0bead10c6d993265a739a05be63f6144",
-      "generatedAt": "2026-12-17T18:28:31.381Z"
+      "commit": "852db90f075db565aae99867edeac292706219af",
+      "generatedAt": "2026-12-17T20:23:18.020Z"
     },
     "unchanged": false
   },
@@ -197,9 +246,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "852db90f075db565aae99867edeac292706219af",
+  "commit": "f5c66ad545748df9be78ac0330a6b484098711ad",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (312 files), Astro (34), JavaScript (11), CSS (2) and shell (1). Work enters through 7 doors; the busiest is CI, which reaches 17 parts. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (314 files), Astro (34), JavaScript (13), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -210,10 +259,8 @@
         "packages/storyboard-app-shell/src/index.ts",
         "packages/storyboard-canvas/src/index.ts",
         "packages/storyboard-core/src/index.ts",
-        "packages/storyboard-mcp/src/cli.ts",
         "packages/storyboard-mcp/src/index.ts",
         "packages/storyboard-routing/src/index.ts",
-        "packages/storyboard-sidecar/src/cli.ts",
         "packages/storyboard-sidecar/src/index.ts",
         "packages/storyboard-storage/src/index.ts"
       ],
@@ -229,7 +276,7 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "cinematic-storyboard",
@@ -274,12 +321,12 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 21
+          "files": 23
         },
         {
           "boundary": "storyboard-canvas",
@@ -319,6 +366,10 @@
         ".github/scripts/check-spdx.mjs",
         ".github/scripts/check-version-sync.mjs",
         ".github/scripts/check-versions.mjs",
+        ".github/scripts/smoke-cli-mcp.mjs",
+        "packages/storyboard-mcp/src/cli.ts",
+        "packages/storyboard-sidecar/src/cli.ts",
+        "site/scripts/verify-site.mjs",
         "apps/cinematic-storyboard/astro.config.mjs",
         "apps/cinematic-storyboard/src/",
         "apps/marketing-storyboard/astro.config.mjs",
@@ -375,7 +426,9 @@
         "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
+        "packages/storyboard-app-shell/src/components.dom.test.tsx",
         "packages/storyboard-app-shell/src/history.test.ts",
+        "packages/storyboard-app-shell/src/hooks.dom.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
         "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
@@ -413,8 +466,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 99,
-      "runsMore": 168,
+      "runsCount": 105,
+      "runsMore": 174,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -442,9 +495,11 @@
         "packages/storyboard-storage/src/index.ts"
       ],
       "checks": [
-        "packages/storyboard-mcp/server.json"
+        "packages/storyboard-mcp/server.json",
+        "site/astro.config.mjs",
+        "site/src/"
       ],
-      "checksCount": 1,
+      "checksCount": 3,
       "checksMore": 0,
       "file": ".github/workflows/publish.yml",
       "id": ".github/workflows/publish.yml",
@@ -498,9 +553,14 @@
           "files": 18
         },
         {
+          "boundary": "site",
+          "depth": 0,
+          "files": 5
+        },
+        {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 21
+          "files": 23
         },
         {
           "boundary": "storyboard-canvas",
@@ -596,7 +656,9 @@
         "packages/screenplay-storyboard-domain/src/screenplay.test.ts",
         "packages/storyboard-app-shell/src/appShell.fuzz.test.ts",
         "packages/storyboard-app-shell/src/appShell.test.ts",
+        "packages/storyboard-app-shell/src/components.dom.test.tsx",
         "packages/storyboard-app-shell/src/history.test.ts",
+        "packages/storyboard-app-shell/src/hooks.dom.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
         "packages/storyboard-app-shell/src/saltglassPhase5.test.ts",
         "packages/storyboard-canvas/src/a11yNav.test.ts",
@@ -632,8 +694,8 @@
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 97,
-      "runsMore": 165,
+      "runsCount": 99,
+      "runsMore": 167,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -663,16 +725,17 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
         ".github/scripts/check-site-dist.mjs",
+        "site/scripts/verify-site.mjs",
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 3,
-      "runsMore": 0,
+      "runsCount": 4,
+      "runsMore": 2,
       "sends": [
         "deploys the site"
       ],
@@ -970,10 +1033,12 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-17T20:23:18.020Z",
+  "generatedAt": "2026-12-29T00:56:14.956Z",
   "limits": [
-    "4 writes and 10 reads use paths built at run time and are not named here.",
-    "65 reads go to a path their caller passes, not to this repository.",
+    "4 writes and 13 reads use paths built at run time and are not named here.",
+    "66 reads go to a path their caller passes, not to this repository.",
+    "2 reads go to a temporary directory, not to this repository.",
+    "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -1006,25 +1071,25 @@
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
-    "packages/cinematic-storyboard-domain/src/index.ts",
-    "packages/cinematic-storyboard-domain/src/beatStatus.ts",
-    "packages/cinematic-storyboard-domain/src/schema.ts",
+    "packages/storyboard-sidecar/src/cli.ts",
+    "packages/storyboard-sidecar/src/runner.ts",
     "packages/storyboard-core/src/autoLayout.ts",
     "packages/storyboard-core/src/patchProposal.ts",
     "packages/storyboard-core/src/graph.ts",
-    "packages/storyboard-core/src/nest.ts"
+    "packages/storyboard-core/src/nest.ts",
+    "packages/storyboard-core/src/schema.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 103,
+  "testFiles": 105,
   "testedBy": {
     "cinematic-storyboard-domain": 22,
     "marketing-storyboard-domain": 18,
     "rpg-storyboard-domain": 16,
     "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 14,
-    "storyboard-canvas": 14,
-    "storyboard-core": 60,
+    "storyboard-app-shell": 16,
+    "storyboard-canvas": 15,
+    "storyboard-core": 62,
     "storyboard-mcp": 2,
     "storyboard-routing": 3,
     "storyboard-sidecar": 5,
