@@ -7,6 +7,7 @@ import {
   DEFAULT_UNDO_LIMIT,
   createHistoryState,
   isEditableKeyboardTarget,
+  isModalDialogOpen,
   matchHistoryShortcut,
   pushHistory,
   redoHistory,
@@ -96,6 +97,18 @@ describe('history (50-step structural-sharing Undo/Redo ring)', () => {
     expect(matchHistoryShortcut({ key: 'a', ctrlKey: true })).toBeNull();
     expect(matchHistoryShortcut({ key: 'z', ctrlKey: true, target: { tagName: 'INPUT' } })).toBeNull();
     expect(matchHistoryShortcut({ key: 'z', ctrlKey: true }, { tagName: 'TEXTAREA' })).toBeNull();
+  });
+
+  it('detects active modal dialogs via isModalDialogOpen', () => {
+    expect(isModalDialogOpen(null)).toBe(false);
+    expect(isModalDialogOpen(undefined)).toBe(false);
+    expect(
+      isModalDialogOpen({
+        querySelector: (selector: string) =>
+          selector === '[role="dialog"][aria-modal="true"]' ? ({} as Element) : null,
+      }),
+    ).toBe(true);
+    expect(isModalDialogOpen({ querySelector: () => null })).toBe(false);
   });
 
   it('fuzz: arbitrary sequences of push/undo/redo always respect limit and never lose present', () => {

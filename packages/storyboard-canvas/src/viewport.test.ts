@@ -4,6 +4,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   clampScale,
+  clampViewState,
+  sanitizeViewState,
   fitViewToFrames,
   centerOnFrame,
   zoomAtPoint,
@@ -448,5 +450,73 @@ describe('zoomFromCenter', () => {
     const result = zoomFromCenter(current, 800, 600, 10);
 
     expect(result.scale).toBe(MAX_SCALE);
+  });
+});
+
+// ─── sanitizeViewState ────────────────────────────────────────────────────────
+
+describe('sanitizeViewState', () => {
+  it('returns null for nullish, non-object, non-finite, or non-positive scale inputs', () => {
+    expect(sanitizeViewState(null)).toBeNull();
+    expect(sanitizeViewState(undefined)).toBeNull();
+    expect(sanitizeViewState({ scale: 0, x: 0, y: 0 })).toBeNull();
+    expect(sanitizeViewState({ scale: -1.5, x: 0, y: 0 })).toBeNull();
+    expect(sanitizeViewState({ scale: Number.NaN, x: 10, y: 20 })).toBeNull();
+    expect(sanitizeViewState({ scale: Number.POSITIVE_INFINITY, x: 10, y: 20 })).toBeNull();
+    expect(sanitizeViewState({ scale: 1, x: Number.NaN, y: 0 })).toBeNull();
+    expect(sanitizeViewState({ scale: 1, x: 0, y: Number.NEGATIVE_INFINITY })).toBeNull();
+  });
+
+  it('clamps positive finite scale to [MIN_SCALE, MAX_SCALE] and returns a fresh copy', () => {
+    const input: ViewState = { scale: 1.5, x: -120, y: 45 };
+    const clean = sanitizeViewState(input);
+    expect(clean).toEqual({ scale: 1.5, x: -120, y: 45 });
+    expect(clean).not.toBe(input);
+
+    expect(sanitizeViewState({ scale: 0.01, x: 10, y: -20 })).toEqual({
+      scale: MIN_SCALE,
+      x: 10,
+      y: -20,
+    });
+    expect(sanitizeViewState({ scale: 12, x: -5, y: 8 })).toEqual({
+      scale: MAX_SCALE,
+      x: -5,
+      y: 8,
+    });
+  });
+});
+
+// ─── clampViewState ───────────────────────────────────────────────────────────
+
+describe('clampViewState', () => {
+  it('returns null for nullish or non-finite inputs', () => {
+    expect(clampViewState(null)).toBeNull();
+    expect(clampViewState(undefined)).toBeNull();
+    expect(clampViewState({ scale: Number.NaN, x: 0, y: 0 })).toBeNull();
+    expect(clampViewState({ scale: 1, x: Number.POSITIVE_INFINITY, y: 0 })).toBeNull();
+    expect(clampViewState({ scale: 1, x: 0, y: Number.NEGATIVE_INFINITY })).toBeNull();
+  });
+
+  it('clamps finite out-of-range scales to [MIN_SCALE, MAX_SCALE] while preserving x and y', () => {
+    expect(clampViewState({ scale: 0, x: 10, y: -20 })).toEqual({
+      scale: MIN_SCALE,
+      x: 10,
+      y: -20,
+    });
+    expect(clampViewState({ scale: -2, x: 10, y: -20 })).toEqual({
+      scale: MIN_SCALE,
+      x: 10,
+      y: -20,
+    });
+    expect(clampViewState({ scale: 99, x: -5, y: 12 })).toEqual({
+      scale: MAX_SCALE,
+      x: -5,
+      y: 12,
+    });
+    expect(clampViewState({ scale: 1.75, x: 40, y: -80 })).toEqual({
+      scale: 1.75,
+      x: 40,
+      y: -80,
+    });
   });
 });

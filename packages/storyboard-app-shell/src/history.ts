@@ -218,3 +218,16 @@ export function matchHistoryShortcut(
   if ((key === 'z' && event.shiftKey) || (key === 'y' && !event.shiftKey)) return 'redo';
   return null;
 }
+
+/**
+ * Return `true` when an active modal dialog (`[role="dialog"][aria-modal="true"]`)
+ * is currently mounted in the document so global board shortcuts (Undo/Redo,
+ * Fit/Zoom/Delete) do not fire behind an open modal overlay.
+ */
+export function isModalDialogOpen(
+  doc: Pick<Document, 'querySelector'> | null | undefined =
+    typeof document !== 'undefined' ? document : null,
+): boolean {
+  if (!doc || typeof doc.querySelector !== 'function') return false;
+  return doc.querySelector('[role="dialog"][aria-modal="true"]') !== null;
+}

@@ -20,6 +20,9 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { ViewControls } from './ViewControls';
 import { TopologyToolbar } from './TopologyToolbar';
 import { PatchReviewDrawer } from './PatchReviewDrawer';
+import { isModalDialogOpen } from './history';
+import { useProjectHistory } from './useProjectHistory';
+import { useBoardShortcuts } from './useBoardShortcuts';
 import type { DiscoveredPatchProposal } from './fsaBridge';
 
 function makeBoard(): Storyboard<AnyStoryboardFrame, AnyStoryboardConnection> {
@@ -226,6 +229,7 @@ describe('ViewControls (happy-dom)', () => {
     const handle: ViewportHandle = {
       fitToFrames: vi.fn(),
       resetView: vi.fn(),
+      setView: vi.fn(),
       zoomIn: vi.fn(),
       zoomOut: vi.fn(),
       centerOnFrame: vi.fn(),
@@ -609,5 +613,195 @@ describe('PatchReviewDrawer (happy-dom)', () => {
     // Close button
     fireEvent.click(screen.getByRole('button', { name: 'Close patch review drawer' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('enforces modal semantics, Escape/backdrop close, Tab focus trap, opener focus restoration, and blocks global shortcuts while open', () => {
+    const board = makeBoard();
+
+    // 1. Connected opener captures focus before mount and restores focus on unmount
+    const opener = document.createElement('button');
+    opener.textContent = 'Open Patch Review';
+    document.body.appendChild(opener);
+    opener.focus();
+    expect(document.activeElement).toBe(opener);
+
+    const onClose = vi.fn();
+    const { unmount } = render(
+      <PatchReviewDrawer
+        domain="screenplay"
+        currentBoard={board}
+        onAcceptVariant={vi.fn()}
+        onClose={onClose}
+      />,
+    );
+
+    const dialog = screen.getByRole('dialog', { name: 'Review Contrastive Patch Proposal' });
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(isModalDialogOpen(document)).toBe(true);
+
+    const aside = dialog.querySelector('aside') as HTMLElement;
+    expect(aside.getAttribute('tabindex')).toBe('-1');
+    // Initial focus moved inside the drawer (not left on opener and not on hidden file input)
+    expect(aside.contains(document.activeElement)).toBe(true);
+    expect((document.activeElement as HTMLElement).tagName).toBe('BUTTON');
+
+    const openBtn = screen.getByRole('button', { name: 'Open .storyboard-patch.json' });
+    const closeBtn = screen.getByRole('button', { name: 'Close patch review drawer' });
+
+    // Shift+Tab on first focusable element wraps to last focusable element
+    openBtn.focus();
+    const shiftTab = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      openBtn.dispatchEvent(shiftTab);
+    });
+    expect(shiftTab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(closeBtn);
+
+    // Tab on last focusable element wraps to first focusable element (skipping hidden file input)
+    const forwardTab = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      closeBtn.dispatchEvent(forwardTab);
+    });
+    expect(forwardTab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(openBtn);
+
+    // Clicking inside <aside> does NOT dismiss; clicking backdrop DOES dismiss
+    fireEvent.click(aside);
+    expect(onClose).toHaveBeenCalledTimes(0);
+    fireEvent.click(dialog);
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    // Escape closes drawer and stops propagation before reaching window bubble listeners
+    const bubbleListener = vi.fn();
+    window.addEventListener('keydown', bubbleListener);
+    const escEvent = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => {
+      aside.dispatchEvent(escEvent);
+    });
+    window.removeEventListener('keydown', bubbleListener);
+    expect(escEvent.defaultPrevented).toBe(true);
+    expect(onClose).toHaveBeenCalledTimes(2);
+    expect(bubbleListener).not.toHaveBeenCalled();
+
+    // Unmount restores focus back to the connected opener
+    unmount();
+    expect(isModalDialogOpen(document)).toBe(false);
+    expect(document.activeElement).toBe(opener);
+    opener.remove();
+
+    // 2. Disconnected opener does NOT attempt to restore focus to a removed element
+    const detachedOpener = document.createElement('button');
+    document.body.appendChild(detachedOpener);
+    detachedOpener.focus();
+    const focusSpy = vi.spyOn(detachedOpener, 'focus');
+
+    const second = render(
+      <PatchReviewDrawer
+        domain="screenplay"
+        currentBoard={board}
+        onAcceptVariant={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    detachedOpener.remove();
+    expect(detachedOpener.isConnected).toBe(false);
+    focusSpy.mockClear();
+    second.unmount();
+    expect(focusSpy).not.toHaveBeenCalled();
+  });
+
+  it('blocks useProjectHistory and useBoardShortcuts while PatchReviewDrawer is open and resumes when closed', () => {
+    const board = makeBoard();
+    const fitSpy = vi.fn();
+    const deleteSpy = vi.fn();
+    const clearSpy = vi.fn();
+    const extraPSpy = vi.fn();
+
+    function IntegratedBoard() {
+      const [drawerOpen, setDrawerOpen] = React.useState(true);
+      const history = useProjectHistory({ step: 0 });
+      const canvasRef = React.useRef<ViewportHandle | null>({
+        fitToFrames: fitSpy,
+        resetView: vi.fn(),
+        setView: vi.fn(),
+        zoomIn: vi.fn(),
+        zoomOut: vi.fn(),
+        centerOnFrame: vi.fn(),
+        focusSubgraph: vi.fn(),
+        getScale: () => 1,
+      });
+
+      useBoardShortcuts({
+        canvasRef,
+        onClearSelection: clearSpy,
+        onDeleteSelected: deleteSpy,
+        extraShortcuts: { p: extraPSpy },
+      });
+
+      return (
+        <div>
+          <span data-testid="step">{history.project.step}</span>
+          <button type="button" onClick={() => history.commit({ step: history.project.step + 1 })}>
+            Step
+          </button>
+          {drawerOpen && (
+            <PatchReviewDrawer
+              domain="screenplay"
+              currentBoard={board}
+              onAcceptVariant={vi.fn()}
+              onClose={() => setDrawerOpen(false)}
+            />
+          )}
+        </div>
+      );
+    }
+
+    render(<IntegratedBoard />);
+    fireEvent.click(screen.getByRole('button', { name: 'Step' }));
+    expect(screen.getByTestId('step').textContent).toBe('1');
+
+    // While drawer is open: Ctrl+Z, F, Delete, and extra 'p' must ALL be blocked!
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', cancelable: true }));
+    });
+    expect(screen.getByTestId('step').textContent).toBe('1');
+    expect(fitSpy).not.toHaveBeenCalled();
+    expect(deleteSpy).not.toHaveBeenCalled();
+    expect(extraPSpy).not.toHaveBeenCalled();
+
+    // Press Escape -> closes PatchReviewDrawer WITHOUT firing board onClearSelection!
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(clearSpy).not.toHaveBeenCalled();
+
+    // After drawer closes: Ctrl+Z, F, Delete, and 'p' all work normally!
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', cancelable: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', cancelable: true }));
+    });
+    expect(screen.getByTestId('step').textContent).toBe('0');
+    expect(fitSpy).toHaveBeenCalledTimes(1);
+    expect(deleteSpy).toHaveBeenCalledTimes(1);
+    expect(extraPSpy).toHaveBeenCalledTimes(1);
   });
 });

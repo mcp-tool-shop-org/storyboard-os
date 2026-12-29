@@ -4,7 +4,11 @@
 export { VERSION } from './version';
 
 export { default as StoryboardCanvas } from './StoryboardCanvas';
-export type { ViewportHandle } from './StoryboardCanvas';
+export type {
+  ViewportHandle,
+  SetViewOptions,
+  StoryboardCanvasProps,
+} from './StoryboardCanvas';
 
 export { default as FrameCard } from './FrameCard';
 export { default as ConnectionLayer } from './ConnectionLayer';
@@ -34,6 +38,8 @@ export {
   zoomAtPoint,
   zoomFromCenter,
   clampScale,
+  clampViewState,
+  sanitizeViewState,
 } from './viewport';
 
 // VP-011: single source of truth for the neutral fallback styles. App canvas
