@@ -14,7 +14,6 @@ export default defineConfig({
       logo: {
         src: './src/assets/mark.png',
         alt: 'Storyboard OS',
-        href: '/storyboard-os/',
         replacesTitle: false,
       },
       // fileWithBase prefixes Astro `base`, so this emits /storyboard-os/favicon.svg

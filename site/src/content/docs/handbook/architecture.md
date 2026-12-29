@@ -54,7 +54,7 @@ Feature Pass C2 is product law, not a canvas-package suggestion. The Konva **car
 
 **On the card:** type badge, title, **one implementable line**, readiness (SPEC / PARTIAL / DRAFT / BLOCKED, plus vertical chips such as STATE, GATE, CAM, VFX). That is the entire on-card contract.
 
-**In the inspector:** the rest — entry conditions, state changes, required assets, test criteria, checklists, designer notes, camera language, VFX lists, approval requirements, metrics, continuity, duration. Full field lists stay on [Reference](./reference/) and the per-vertical authoring pages. Do not put wiki prose on Konva cards.
+**In the inspector:** the rest — entry conditions, state changes, required assets, test criteria, checklists, designer notes, camera language, VFX lists, approval requirements, metrics, continuity, duration. Full field lists stay on [Reference](../reference/) and the per-vertical authoring pages. Do not put wiki prose on Konva cards.
 
 `CanvasFrame` has no `content` field. Wrappers must not spread `content.*` onto the canvas; pass those fields to the app inspector.
 
@@ -80,7 +80,7 @@ Phase 0 excluded AI-generated art or content. Feature Pass C3 enforces the same 
 - Any AI suggestion is **opt-in** and **contrastive**: `.storyboard-patch.json` proposals must carry **2–4 distinct structural variants** (`C3_NON_CONTRASTIVE_PROPOSAL`) obeying C2 card-length limits (`C2_CARD_PROSE_VIOLATION`).
 - The **author commits** in the browser **`PatchReviewDrawer`**, which compares Variant A/B/C/D side-by-side, flags stale `basePackDigest` values, and commits the chosen variant as a single step on the 50-step Undo stack (`Ctrl+Z` reverts cleanly).
 
-See [Sidecar CLI & MCP Server](./sidecar-and-mcp/) for the full air-gapped workflow.
+See [Sidecar CLI & MCP Server](../sidecar-and-mcp/) for the full air-gapped workflow.
 
 ---
 
@@ -128,7 +128,7 @@ The RPG game-authoring contract. Everything an RPG designer needs, nothing a scr
 
 Does not import from any app, `@storyboard-os/canvas`, or `@storyboard-os/routing`. Imports from `@storyboard-os/core` only.
 
-**Key exports:** frame types, content schema, templates, validation, canvas signals, readiness model, handoff generation, project domain helpers. See the [Reference](./reference/) page for the full API.
+**Key exports:** frame types, content schema, templates, validation, canvas signals, readiness model, handoff generation, project domain helpers. See the [Reference](../reference/) page for the full API.
 
 ### Project domain helpers — design rules
 
@@ -185,7 +185,7 @@ Does not import from any app, `@storyboard-os/canvas`, `@storyboard-os/routing`,
 - Handoff: `generateProductionBrief()`, `generateProductionMarkdown()`, `generateCinematicProjectSequenceMarkdown()`
 - Multi-sequence projects: `createCinematicProject()`, `addSequenceToCinematicProject()`, `reorderCinematicReel()`, `updateCinematicProjectShot()`
 
-Sequences remain the authored unit. Under `/projects`, `CinematicStoryboardProject` holds independent `storyboards: Storyboard[]` plus an ordered custom reel (`reelSequenceIds: string[]`) persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, while `/sequences/*` and `/reels/demo-launch-reel` remain zero-storage static SSG routes. See [Cinematic playlist](./cinematic-playlist/).
+Sequences remain the authored unit. Under `/projects`, `CinematicStoryboardProject` holds independent `storyboards: Storyboard[]` plus an ordered custom reel (`reelSequenceIds: string[]`) persisted in IndexedDB `cinematic-sb` via `@storyboard-os/storage`, while `/sequences/*` and `/reels/demo-launch-reel` remain zero-storage static SSG routes. See [Cinematic playlist](../cinematic-playlist/).
 
 ### What the cinematic domain is NOT
 

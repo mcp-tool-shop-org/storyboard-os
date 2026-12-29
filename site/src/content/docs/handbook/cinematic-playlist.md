@@ -65,4 +65,4 @@ In v1.4.0, `/projects` adds local-first IndexedDB persistence (`cinematic-sb` vi
 
 Camera language on shots is structured Sequencer fields (`shotSize` / `lensMm` / `fovDeg` / `move`). It is not a 35° sprite-orbit / azimuth / turnaround vocabulary.
 
-See [Cinematic sequences](./cinematic-storyboard/) and [Getting Started](./getting-started/).
+See [Cinematic sequences](../cinematic-storyboard/) and [Getting Started](../getting-started/).
