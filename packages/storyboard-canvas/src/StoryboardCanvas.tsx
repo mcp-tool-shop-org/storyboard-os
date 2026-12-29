@@ -46,6 +46,8 @@ import type {
 import {
   type ViewState,
   DEFAULT_VIEW_STATE,
+  clampViewState,
+  sanitizeViewState,
   fitViewToFrames,
   centerOnFrame as centerOnFrameMath,
   zoomAtPoint,
@@ -76,11 +78,21 @@ import { applyCanvasVisibility, type IdCollection } from './visibility';
 
 // ─── Public handle exposed via ref ────────────────────────────────────────────
 
+export interface SetViewOptions {
+  /** Emit `onViewStateChange` after applying the view. Default: true. */
+  readonly notify?: boolean;
+}
+
 export interface ViewportHandle {
   /** Fit all frames (at their current dragged positions) into the viewport. */
   fitToFrames(): void;
   /** Reset to scale=1, x=0, y=0. */
   resetView(): void;
+  /**
+   * Imperatively set the viewport transform, clamping `scale` to
+   * `[MIN_SCALE, MAX_SCALE]`. Non-finite coordinates or scale are ignored.
+   */
+  setView(v: ViewState, options?: SetViewOptions): void;
   /** Zoom in 20% from the container center. */
   zoomIn(): void;
   /** Zoom out 20% from the container center. */
@@ -98,7 +110,7 @@ export interface ViewportHandle {
 
 // ─── Component props ──────────────────────────────────────────────────────────
 
-interface Props {
+export interface StoryboardCanvasProps {
   frames: CanvasFrame[];
   connections: CanvasConnection[];
   config: StoryboardCanvasConfig;
@@ -112,9 +124,17 @@ interface Props {
    */
   onViewStateChange?: (v: ViewState) => void;
   /**
+   * Optional initial viewport transform (e.g. restored from sessionStorage).
+   * When supplied with valid finite `{ x, y, scale }` (`scale > 0`), it is
+   * initialized on mount and re-applied whenever `boardKey` changes without
+   * running `autoFit` over it.
+   */
+  initialViewState?: ViewState | null;
+  /**
    * Fit all frames into the viewport on first mount (after container is measured
    * and at least one frame is present). An empty first measure does not consume
    * the one-shot guard — frames arriving later still get a single auto-fit.
+   * Suppressed when a valid `initialViewState` is active for the board.
    * Default: false.
    */
   autoFit?: boolean;
@@ -184,7 +204,7 @@ const SR_ONLY_STYLE: React.CSSProperties = {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 const StoryboardCanvas = React.memo(
-  React.forwardRef<ViewportHandle, Props>(
+  React.forwardRef<ViewportHandle, StoryboardCanvasProps>(
   function StoryboardCanvas(
     {
       frames,
@@ -195,6 +215,7 @@ const StoryboardCanvas = React.memo(
       selectedConnectionId,
       onSelectConnection,
       onViewStateChange,
+      initialViewState,
       autoFit = false,
       onFramePositionChange,
       boardKey,
@@ -213,9 +234,20 @@ const StoryboardCanvas = React.memo(
       ),
     );
 
+    const initScale = initialViewState?.scale;
+    const initX = initialViewState?.x;
+    const initY = initialViewState?.y;
+    const sanitizedInitialView = useMemo(
+      () =>
+        initScale !== undefined && initX !== undefined && initY !== undefined
+          ? sanitizeViewState({ scale: initScale, x: initX, y: initY })
+          : null,
+      [initScale, initX, initY],
+    );
+
     // Imperative ref mirror of the Stage's actual transform (never triggers
     // React re-renders during wheel pan/zoom; read synchronously by getScale()).
-    const viewStateRef = useRef<ViewState>(DEFAULT_VIEW_STATE);
+    const viewStateRef = useRef<ViewState>(sanitizedInitialView ?? DEFAULT_VIEW_STATE);
 
     const [containerSize, setContainerSize] = useState({ width: 1200, height: 800 });
 
@@ -240,6 +272,8 @@ const StoryboardCanvas = React.memo(
     const isPanning  = useRef(false);
     const panStart   = useRef({ clientX: 0, clientY: 0, stageX: 0, stageY: 0 });
     const hasFitted  = useRef(false);
+    const hasAppliedInitialView = useRef(false);
+    const pendingSwapSeqRef = useRef<number | null>(null);
 
     // Last-seen frames[].position values — distinguishes parent-driven updates
     // (undo/redo, reset-layout) from local drag state that must be preserved.
@@ -274,8 +308,13 @@ const StoryboardCanvas = React.memo(
 
       if (swapped) {
         hasFitted.current = false;
+        hasAppliedInitialView.current = false;
         viewNotifierRef.current?.cancel();
-        setBoardSwapSeq(n => n + 1);
+        setBoardSwapSeq(n => {
+          const nextSeq = n + 1;
+          pendingSwapSeqRef.current = nextSeq;
+          return nextSeq;
+        });
       }
 
       setPositions(prev => {
@@ -358,9 +397,10 @@ const StoryboardCanvas = React.memo(
     }, [connections]);
 
     // ── Imperative apply ───────────────────────────────────────────────────
-    // Discrete viewport changes (fit, reset, zoomIn, zoomOut, center, autoFit)
-    // apply imperatively to the Konva Stage and notify parent immediately.
-    const applyView = useCallback((v: ViewState) => {
+    // Discrete viewport changes (fit, reset, setView, zoomIn, zoomOut, center,
+    // autoFit) apply imperatively to the Konva Stage and notify parent cleanly
+    // (or silently when restoring `initialViewState` to avoid redundant echo).
+    const applyView = useCallback((v: ViewState, notify = true) => {
       const stage = stageRef.current;
       if (stage) {
         stage.scale({ x: v.scale, y: v.scale });
@@ -368,7 +408,11 @@ const StoryboardCanvas = React.memo(
         stage.batchDraw();
       }
       viewStateRef.current = v;
-      viewNotifierRef.current!.emitNow(v);
+      if (notify) {
+        viewNotifierRef.current!.emitNow(v);
+      } else {
+        viewNotifierRef.current!.cancel();
+      }
     }, []);
 
     // Flush pending rAF view sync before page unload; cancel on unmount so
@@ -400,11 +444,29 @@ const StoryboardCanvas = React.memo(
       return () => ro.disconnect();
     }, []);
 
-    // ── Auto-fit on first measurement with frames ──────────────────────────
-    // Wait until frames.length > 0 so an async empty→loaded transition still
-    // gets one fit. After a successful fit, the one-shot guard holds so later
-    // drag/pan is not stolen.
+    // ── Initial viewport restore + one-shot auto-fit ───────────────────────
+    // When a valid finite `initialViewState` is supplied, apply it silently on
+    // mount and on each board swap (F-CI-206) without running `autoFit` over it.
+    // Otherwise wait until frames.length > 0 so an async empty→loaded transition
+    // still gets one fit, then hold the one-shot guard so later pan is not stolen.
     useEffect(() => {
+      if (sanitizedInitialView) {
+        if (!hasAppliedInitialView.current) {
+          hasAppliedInitialView.current = true;
+          hasFitted.current = true;
+          pendingSwapSeqRef.current = null;
+          applyView(sanitizedInitialView, false);
+        }
+        return;
+      }
+
+      // If an in-place board swap just queued a position resync in this commit,
+      // wait for the flushed `boardSwapSeq` render before measuring positions.
+      if (pendingSwapSeqRef.current !== null && boardSwapSeq < pendingSwapSeqRef.current) {
+        return;
+      }
+      pendingSwapSeqRef.current = null;
+
       if (
         !shouldAutoFit({
           autoFit,
@@ -425,7 +487,14 @@ const StoryboardCanvas = React.memo(
       applyView(fitViewToFrames(rects, containerSize.width, containerSize.height).view);
       // frames.length is the empty→non-empty trigger; boardSwapSeq re-arms on F-CI-206 swap
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [containerSize.width, containerSize.height, autoFit, frames.length, boardSwapSeq]);
+    }, [
+      containerSize.width,
+      containerSize.height,
+      autoFit,
+      frames.length,
+      boardSwapSeq,
+      sanitizedInitialView,
+    ]);
 
     // ── Center-on-frame (shared by ref handle + keyboard activation) ─────────
     // HU-001: extracted so the accessible frame list can center the canvas on a
@@ -454,6 +523,12 @@ const StoryboardCanvas = React.memo(
       },
       resetView() {
         applyView(DEFAULT_VIEW_STATE);
+      },
+      setView(v: ViewState, options?: SetViewOptions) {
+        const clamped = clampViewState(v);
+        if (!clamped) return;
+        hasFitted.current = true;
+        applyView(clamped, options?.notify ?? true);
       },
       zoomIn() {
         const stage = stageRef.current;

@@ -50,6 +50,35 @@ export interface PatchReviewDrawerProps<
   readonly onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function isVisibleFocusable(el: HTMLElement, root: HTMLElement): boolean {
+  let cur: HTMLElement | null = el;
+  while (cur && cur !== root) {
+    if (cur.hidden || cur.getAttribute('aria-hidden') === 'true') return false;
+    if (cur.style.display === 'none' || cur.style.visibility === 'hidden') return false;
+    if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+      const computed = window.getComputedStyle(cur);
+      if (computed.display === 'none' || computed.visibility === 'hidden') return false;
+    }
+    cur = cur.parentElement;
+  }
+  return true;
+}
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  const candidates = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+  return candidates.filter((el) => isVisibleFocusable(el, container));
+}
+
 export function PatchReviewDrawer<
   TBoard extends Storyboard<AnyStoryboardFrame, AnyStoryboardConnection>,
 >({
@@ -67,6 +96,77 @@ export function PatchReviewDrawer<
   const [manualPatchText, setManualPatchText] = useState<string | null>(null);
   const [review, setReview] = useState<PatchReviewPreparationResult<TBoard> | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const asideRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    const previousActive =
+      typeof document !== 'undefined' ? document.activeElement : null;
+    const aside = asideRef.current;
+
+    if (aside) {
+      const focusables = getFocusableElements(aside);
+      if (focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        aside.focus();
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const container = asideRef.current;
+        if (!container) return;
+        const focusables = getFocusableElements(container);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          container.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active =
+          typeof document !== 'undefined'
+            ? (document.activeElement as HTMLElement | null)
+            : null;
+        if (e.shiftKey) {
+          if (!active || active === first || active === container || !container.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !container.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyDown, true);
+    }
+
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('keydown', handleKeyDown, true);
+      }
+      if (
+        previousActive &&
+        'isConnected' in previousActive &&
+        previousActive.isConnected &&
+        typeof (previousActive as HTMLElement).focus === 'function'
+      ) {
+        (previousActive as HTMLElement).focus();
+      }
+    };
+  }, []);
 
   const queuedProposal =
     !manualPatchText && pendingProposals && pendingProposals.length > 0
@@ -128,7 +228,13 @@ export function PatchReviewDrawer<
   return (
     <div
       role="dialog"
+      aria-modal="true"
       aria-label="Review Contrastive Patch Proposal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -140,6 +246,8 @@ export function PatchReviewDrawer<
       }}
     >
       <aside
+        ref={asideRef}
+        tabIndex={-1}
         style={{
           width: 'min(780px, 94vw)',
           height: '100%',
