@@ -127,6 +127,8 @@ export interface BuildStoryboardCompassConfigOptions {
   readonly mcpWorkspace?: string;
   /** Append `--allow-write` to `@storyboard-os/mcp` args so agents can emit `.storyboard-patch.json` proposals & C4 handoffs. Default: `false` (read-only). */
   readonly mcpAllowWrite?: boolean;
+  /** Append `--allow-overwrite` to `@storyboard-os/mcp` args so agents can overwrite existing files when `--allow-write` is enabled. Default: `false`. */
+  readonly mcpAllowOverwrite?: boolean;
   /** Point `storyboard` backend at a local `storyboard-mcp/dist/cli.js` build instead of `npx @storyboard-os/mcp`. Default: `false`. */
   readonly local?: boolean;
   /** Explicit path to local `storyboard-mcp/dist/cli.js` when `local: true`. */
@@ -174,6 +176,7 @@ function buildBackendCatalog(opts: {
   localServerPath?: string;
   mcpWorkspace?: string;
   mcpAllowWrite: boolean;
+  mcpAllowOverwrite: boolean;
 }): Record<CreativeStudioServerId, CompassStdioBackend> {
   const sbTrailingArgs: string[] = [];
   if (opts.mcpWorkspace && opts.mcpWorkspace.trim().length > 0) {
@@ -181,6 +184,9 @@ function buildBackendCatalog(opts: {
   }
   if (opts.mcpAllowWrite) {
     sbTrailingArgs.push('--allow-write');
+  }
+  if (opts.mcpAllowOverwrite) {
+    sbTrailingArgs.push('--allow-overwrite');
   }
 
   const sbCommand = opts.local ? 'node' : 'npx';
@@ -330,6 +336,7 @@ export function buildStoryboardCompassConfig(
     localServerPath: options.localServerPath,
     mcpWorkspace: options.mcpWorkspace,
     mcpAllowWrite: Boolean(options.mcpAllowWrite),
+    mcpAllowOverwrite: Boolean(options.mcpAllowOverwrite),
   });
 
   const backends: Record<string, CompassStdioBackend> = {};

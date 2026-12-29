@@ -17,6 +17,24 @@ export type {
 } from './server';
 
 export {
+  PatchOperationSchema,
+  PatchVariantInputSchema,
+  PersonaIdSchema,
+  StanceLabelSchema,
+  TOOL_OUTPUT_SCHEMAS,
+  storyboardInspectOutputSchema,
+  storyboardInspectSubgraphOutputSchema,
+  storyboardValidateOutputSchema,
+  storyboardSignalsOutputSchema,
+  storyboardDiffOutputSchema,
+  storyboardHandoffOutputSchema,
+  storyboardCompileOutputSchema,
+  storyboardListTemplatesOutputSchema,
+  storyboardInitPackOutputSchema,
+  storyboardProposePatchOutputSchema,
+} from './output-schemas';
+
+export {
   COMPASS_MODES,
   COMPASS_EMBEDDERS,
   COMPASS_CLIENTS,

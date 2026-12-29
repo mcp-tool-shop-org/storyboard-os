@@ -96,8 +96,10 @@ export {
     generateProjectCampaignMarkdown,
     serializeProjectCampaignHandoffJson,
     validateCampaignHandoff,
+    validateProjectCampaignHandoff,
     HANDOFF_FORMAT_VERSION,
     CAMPAIGN_HANDOFF_SCHEMA_ID,
+    PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID,
 } from './handoff';
 
 export type {

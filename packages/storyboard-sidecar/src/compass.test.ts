@@ -211,5 +211,36 @@ describe('@storyboard-os/sidecar Tool Compass (v2.6+) integration', () => {
     const badInline = runCli(['compass', '--inline-schemas', 'nope', '--json'], workDir);
     expect(badInline.exitCode).toBe(EXIT_CODES.USAGE_OR_POLICY);
     expect(JSON.parse(badInline.stdout).error.code).toBe('CLI_INVALID_OPTION');
+
+    // 6. Opt-in --mcp-allow-overwrite forwarding (af1500cb)
+    const withoutOverwrite = buildStoryboardCompassConfig({ mode: 'solo', mcpAllowWrite: true });
+    expect(withoutOverwrite.backends.storyboard.args).toContain('--allow-write');
+    expect(withoutOverwrite.backends.storyboard.args).not.toContain('--allow-overwrite');
+
+    const withOverwrite = buildStoryboardCompassConfig({
+      mode: 'solo',
+      mcpAllowWrite: true,
+      mcpAllowOverwrite: true,
+    });
+    expect(withOverwrite.backends.storyboard.args).toContain('--allow-write');
+    expect(withOverwrite.backends.storyboard.args).toContain('--allow-overwrite');
+
+    const cliWithOverwrite = runCli(
+      ['compass', '--mode', 'solo', '--mcp-allow-write', '--mcp-allow-overwrite'],
+      workDir,
+    );
+    expect(cliWithOverwrite.exitCode).toBe(EXIT_CODES.OK);
+    const parsedOverwrite = JSON.parse(cliWithOverwrite.stdout) as {
+      backends: { storyboard: { args: string[] } };
+    };
+    expect(parsedOverwrite.backends.storyboard.args).toContain('--allow-write');
+    expect(parsedOverwrite.backends.storyboard.args).toContain('--allow-overwrite');
+
+    const cliWithoutOverwrite = runCli(['compass', '--mode', 'solo', '--mcp-allow-write'], workDir);
+    expect(cliWithoutOverwrite.exitCode).toBe(EXIT_CODES.OK);
+    const parsedNoOverwrite = JSON.parse(cliWithoutOverwrite.stdout) as {
+      backends: { storyboard: { args: string[] } };
+    };
+    expect(parsedNoOverwrite.backends.storyboard.args).not.toContain('--allow-overwrite');
   });
 });

@@ -166,6 +166,10 @@ export const HANDOFF_FORMAT_VERSION = 1;
 export const CAMPAIGN_HANDOFF_SCHEMA_ID =
     'https://github.com/mcp-tool-shop-org/storyboard-os/packages/marketing-storyboard-domain/schema/campaign-handoff.json';
 
+/** Stable $id of schema/project-campaign-handoff.schema.json (package export ./schema/project-campaign-handoff.json). */
+export const PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID =
+    'https://github.com/mcp-tool-shop-org/storyboard-os/packages/marketing-storyboard-domain/schema/project-campaign-handoff.json';
+
 export interface CampaignHandoffLaunch {
     level: LaunchReadinessLevel;
     summary: string;
@@ -207,7 +211,8 @@ export interface ProjectCampaignHandoffBeat extends CampaignHandoffBeat {
 }
 
 export interface ProjectCampaignHandoff {
-    $schema: typeof CAMPAIGN_HANDOFF_SCHEMA_ID;
+    /** JSON Schema 2020-12 $id — stamped so importers can fetch the project campaign handoff contract. */
+    $schema: typeof PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID;
     /** Schema discriminator for downstream importers (PR-004). Always 1 for now. */
     formatVersion: 1;
     projectId: string;
@@ -346,6 +351,258 @@ function pushError(
     errors.push({ path, message });
 }
 
+const PROJECT_CAMPAIGN_ROOT_KEYS = new Set([
+    '$schema',
+    'formatVersion',
+    'projectId',
+    'projectTitle',
+    'sourceTemplateId',
+    'generatedAt',
+    'progress',
+    'readiness',
+    'launch',
+    'beats',
+    'blockedIds',
+]);
+
+const PROJECT_CAMPAIGN_PROGRESS_KEYS = new Set([
+    'totalChecklist',
+    'doneChecklist',
+    'totalTests',
+    'doneTests',
+]);
+
+const PROJECT_CAMPAIGN_READINESS_KEYS = new Set([
+    'total',
+    'ready',
+    'partial',
+    'draft',
+    'blocked',
+    'readyFraction',
+]);
+
+const PROJECT_CAMPAIGN_LAUNCH_KEYS = new Set([
+    'level',
+    'summary',
+    'criticalPathFrameIds',
+    'approvalGateFrameIds',
+    'missingMeasurementFrameIds',
+    'openLoopFrameIds',
+]);
+
+const PROJECT_CAMPAIGN_BEAT_KEYS = new Set([
+    'id',
+    'type',
+    'title',
+    'summary',
+    'status',
+    'missing',
+    'objective',
+    'audienceSegment',
+    'customerStateBefore',
+    'customerStateAfter',
+    'channel',
+    'messageClaim',
+    'proofPoints',
+    'objectionsHandled',
+    'requiredAssets',
+    'approvalRequirements',
+    'launchDependencies',
+    'conversionGoal',
+    'conversionEvent',
+    'metrics',
+    'measurementEvents',
+    'testCriteria',
+    'implementationChecklist',
+    'ownerNotes',
+    'annotations',
+    'outgoingBranches',
+    'incomingFromIds',
+    'checklistProgress',
+    'testCriteriaProgress',
+]);
+
+function isBooleanRecord(value: unknown): value is Record<string, boolean> {
+    if (!isRecord(value)) return false;
+    return Object.entries(value).every(([, v]) => v === undefined || typeof v === 'boolean');
+}
+
+function checkNoUnexpectedKeys(
+    obj: Record<string, unknown>,
+    allowed: ReadonlySet<string>,
+    prefix: string,
+    errors: CampaignHandoffValidationError[],
+): void {
+    for (const key of Object.keys(obj)) {
+        if (obj[key] === undefined) continue;
+        if (!allowed.has(key)) {
+            pushError(errors, prefix ? `${prefix}.${key}` : key, 'unexpected property');
+        }
+    }
+}
+
+function validateSharedHandoffSections(
+    input: Record<string, unknown>,
+    errors: CampaignHandoffValidationError[],
+    strictKeys: boolean,
+): void {
+    if (!isRecord(input.readiness)) {
+        pushError(errors, 'readiness', 'must be an object');
+    } else {
+        if (strictKeys) checkNoUnexpectedKeys(input.readiness, PROJECT_CAMPAIGN_READINESS_KEYS, 'readiness', errors);
+        for (const key of ['total', 'ready', 'partial', 'draft', 'blocked', 'readyFraction'] as const) {
+            if (typeof input.readiness[key] !== 'number' || !Number.isFinite(input.readiness[key] as number)) {
+                pushError(errors, `readiness.${key}`, 'must be a number');
+            }
+        }
+    }
+
+    if (!isRecord(input.launch)) {
+        pushError(errors, 'launch', 'must be an object');
+    } else {
+        if (strictKeys) checkNoUnexpectedKeys(input.launch, PROJECT_CAMPAIGN_LAUNCH_KEYS, 'launch', errors);
+        if (typeof input.launch.level !== 'string' || !LAUNCH_LEVELS.has(input.launch.level)) {
+            pushError(errors, 'launch.level', 'must be ready | at_risk | blocked | draft');
+        }
+        if (typeof input.launch.summary !== 'string') {
+            pushError(errors, 'launch.summary', 'must be a string');
+        }
+        for (const key of [
+            'criticalPathFrameIds',
+            'approvalGateFrameIds',
+            'missingMeasurementFrameIds',
+            'openLoopFrameIds',
+        ] as const) {
+            if (!isStringArray(input.launch[key])) {
+                pushError(errors, `launch.${key}`, 'must be a string array');
+            }
+        }
+    }
+
+    if (!isStringArray(input.blockedIds)) {
+        pushError(errors, 'blockedIds', 'must be a string array');
+    }
+}
+
+function validateBaseBeat(
+    beat: unknown,
+    path: string,
+    errors: CampaignHandoffValidationError[],
+    strictProjectBeat: boolean,
+): void {
+    if (!isRecord(beat)) {
+        pushError(errors, path, 'must be an object');
+        return;
+    }
+    if (strictProjectBeat) {
+        checkNoUnexpectedKeys(beat, PROJECT_CAMPAIGN_BEAT_KEYS, path, errors);
+        if (!isNonEmptyString(beat.id)) {
+            pushError(errors, `${path}.id`, 'must be a non-empty string');
+        }
+    } else if (typeof beat.id !== 'string') {
+        pushError(errors, `${path}.id`, 'must be a string');
+    }
+    for (const key of ['type', 'title', 'summary'] as const) {
+        if (typeof beat[key] !== 'string') {
+            pushError(errors, `${path}.${key}`, 'must be a string');
+        }
+    }
+    if (typeof beat.status !== 'string' || !BEAT_STATUS_LEVELS.has(beat.status)) {
+        pushError(errors, `${path}.status`, 'must be ready | partial | draft | blocked');
+    }
+    if (!Array.isArray(beat.missing) || !beat.missing.every(
+        m => typeof m === 'string' && MISSING_SPEC_REASONS.has(m),
+    )) {
+        pushError(errors, `${path}.missing`, 'must be an array of MissingSpecReason');
+    }
+    if (strictProjectBeat) {
+        for (const optKey of ['objective', 'audienceSegment', 'channel', 'messageClaim', 'conversionGoal', 'ownerNotes'] as const) {
+            if (beat[optKey] !== undefined && typeof beat[optKey] !== 'string') {
+                pushError(errors, `${path}.${optKey}`, 'must be a string when present');
+            }
+        }
+    }
+    for (const key of [
+        'customerStateBefore',
+        'customerStateAfter',
+        'proofPoints',
+        'objectionsHandled',
+        'requiredAssets',
+        'approvalRequirements',
+        'launchDependencies',
+        'metrics',
+        'testCriteria',
+        'implementationChecklist',
+        'incomingFromIds',
+    ] as const) {
+        if (!isStringArray(beat[key])) {
+            pushError(errors, `${path}.${key}`, 'must be a string array');
+        }
+    }
+    if (!Array.isArray(beat.outgoingBranches)) {
+        pushError(errors, `${path}.outgoingBranches`, 'must be an array');
+    } else {
+        beat.outgoingBranches.forEach((branch, j) => {
+            if (!isRecord(branch)
+                || typeof branch.type !== 'string'
+                || typeof branch.toId !== 'string'
+                || typeof branch.toTitle !== 'string'
+                || (branch.label !== undefined && typeof branch.label !== 'string')) {
+                pushError(errors, `${path}.outgoingBranches[${j}]`, 'must have type, toId, toTitle');
+            } else if (strictProjectBeat) {
+                checkNoUnexpectedKeys(branch, new Set(['type', 'label', 'toId', 'toTitle']), `${path}.outgoingBranches[${j}]`, errors);
+            }
+        });
+    }
+    if (beat.conversionEvent !== undefined) {
+        if (!isConversionEvent(beat.conversionEvent)) {
+            pushError(errors, `${path}.conversionEvent`, 'must have non-empty id and name');
+        } else if (strictProjectBeat) {
+            checkNoUnexpectedKeys(beat.conversionEvent as unknown as Record<string, unknown>, new Set(['id', 'name']), `${path}.conversionEvent`, errors);
+        }
+    }
+    if (beat.measurementEvents !== undefined) {
+        if (!Array.isArray(beat.measurementEvents)
+            || !beat.measurementEvents.every(isMeasurementEvent)) {
+            pushError(
+                errors,
+                `${path}.measurementEvents`,
+                'must be an array of { id, name, source }',
+            );
+        } else if (strictProjectBeat) {
+            beat.measurementEvents.forEach((ev, j) => {
+                checkNoUnexpectedKeys(ev as unknown as Record<string, unknown>, new Set(['id', 'name', 'source']), `${path}.measurementEvents[${j}]`, errors);
+            });
+        }
+    }
+    if (!Array.isArray(beat.annotations)) {
+        pushError(errors, `${path}.annotations`, 'must be an array');
+    } else {
+        beat.annotations.forEach((ann, j) => {
+            if (!isRecord(ann)
+                || typeof ann.type !== 'string'
+                || !ANNOTATION_TYPES.has(ann.type)
+                || !isNonEmptyString(ann.text)) {
+                pushError(
+                    errors,
+                    `${path}.annotations[${j}]`,
+                    'must have a MarketingAnnotationType and non-empty text',
+                );
+            } else if (strictProjectBeat) {
+                checkNoUnexpectedKeys(ann, new Set(['type', 'text']), `${path}.annotations[${j}]`, errors);
+            }
+        });
+    }
+    if (strictProjectBeat) {
+        if (!isBooleanRecord(beat.checklistProgress)) {
+            pushError(errors, `${path}.checklistProgress`, 'must be an object mapping keys to booleans');
+        }
+        if (!isBooleanRecord(beat.testCriteriaProgress)) {
+            pushError(errors, `${path}.testCriteriaProgress`, 'must be an object mapping keys to booleans');
+        }
+    }
+}
+
 /**
  * Bounded generate-time / download-time validator for CampaignHandoff.
  * Checks the fields importers actually consume (C4). Not Ajv — Ajv stays out
@@ -372,121 +629,67 @@ export function validateCampaignHandoff(input: unknown): CampaignHandoffValidati
         pushError(errors, 'description', 'must be a string when present');
     }
 
-    if (!isRecord(input.readiness)) {
-        pushError(errors, 'readiness', 'must be an object');
-    } else {
-        for (const key of ['total', 'ready', 'partial', 'draft', 'blocked', 'readyFraction'] as const) {
-            if (typeof input.readiness[key] !== 'number') {
-                pushError(errors, `readiness.${key}`, 'must be a number');
-            }
-        }
-    }
-
-    if (!isRecord(input.launch)) {
-        pushError(errors, 'launch', 'must be an object');
-    } else {
-        if (typeof input.launch.level !== 'string' || !LAUNCH_LEVELS.has(input.launch.level)) {
-            pushError(errors, 'launch.level', 'must be ready | at_risk | blocked | draft');
-        }
-        if (typeof input.launch.summary !== 'string') {
-            pushError(errors, 'launch.summary', 'must be a string');
-        }
-        for (const key of [
-            'criticalPathFrameIds',
-            'approvalGateFrameIds',
-            'missingMeasurementFrameIds',
-            'openLoopFrameIds',
-        ] as const) {
-            if (!isStringArray(input.launch[key])) {
-                pushError(errors, `launch.${key}`, 'must be a string array');
-            }
-        }
-    }
-
-    if (!isStringArray(input.blockedIds)) {
-        pushError(errors, 'blockedIds', 'must be a string array');
-    }
+    validateSharedHandoffSections(input, errors, false);
 
     if (!Array.isArray(input.beats)) {
         pushError(errors, 'beats', 'must be an array');
     } else {
         input.beats.forEach((beat, i) => {
-            const path = `beats[${i}]`;
-            if (!isRecord(beat)) {
-                pushError(errors, path, 'must be an object');
-                return;
+            validateBaseBeat(beat, `beats[${i}]`, errors, false);
+        });
+    }
+
+    return { valid: errors.length === 0, errors };
+}
+
+/**
+ * Bounded generate-time / download-time validator for ProjectCampaignHandoff.
+ * Enforces project-campaign-handoff.schema.json (JSON Schema 2020-12) strictly,
+ * including project metadata, progress summary, per-beat progress maps, and
+ * closed root/beat property sets (no Ajv dependency).
+ */
+export function validateProjectCampaignHandoff(input: unknown): CampaignHandoffValidationResult {
+    const errors: CampaignHandoffValidationError[] = [];
+    if (!isRecord(input)) {
+        return { valid: false, errors: [{ path: '', message: 'ProjectCampaignHandoff must be an object' }] };
+    }
+
+    checkNoUnexpectedKeys(input, PROJECT_CAMPAIGN_ROOT_KEYS, '', errors);
+
+    if (input.$schema !== PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID) {
+        pushError(errors, '$schema', `must equal ${PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID}`);
+    }
+    if (input.formatVersion !== HANDOFF_FORMAT_VERSION) {
+        pushError(errors, 'formatVersion', `must be ${HANDOFF_FORMAT_VERSION}`);
+    }
+    for (const key of ['projectId', 'projectTitle', 'generatedAt'] as const) {
+        if (!isNonEmptyString(input[key])) {
+            pushError(errors, key, 'must be a non-empty string');
+        }
+    }
+    if (input.sourceTemplateId !== undefined && !isNonEmptyString(input.sourceTemplateId)) {
+        pushError(errors, 'sourceTemplateId', 'must be a non-empty string when present');
+    }
+
+    if (!isRecord(input.progress)) {
+        pushError(errors, 'progress', 'must be an object');
+    } else {
+        checkNoUnexpectedKeys(input.progress, PROJECT_CAMPAIGN_PROGRESS_KEYS, 'progress', errors);
+        for (const key of ['totalChecklist', 'doneChecklist', 'totalTests', 'doneTests'] as const) {
+            const val = input.progress[key];
+            if (typeof val !== 'number' || !Number.isInteger(val) || val < 0) {
+                pushError(errors, `progress.${key}`, 'must be a non-negative integer');
             }
-            for (const key of ['id', 'type', 'title', 'summary'] as const) {
-                if (typeof beat[key] !== 'string') {
-                    pushError(errors, `${path}.${key}`, 'must be a string');
-                }
-            }
-            if (typeof beat.status !== 'string' || !BEAT_STATUS_LEVELS.has(beat.status)) {
-                pushError(errors, `${path}.status`, 'must be ready | partial | draft | blocked');
-            }
-            if (!Array.isArray(beat.missing) || !beat.missing.every(
-                m => typeof m === 'string' && MISSING_SPEC_REASONS.has(m),
-            )) {
-                pushError(errors, `${path}.missing`, 'must be an array of MissingSpecReason');
-            }
-            for (const key of [
-                'customerStateBefore',
-                'customerStateAfter',
-                'proofPoints',
-                'objectionsHandled',
-                'requiredAssets',
-                'approvalRequirements',
-                'launchDependencies',
-                'metrics',
-                'testCriteria',
-                'implementationChecklist',
-                'incomingFromIds',
-            ] as const) {
-                if (!isStringArray(beat[key])) {
-                    pushError(errors, `${path}.${key}`, 'must be a string array');
-                }
-            }
-            if (!Array.isArray(beat.outgoingBranches)) {
-                pushError(errors, `${path}.outgoingBranches`, 'must be an array');
-            } else {
-                beat.outgoingBranches.forEach((branch, j) => {
-                    if (!isRecord(branch)
-                        || typeof branch.type !== 'string'
-                        || typeof branch.toId !== 'string'
-                        || typeof branch.toTitle !== 'string') {
-                        pushError(errors, `${path}.outgoingBranches[${j}]`, 'must have type, toId, toTitle');
-                    }
-                });
-            }
-            if (beat.conversionEvent !== undefined && !isConversionEvent(beat.conversionEvent)) {
-                pushError(errors, `${path}.conversionEvent`, 'must have non-empty id and name');
-            }
-            if (beat.measurementEvents !== undefined) {
-                if (!Array.isArray(beat.measurementEvents)
-                    || !beat.measurementEvents.every(isMeasurementEvent)) {
-                    pushError(
-                        errors,
-                        `${path}.measurementEvents`,
-                        'must be an array of { id, name, source }',
-                    );
-                }
-            }
-            if (!Array.isArray(beat.annotations)) {
-                pushError(errors, `${path}.annotations`, 'must be an array');
-            } else {
-                beat.annotations.forEach((ann, j) => {
-                    if (!isRecord(ann)
-                        || typeof ann.type !== 'string'
-                        || !ANNOTATION_TYPES.has(ann.type)
-                        || !isNonEmptyString(ann.text)) {
-                        pushError(
-                            errors,
-                            `${path}.annotations[${j}]`,
-                            'must have a MarketingAnnotationType and non-empty text',
-                        );
-                    }
-                });
-            }
+        }
+    }
+
+    validateSharedHandoffSections(input, errors, true);
+
+    if (!Array.isArray(input.beats)) {
+        pushError(errors, 'beats', 'must be an array');
+    } else {
+        input.beats.forEach((beat, i) => {
+            validateBaseBeat(beat, `beats[${i}]`, errors, true);
         });
     }
 
@@ -761,12 +964,12 @@ export function generateProjectCampaignHandoff(
         };
     });
 
-    return {
-        $schema: CAMPAIGN_HANDOFF_SCHEMA_ID,
+    const handoff: ProjectCampaignHandoff = {
+        $schema: PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID,
         formatVersion: HANDOFF_FORMAT_VERSION,
         projectId: project.id,
         projectTitle: project.title,
-        sourceTemplateId: project.sourceTemplateId,
+        ...(project.sourceTemplateId !== undefined ? { sourceTemplateId: project.sourceTemplateId } : {}),
         generatedAt: base.generatedAt,
         progress,
         readiness: base.readiness,
@@ -774,6 +977,13 @@ export function generateProjectCampaignHandoff(
         beats,
         blockedIds: base.blockedIds,
     };
+
+    const result = validateProjectCampaignHandoff(handoff);
+    if (!result.valid) {
+        const detail = result.errors.map(e => `${e.path}: ${e.message}`).join('; ');
+        throw new Error(`generateProjectCampaignHandoff produced invalid ProjectCampaignHandoff: ${detail}`);
+    }
+    return handoff;
 }
 
 export function generateProjectCampaignMarkdown(handoff: ProjectCampaignHandoff): string {

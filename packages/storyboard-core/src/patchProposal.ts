@@ -226,17 +226,318 @@ export function checkC2CardText(
   return issues;
 }
 
-const VALID_OPS = new Set([
-  'add_frame',
-  'remove_frame',
-  'duplicate_frame',
-  'update_frame_meta',
-  'update_frame_content',
-  'add_connection',
-  'update_connection',
-  'remove_connection',
-  'set_frame_parent',
+const MIN_DIGEST_LENGTH = 8;
+const MIN_FRAME_DIMENSION = 40;
+
+const ALLOWED_ENVELOPE_KEYS = new Set([
+  '$schema',
+  'kind',
+  'schemaVersion',
+  'proposalId',
+  'domain',
+  'projectId',
+  'targetStoryboardId',
+  'basePackDigest',
+  'baseUpdatedAt',
+  'createdAt',
+  'authorNote',
+  'variants',
 ]);
+
+const ALLOWED_VARIANT_KEYS = new Set([
+  'variantId',
+  'label',
+  'rationale',
+  'tradeOffs',
+  'personaId',
+  'stanceLabel',
+  'operations',
+  'simulation',
+]);
+
+const ALLOWED_SIMULATION_KEYS = new Set([
+  'valid',
+  'resultBoardDigest',
+  'deltaFrames',
+  'deltaConnections',
+  'densityLevelAfter',
+]);
+
+const DENSITY_LEVELS = new Set(['ok', 'warn', 'over']);
+
+const ALLOWED_FRAME_KEYS = new Set([
+  'id',
+  'type',
+  'title',
+  'summary',
+  'position',
+  'size',
+  'parentFrameId',
+  'parentSequenceId',
+  'content',
+  'annotations',
+]);
+
+const ALLOWED_POSITION_KEYS = new Set(['x', 'y']);
+const ALLOWED_SIZE_KEYS = new Set(['width', 'height']);
+const ALLOWED_ANNOTATION_KEYS = new Set(['id', 'type', 'text']);
+const ALLOWED_CONNECTION_KEYS = new Set(['id', 'fromFrameId', 'toFrameId', 'type', 'label']);
+
+function checkAllowedKeys(
+  obj: Record<string, unknown>,
+  allowed: ReadonlySet<string>,
+  basePath: string,
+  code: PatchProposalErrorCode,
+  issues: PatchProposalIssue[],
+): void {
+  for (const key of Object.keys(obj)) {
+    if (obj[key] === undefined) continue;
+    if (!allowed.has(key)) {
+      issues.push({
+        code,
+        path: basePath === '/' ? `/${key}` : `${basePath}/${key}`,
+        message: `Unknown property "${key}".`,
+      });
+    }
+  }
+}
+
+function validatePositionField(pos: unknown, path: string, issues: PatchProposalIssue[]): void {
+  if (!isRecord(pos)) {
+    issues.push({ code: 'PATCH_OPERATION_INVALID', path, message: 'Position must be an object with finite x and y.' });
+    return;
+  }
+  checkAllowedKeys(pos, ALLOWED_POSITION_KEYS, path, 'PATCH_OPERATION_INVALID', issues);
+  if (typeof pos.x !== 'number' || !Number.isFinite(pos.x)) {
+    issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${path}/x`, message: 'Position x must be a finite number.' });
+  }
+  if (typeof pos.y !== 'number' || !Number.isFinite(pos.y)) {
+    issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${path}/y`, message: 'Position y must be a finite number.' });
+  }
+}
+
+function validateSizeField(size: unknown, path: string, issues: PatchProposalIssue[]): void {
+  if (!isRecord(size)) {
+    issues.push({ code: 'PATCH_OPERATION_INVALID', path, message: 'Size must be an object with width and height >= 40.' });
+    return;
+  }
+  checkAllowedKeys(size, ALLOWED_SIZE_KEYS, path, 'PATCH_OPERATION_INVALID', issues);
+  if (typeof size.width !== 'number' || !Number.isFinite(size.width) || size.width < MIN_FRAME_DIMENSION) {
+    issues.push({
+      code: 'PATCH_OPERATION_INVALID',
+      path: `${path}/width`,
+      message: `Size width must be a finite number >= ${MIN_FRAME_DIMENSION}.`,
+    });
+  }
+  if (typeof size.height !== 'number' || !Number.isFinite(size.height) || size.height < MIN_FRAME_DIMENSION) {
+    issues.push({
+      code: 'PATCH_OPERATION_INVALID',
+      path: `${path}/height`,
+      message: `Size height must be a finite number >= ${MIN_FRAME_DIMENSION}.`,
+    });
+  }
+}
+
+function validatePatchOperation(op: unknown, oPath: string, issues: PatchProposalIssue[]): void {
+  if (!isRecord(op) || typeof op.op !== 'string') {
+    issues.push({
+      code: 'PATCH_OPERATION_INVALID',
+      path: oPath,
+      message: 'Unknown or malformed patch operation.',
+    });
+    return;
+  }
+
+  switch (op.op) {
+    case 'add_frame': {
+      checkAllowedKeys(op, new Set(['op', 'frame']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      const fPath = `${oPath}/frame`;
+      if (!isRecord(op.frame)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: fPath, message: 'add_frame requires a frame object.' });
+        return;
+      }
+      checkAllowedKeys(op.frame, ALLOWED_FRAME_KEYS, fPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.frame.id)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/id`, message: 'frame.id must be a non-empty string.' });
+      }
+      if (!isNonEmpty(op.frame.type)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/type`, message: 'frame.type must be a non-empty string.' });
+      }
+      if (op.frame.title === undefined) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/title`, message: 'frame.title is required.' });
+      }
+      if (op.frame.summary === undefined) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/summary`, message: 'frame.summary is required.' });
+      }
+      issues.push(...checkC2CardText(op.frame.title, op.frame.summary, fPath));
+      if (op.frame.position !== undefined) {
+        validatePositionField(op.frame.position, `${fPath}/position`, issues);
+      }
+      if (op.frame.size !== undefined) {
+        validateSizeField(op.frame.size, `${fPath}/size`, issues);
+      }
+      if (op.frame.parentFrameId !== undefined && !isNonEmpty(op.frame.parentFrameId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/parentFrameId`, message: 'frame.parentFrameId must be a non-empty string.' });
+      }
+      if (op.frame.parentSequenceId !== undefined && !isNonEmpty(op.frame.parentSequenceId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/parentSequenceId`, message: 'frame.parentSequenceId must be a non-empty string.' });
+      }
+      if (op.frame.content !== undefined && !isRecord(op.frame.content)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/content`, message: 'frame.content must be an object.' });
+      }
+      if (op.frame.annotations !== undefined) {
+        if (!Array.isArray(op.frame.annotations)) {
+          issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${fPath}/annotations`, message: 'frame.annotations must be an array.' });
+        } else {
+          op.frame.annotations.forEach((ann, ai) => {
+            const aPath = `${fPath}/annotations/${ai}`;
+            if (!isRecord(ann)) {
+              issues.push({ code: 'PATCH_OPERATION_INVALID', path: aPath, message: 'Annotation must be an object.' });
+              return;
+            }
+            checkAllowedKeys(ann, ALLOWED_ANNOTATION_KEYS, aPath, 'PATCH_OPERATION_INVALID', issues);
+            if (!isNonEmpty(ann.id)) {
+              issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${aPath}/id`, message: 'Annotation id must be a non-empty string.' });
+            }
+            if (!isNonEmpty(ann.type)) {
+              issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${aPath}/type`, message: 'Annotation type must be a non-empty string.' });
+            }
+            if (typeof ann.text !== 'string') {
+              issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${aPath}/text`, message: 'Annotation text must be a string.' });
+            }
+          });
+        }
+      }
+      return;
+    }
+
+    case 'remove_frame': {
+      checkAllowedKeys(op, new Set(['op', 'frameId']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.frameId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/frameId`, message: 'remove_frame requires a non-empty frameId.' });
+      }
+      return;
+    }
+
+    case 'duplicate_frame': {
+      checkAllowedKeys(op, new Set(['op', 'sourceId', 'newId', 'dx', 'dy', 'titleSuffix']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.sourceId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/sourceId`, message: 'duplicate_frame requires a non-empty sourceId.' });
+      }
+      if (!isNonEmpty(op.newId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/newId`, message: 'duplicate_frame requires a non-empty newId.' });
+      }
+      if (op.dx !== undefined && (typeof op.dx !== 'number' || !Number.isFinite(op.dx))) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/dx`, message: 'dx must be a finite number.' });
+      }
+      if (op.dy !== undefined && (typeof op.dy !== 'number' || !Number.isFinite(op.dy))) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/dy`, message: 'dy must be a finite number.' });
+      }
+      if (op.titleSuffix !== undefined && typeof op.titleSuffix !== 'string') {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/titleSuffix`, message: 'titleSuffix must be a string.' });
+      }
+      return;
+    }
+
+    case 'update_frame_meta': {
+      checkAllowedKeys(op, new Set(['op', 'frameId', 'title', 'summary', 'position']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.frameId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/frameId`, message: 'update_frame_meta requires a non-empty frameId.' });
+      }
+      issues.push(...checkC2CardText(op.title, op.summary, oPath));
+      if (op.position !== undefined) {
+        validatePositionField(op.position, `${oPath}/position`, issues);
+      }
+      return;
+    }
+
+    case 'update_frame_content': {
+      checkAllowedKeys(op, new Set(['op', 'frameId', 'patch']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.frameId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/frameId`, message: 'update_frame_content requires a non-empty frameId.' });
+      }
+      if (!isRecord(op.patch)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/patch`, message: 'update_frame_content requires a patch object.' });
+      }
+      return;
+    }
+
+    case 'add_connection': {
+      checkAllowedKeys(op, new Set(['op', 'connection']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      const cPath = `${oPath}/connection`;
+      if (!isRecord(op.connection)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: cPath, message: 'add_connection requires a connection object.' });
+        return;
+      }
+      checkAllowedKeys(op.connection, ALLOWED_CONNECTION_KEYS, cPath, 'PATCH_OPERATION_INVALID', issues);
+      for (const field of ['id', 'fromFrameId', 'toFrameId', 'type'] as const) {
+        if (!isNonEmpty(op.connection[field])) {
+          issues.push({
+            code: 'PATCH_OPERATION_INVALID',
+            path: `${cPath}/${field}`,
+            message: `connection.${field} must be a non-empty string.`,
+          });
+        }
+      }
+      if (op.connection.label !== undefined && typeof op.connection.label !== 'string') {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${cPath}/label`, message: 'connection.label must be a string.' });
+      }
+      return;
+    }
+
+    case 'update_connection': {
+      checkAllowedKeys(
+        op,
+        new Set(['op', 'connectionId', 'fromFrameId', 'toFrameId', 'type', 'label']),
+        oPath,
+        'PATCH_OPERATION_INVALID',
+        issues,
+      );
+      if (!isNonEmpty(op.connectionId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/connectionId`, message: 'update_connection requires a non-empty connectionId.' });
+      }
+      for (const field of ['fromFrameId', 'toFrameId', 'type'] as const) {
+        if (op[field] !== undefined && !isNonEmpty(op[field])) {
+          issues.push({
+            code: 'PATCH_OPERATION_INVALID',
+            path: `${oPath}/${field}`,
+            message: `${field} must be a non-empty string when present.`,
+          });
+        }
+      }
+      if (op.label !== undefined && typeof op.label !== 'string') {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/label`, message: 'label must be a string when present.' });
+      }
+      return;
+    }
+
+    case 'remove_connection': {
+      checkAllowedKeys(op, new Set(['op', 'connectionId']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.connectionId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/connectionId`, message: 'remove_connection requires a non-empty connectionId.' });
+      }
+      return;
+    }
+
+    case 'set_frame_parent': {
+      checkAllowedKeys(op, new Set(['op', 'childId', 'parentId']), oPath, 'PATCH_OPERATION_INVALID', issues);
+      if (!isNonEmpty(op.childId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/childId`, message: 'set_frame_parent requires a non-empty childId.' });
+      }
+      if (op.parentId !== undefined && !isNonEmpty(op.parentId)) {
+        issues.push({ code: 'PATCH_OPERATION_INVALID', path: `${oPath}/parentId`, message: 'parentId must be a non-empty string when present.' });
+      }
+      return;
+    }
+
+    default:
+      issues.push({
+        code: 'PATCH_OPERATION_INVALID',
+        path: oPath,
+        message: 'Unknown or malformed patch operation.',
+      });
+  }
+}
 
 /**
  * Pure, no-throw structural + C2 + C3 envelope validation for a
@@ -271,6 +572,11 @@ export function validatePatchProposalStructure(
   }
 
   const issues: PatchProposalIssue[] = [];
+  checkAllowedKeys(raw, ALLOWED_ENVELOPE_KEYS, '/', 'PATCH_INVALID_ENVELOPE', issues);
+
+  if (raw.$schema !== undefined && !isNonEmpty(raw.$schema)) {
+    issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: '/$schema', message: 'Field "$schema" must be a non-empty string when present.' });
+  }
   if (raw.kind !== PATCH_PROPOSAL_KIND) {
     issues.push({
       code: 'PATCH_INVALID_ENVELOPE',
@@ -285,7 +591,23 @@ export function validatePatchProposalStructure(
       message: `Expected schemaVersion ${PATCH_PROPOSAL_SCHEMA_VERSION}, got ${JSON.stringify(raw.schemaVersion)}.`,
     });
   }
-  for (const field of ['domain', 'projectId', 'basePackDigest', 'baseUpdatedAt', 'createdAt'] as const) {
+  for (const field of ['proposalId', 'targetStoryboardId'] as const) {
+    if (raw[field] !== undefined && !isNonEmpty(raw[field])) {
+      issues.push({
+        code: 'PATCH_INVALID_ENVELOPE',
+        path: `/${field}`,
+        message: `Field "${field}" must be a non-empty string when present.`,
+      });
+    }
+  }
+  if (raw.authorNote !== undefined && typeof raw.authorNote !== 'string') {
+    issues.push({
+      code: 'PATCH_INVALID_ENVELOPE',
+      path: '/authorNote',
+      message: 'Field "authorNote" must be a string when present.',
+    });
+  }
+  for (const field of ['domain', 'projectId', 'baseUpdatedAt', 'createdAt'] as const) {
     if (!isNonEmpty(raw[field])) {
       issues.push({
         code: 'PATCH_INVALID_ENVELOPE',
@@ -293,6 +615,13 @@ export function validatePatchProposalStructure(
         message: `Field "${field}" must be a non-empty string.`,
       });
     }
+  }
+  if (!isNonEmpty(raw.basePackDigest) || raw.basePackDigest.length < MIN_DIGEST_LENGTH) {
+    issues.push({
+      code: 'PATCH_INVALID_ENVELOPE',
+      path: '/basePackDigest',
+      message: `Field "basePackDigest" must be a string of at least ${MIN_DIGEST_LENGTH} characters.`,
+    });
   }
 
   if (!Array.isArray(raw.variants)) {
@@ -316,6 +645,7 @@ export function validatePatchProposalStructure(
         issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: vPath, message: 'Variant must be an object.' });
         return;
       }
+      checkAllowedKeys(v, ALLOWED_VARIANT_KEYS, vPath, 'PATCH_INVALID_ENVELOPE', issues);
       for (const f of ['variantId', 'label', 'rationale', 'tradeOffs'] as const) {
         if (!isNonEmpty(v[f])) {
           issues.push({
@@ -363,6 +693,33 @@ export function validatePatchProposalStructure(
           });
         }
       }
+      if (v.simulation !== undefined) {
+        const sPath = `${vPath}/simulation`;
+        if (!isRecord(v.simulation)) {
+          issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: sPath, message: 'Variant simulation must be an object.' });
+        } else {
+          checkAllowedKeys(v.simulation, ALLOWED_SIMULATION_KEYS, sPath, 'PATCH_INVALID_ENVELOPE', issues);
+          if (typeof v.simulation.valid !== 'boolean') {
+            issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: `${sPath}/valid`, message: 'simulation.valid must be a boolean.' });
+          }
+          if (!isNonEmpty(v.simulation.resultBoardDigest) || v.simulation.resultBoardDigest.length < MIN_DIGEST_LENGTH) {
+            issues.push({
+              code: 'PATCH_INVALID_ENVELOPE',
+              path: `${sPath}/resultBoardDigest`,
+              message: `simulation.resultBoardDigest must be a string of at least ${MIN_DIGEST_LENGTH} characters.`,
+            });
+          }
+          if (typeof v.simulation.deltaFrames !== 'number' || !Number.isInteger(v.simulation.deltaFrames)) {
+            issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: `${sPath}/deltaFrames`, message: 'simulation.deltaFrames must be an integer.' });
+          }
+          if (typeof v.simulation.deltaConnections !== 'number' || !Number.isInteger(v.simulation.deltaConnections)) {
+            issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: `${sPath}/deltaConnections`, message: 'simulation.deltaConnections must be an integer.' });
+          }
+          if (typeof v.simulation.densityLevelAfter !== 'string' || !DENSITY_LEVELS.has(v.simulation.densityLevelAfter)) {
+            issues.push({ code: 'PATCH_INVALID_ENVELOPE', path: `${sPath}/densityLevelAfter`, message: 'simulation.densityLevelAfter must be ok | warn | over.' });
+          }
+        }
+      }
       if (!Array.isArray(v.operations) || v.operations.length === 0) {
         issues.push({
           code: 'PATCH_OPERATION_INVALID',
@@ -371,20 +728,7 @@ export function validatePatchProposalStructure(
         });
       } else {
         v.operations.forEach((op, oi) => {
-          const oPath = `${vPath}/operations/${oi}`;
-          if (!isRecord(op) || typeof op.op !== 'string' || !VALID_OPS.has(op.op)) {
-            issues.push({
-              code: 'PATCH_OPERATION_INVALID',
-              path: oPath,
-              message: `Unknown or malformed patch operation.`,
-            });
-            return;
-          }
-          if (op.op === 'add_frame' && isRecord(op.frame)) {
-            issues.push(...checkC2CardText(op.frame.title, op.frame.summary, `${oPath}/frame`));
-          } else if (op.op === 'update_frame_meta') {
-            issues.push(...checkC2CardText(op.title, op.summary, oPath));
-          }
+          validatePatchOperation(op, `${vPath}/operations/${oi}`, issues);
         });
       }
     });

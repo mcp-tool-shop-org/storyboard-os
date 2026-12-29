@@ -14,9 +14,12 @@ import {
     generateProjectCampaignHandoff,
     generateProjectCampaignMarkdown,
     validateCampaignHandoff,
+    validateProjectCampaignHandoff,
     CAMPAIGN_HANDOFF_SCHEMA_ID,
+    PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID,
     HANDOFF_FORMAT_VERSION,
 } from './handoff';
+import { gateCampaignHandoff } from './compileGate';
 import { LAUNCH_READINESS_LABELS } from './launchReadiness';
 import { MARKETING_TEMPLATES, createCampaignFromTemplate } from './templates';
 import { launchRpgStoryboardCampaign } from './demo-campaign';
@@ -544,6 +547,160 @@ describe('validateCampaignHandoff (F-359ea7ff)', () => {
         expect(result.valid).toBe(false);
         expect(result.errors.some(e => e.path === '$schema')).toBe(true);
         expect(result.errors.some(e => e.path === 'launch')).toBe(true);
+    });
+});
+
+describe('validateProjectCampaignHandoff & project-campaign-handoff.schema.json (77732d7a)', () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const projectSchemaPath = join(here, '../schema/project-campaign-handoff.schema.json');
+    const docsMirrorPath = join(here, '../../../docs/schemas/project-campaign-handoff.schema.json');
+
+    type SchemaNode = {
+        $ref?: string;
+        $defs?: Record<string, SchemaNode>;
+        type?: string;
+        const?: unknown;
+        enum?: unknown[];
+        minLength?: number;
+        minimum?: number;
+        required?: string[];
+        properties?: Record<string, SchemaNode>;
+        additionalProperties?: boolean | SchemaNode;
+        items?: SchemaNode;
+    };
+
+    function checkSchema(node: SchemaNode, data: unknown, root: SchemaNode, path = '/'): string[] {
+        if (node.$ref) {
+            const name = node.$ref.replace('#/$defs/', '');
+            const target = root.$defs?.[name];
+            if (!target) return [`${path}: unresolved $ref ${node.$ref}`];
+            return checkSchema(target, data, root, path);
+        }
+        const errs: string[] = [];
+        if (node.type) {
+            const ok =
+                (node.type === 'object' && data !== null && typeof data === 'object' && !Array.isArray(data)) ||
+                (node.type === 'array' && Array.isArray(data)) ||
+                (node.type === 'string' && typeof data === 'string') ||
+                (node.type === 'number' && typeof data === 'number' && Number.isFinite(data)) ||
+                (node.type === 'integer' && typeof data === 'number' && Number.isInteger(data)) ||
+                (node.type === 'boolean' && typeof data === 'boolean');
+            if (!ok) return [`${path}: expected ${node.type}`];
+        }
+        if (Object.hasOwn(node, 'const') && !Object.is(node.const, data)) {
+            errs.push(`${path}: must equal ${JSON.stringify(node.const)}`);
+        }
+        if (node.enum && !node.enum.includes(data)) {
+            errs.push(`${path}: must be one of ${node.enum.join(', ')}`);
+        }
+        if (typeof data === 'string' && node.minLength !== undefined && data.length < node.minLength) {
+            errs.push(`${path}: minLength ${node.minLength}`);
+        }
+        if (typeof data === 'number' && node.minimum !== undefined && data < node.minimum) {
+            errs.push(`${path}: minimum ${node.minimum}`);
+        }
+        if (Array.isArray(data) && node.items) {
+            data.forEach((item, i) => errs.push(...checkSchema(node.items!, item, root, `${path}/${i}`)));
+        }
+        if (data !== null && typeof data === 'object' && !Array.isArray(data)) {
+            const obj = data as Record<string, unknown>;
+            for (const req of node.required ?? []) {
+                if (!Object.hasOwn(obj, req) || obj[req] === undefined) {
+                    errs.push(`${path}: missing required key "${req}"`);
+                }
+            }
+            const props = node.properties ?? {};
+            for (const [k, v] of Object.entries(obj)) {
+                if (v === undefined) continue;
+                if (Object.hasOwn(props, k)) {
+                    errs.push(...checkSchema(props[k], v, root, `${path}${path === '/' ? '' : '/'}${k}`));
+                } else if (node.additionalProperties === false) {
+                    errs.push(`${path}: unexpected key "${k}"`);
+                } else if (node.additionalProperties && typeof node.additionalProperties === 'object') {
+                    errs.push(...checkSchema(node.additionalProperties, v, root, `${path}${path === '/' ? '' : '/'}${k}`));
+                }
+            }
+        }
+        return errs;
+    }
+
+    it('publishes a 2020-12 schema matching PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID and docs/schemas mirror', () => {
+        const raw = readFileSync(projectSchemaPath, 'utf8');
+        expect(readFileSync(docsMirrorPath, 'utf8')).toBe(raw);
+        const schema = JSON.parse(raw) as {
+            $schema: string;
+            $id: string;
+            additionalProperties: boolean;
+            properties: { $schema: { const: string }; formatVersion: { const: number } };
+        };
+        expect(schema.$schema).toBe('https://json-schema.org/draft/2020-12/schema');
+        expect(schema.$id).toBe(PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID);
+        expect(schema.additionalProperties).toBe(false);
+        expect(schema.properties.$schema.const).toBe(PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID);
+        expect(schema.properties.formatVersion.const).toBe(HANDOFF_FORMAT_VERSION);
+    });
+
+    it('validates generated ProjectCampaignHandoff across every template and template-less projects against runtime, compile gate, and JSON Schema 2020-12', () => {
+        const schema = JSON.parse(readFileSync(projectSchemaPath, 'utf8')) as SchemaNode;
+        for (const template of MARKETING_TEMPLATES) {
+            let project = createCampaignProject({ title: `Proj ${template.name}`, templateId: template.id });
+            project = setChecklistItemComplete(project, project.storyboard.frames[0].id, 0, true);
+            const handoff = generateProjectCampaignHandoff(project);
+            const serialized = JSON.parse(JSON.stringify(handoff)) as Record<string, unknown>;
+
+            expect(handoff.$schema).toBe(PROJECT_CAMPAIGN_HANDOFF_SCHEMA_ID);
+            expect(validateProjectCampaignHandoff(serialized).valid).toBe(true);
+            expect(gateCampaignHandoff(serialized).ok).toBe(true);
+            expect(checkSchema(schema, serialized, schema)).toEqual([]);
+            // Board-level validator stays strict and continues rejecting project payloads
+            expect(validateCampaignHandoff(serialized).valid).toBe(false);
+        }
+
+        // Template-less project omits sourceTemplateId cleanly
+        const templateLess = createCampaignProject({ title: 'Custom', templateId: 'product_launch' });
+        const withoutTpl = { ...templateLess, sourceTemplateId: undefined };
+        const handoff = generateProjectCampaignHandoff(withoutTpl);
+        const serialized = JSON.parse(JSON.stringify(handoff)) as Record<string, unknown>;
+        expect('sourceTemplateId' in serialized).toBe(false);
+        expect(validateProjectCampaignHandoff(serialized).valid).toBe(true);
+        expect(checkSchema(schema, serialized, schema)).toEqual([]);
+    });
+
+    it('rejects malformed ProjectCampaignHandoff payloads (missing keys, unexpected properties, invalid progress maps) and preserves legacy compile-gate compatibility', () => {
+        const schema = JSON.parse(readFileSync(projectSchemaPath, 'utf8')) as SchemaNode;
+        const project = createCampaignProject({ title: 'Strict Test', templateId: 'product_launch' });
+        const valid = JSON.parse(JSON.stringify(generateProjectCampaignHandoff(project))) as Record<string, unknown>;
+
+        // Unexpected root property
+        const withExtraRoot = { ...valid, unexpectedKey: true };
+        expect(validateProjectCampaignHandoff(withExtraRoot).valid).toBe(false);
+        expect(checkSchema(schema, withExtraRoot, schema).length).toBeGreaterThan(0);
+
+        // Missing progress and invalid beat checklistProgress value
+        const { progress: _p, ...missingProgress } = valid;
+        expect(validateProjectCampaignHandoff(missingProgress).valid).toBe(false);
+        expect(checkSchema(schema, missingProgress, schema).length).toBeGreaterThan(0);
+
+        const badBeat = {
+            ...valid,
+            beats: [
+                {
+                    ...(valid.beats as Record<string, unknown>[])[0],
+                    checklistProgress: { '0': 'yes' },
+                    unexpectedBeatProp: 1,
+                },
+            ],
+        };
+        const badBeatRes = validateProjectCampaignHandoff(badBeat);
+        expect(badBeatRes.valid).toBe(false);
+        expect(badBeatRes.errors.some(e => e.path.includes('checklistProgress'))).toBe(true);
+        expect(badBeatRes.errors.some(e => e.path.includes('unexpectedBeatProp'))).toBe(true);
+        expect(checkSchema(schema, badBeat, schema).length).toBeGreaterThan(0);
+
+        // Legacy ProjectCampaignHandoff stamped with CAMPAIGN_HANDOFF_SCHEMA_ID still compiles via gateCampaignHandoff
+        const legacy = { ...valid, $schema: CAMPAIGN_HANDOFF_SCHEMA_ID };
+        expect(validateProjectCampaignHandoff(legacy).valid).toBe(false);
+        expect(gateCampaignHandoff(legacy).ok).toBe(true);
     });
 });
 

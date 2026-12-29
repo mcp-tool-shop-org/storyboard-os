@@ -11,6 +11,7 @@ import {
   VERSION,
   WorkspaceSandbox,
   parseLogLevel,
+  readCanonicalSchemaText,
   redactSecrets,
   runCli,
   runCompile,
@@ -510,5 +511,35 @@ describe('@storyboard-os/sidecar CLI (all 9 commands × 4 verticals)', () => {
     const parsedAutoProp = JSON.parse(autoProp.stdout);
     expect(parsedAutoProp.variants[0].personaId).toBe('quest-architect');
     expect(parsedAutoProp.variants[0].operations[0].frame.position.x).toBeTypeOf('number');
+  });
+
+  it('resolves project-campaign-handoff canonical schema and matches CLI marketing handoff $schema (77732d7a)', () => {
+    const schemaText = readCanonicalSchemaText('project-campaign-handoff');
+    expect(schemaText).not.toBeNull();
+    const schema = JSON.parse(schemaText!) as {
+      $schema: string;
+      $id: string;
+      required: string[];
+      additionalProperties: boolean;
+    };
+    expect(schema.$schema).toBe('https://json-schema.org/draft/2020-12/schema');
+    expect(schema.additionalProperties).toBe(false);
+    expect(schema.required).toEqual(
+      expect.arrayContaining(['$schema', 'formatVersion', 'projectId', 'projectTitle', 'progress', 'beats']),
+    );
+
+    const init = runCli(
+      ['init', '--domain', 'marketing', '--template', 'product_launch', '--title', 'Launch 2026', '--out', 'mkt.storyboard.json', '--allow-write', '--json'],
+      workDir,
+    );
+    expect(init.exitCode).toBe(EXIT_CODES.OK);
+
+    const ho = runCli(['handoff', 'mkt.storyboard.json'], workDir);
+    expect(ho.exitCode).toBe(EXIT_CODES.OK);
+    const handoffObj = JSON.parse(ho.stdout) as { $schema: string; projectId: string; beats: Array<Record<string, unknown>> };
+    expect(handoffObj.$schema).toBe(schema.$id);
+    expect(handoffObj.projectId).toBeTruthy();
+    expect(handoffObj.beats[0]).toHaveProperty('checklistProgress');
+    expect(handoffObj.beats[0]).toHaveProperty('testCriteriaProgress');
   });
 });
