@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, it, expect } from 'vitest';
 import { Client } from '@modelcontextprotocol/client';
-import { InMemoryTransport } from '@modelcontextprotocol/server';
+import { InMemoryTransport, ProtocolError, ProtocolErrorCode } from '@modelcontextprotocol/server';
 import { validatePatchProposalStructure } from '@storyboard-os/core';
 import { SCHEMA_ARTIFACT_NAMES } from '@storyboard-os/sidecar';
 import {
@@ -56,7 +56,7 @@ async function connectClientServer(options: { allowWrite?: boolean; allowOverwri
 }
 
 describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', () => {
-  it('registers 9 tools with 4-hint annotations, ZERO pack-mutation tool (C3), and read-only defaults', async () => {
+  it('registers 10 tools with 4-hint annotations, ZERO pack-mutation tool (C3), and read-only defaults', async () => {
     expect(VERSION).toMatch(/^\d+\.\d+\.\d+/);
     expect(MCP_SERVER_NAME).toBe('io.github.mcp-tool-shop-org/storyboard-os');
 
@@ -98,8 +98,13 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
         expect(tool.annotations).toBeDefined();
         expect(tool.annotations?.openWorldHint).toBe(false);
         expect(tool.annotations?.destructiveHint).toBe(false);
-        // In default read-only mode, every tool advertises readOnlyHint: true
-        expect(tool.annotations?.readOnlyHint).toBe(true);
+        // storyboard_init_pack is never read-only (always requires write or returns CLI_WRITE_DISABLED);
+        // all other 9 tools advertise readOnlyHint: true when allowWrite is false.
+        if (tool.name === 'storyboard_init_pack') {
+          expect(tool.annotations?.readOnlyHint).toBe(false);
+        } else {
+          expect(tool.annotations?.readOnlyHint).toBe(true);
+        }
       }
 
       // Read-only server refuses init write cleanly with structured error
@@ -131,9 +136,15 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
         expect(schemaObj.$schema).toContain('json-schema.org');
       }
 
-      await expect(
-        client.readResource({ uri: 'storyboard://schemas/nonexistent-artifact' }),
-      ).rejects.toThrow(/Unknown schema artifact/);
+      let missingSchemaErr: unknown;
+      try {
+        await client.readResource({ uri: 'storyboard://schemas/nonexistent-artifact' });
+      } catch (err) {
+        missingSchemaErr = err;
+      }
+      expect(missingSchemaErr).toBeInstanceOf(ProtocolError);
+      expect((missingSchemaErr as ProtocolError).code).toBe(ProtocolErrorCode.InvalidParams);
+      expect((missingSchemaErr as Error).message).toMatch(/Unknown schema artifact/);
     } finally {
       await close();
     }

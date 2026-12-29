@@ -109,8 +109,8 @@ function requireOption(value: string | undefined, flag: string): string {
 export function runCli(argv: readonly string[], cwd: string = process.cwd()): CliRunResult {
   const stdoutChunks: string[] = [];
   const stderrChunks: string[] = [];
-  let jsonMode = false;
-  let debugMode = false;
+  let jsonMode = argv.includes('--json');
+  let debugMode = argv.includes('--debug');
 
   try {
     const parsed = parseArgs({
@@ -190,9 +190,33 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
     switch (cmd) {
       case 'inspect': {
         const file = requirePositional(pos, 1, 'pack');
+        let traversal: SubgraphTraversalMode = 'causal_cone';
+        if (opts.traversal !== undefined) {
+          if (opts.traversal !== 'causal_cone' && opts.traversal !== 'undirected') {
+            throw new StoryboardCliError({
+              code: 'CLI_INVALID_OPTION',
+              message: `Invalid --traversal "${opts.traversal}".`,
+              hint: 'Pass "causal_cone" or "undirected".',
+              exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            });
+          }
+          traversal = opts.traversal;
+        }
+        let maxFrames: number | undefined;
+        if (opts['max-frames'] !== undefined) {
+          const rawMaxFrames = opts['max-frames'];
+          if (!/^[1-9]\d*$/.test(rawMaxFrames) || !Number.isSafeInteger(Number(rawMaxFrames))) {
+            throw new StoryboardCliError({
+              code: 'CLI_INVALID_OPTION',
+              message: `Invalid --max-frames "${rawMaxFrames}".`,
+              hint: 'Pass a positive integer (e.g. --max-frames 40).',
+              exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            });
+          }
+          maxFrames = Number(rawMaxFrames);
+        }
         if (opts.focus && opts.focus.trim().length > 0) {
-          const hopNum = opts.hops ? Number.parseInt(opts.hops, 10) : 1;
-          if (![1, 2, 3].includes(hopNum)) {
+          if (opts.hops !== undefined && !/^[123]$/.test(opts.hops)) {
             throw new StoryboardCliError({
               code: 'CLI_INVALID_OPTION',
               message: `Invalid --hops "${String(opts.hops)}".`,
@@ -200,9 +224,7 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
               exitCode: EXIT_CODES.USAGE_OR_POLICY,
             });
           }
-          const traversal: SubgraphTraversalMode =
-            opts.traversal === 'undirected' ? 'undirected' : 'causal_cone';
-          const maxFrames = opts['max-frames'] ? Number.parseInt(opts['max-frames'], 10) : undefined;
+          const hopNum = opts.hops !== undefined ? Number(opts.hops) : 1;
           const sub = runInspectSubgraph(sandbox, file, {
             focusFrameIds: opts.focus.split(',').map(s => s.trim()).filter(Boolean),
             hopRadius: hopNum as SubgraphHopRadius,
@@ -267,7 +289,18 @@ export function runCli(argv: readonly string[], cwd: string = process.cwd()): Cl
 
       case 'handoff': {
         const file = requirePositional(pos, 1, 'pack');
-        const fmt = opts.format === 'markdown' ? 'markdown' : 'json';
+        let fmt: 'json' | 'markdown' = 'json';
+        if (opts.format !== undefined) {
+          if (opts.format !== 'json' && opts.format !== 'markdown') {
+            throw new StoryboardCliError({
+              code: 'CLI_INVALID_OPTION',
+              message: `Invalid --format "${opts.format}".`,
+              hint: 'Pass "json" or "markdown".',
+              exitCode: EXIT_CODES.USAGE_OR_POLICY,
+            });
+          }
+          fmt = opts.format;
+        }
         const res = runHandoff(sandbox, file, {
           format: fmt,
           sequenceId: opts.seq,

@@ -18,12 +18,15 @@ const LEVEL_RANK: Record<LogLevel, number> = {
   debug: 3,
 };
 
-/** Redact obvious bearer tokens, API keys, and credential assignments linearly. */
+/** Redact obvious bearer tokens, API keys, auth headers, URL credentials, and credential assignments linearly. */
 export function redactSecrets(text: string): string {
   return text
-    .replace(/Bearer\s+[A-Za-z0-9._~+/-]{8,}/gi, 'Bearer [REDACTED]')
-    .replace(/\b(?:ghp|gho|ghu|ghs|ghr|npm|sk)_[A-Za-z0-9_-]{8,}\b/g, '[REDACTED_TOKEN]')
-    .replace(/\b(password|passwd|secret|token|apikey|api_key)\s*[:=]\s*\S+/gi, '$1=[REDACTED]');
+    .replace(/([a-z][a-z0-9+.-]*:\/\/)([^/\s:@?#]+):([^/\s@?#]+)@/gi, '$1[REDACTED]@')
+    .replace(/\b(authorization)[ \t]*:[ \t]*(?:(?:bearer|basic|token)[ \t]+)?[^\r\n,;"'\s]+/gi, '$1: [REDACTED]')
+    .replace(/\b(x-api-key)[ \t]*:[ \t]*[^\r\n,;"'\s]+/gi, '$1: [REDACTED]')
+    .replace(/\bBearer[ \t]+[A-Za-z0-9._~+/=-]{8,}/gi, 'Bearer [REDACTED]')
+    .replace(/\b(?:(?:ghp|gho|ghu|ghs|ghr|github_pat|npm|sk)_[A-Za-z0-9_-]{8,}|AIza[0-9A-Za-z_-]{16,})\b/g, '[REDACTED_TOKEN]')
+    .replace(/\b(password|passwd|secret|token|apikey|api_key)[ \t]*[:=][ \t]*[^\r\n,;"'\s]+/gi, '$1=[REDACTED]');
 }
 
 export function parseLogLevel(raw?: string): LogLevel {

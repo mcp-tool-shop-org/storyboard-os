@@ -17,7 +17,12 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { McpServer, ResourceTemplate } from '@modelcontextprotocol/server';
+import {
+  McpServer,
+  ProtocolError,
+  ProtocolErrorCode,
+  ResourceTemplate,
+} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import type {
   HydratablePatchOperation,
@@ -29,6 +34,7 @@ import {
   WorkspaceSandbox,
   listAllTemplates,
   readCanonicalSchemaText,
+  redactSecrets,
   runCompile,
   runDiff,
   runHandoff,
@@ -94,11 +100,37 @@ function toolSuccess<T extends Record<string, unknown>>(payload: T) {
   };
 }
 
+function redactUnknown(value: unknown, seen: WeakSet<object> = new WeakSet()): unknown {
+  if (typeof value === 'string') return redactSecrets(value);
+  if (Array.isArray(value)) {
+    if (seen.has(value)) return '[Circular]';
+    seen.add(value);
+    return value.map(item => redactUnknown(item, seen));
+  }
+  if (value !== null && typeof value === 'object') {
+    if (seen.has(value)) return '[Circular]';
+    seen.add(value);
+    const out: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value)) {
+      out[key] = redactUnknown(val, seen);
+    }
+    return out;
+  }
+  return value;
+}
+
 function toolFailure(err: unknown) {
   const cliErr = toCliError(err);
+  const rawError = cliErr.toJSON(false);
+  const sanitizedError = {
+    ...rawError,
+    message: redactSecrets(rawError.message),
+    hint: redactSecrets(rawError.hint),
+    ...(rawError.details !== undefined ? { details: redactUnknown(rawError.details) } : {}),
+  };
   const structuredContent = {
     ok: false,
-    error: cliErr.toJSON(false),
+    error: sanitizedError,
   };
   return {
     isError: true,
@@ -320,7 +352,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       annotations: {
         title: 'Export C4 Handoff JSON or Markdown Brief',
         readOnlyHint: !allowWrite,
-        destructiveHint: false,
+        destructiveHint: allowWrite && allowOverwrite,
         idempotentHint: true,
         openWorldHint: false,
       },
@@ -358,7 +390,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       annotations: {
         title: 'Post-C4 Engine & Script Compiler',
         readOnlyHint: !allowWrite,
-        destructiveHint: false,
+        destructiveHint: allowWrite && allowOverwrite,
         idempotentHint: true,
         openWorldHint: false,
       },
@@ -398,8 +430,12 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       },
     },
     async ({ domain }) => {
-      const all = listAllTemplates();
-      return toolSuccess(domain ? { domain, templates: all[domain] } : { templates: all });
+      try {
+        const all = listAllTemplates();
+        return toolSuccess(domain ? { domain, templates: all[domain] } : { templates: all });
+      } catch (err) {
+        return toolFailure(err);
+      }
     },
   );
 
@@ -420,8 +456,8 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_init_pack,
       annotations: {
         title: 'Initialize New Project Pack from Gold Template',
-        readOnlyHint: !allowWrite,
-        destructiveHint: false,
+        readOnlyHint: false,
+        destructiveHint: allowWrite && allowOverwrite,
         idempotentHint: false,
         openWorldHint: false,
       },
@@ -463,7 +499,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       annotations: {
         title: 'Propose Contrastive Storyboard Patch (Feature Pass C3)',
         readOnlyHint: !allowWrite,
-        destructiveHint: false,
+        destructiveHint: allowWrite && allowOverwrite,
         idempotentHint: true,
         openWorldHint: false,
       },
@@ -646,8 +682,10 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       const artifact = typeof variables.artifact === 'string' ? variables.artifact : '';
       const text = readCanonicalSchemaText(artifact);
       if (text === null) {
-        throw new Error(
+        throw new ProtocolError(
+          ProtocolErrorCode.InvalidParams,
           `Unknown schema artifact "${artifact}". Available: ${SCHEMA_ARTIFACT_NAMES.join(', ')}.`,
+          { uri: uri.href },
         );
       }
       return {
