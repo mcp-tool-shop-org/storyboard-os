@@ -29,6 +29,12 @@
           "name": "--allow-write",
           "description": "Enable writing handoffs, compiled artifacts, new packs, and .storyboard-patch.json files.",
           "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--allow-overwrite",
+          "description": "Permit overwriting existing files inside --workspace (applies only when --allow-write is also set).",
+          "isRequired": false
         }
       ]
     }

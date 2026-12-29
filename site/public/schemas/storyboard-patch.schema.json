@@ -56,24 +56,17 @@
             "type": "array",
             "minItems": 1,
             "items": {
-              "type": "object",
-              "required": ["op"],
-              "properties": {
-                "op": {
-                  "type": "string",
-                  "enum": [
-                    "add_frame",
-                    "remove_frame",
-                    "duplicate_frame",
-                    "update_frame_meta",
-                    "update_frame_content",
-                    "add_connection",
-                    "update_connection",
-                    "remove_connection",
-                    "set_frame_parent"
-                  ]
-                }
-              }
+              "oneOf": [
+                { "$ref": "#/$defs/opAddFrame" },
+                { "$ref": "#/$defs/opRemoveFrame" },
+                { "$ref": "#/$defs/opDuplicateFrame" },
+                { "$ref": "#/$defs/opUpdateFrameMeta" },
+                { "$ref": "#/$defs/opUpdateFrameContent" },
+                { "$ref": "#/$defs/opAddConnection" },
+                { "$ref": "#/$defs/opUpdateConnection" },
+                { "$ref": "#/$defs/opRemoveConnection" },
+                { "$ref": "#/$defs/opSetFrameParent" }
+              ]
             }
           },
           "simulation": {
@@ -95,6 +88,178 @@
             }
           }
         }
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "cardTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$"
+    },
+    "cardSummary": {
+      "type": "string",
+      "maxLength": 140,
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "number", "minimum": 40 },
+        "height": { "type": "number", "minimum": 40 }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/nonEmptyString" },
+        "text": { "type": "string" }
+      }
+    },
+    "hydratableFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "title", "summary"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/cardTitle" },
+        "summary": { "$ref": "#/$defs/cardSummary" },
+        "position": { "$ref": "#/$defs/position" },
+        "size": { "$ref": "#/$defs/size" },
+        "parentFrameId": { "$ref": "#/$defs/nonEmptyString" },
+        "parentSequenceId": { "$ref": "#/$defs/nonEmptyString" },
+        "content": { "type": "object" },
+        "annotations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/annotation" }
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fromFrameId", "toFrameId", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "fromFrameId": { "$ref": "#/$defs/nonEmptyString" },
+        "toFrameId": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/nonEmptyString" },
+        "label": { "type": "string" }
+      }
+    },
+    "opAddFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "frame"],
+      "properties": {
+        "op": { "const": "add_frame" },
+        "frame": { "$ref": "#/$defs/hydratableFrame" }
+      }
+    },
+    "opRemoveFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "frameId"],
+      "properties": {
+        "op": { "const": "remove_frame" },
+        "frameId": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "opDuplicateFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "sourceId", "newId"],
+      "properties": {
+        "op": { "const": "duplicate_frame" },
+        "sourceId": { "$ref": "#/$defs/nonEmptyString" },
+        "newId": { "$ref": "#/$defs/nonEmptyString" },
+        "dx": { "type": "number" },
+        "dy": { "type": "number" },
+        "titleSuffix": { "type": "string" }
+      }
+    },
+    "opUpdateFrameMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "frameId"],
+      "properties": {
+        "op": { "const": "update_frame_meta" },
+        "frameId": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/cardTitle" },
+        "summary": { "$ref": "#/$defs/cardSummary" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "opUpdateFrameContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "frameId", "patch"],
+      "properties": {
+        "op": { "const": "update_frame_content" },
+        "frameId": { "$ref": "#/$defs/nonEmptyString" },
+        "patch": { "type": "object" }
+      }
+    },
+    "opAddConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "connection"],
+      "properties": {
+        "op": { "const": "add_connection" },
+        "connection": { "$ref": "#/$defs/connection" }
+      }
+    },
+    "opUpdateConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "connectionId"],
+      "properties": {
+        "op": { "const": "update_connection" },
+        "connectionId": { "$ref": "#/$defs/nonEmptyString" },
+        "fromFrameId": { "$ref": "#/$defs/nonEmptyString" },
+        "toFrameId": { "$ref": "#/$defs/nonEmptyString" },
+        "type": { "$ref": "#/$defs/nonEmptyString" },
+        "label": { "type": "string" }
+      }
+    },
+    "opRemoveConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "connectionId"],
+      "properties": {
+        "op": { "const": "remove_connection" },
+        "connectionId": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "opSetFrameParent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "childId"],
+      "properties": {
+        "op": { "const": "set_frame_parent" },
+        "childId": { "$ref": "#/$defs/nonEmptyString" },
+        "parentId": { "$ref": "#/$defs/nonEmptyString" }
       }
     }
   }

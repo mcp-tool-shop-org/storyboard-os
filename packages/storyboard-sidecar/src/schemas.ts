@@ -17,6 +17,7 @@ export const SCHEMA_ARTIFACT_MAP = {
   'quest-handoff': '@storyboard-os/rpg-domain/schema/quest-handoff.json',
   'project-handoff': '@storyboard-os/rpg-domain/schema/project-handoff.json',
   'campaign-handoff': '@storyboard-os/marketing-domain/schema/campaign-handoff.json',
+  'project-campaign-handoff': '@storyboard-os/marketing-domain/schema/project-campaign-handoff.json',
   'production-brief': '@storyboard-os/cinematic-domain/schema/production-brief.json',
   'screenplay-handoff': '@storyboard-os/screenplay-domain/schema/screenplay-handoff.json',
 } as const;
@@ -28,7 +29,9 @@ export const SCHEMA_ARTIFACT_NAMES: readonly SchemaArtifactName[] = Object.keys(
 ) as SchemaArtifactName[];
 
 function getNodeRequire(): NodeRequire {
-  if (typeof require === 'function') return require;
+  if (typeof require === 'function' && typeof require.resolve === 'function') {
+    return require;
+  }
   return createRequire(import.meta.url);
 }
 

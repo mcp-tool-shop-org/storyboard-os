@@ -3,15 +3,20 @@
 
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, it, expect } from 'vitest';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
+import { validatePatchProposalStructure } from '@storyboard-os/core';
 import { SCHEMA_ARTIFACT_NAMES } from '@storyboard-os/sidecar';
 import {
   MCP_PROMPT_NAMES,
   MCP_SERVER_NAME,
   MCP_TOOL_NAMES,
+  PatchOperationSchema,
+  PatchVariantInputSchema,
+  TOOL_OUTPUT_SCHEMAS,
   VERSION,
   buildStoryboardCompassClientConfig,
   buildStoryboardCompassConfig,
@@ -77,10 +82,19 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
       }
 
       // Feature Pass C3: ZERO pack-mutation tool may exist in the MCP tool registry
+      // and all 10 tools publish typed, non-passthrough outputSchema contracts (af1500cb)
       for (const tool of tools) {
         expect(tool.name).not.toMatch(/apply|mutate|write_pack|commit_patch/i);
         expect(tool.inputSchema).toBeDefined();
         expect(tool.outputSchema).toBeDefined();
+        const outSchema = tool.outputSchema as {
+          type?: string;
+          properties?: Record<string, unknown>;
+          additionalProperties?: unknown;
+        };
+        expect(outSchema.type).toBe('object');
+        expect(Object.keys(outSchema.properties ?? {}).length).toBeGreaterThan(1);
+        expect(outSchema.additionalProperties).toBe(false);
         expect(tool.annotations).toBeDefined();
         expect(tool.annotations?.openWorldHint).toBe(false);
         expect(tool.annotations?.destructiveHint).toBe(false);
@@ -334,5 +348,175 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
 
     const snippet = buildStoryboardCompassClientConfig({ client: 'antigravity', runner: 'npx' });
     expect((snippet.mcpServers as Record<string, unknown>)['tool-compass']).toBeDefined();
+  });
+
+  it('enforces typed MCP patch input schemas, server.json --allow-overwrite, live overwrite gating, and project-campaign-handoff schema resource (77732d7a + af1500cb)', async () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const serverJson = JSON.parse(readFileSync(join(here, '../server.json'), 'utf8')) as {
+      $schema: string;
+      name: string;
+      packages: Array<{
+        packageArguments: Array<{ type: string; name: string; description: string; isRequired: boolean }>;
+      }>;
+    };
+    expect(serverJson.$schema).toContain('server.schema.json');
+    expect(serverJson.name).toBe(MCP_SERVER_NAME);
+    const argNames = serverJson.packages[0].packageArguments.map(a => a.name);
+    expect(argNames).toEqual(expect.arrayContaining(['--workspace', '--allow-write', '--allow-overwrite']));
+    const overwriteArg = serverJson.packages[0].packageArguments.find(a => a.name === '--allow-overwrite')!;
+    expect(overwriteArg.isRequired).toBe(false);
+    expect(overwriteArg.description).toMatch(/--allow-write/);
+
+    // Parity checks on PatchOperationSchema & PatchVariantInputSchema vs core validatePatchProposalStructure
+    const validOps = [
+      { op: 'add_frame', frame: { id: 'f-new', type: 'scene', title: 'New Scene', summary: 'Clean summary' } },
+      { op: 'remove_frame', frameId: 'f1' },
+      { op: 'duplicate_frame', sourceId: 'f1', newId: 'f1-copy', dx: 48, dy: 48 },
+      { op: 'update_frame_meta', frameId: 'f1', title: 'Renamed', position: { x: 80, y: 80 } },
+      { op: 'update_frame_content', frameId: 'f1', patch: { notes: 'updated' } },
+      { op: 'add_connection', connection: { id: 'c2', fromFrameId: 'f1', toFrameId: 'f2', type: 'sequence' } },
+      { op: 'update_connection', connectionId: 'c1', label: 'Next' },
+      { op: 'remove_connection', connectionId: 'c1' },
+      { op: 'set_frame_parent', childId: 'f2', parentId: 'f1' },
+    ];
+    for (const op of validOps) {
+      expect(PatchOperationSchema.safeParse(op).success).toBe(true);
+    }
+
+    const invalidOps = [
+      { op: 'add_frame' },
+      { op: 'remove_frame' },
+      { op: 'duplicate_frame', sourceId: 'f1' },
+      { op: 'update_frame_meta', frameId: 'f1', rogue: true },
+      { op: 'update_frame_content', frameId: 'f1' },
+      { op: 'add_connection', connection: { id: 'c2', toFrameId: 'f2', type: 'sequence' } },
+      { op: 'update_connection', label: 'Missing ID' },
+      { op: 'remove_connection' },
+      { op: 'set_frame_parent', parentId: 'f1' },
+    ];
+    for (const op of invalidOps) {
+      expect(PatchOperationSchema.safeParse(op).success).toBe(false);
+    }
+
+    expect(
+      PatchVariantInputSchema.safeParse({
+        variantId: 'v1',
+        label: 'L',
+        rationale: 'R',
+        tradeOffs: 'T',
+        personaId: 'INVALID CAPS!',
+        operations: [{ op: 'remove_frame', frameId: 'f1' }],
+      }).success,
+    ).toBe(false);
+
+    expect(
+      PatchVariantInputSchema.safeParse({
+        variantId: 'v1',
+        label: 'L',
+        rationale: 'R',
+        tradeOffs: 'T',
+        stanceLabel: 'Line 1\nLine 2',
+        operations: [{ op: 'remove_frame', frameId: 'f1' }],
+      }).success,
+    ).toBe(false);
+
+    // Core validator parity on the exact same bad proposal
+    const coreBad = validatePatchProposalStructure({
+      kind: 'storyboard-patch-proposal',
+      schemaVersion: 1,
+      domain: 'rpg',
+      projectId: 'p1',
+      basePackDigest: 'short',
+      baseUpdatedAt: '2026-12-28T00:00:00Z',
+      createdAt: '2026-12-28T00:01:00Z',
+      variants: [
+        { variantId: 'v1', label: 'L', rationale: 'R', tradeOffs: 'T', operations: [{ op: 'remove_frame' }] },
+        { variantId: 'v2', label: 'L', rationale: 'R', tradeOffs: 'T', operations: [{ op: 'remove_connection' }] },
+      ],
+    });
+    expect(coreBad.ok).toBe(false);
+
+    // Live MCP: allowWrite=true, allowOverwrite=false rejects overwrite with CLI_OVERWRITE_REFUSED
+    // AND validates marketing project handoff against storyboard://schemas/project-campaign-handoff
+    const noOverwrite = await connectClientServer({ allowWrite: true, allowOverwrite: false });
+    try {
+      const mktInit = await noOverwrite.client.callTool({
+        name: 'storyboard_init_pack',
+        arguments: {
+          domain: 'marketing',
+          templateId: 'product_launch',
+          title: 'MCP Launch',
+          outPath: 'mkt.storyboard.json',
+        },
+      });
+      expect(mktInit.isError).toBeFalsy();
+      expect(TOOL_OUTPUT_SCHEMAS.storyboard_init_pack.safeParse(mktInit.structuredContent).success).toBe(true);
+
+      const mktHandoff = await noOverwrite.client.callTool({
+        name: 'storyboard_handoff',
+        arguments: {
+          packPath: 'mkt.storyboard.json',
+          format: 'json',
+          outPath: 'mkt.handoff.json',
+        },
+      });
+      expect(mktHandoff.isError).toBeFalsy();
+      expect(TOOL_OUTPUT_SCHEMAS.storyboard_handoff.safeParse(mktHandoff.structuredContent).success).toBe(true);
+
+      const schemaRes = await noOverwrite.client.readResource({
+        uri: 'storyboard://schemas/project-campaign-handoff',
+      });
+      const schemaDoc = JSON.parse((schemaRes.contents[0] as { text: string }).text) as { $id: string };
+      const handoffPayload = (mktHandoff.structuredContent as { handoff: { $schema: string } }).handoff;
+      expect(handoffPayload.$schema).toBe(schemaDoc.$id);
+
+      // Overwrite attempt without allowOverwrite fails with CLI_OVERWRITE_REFUSED
+      const refusedOverwrite = await noOverwrite.client.callTool({
+        name: 'storyboard_handoff',
+        arguments: {
+          packPath: 'mkt.storyboard.json',
+          format: 'json',
+          outPath: 'mkt.handoff.json',
+          overwrite: true,
+        },
+      });
+      expect(refusedOverwrite.isError).toBe(true);
+      expect((refusedOverwrite.structuredContent as { error: { code: string } }).error.code).toBe(
+        'CLI_OVERWRITE_REFUSED',
+      );
+
+      // Malformed patch operation rejected at MCP input validation layer
+      const badPatchCall = await noOverwrite.client.callTool({
+        name: 'storyboard_propose_patch',
+        arguments: {
+          packPath: 'mkt.storyboard.json',
+          variants: [
+            { variantId: 'a', label: 'A', rationale: 'R', tradeOffs: 'T', operations: [{ op: 'remove_frame' }] },
+            { variantId: 'b', label: 'B', rationale: 'R', tradeOffs: 'T', operations: [{ op: 'remove_frame', frameId: 'f1' }] },
+          ],
+        },
+      });
+      expect(badPatchCall.isError).toBe(true);
+    } finally {
+      await noOverwrite.close();
+    }
+
+    // With allowOverwrite=true, overwrite: true succeeds!
+    const withOverwrite = await connectClientServer({ allowWrite: true, allowOverwrite: true });
+    try {
+      const okOverwrite = await withOverwrite.client.callTool({
+        name: 'storyboard_handoff',
+        arguments: {
+          packPath: 'mkt.storyboard.json',
+          format: 'json',
+          outPath: 'mkt.handoff.json',
+          overwrite: true,
+        },
+      });
+      expect(okOverwrite.isError).toBeFalsy();
+      expect(TOOL_OUTPUT_SCHEMAS.storyboard_handoff.safeParse(okOverwrite.structuredContent).success).toBe(true);
+    } finally {
+      await withOverwrite.close();
+    }
   });
 });

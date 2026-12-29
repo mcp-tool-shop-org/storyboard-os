@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mcp-tool-shop-org/storyboard-os/packages/marketing-storyboard-domain/schema/project-campaign-handoff.json",
+  "title": "ProjectCampaignHandoff",
+  "description": "Project-aware Marketing campaign implementation brief — CampaignHandoff beat spec plus project identity, template provenance, and checklist/test progress maps. Markdown is the human document; this schema is the machine contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "formatVersion",
+    "projectId",
+    "projectTitle",
+    "generatedAt",
+    "progress",
+    "readiness",
+    "launch",
+    "beats",
+    "blockedIds"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "const": "https://github.com/mcp-tool-shop-org/storyboard-os/packages/marketing-storyboard-domain/schema/project-campaign-handoff.json"
+    },
+    "formatVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Handoff artifact discriminator. Independent of board schemaVersion."
+    },
+    "projectId": { "type": "string", "minLength": 1 },
+    "projectTitle": { "type": "string", "minLength": 1 },
+    "sourceTemplateId": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "minLength": 1 },
+    "progress": { "$ref": "#/$defs/progress" },
+    "readiness": { "$ref": "#/$defs/readiness" },
+    "launch": { "$ref": "#/$defs/launch" },
+    "beats": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/projectBeat" }
+    },
+    "blockedIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "missingSpecReason": {
+      "type": "string",
+      "enum": [
+        "no_conversion_goal",
+        "no_required_assets",
+        "no_approval_requirements",
+        "no_metrics",
+        "no_channel",
+        "no_message_claim",
+        "no_objective",
+        "no_audience_segment",
+        "no_customer_state_before",
+        "no_customer_state_after",
+        "no_test_criteria",
+        "no_implementation_checklist",
+        "no_proof_points",
+        "no_launch_dependencies"
+      ]
+    },
+    "launchLevel": {
+      "type": "string",
+      "enum": ["ready", "at_risk", "blocked", "draft"]
+    },
+    "beatStatus": {
+      "type": "string",
+      "enum": ["ready", "partial", "draft", "blocked"]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "booleanProgressMap": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalChecklist", "doneChecklist", "totalTests", "doneTests"],
+      "properties": {
+        "totalChecklist": { "type": "integer", "minimum": 0 },
+        "doneChecklist": { "type": "integer", "minimum": 0 },
+        "totalTests": { "type": "integer", "minimum": 0 },
+        "doneTests": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "conversionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "description": "Author-committed conversion id. Adapters compile this; they do not invent analytics names or auto-wire GA.",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "measurementEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "source"],
+      "description": "Author-committed measurement id plus where it is observed. `source` is not a GA property.",
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "description": "Legal, brand, and other implementation constraints copied from the frame. Not card badges.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "owner_note",
+            "stakeholder_note",
+            "brand_guideline",
+            "legal_constraint",
+            "timing",
+            "budget_note"
+          ]
+        },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "toId", "toTitle"],
+      "properties": {
+        "type": { "type": "string" },
+        "label": { "type": "string" },
+        "toId": { "type": "string" },
+        "toTitle": { "type": "string" }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "ready", "partial", "draft", "blocked", "readyFraction"],
+      "properties": {
+        "total": { "type": "number" },
+        "ready": { "type": "number" },
+        "partial": { "type": "number" },
+        "draft": { "type": "number" },
+        "blocked": { "type": "number" },
+        "readyFraction": { "type": "number" }
+      }
+    },
+    "launch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "summary",
+        "criticalPathFrameIds",
+        "approvalGateFrameIds",
+        "missingMeasurementFrameIds",
+        "openLoopFrameIds"
+      ],
+      "properties": {
+        "level": { "$ref": "#/$defs/launchLevel" },
+        "summary": { "type": "string" },
+        "criticalPathFrameIds": { "$ref": "#/$defs/stringArray" },
+        "approvalGateFrameIds": { "$ref": "#/$defs/stringArray" },
+        "missingMeasurementFrameIds": { "$ref": "#/$defs/stringArray" },
+        "openLoopFrameIds": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "projectBeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "summary",
+        "status",
+        "missing",
+        "customerStateBefore",
+        "customerStateAfter",
+        "proofPoints",
+        "objectionsHandled",
+        "requiredAssets",
+        "approvalRequirements",
+        "launchDependencies",
+        "metrics",
+        "testCriteria",
+        "implementationChecklist",
+        "annotations",
+        "outgoingBranches",
+        "incomingFromIds",
+        "checklistProgress",
+        "testCriteriaProgress"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "$ref": "#/$defs/beatStatus" },
+        "missing": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/missingSpecReason" }
+        },
+        "objective": { "type": "string" },
+        "audienceSegment": { "type": "string" },
+        "customerStateBefore": { "$ref": "#/$defs/stringArray" },
+        "customerStateAfter": { "$ref": "#/$defs/stringArray" },
+        "channel": { "type": "string" },
+        "messageClaim": { "type": "string" },
+        "proofPoints": { "$ref": "#/$defs/stringArray" },
+        "objectionsHandled": { "$ref": "#/$defs/stringArray" },
+        "requiredAssets": { "$ref": "#/$defs/stringArray" },
+        "approvalRequirements": { "$ref": "#/$defs/stringArray" },
+        "launchDependencies": { "$ref": "#/$defs/stringArray" },
+        "conversionGoal": { "type": "string" },
+        "conversionEvent": { "$ref": "#/$defs/conversionEvent" },
+        "metrics": { "$ref": "#/$defs/stringArray" },
+        "measurementEvents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/measurementEvent" }
+        },
+        "testCriteria": { "$ref": "#/$defs/stringArray" },
+        "implementationChecklist": { "$ref": "#/$defs/stringArray" },
+        "ownerNotes": { "type": "string" },
+        "annotations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/annotation" }
+        },
+        "outgoingBranches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/branch" }
+        },
+        "incomingFromIds": { "$ref": "#/$defs/stringArray" },
+        "checklistProgress": { "$ref": "#/$defs/booleanProgressMap" },
+        "testCriteriaProgress": { "$ref": "#/$defs/booleanProgressMap" }
+      }
+    }
+  }
+}

@@ -10,7 +10,8 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./schema/campaign-handoff.json": "./schema/campaign-handoff.schema.json"
+    "./schema/campaign-handoff.json": "./schema/campaign-handoff.schema.json",
+    "./schema/project-campaign-handoff.json": "./schema/project-campaign-handoff.schema.json"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

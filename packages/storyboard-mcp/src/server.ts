@@ -44,6 +44,12 @@ import {
   type SidecarDomain,
 } from '@storyboard-os/sidecar';
 import { VERSION } from './version';
+import {
+  CompileTargetEnum,
+  DomainEnum,
+  PatchVariantInputSchema,
+  TOOL_OUTPUT_SCHEMAS,
+} from './output-schemas';
 
 export const MCP_SERVER_NAME = 'io.github.mcp-tool-shop-org/storyboard-os';
 
@@ -80,49 +86,8 @@ export interface StoryboardMcpServerOptions {
   readonly allowOverwrite?: boolean;
 }
 
-const DomainEnum = z.enum(['rpg', 'marketing', 'cinematic', 'screenplay']);
-const CompileTargetEnum = z.enum([
-  'godot-tres',
-  'world-forge',
-  'tasks-json',
-  'tasks-csv',
-  'unreal-sequencer',
-  'otio',
-  'godot-resources',
-  'fountain',
-  'fdx',
-]);
-
-const PatchOperationSchema = z.object({
-  op: z.enum([
-    'add_frame',
-    'remove_frame',
-    'duplicate_frame',
-    'update_frame_meta',
-    'update_frame_content',
-    'add_connection',
-    'update_connection',
-    'remove_connection',
-    'set_frame_parent',
-  ]),
-}).passthrough();
-
-const PatchVariantInputSchema = z.object({
-  variantId: z.string().min(1),
-  label: z.string().min(1),
-  rationale: z.string().min(1),
-  tradeOffs: z.string().min(1),
-  personaId: z.string().min(1).max(64).optional(),
-  stanceLabel: z.string().min(1).max(40).optional(),
-  operations: z.array(PatchOperationSchema).min(1),
-});
-
-const GenericRecordOutput = z.object({
-  ok: z.boolean(),
-}).passthrough();
-
 function toolSuccess<T extends Record<string, unknown>>(payload: T) {
-  const structuredContent = { ok: true, ...payload };
+  const structuredContent = { ok: true as const, ...payload };
   return {
     content: [{ type: 'text' as const, text: JSON.stringify(structuredContent, null, 2) }],
     structuredContent,
@@ -172,7 +137,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         packPath: z.string().min(1).describe('Path to a .storyboard.json Project Pack inside the workspace.'),
         sequenceId: z.string().min(1).optional().describe('Optional sequence ID for Cinematic multi-sequence packs.'),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_inspect,
       annotations: {
         title: 'Inspect Storyboard Project Pack',
         readOnlyHint: true,
@@ -210,7 +175,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         maxFrames: z.number().int().min(1).max(100).optional().describe('Maximum frames returned (default: 40, max: 100).'),
         sequenceId: z.string().min(1).optional().describe('Optional sequence ID for Cinematic multi-sequence packs.'),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_inspect_subgraph,
       annotations: {
         title: 'Inspect Bounded Storyboard Subgraph (Causal Cone)',
         readOnlyHint: true,
@@ -260,7 +225,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         packPath: z.string().min(1),
         sequenceId: z.string().min(1).optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_validate,
       annotations: {
         title: 'Validate Storyboard Project Pack',
         readOnlyHint: true,
@@ -289,7 +254,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         packPath: z.string().min(1),
         sequenceId: z.string().min(1).optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_signals,
       annotations: {
         title: 'Compute Domain Readiness & Risk Signals',
         readOnlyHint: true,
@@ -319,7 +284,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         packPathB: z.string().min(1),
         sequenceId: z.string().min(1).optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_diff,
       annotations: {
         title: 'Diff Two Storyboard Project Packs',
         readOnlyHint: true,
@@ -351,7 +316,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         outPath: z.string().min(1).optional(),
         overwrite: z.boolean().optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_handoff,
       annotations: {
         title: 'Export C4 Handoff JSON or Markdown Brief',
         readOnlyHint: !allowWrite,
@@ -389,7 +354,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         outPath: z.string().min(1).optional(),
         overwrite: z.boolean().optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_compile,
       annotations: {
         title: 'Post-C4 Engine & Script Compiler',
         readOnlyHint: !allowWrite,
@@ -423,7 +388,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
       inputSchema: z.object({
         domain: DomainEnum.optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_list_templates,
       annotations: {
         title: 'List Gold Templates',
         readOnlyHint: true,
@@ -452,7 +417,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         outPath: z.string().min(1),
         overwrite: z.boolean().optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_init_pack,
       annotations: {
         title: 'Initialize New Project Pack from Gold Template',
         readOnlyHint: !allowWrite,
@@ -494,7 +459,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
         outPath: z.string().min(1).optional(),
         overwrite: z.boolean().optional(),
       }),
-      outputSchema: GenericRecordOutput,
+      outputSchema: TOOL_OUTPUT_SCHEMAS.storyboard_propose_patch,
       annotations: {
         title: 'Propose Contrastive Storyboard Patch (Feature Pass C3)',
         readOnlyHint: !allowWrite,
