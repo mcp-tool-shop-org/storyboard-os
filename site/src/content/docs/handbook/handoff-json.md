@@ -7,7 +7,7 @@ sidebar:
 
 Feature Pass C4 locks **Markdown + schema-validated JSON** as the portable handoff. Godot `.tres`, World Forge `v1.1.0` (`WorldForgePack`), Unreal Sequencer JSON, OpenTimelineIO (`.otio`), Marketing task CSV/JSON, Fountain 1.1 (`.fountain`), and Final Draft v5 (`.fdx`) are **Post-C4 compile adapters** — never the authoring source of truth.
 
-This page is the on-disk contract. TypeScript call signatures live on [Reference](./reference/). Published schemas are verified byte-identical against package originals by `pnpm run check:docs-commands` (7 triplets).
+This page is the on-disk contract. TypeScript call signatures live on [Reference](../reference/). Published schemas are verified byte-identical against package originals by `pnpm run check:docs-commands` (7 triplets).
 
 ## Published schemas
 
@@ -91,4 +91,4 @@ Downstream artifacts are never the file the designer authors, never round-trippe
 | Cinematic (SSG / live sequence) | `generateProductionBrief(storyboard)` | `generateProductionMarkdown(brief)` / `generateCinematicProjectSequenceMarkdown(project, seqId)` |
 | Screenplay (SSG / live project) | `generateScreenplayHandoff(board)` / `serializeProjectScreenplayHandoffJson(project)` | `generateScreenplayMarkdown(handoff)` / `generateProjectScreenplayMarkdown(project)` |
 
-First-run download URLs: [Getting Started](./getting-started/). Authoring loops: [RPG](./usage/), [Marketing](./marketing-storyboard/), [Cinematic](./cinematic-storyboard/), [Screenplay](./screenplay-storyboard/), [Sidecar CLI & MCP](./sidecar-and-mcp/).
+First-run download URLs: [Getting Started](../getting-started/). Authoring loops: [RPG](../usage/), [Marketing](../marketing-storyboard/), [Cinematic](../cinematic-storyboard/), [Screenplay](../screenplay-storyboard/), [Sidecar CLI & MCP](../sidecar-and-mcp/).

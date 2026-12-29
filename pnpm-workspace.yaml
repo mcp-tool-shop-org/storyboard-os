@@ -11,13 +11,17 @@ strictPeerDependencies: true
 overrides:
   fast-uri: ^3.1.9 # GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h, GHSA-333x-w4r6-6crp — ReDoS / parsing issues fixed in 3.1.9
   '@ungap/structured-clone': ^1.3.1
-  # GHSA (postcss-selector-parser <7.1.6): reached only through postcss-nested 6 <- expressive-code,
+  # GHSA-67xj-gfww-g738 (postcss-selector-parser <7.1.8): reached only through postcss-nested 6 <- expressive-code,
   # which declares ^6.1.1. Scoped to that one edge so nothing else is moved.
-  'postcss-nested>postcss-selector-parser': ^7.1.6
+  'postcss-nested>postcss-selector-parser': ^7.1.8
   # css-what (<8.1.0) reaches the tree through astro -> svgo -> css-select (single resolved version 7.0.0).
   # Fixes GHSA-4x64-245j-54h4 (CVE-2026-141401), GHSA-2xp8-p559-r942 (CVE-2026-141400),
   # and GHSA-9j36-46c5-8qff (CVE-2026-141399). Pure ESM requires Node >=20.19 (repo floor >=22.13).
   css-what: ^8.1.0
+  # domutils (<=4.0.2) reaches the tree through astro -> svgo -> css-select (single resolved version 3.2.2).
+  # Fixes GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (high) and 4 moderate advisories.
+  # Pure ESM requires Node >=20.19 (repo floor >=22.13).
+  domutils: ^4.1.2
   # Security pins for transitive build-time deps flagged by `pnpm audit --prod`.
   devalue: ^5.9.3 # GHSA-77vg-94rm-hx3p (sparse-array DoS) and GHSA-r9w8-h9r3-54w4 (fixed in 5.9.3)
   # source-map-js reaches the tree through several single edges (svgo <- astro,

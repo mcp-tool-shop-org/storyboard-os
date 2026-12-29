@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
-// ─── storyboard-app-shell / useProjectHistory.tsx ────────────────────────────
+// ─── storyboard-app-shell / useProjectHistory.ts ─────────────────────────────
 //
 // React hook wrapping the 50-step structural-sharing Undo/Redo ring with
 // synchronous `historyRef` and `projectRef` updates so rapid edits and Ctrl+Z

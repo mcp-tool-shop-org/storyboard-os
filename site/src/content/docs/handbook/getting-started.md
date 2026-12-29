@@ -47,7 +47,7 @@ Runs all 1624 tests + builds all 107 pages across all four apps. This is the gat
 
 1. Start the app: `pnpm dev:marketing`.
 2. Open **`/projects`** to create an editable campaign from one of the three Gold templates (`product_launch`, `campaign_funnel`, `content_to_conversion`), drag beats, edit specs inline, check off checklist/test progress, export/import `.storyboard.json` Project Packs, and generate a live Campaign Brief at `/projects/handoff?id=...`.
-3. For static SSG reference boards (zero browser storage): open **`/campaigns/campaign-01`**, `/campaigns/template-product_launch`, `/campaigns/template-campaign_funnel`, or `/campaigns/template-content_to_conversion`, and download build-time briefs at `/campaigns/campaign-01/handoff`. Full authoring loop: [Marketing campaigns](./marketing-storyboard/).
+3. For static SSG reference boards (zero browser storage): open **`/campaigns/campaign-01`**, `/campaigns/template-product_launch`, `/campaigns/template-campaign_funnel`, or `/campaigns/template-content_to_conversion`, and download build-time briefs at `/campaigns/campaign-01/handoff`. Full authoring loop: [Marketing campaigns](../marketing-storyboard/).
 
 ---
 
@@ -55,7 +55,7 @@ Runs all 1624 tests + builds all 107 pages across all four apps. This is the gat
 
 1. Start the app: `pnpm dev:cinematic`.
 2. Open **`/projects`** to create a multi-sequence project from one of the three Gold templates (`trailer_flow`, `cutscene_sequence`, `explainer_video`), add/reorder sequences in the **Custom Reel Playlist** drawer, edit structured camera/VFX/audio shot specs inline, export/import `.storyboard.json` Project Packs, and regenerate live `formatVersion` 3 production briefs at `/projects/handoff?id=...`.
-3. For static SSG reference routes (zero browser storage): open **`/sequences/demo-launch-trailer`**, `/sequences/template-trailer-flow`, `/sequences/template-cutscene-sequence`, `/sequences/template-explainer-video`, or the shipped demo reel **`/reels/demo-launch-reel`**. Full authoring loop: [Cinematic sequences](./cinematic-storyboard/) and [Cinematic playlist](./cinematic-playlist/).
+3. For static SSG reference routes (zero browser storage): open **`/sequences/demo-launch-trailer`**, `/sequences/template-trailer-flow`, `/sequences/template-cutscene-sequence`, `/sequences/template-explainer-video`, or the shipped demo reel **`/reels/demo-launch-reel`**. Full authoring loop: [Cinematic sequences](../cinematic-storyboard/) and [Cinematic playlist](../cinematic-playlist/).
 
 ---
 
@@ -63,7 +63,7 @@ Runs all 1624 tests + builds all 107 pages across all four apps. This is the gat
 
 1. Start the app: `pnpm dev:screenplay`.
 2. Open **`/projects`** to create a script from one of the three Gold templates (`three_act_feature`, `tv_pilot_cold_open`, `short_film_character_study`), edit sluglines and dual dialogue inline, open the **Table-Read Signals** drawer (`P`), use `TopologyToolbar` + 50-step Undo/Redo, and compile live **Fountain 1.1 (`.fountain`)** or **Final Draft v5 (`.fdx`)** files at `/projects/handoff?id=...`.
-3. For static SSG reference routes (zero browser storage): open **`/scenes/screenplay-01`** ("The Harbour Ledger"), `/scenes/template-three_act_feature`, `/scenes/template-tv_pilot_cold_open`, `/scenes/template-short_film_character_study`, or `/templates`. Full authoring loop: [Screenplay structure](./screenplay-storyboard/).
+3. For static SSG reference routes (zero browser storage): open **`/scenes/screenplay-01`** ("The Harbour Ledger"), `/scenes/template-three_act_feature`, `/scenes/template-tv_pilot_cold_open`, `/scenes/template-short_film_character_study`, or `/templates`. Full authoring loop: [Screenplay structure](../screenplay-storyboard/).
 
 ---
 

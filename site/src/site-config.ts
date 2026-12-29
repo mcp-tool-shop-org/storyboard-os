@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
-import type { SiteConfig } from '@mcptoolshop/site-theme';
+import type { DefaultSiteConfig } from '@mcptoolshop/site-theme';
 // Pull version from root package.json so the hero badge auto-updates on bump.
 // Vite resolves JSON imports at build time (resolveJsonModule: true in tsconfig).
 import rootPkg from '../../package.json' with { type: 'json' };
 
-export const config: SiteConfig = {
+export const config: DefaultSiteConfig = {
   title: 'Storyboard OS',
   description: 'Visual story-structure authoring platform across four verticals (RPG, marketing, cinematic, screenplay) with an air-gapped CLI sidecar and MCP v2 server.',
   // Empty: BaseLayout only accepts a string tile; global.css paints the board-icon.
@@ -14,7 +14,6 @@ export const config: SiteConfig = {
   brandName: 'Storyboard OS',
   repoUrl: 'https://github.com/mcp-tool-shop-org/storyboard-os',
   packageUrl: 'https://www.npmjs.com/package/@storyboard-os/mcp',
-  npmUrl: 'https://www.npmjs.com/package/@storyboard-os/mcp',
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',
 
   hero: {
