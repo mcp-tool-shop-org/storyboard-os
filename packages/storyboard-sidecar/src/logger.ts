@@ -18,10 +18,69 @@ const LEVEL_RANK: Record<LogLevel, number> = {
   debug: 3,
 };
 
+function isSchemeChar(ch: string, isFirst: boolean): boolean {
+  const code = ch.charCodeAt(0);
+  const isAlpha = (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+  if (isFirst) return isAlpha;
+  const isDigit = code >= 48 && code <= 57;
+  return isAlpha || isDigit || ch === '+' || ch === '-' || ch === '.';
+}
+
+/**
+ * Single-pass linear-time URL userinfo redactor (`scheme://user:pass@host` -> `scheme://[REDACTED]@host`).
+ * Uses `indexOf('://')` with bounded scans to guarantee O(n) worst-case time with zero regex backtracking.
+ */
+function redactUrlCredentials(text: string): string {
+  let result = '';
+  let cursor = 0;
+  while (cursor < text.length) {
+    const sep = text.indexOf('://', cursor);
+    if (sep === -1) {
+      result += text.slice(cursor);
+      break;
+    }
+    let schemeStart = sep;
+    while (schemeStart > cursor && isSchemeChar(text[schemeStart - 1], false)) {
+      schemeStart--;
+    }
+    const hasValidScheme = schemeStart < sep && isSchemeChar(text[schemeStart], true);
+    const authorityStart = sep + 3;
+    if (!hasValidScheme) {
+      result += text.slice(cursor, authorityStart);
+      cursor = authorityStart;
+      continue;
+    }
+    let end = authorityStart;
+    let colonPos = -1;
+    let atPos = -1;
+    while (end < text.length) {
+      const ch = text[end];
+      if (ch === '/' || ch === '?' || ch === '#' || ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') {
+        break;
+      }
+      if (ch === '@') {
+        atPos = end;
+        break;
+      }
+      if (ch === ':' && colonPos === -1) {
+        colonPos = end;
+      }
+      end++;
+    }
+    if (atPos !== -1 && colonPos > authorityStart && colonPos < atPos) {
+      result += `${text.slice(cursor, authorityStart)}[REDACTED]@`;
+      cursor = atPos + 1;
+    } else {
+      result += text.slice(cursor, authorityStart);
+      cursor = authorityStart;
+    }
+  }
+  return result;
+}
+
 /** Redact obvious bearer tokens, API keys, auth headers, URL credentials, and credential assignments linearly. */
 export function redactSecrets(text: string): string {
-  return text
-    .replace(/([a-z][a-z0-9+.-]*:\/\/)([^/\s:@?#]+):([^/\s@?#]+)@/gi, '$1[REDACTED]@')
+  return redactUrlCredentials(text)
     .replace(/\b(authorization)[ \t]*:[ \t]*(?:(?:bearer|basic|token)[ \t]+)?[^\r\n,;"'\s]+/gi, '$1: [REDACTED]')
     .replace(/\b(x-api-key)[ \t]*:[ \t]*[^\r\n,;"'\s]+/gi, '$1: [REDACTED]')
     .replace(/\bBearer[ \t]+[A-Za-z0-9._~+/=-]{8,}/gi, 'Bearer [REDACTED]')

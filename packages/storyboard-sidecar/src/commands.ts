@@ -55,8 +55,6 @@ import {
   compileHandoffToWorldForgePack,
   compileRpgToGodotTres,
   createProject as createRpgProject,
-  generateHandoff as generateRpgHandoff,
-  generateMarkdown as generateRpgMarkdown,
   generateProjectHandoff as generateRpgProjectHandoff,
   generateProjectMarkdown as generateRpgProjectMarkdown,
   getBeatStatus,
@@ -71,8 +69,6 @@ import {
   compileCampaignToCsv,
   compileCampaignToTasksJson,
   createCampaignProject,
-  generateCampaignHandoff,
-  generateCampaignMarkdown,
   generateProjectCampaignHandoff,
   generateProjectCampaignMarkdown,
   getApprovalGateSignals,
@@ -91,7 +87,6 @@ import {
   createCinematicProject,
   generateCinematicProjectSequenceMarkdown,
   generateProductionBrief,
-  generateProductionMarkdown,
   getProjectSequence,
   getSequenceProductionSignals,
   validateCinematicStoryboard,
@@ -106,8 +101,6 @@ import {
   createScreenplayProject,
   generateProjectScreenplayHandoff,
   generateProjectScreenplayMarkdown,
-  generateScreenplayHandoff,
-  generateScreenplayMarkdown,
   getScreenplayReadiness,
   getScreenplayTableReadSignals,
   validateScreenplayStoryboard,
@@ -720,24 +713,6 @@ export function runHandoff(
     }
   }
 
-  // Fallback check if standalone markdown requested
-  if (!markdownText) {
-    switch (ctx.domain) {
-      case 'rpg':
-        markdownText = generateRpgMarkdown(generateRpgHandoff(ctx.storyboard));
-        break;
-      case 'marketing':
-        markdownText = generateCampaignMarkdown(generateCampaignHandoff(ctx.storyboard));
-        break;
-      case 'cinematic':
-        markdownText = generateProductionMarkdown(generateProductionBrief(ctx.storyboard));
-        break;
-      case 'screenplay':
-        markdownText = generateScreenplayMarkdown(generateScreenplayHandoff(ctx.storyboard));
-        break;
-    }
-  }
-
   const content = format === 'markdown' ? markdownText : JSON.stringify(handoffObj, null, 2);
   let writtenPath: string | undefined;
   if (options?.outPath) {
@@ -1044,67 +1019,42 @@ type VariantSimulationStepResult =
       readonly issues: readonly PatchProposalIssue[];
     };
 
+function simulateDomainBoard<
+  TFrame extends AnyStoryboardFrame,
+  TConn extends AnyStoryboardConnection,
+  TBoard extends Storyboard<TFrame, TConn>,
+>(
+  board: TBoard,
+  operations: readonly HydratablePatchOperation[],
+  validateBoard: (sb: TBoard) => StoryboardValidationResult,
+): VariantSimulationStepResult {
+  const hydratedOps = hydrateVariantOperationsLayout(board, operations);
+  const applied = applyPatchOperations(board, hydratedOps);
+  if (!applied.ok) return { ok: false, issues: applied.issues };
+  return {
+    ok: true,
+    hydratedOps,
+    digest: applied.digest,
+    valid: validateBoard(applied.storyboard).valid,
+    deltaFrames: applied.storyboard.frames.length - board.frames.length,
+    deltaConnections: applied.storyboard.connections.length - board.connections.length,
+    densityLevelAfter: measureBoardDensity(applied.storyboard).level,
+  };
+}
+
 function simulateVariantForContext(
   ctx: LoadedPackContext,
   operations: readonly HydratablePatchOperation[],
 ): VariantSimulationStepResult {
   switch (ctx.domain) {
-    case 'rpg': {
-      const hydratedOps = hydrateVariantOperationsLayout(ctx.storyboard, operations);
-      const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
-      if (!applied.ok) return { ok: false, issues: applied.issues };
-      return {
-        ok: true,
-        hydratedOps,
-        digest: applied.digest,
-        valid: validateRpgStoryboard(applied.storyboard).valid,
-        deltaFrames: applied.storyboard.frames.length - ctx.storyboard.frames.length,
-        deltaConnections: applied.storyboard.connections.length - ctx.storyboard.connections.length,
-        densityLevelAfter: measureBoardDensity(applied.storyboard).level,
-      };
-    }
-    case 'marketing': {
-      const hydratedOps = hydrateVariantOperationsLayout(ctx.storyboard, operations);
-      const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
-      if (!applied.ok) return { ok: false, issues: applied.issues };
-      return {
-        ok: true,
-        hydratedOps,
-        digest: applied.digest,
-        valid: validateMarketingStoryboard(applied.storyboard).valid,
-        deltaFrames: applied.storyboard.frames.length - ctx.storyboard.frames.length,
-        deltaConnections: applied.storyboard.connections.length - ctx.storyboard.connections.length,
-        densityLevelAfter: measureBoardDensity(applied.storyboard).level,
-      };
-    }
-    case 'cinematic': {
-      const hydratedOps = hydrateVariantOperationsLayout(ctx.storyboard, operations);
-      const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
-      if (!applied.ok) return { ok: false, issues: applied.issues };
-      return {
-        ok: true,
-        hydratedOps,
-        digest: applied.digest,
-        valid: validateCinematicStoryboard(applied.storyboard).valid,
-        deltaFrames: applied.storyboard.frames.length - ctx.storyboard.frames.length,
-        deltaConnections: applied.storyboard.connections.length - ctx.storyboard.connections.length,
-        densityLevelAfter: measureBoardDensity(applied.storyboard).level,
-      };
-    }
-    case 'screenplay': {
-      const hydratedOps = hydrateVariantOperationsLayout(ctx.storyboard, operations);
-      const applied = applyPatchOperations(ctx.storyboard, hydratedOps);
-      if (!applied.ok) return { ok: false, issues: applied.issues };
-      return {
-        ok: true,
-        hydratedOps,
-        digest: applied.digest,
-        valid: validateScreenplayStoryboard(applied.storyboard).valid,
-        deltaFrames: applied.storyboard.frames.length - ctx.storyboard.frames.length,
-        deltaConnections: applied.storyboard.connections.length - ctx.storyboard.connections.length,
-        densityLevelAfter: measureBoardDensity(applied.storyboard).level,
-      };
-    }
+    case 'rpg':
+      return simulateDomainBoard(ctx.storyboard, operations, validateRpgStoryboard);
+    case 'marketing':
+      return simulateDomainBoard(ctx.storyboard, operations, validateMarketingStoryboard);
+    case 'cinematic':
+      return simulateDomainBoard(ctx.storyboard, operations, validateCinematicStoryboard);
+    case 'screenplay':
+      return simulateDomainBoard(ctx.storyboard, operations, validateScreenplayStoryboard);
   }
 }
 
@@ -1230,6 +1180,40 @@ export interface PatchApplyResult {
   readonly writtenPath?: string;
 }
 
+function applyAndValidateDomainBoard<
+  TFrame extends AnyStoryboardFrame,
+  TConn extends AnyStoryboardConnection,
+  TBoard extends Storyboard<TFrame, TConn>,
+>(
+  domain: SidecarDomain,
+  board: TBoard,
+  operations: readonly PatchOperation[],
+  variantId: string,
+  validateBoard: (sb: TBoard) => StoryboardValidationResult,
+): { readonly storyboard: TBoard; readonly digestAfter: string } {
+  const applied = applyPatchOperations(board, operations);
+  if (!applied.ok) {
+    throw new StoryboardCliError({
+      code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
+      message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
+      hint: 'Inspect the proposal operations against the current pack state.',
+      exitCode: EXIT_CODES.VALIDATION_ERROR,
+      details: applied.issues,
+    });
+  }
+  const domainVal = validateBoard(applied.storyboard);
+  if (!domainVal.valid) {
+    throw new StoryboardCliError({
+      code: 'PATCH_RESULT_INVALID_BOARD',
+      message: `Applying variant "${variantId}" produced an invalid ${domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
+      hint: 'Fix the proposed operations so the resulting board passes domain validation.',
+      exitCode: EXIT_CODES.VALIDATION_ERROR,
+      details: domainVal.errors,
+    });
+  }
+  return { storyboard: applied.storyboard, digestAfter: applied.digest };
+}
+
 function applyVariantAndBuildPack(
   ctx: LoadedPackContext,
   operations: readonly PatchOperation[],
@@ -1238,98 +1222,49 @@ function applyVariantAndBuildPack(
 ): { readonly digestAfter: string; readonly nextPack: PatchApplyResult['pack'] } {
   switch (ctx.domain) {
     case 'rpg': {
-      const applied = applyPatchOperations(ctx.storyboard, operations);
-      if (!applied.ok) {
-        throw new StoryboardCliError({
-          code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-          message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
-          hint: 'Inspect the proposal operations against the current pack state.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: applied.issues,
-        });
-      }
-      const domainVal = validateRpgStoryboard(applied.storyboard);
-      if (!domainVal.valid) {
-        throw new StoryboardCliError({
-          code: 'PATCH_RESULT_INVALID_BOARD',
-          message: `Applying variant "${variantId}" produced an invalid ${ctx.domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
-          hint: 'Fix the proposed operations so the resulting board passes domain validation.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: domainVal.errors,
-        });
-      }
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateRpgStoryboard,
+      );
       return {
-        digestAfter: applied.digest,
+        digestAfter,
         nextPack: {
           ...ctx.pack,
           exportedAt: now,
-          project: {
-            ...ctx.pack.project,
-            updatedAt: now,
-            storyboard: applied.storyboard,
-          },
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
         },
       };
     }
-
     case 'marketing': {
-      const applied = applyPatchOperations(ctx.storyboard, operations);
-      if (!applied.ok) {
-        throw new StoryboardCliError({
-          code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-          message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
-          hint: 'Inspect the proposal operations against the current pack state.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: applied.issues,
-        });
-      }
-      const domainVal = validateMarketingStoryboard(applied.storyboard);
-      if (!domainVal.valid) {
-        throw new StoryboardCliError({
-          code: 'PATCH_RESULT_INVALID_BOARD',
-          message: `Applying variant "${variantId}" produced an invalid ${ctx.domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
-          hint: 'Fix the proposed operations so the resulting board passes domain validation.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: domainVal.errors,
-        });
-      }
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateMarketingStoryboard,
+      );
       return {
-        digestAfter: applied.digest,
+        digestAfter,
         nextPack: {
           ...ctx.pack,
           exportedAt: now,
-          project: {
-            ...ctx.pack.project,
-            updatedAt: now,
-            storyboard: applied.storyboard,
-          },
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
         },
       };
     }
-
     case 'cinematic': {
-      const applied = applyPatchOperations(ctx.storyboard, operations);
-      if (!applied.ok) {
-        throw new StoryboardCliError({
-          code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-          message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
-          hint: 'Inspect the proposal operations against the current pack state.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: applied.issues,
-        });
-      }
-      const domainVal = validateCinematicStoryboard(applied.storyboard);
-      if (!domainVal.valid) {
-        throw new StoryboardCliError({
-          code: 'PATCH_RESULT_INVALID_BOARD',
-          message: `Applying variant "${variantId}" produced an invalid ${ctx.domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
-          hint: 'Fix the proposed operations so the resulting board passes domain validation.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: domainVal.errors,
-        });
-      }
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateCinematicStoryboard,
+      );
       return {
-        digestAfter: applied.digest,
+        digestAfter,
         nextPack: {
           ...ctx.pack,
           exportedAt: now,
@@ -1337,44 +1272,26 @@ function applyVariantAndBuildPack(
             ...ctx.pack.project,
             updatedAt: now,
             storyboards: ctx.pack.project.storyboards.map(s =>
-              s.id === ctx.storyboard.id ? applied.storyboard : s,
+              s.id === ctx.storyboard.id ? storyboard : s,
             ),
           },
         },
       };
     }
-
     case 'screenplay': {
-      const applied = applyPatchOperations(ctx.storyboard, operations);
-      if (!applied.ok) {
-        throw new StoryboardCliError({
-          code: applied.issues[0]?.code ?? 'PATCH_OPERATION_FAILED',
-          message: applied.issues[0]?.message ?? 'Applying patch operations failed.',
-          hint: 'Inspect the proposal operations against the current pack state.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: applied.issues,
-        });
-      }
-      const domainVal = validateScreenplayStoryboard(applied.storyboard);
-      if (!domainVal.valid) {
-        throw new StoryboardCliError({
-          code: 'PATCH_RESULT_INVALID_BOARD',
-          message: `Applying variant "${variantId}" produced an invalid ${ctx.domain} storyboard: ${domainVal.errors[0]?.message ?? ''}`,
-          hint: 'Fix the proposed operations so the resulting board passes domain validation.',
-          exitCode: EXIT_CODES.VALIDATION_ERROR,
-          details: domainVal.errors,
-        });
-      }
+      const { storyboard, digestAfter } = applyAndValidateDomainBoard(
+        ctx.domain,
+        ctx.storyboard,
+        operations,
+        variantId,
+        validateScreenplayStoryboard,
+      );
       return {
-        digestAfter: applied.digest,
+        digestAfter,
         nextPack: {
           ...ctx.pack,
           exportedAt: now,
-          project: {
-            ...ctx.pack.project,
-            updatedAt: now,
-            storyboard: applied.storyboard,
-          },
+          project: { ...ctx.pack.project, updatedAt: now, storyboard },
         },
       };
     }

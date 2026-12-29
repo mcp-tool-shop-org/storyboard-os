@@ -14,6 +14,9 @@ import {
   redactSecrets,
   runCli,
   runInit,
+  runInspectSubgraph,
+  runPatchApply,
+  runPatchPropose,
 } from './index';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -226,6 +229,142 @@ describe('@storyboard-os/sidecar option validation, cinematic pack guards, redac
     expect(redacted).toContain('Authorization: [REDACTED]');
     expect(redacted).toContain('X-Api-Key: [REDACTED]');
     expect(redactSecrets('storyboard://schemas/production-brief')).toBe('storyboard://schemas/production-brief');
+    expect(redactSecrets('https://example.com:8080/path?q=1#frag')).toBe('https://example.com:8080/path?q=1#frag');
+    expect(redactSecrets('://no-scheme@host 123://digit-start@host')).toBe('://no-scheme@host 123://digit-start@host');
+    expect(redactSecrets('https://user@host/path')).toBe('https://user@host/path');
+    const longAlpha = 'a'.repeat(50_000);
+    expect(redactSecrets(longAlpha)).toBe(longAlpha);
+  });
+
+  it('covers domain pack guards, subgraph inspection, and patch propose/apply across all 4 verticals', () => {
+    const sandbox = new WorkspaceSandbox(workDir);
+
+    // Non-cinematic packs missing project.storyboard fail closed with CLI_INVALID_PROJECT_PACK
+    for (const domain of ['rpg', 'marketing', 'screenplay'] as const) {
+      expect(() =>
+        extractPackContext({
+          kind: 'storyboard-project-pack',
+          domain,
+          schemaVersion: 1,
+          project: { id: `bad-${domain}`, title: 'Missing Storyboard', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+        }),
+      ).toThrow(StoryboardCliError);
+    }
+
+    // Subgraph inspection across marketing, cinematic, screenplay (plus empty focusFrameIds error and status/approvalState extraction)
+    const setups: Array<{ domain: 'rpg' | 'marketing' | 'cinematic' | 'screenplay'; templateId: string; file: string }> = [
+      { domain: 'rpg', templateId: 'quest_flow', file: 'sub-rpg.storyboard.json' },
+      { domain: 'marketing', templateId: 'product_launch', file: 'sub-mkt.storyboard.json' },
+      { domain: 'cinematic', templateId: 'trailer_flow', file: 'sub-cine.storyboard.json' },
+      { domain: 'screenplay', templateId: 'short_film_character_study', file: 'sub-sp.storyboard.json' },
+    ];
+
+    for (const s of setups) {
+      runInit(sandbox, {
+        domain: s.domain,
+        templateId: s.templateId,
+        title: `Coverage ${s.domain}`,
+        outPath: s.file,
+        write: { allowWrite: true },
+      });
+    }
+
+    expect(() =>
+      runInspectSubgraph(sandbox, 'sub-mkt.storyboard.json', { focusFrameIds: ['   '] }),
+    ).toThrow(/focusFrameId/);
+
+    // Exercise status, approvalState, and non-record content extraction on marketing / cinematic / screenplay
+    const mktRaw = sandbox.readJsonFile('sub-mkt.storyboard.json') as {
+      project: { storyboard: { frames: Array<{ id: string; content: unknown }> } };
+    };
+    mktRaw.project.storyboard.frames[0].content = { status: 'approved' };
+    if (mktRaw.project.storyboard.frames[1]) {
+      mktRaw.project.storyboard.frames[1].content = { approvalState: 'pending' };
+    }
+    if (mktRaw.project.storyboard.frames[2]) {
+      mktRaw.project.storyboard.frames[2].content = null;
+    }
+    writeFileSync(join(workDir, 'sub-mkt-status.storyboard.json'), JSON.stringify(mktRaw), 'utf8');
+
+    const mktSub = runInspectSubgraph(sandbox, 'sub-mkt-status.storyboard.json', {
+      focusFrameIds: [mktRaw.project.storyboard.frames[0].id],
+      hopRadius: 2,
+      statusFilter: ['approved', 'pending'],
+    });
+    expect(mktSub.domainId).toBe('marketing');
+    expect(mktSub.frames.length).toBeGreaterThan(0);
+
+    const cineRaw = sandbox.readJsonFile('sub-cine.storyboard.json') as {
+      project: { storyboards: Array<{ frames: Array<{ id: string }> }> };
+    };
+    const cineSub = runInspectSubgraph(sandbox, 'sub-cine.storyboard.json', {
+      focusFrameIds: [cineRaw.project.storyboards[0].frames[0].id],
+      hopRadius: 1,
+    });
+    expect(cineSub.domainId).toBe('cinematic');
+
+    const spRaw = sandbox.readJsonFile('sub-sp.storyboard.json') as {
+      project: { storyboard: { frames: Array<{ id: string }> } };
+    };
+    const spSub = runInspectSubgraph(sandbox, 'sub-sp.storyboard.json', {
+      focusFrameIds: [spRaw.project.storyboard.frames[0].id],
+      hopRadius: 1,
+    });
+    expect(spSub.domainId).toBe('screenplay');
+
+    // Patch propose + apply across rpg and marketing (including failed apply operation branch)
+    for (const [file, domain] of [
+      ['sub-rpg.storyboard.json', 'rpg'],
+      ['sub-mkt.storyboard.json', 'marketing'],
+    ] as const) {
+      const packData = sandbox.readJsonFile(file) as {
+        project: { storyboard: { frames: Array<{ id: string }> } };
+      };
+      const f0 = packData.project.storyboard.frames[0].id;
+      const patchOut = `${domain}.patch.json`;
+      const prop = runPatchPropose(sandbox, file, {
+        outPath: patchOut,
+        write: { allowWrite: true },
+        variants: [
+          {
+            variantId: 'v1',
+            label: 'Rename Beat',
+            rationale: 'Clarifies hook.',
+            tradeOffs: 'Shorter title.',
+            operations: [{ op: 'update_frame_meta', frameId: f0, title: `Updated ${domain}` }],
+          },
+          {
+            variantId: 'v2',
+            label: 'Duplicate Beat',
+            rationale: 'Adds beat.',
+            tradeOffs: 'More frames.',
+            operations: [{ op: 'duplicate_frame', sourceId: f0, newId: `${domain}-dup-1` }],
+          },
+        ],
+      });
+      expect(prop.proposal.domain).toBe(domain);
+
+      const applied = runPatchApply(sandbox, file, patchOut, { variantId: 'v1' });
+      expect(applied.valid).toBe(true);
+      expect(applied.domain).toBe(domain);
+    }
+
+    // Patch apply operation failure (force-applying a patch targeting a missing frame)
+    const rpgPack = sandbox.readJsonFile('sub-rpg.storyboard.json') as {
+      project: { storyboard: { frames: Array<{ id: string }> } };
+    };
+    const rpgPatch = sandbox.readJsonFile('rpg.patch.json') as {
+      variants: Array<{ operations: Array<{ op: string; frameId?: string }> }>;
+    };
+    rpgPatch.variants[0].operations[0].frameId = 'missing-frame-id';
+    writeFileSync(join(workDir, 'rpg-broken-op.patch.json'), JSON.stringify(rpgPatch), 'utf8');
+    expect(() =>
+      runPatchApply(sandbox, 'sub-rpg.storyboard.json', 'rpg-broken-op.patch.json', {
+        variantId: 'v1',
+        force: true,
+      }),
+    ).toThrow(StoryboardCliError);
+    expect(rpgPack.project.storyboard.frames.length).toBeGreaterThan(0);
   });
 
   it('contains zero `as unknown as` double-casts in commands.ts and all 4 domain compileGate.ts files', () => {
