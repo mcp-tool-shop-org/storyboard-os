@@ -21,6 +21,7 @@ import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import Konva from 'konva';
 import {
   StoryboardCanvas as KonvaBoard,
+  createDeferredViewSaver,
   type StoryboardCanvasConfig,
   type CanvasFrame,
   type ViewportHandle,
@@ -238,6 +239,10 @@ function StoryboardCanvasInner({
 
   const canvasRef = useRef<ViewportHandle | null>(null);
   const boardAreaRef = useRef<HTMLDivElement | null>(null);
+  const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
+  if (viewSaverRef.current === null) {
+    viewSaverRef.current = createDeferredViewSaver((id, view) => saveBoardView(id, view));
+  }
   // Skip persisting the first autoFit callback so a fresh board does not lock
   // the autofit framing into sessionStorage before the user adjusts anything.
   const skipPersistCount = useRef(persistedView ? 0 : 1);
@@ -249,10 +254,23 @@ function StoryboardCanvasInner({
         skipPersistCount.current -= 1;
         return;
       }
-      saveBoardView(boardViewKey, v);
+      viewSaverRef.current!.schedule(boardViewKey, v);
     },
     [boardViewKey],
   );
+
+  // Flush pending deferred viewport persistence before page unload, board swap, or unmount.
+  useEffect(() => {
+    const saver = viewSaverRef.current!;
+    const flushPending = () => saver.flush();
+    window.addEventListener('pagehide', flushPending);
+    window.addEventListener('beforeunload', flushPending);
+    return () => {
+      window.removeEventListener('pagehide', flushPending);
+      window.removeEventListener('beforeunload', flushPending);
+      saver.flush();
+    };
+  }, [boardViewKey]);
 
   // Restore persisted zoom/pan after the Konva Stage mounts. Canvas does not
   // yet expose initialViewState/setView (core-infra), so we apply the transform

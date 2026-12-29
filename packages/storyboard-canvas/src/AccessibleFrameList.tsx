@@ -35,7 +35,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CanvasConnection, CanvasFrame } from './types';
 import { isNavKey, nextFrameIndex } from './a11yNav';
 import { DEFAULT_FRAME_STYLE } from './defaults';
@@ -171,7 +171,7 @@ const EMPTY_STYLE: React.CSSProperties = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function AccessibleFrameList({
+function AccessibleFrameList({
   frames,
   selectedFrameId,
   onActivateFrame,
@@ -185,6 +185,14 @@ export default function AccessibleFrameList({
   childCountById,
 }: Props) {
   const includeConnections = !!onActivateConnection;
+  const frameMap = useMemo(
+    () => new Map(frames.map(frame => [frame.id, frame])),
+    [frames],
+  );
+  const collapsedSet = useMemo(
+    () => new Set(collapsedIds ?? []),
+    [collapsedIds],
+  );
   const items: ListItem[] = useMemo(() => {
     const next: ListItem[] = frames.map(frame => ({
       kind: 'frame',
@@ -347,12 +355,12 @@ export default function AccessibleFrameList({
               item.kind === 'frame' ? childCountById?.[item.id] ?? 0 : 0;
             const isFanParent = childCount > 0;
             const isCollapsedParent =
-              isFanParent && (collapsedIds ?? []).includes(item.id);
+              isFanParent && collapsedSet.has(item.id);
             const fanSuffix = isCollapsedParent ? ` +${childCount}` : '';
             const name =
               item.kind === 'frame'
                 ? accessibleFrameName(item.frame, typeLabelFor) + fanSuffix
-                : accessibleConnectionName(item.connection, frames, connectionTypeLabelFor);
+                : accessibleConnectionName(item.connection, frameMap, connectionTypeLabelFor);
             const visible =
               (item.kind === 'frame'
                 ? frameDisplayTitle(item.frame.title)
@@ -416,3 +424,5 @@ export default function AccessibleFrameList({
     </nav>
   );
 }
+
+export default memo(AccessibleFrameList);

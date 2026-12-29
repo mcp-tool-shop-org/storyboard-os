@@ -10,7 +10,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Group, Rect, Text } from 'react-konva';
 import Konva from 'konva';
 import type { KonvaEventObject } from 'konva/lib/Node';
@@ -204,7 +204,7 @@ function appendOverflowChip(
   });
 }
 
-export default function FrameCard({
+function FrameCard({
   frame,
   position,
   style = DEFAULT_FRAME_STYLE,
@@ -218,7 +218,10 @@ export default function FrameCard({
   const { width, height } = ensureFiniteSize(frame.size, frame.id);
   const title = frameDisplayTitle(frame.title);
   const summary = cardBeatLine(frame.summary);
-  const badges = resolveFrameBadges(frame.badges, style.defaultBadges);
+  const badges = useMemo(
+    () => resolveFrameBadges(frame.badges, style.defaultBadges),
+    [frame.badges, style.defaultBadges],
+  );
   const innerWidth = width - PADDING * 2;
 
   // F-CI-205: keep the imperative Konva.Group synchronized with the authoritative
@@ -238,8 +241,12 @@ export default function FrameCard({
   }, [position.x, position.y]);
 
   // VP-010: lay badges out (measured widths, wrap, clamp) instead of a naive
-  // left-to-right stack that overruns a 4-badge cinematic row.
-  const layout = layoutBadges(badges, innerWidth);
+  // left-to-right stack that overruns a 4-badge cinematic row. Memoized so
+  // selection-only updates skip repeated Konva.Text.measureSize calls.
+  const layout = useMemo(
+    () => layoutBadges(badges, innerWidth),
+    [badges, innerWidth],
+  );
   const hasBadges = layout.placed.length > 0;
 
   // Reserve space at the bottom for the (possibly multi-row) badge area.
@@ -256,18 +263,21 @@ export default function FrameCard({
   // Top y of the whole badge block (bottom-anchored inside the card).
   const badgeBlockY = height - layout.areaHeight - BADGE_BOTTOM_MARGIN;
 
-  function handleDragStart() {
+  const handleDragStart = useCallback(() => {
     isDraggingRef.current = true;
-  }
+  }, []);
 
-  function handleDragEnd(e: KonvaEventObject<DragEvent>) {
-    isDraggingRef.current = false;
-    onDragEnd(frame.id, e.target.x(), e.target.y());
-  }
+  const handleDragEnd = useCallback(
+    (e: KonvaEventObject<DragEvent>) => {
+      isDraggingRef.current = false;
+      onDragEnd(frame.id, e.target.x(), e.target.y());
+    },
+    [onDragEnd, frame.id],
+  );
 
-  function handleClick() {
+  const handleClick = useCallback(() => {
     onSelect(frame.id);
-  }
+  }, [onSelect, frame.id]);
 
   const showFanChip = fanCount > 0 && (collapsed || !!onToggleCollapse);
   const fanLabel = collapsed ? `+${fanCount}` : '−';
@@ -275,10 +285,13 @@ export default function FrameCard({
     ? Math.min(badgeWidth(fanLabel), Math.max(0, width - PADDING * 2))
     : 0;
 
-  function handleFanToggle(e: KonvaEventObject<MouseEvent | TouchEvent>) {
-    e.cancelBubble = true;
-    onToggleCollapse?.(frame.id);
-  }
+  const handleFanToggle = useCallback(
+    (e: KonvaEventObject<MouseEvent | TouchEvent>) => {
+      e.cancelBubble = true;
+      onToggleCollapse?.(frame.id);
+    },
+    [onToggleCollapse, frame.id],
+  );
 
   return (
     <Group
@@ -441,3 +454,5 @@ export default function FrameCard({
     </Group>
   );
 }
+
+export default memo(FrameCard);

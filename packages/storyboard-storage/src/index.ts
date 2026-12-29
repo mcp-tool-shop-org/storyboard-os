@@ -10,10 +10,15 @@ export { VERSION } from './version';
 
 export { createProjectStore } from './store';
 
-export { createSingleFlightWriteQueue } from './coalescedWriteQueue';
+export {
+  createSingleFlightWriteQueue,
+  createKeyedSingleFlightWriteQueue,
+} from './coalescedWriteQueue';
 export type {
   SingleFlightWriteQueue,
   SingleFlightWriteQueueMetrics,
+  KeyedSingleFlightWriteQueue,
+  KeyedWriteBatch,
 } from './coalescedWriteQueue';
 
 export {
@@ -45,12 +50,17 @@ export {
 } from './validate';
 
 export {
+  IDB_SCHEMA_VERSION,
+  idbReadStartupState,
+  idbCommitProjectDeltas,
+  idbMigrateToV2,
   idbReadEnvelope,
   idbWriteEnvelope,
   idbReadMeta,
   idbWriteMeta,
   idbDeleteDatabase,
 } from './idb';
+export type { IdbStartupState, IdbMigrateToV2Payload } from './idb';
 
 export type {
   StoredProjectBase,
@@ -61,6 +71,8 @@ export type {
   ProjectValidationResult,
   SoftSanitizeResult,
   StoreEnvelope,
+  StoreHeader,
+  ProjectDelta,
   StoreMeta,
   ProjectPack,
   ProjectPackImportResult,
