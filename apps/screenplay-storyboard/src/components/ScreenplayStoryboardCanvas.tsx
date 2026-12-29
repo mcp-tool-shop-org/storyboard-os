@@ -4,10 +4,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   StoryboardCanvas as KonvaBoard,
-  createDeferredViewSaver,
   type CanvasFrame,
   type ViewportHandle,
-  type ViewState,
 } from '@storyboard-os/canvas';
 import {
   BrandMark,
@@ -15,7 +13,10 @@ import {
   TopologyToolbar,
   ViewControls,
   createBoardViewStorage,
-  isEditableKeyboardTarget,
+  useBoardShortcuts,
+  useEditPanelSession,
+  usePersistedBoardView,
+  type EditPanelSessionControls,
   type TopologyBannerMessage,
   type TopologyOption,
   type TopologyUndoControls,
@@ -51,7 +52,7 @@ import {
 import { sceneFrameHref, sceneHandoffHref } from '../lib/routes';
 import ScreenplayFrameInspector from './ScreenplayFrameInspector';
 import ScreenplayTableReadDrawer from './ScreenplayTableReadDrawer';
-import ScreenplayBeatEditPanel from './projects/ScreenplayBeatEditPanel';
+import ScreenplayBeatEditPanel, { type ScreenplayBeatEditPanelHandle } from './projects/ScreenplayBeatEditPanel';
 
 const screenplayBoardViewStorage = createBoardViewStorage('screenplay-sb');
 
@@ -69,6 +70,9 @@ export type ScreenplaySaveStatus =
 
 interface Props {
   storyboard: Storyboard;
+  boardKey?: string;
+  boardRevision?: number;
+  editSession?: EditPanelSessionControls;
   handoffHref?: string;
   backHref?: string;
   backLabel?: string;
@@ -110,6 +114,9 @@ interface Props {
 
 function ScreenplayStoryboardCanvasInner({
   storyboard,
+  boardKey,
+  boardRevision,
+  editSession: externalEditSession,
   handoffHref: customHandoffHref,
   backHref = '/',
   backLabel = 'Home',
@@ -123,59 +130,87 @@ function ScreenplayStoryboardCanvasInner({
   topology,
 }: Props) {
   const handoffHref = customHandoffHref ?? sceneHandoffHref(storyboard.id);
+  const resolvedBoardKey = boardKey ?? storyboard.id;
   const [selectedFrameId, setSelectedFrameId] = useState<string | null>(null);
   const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
-  const [editingFrameId, setEditingFrameId] = useState<string | null>(null);
   const [showSignals, setShowSignals] = useState(false);
   const [connectArmed, setConnectArmed] = useState(false);
   const [connectFromId, setConnectFromId] = useState<string | null>(null);
   const [connectToId, setConnectToId] = useState<string | null>(null);
-  const [scale, setScale] = useState(1);
+
+  const fallbackEditSession = useEditPanelSession();
+  const editSession = externalEditSession ?? fallbackEditSession;
+  const {
+    editingFrameId,
+    pendingAction,
+    openEdit,
+    setDirty,
+    requestCloseOrAction,
+    confirmDiscard,
+    confirmSave,
+    cancelPendingAction,
+    finishEdit,
+    handleFrameDeleted,
+  } = editSession;
 
   const canvasRef = useRef<ViewportHandle | null>(null);
-  const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
-  if (viewSaverRef.current === null) {
-    viewSaverRef.current = createDeferredViewSaver((id, view) =>
-      screenplayBoardViewStorage.save(id, view),
-    );
-  }
+  const editPanelRef = useRef<ScreenplayBeatEditPanelHandle | null>(null);
+  const selectedFrameIdRef = useRef(selectedFrameId);
+  selectedFrameIdRef.current = selectedFrameId;
+  const selectedConnectionIdRef = useRef(selectedConnectionId);
+  selectedConnectionIdRef.current = selectedConnectionId;
+  const editingFrameIdRef = useRef(editingFrameId);
+  editingFrameIdRef.current = editingFrameId;
+  const pendingActionRef = useRef(pendingAction);
+  pendingActionRef.current = pendingAction;
+  const prevBoardKeyRef = useRef(resolvedBoardKey);
 
-  const handleViewStateChange = useCallback(
-    (v: ViewState) => {
-      setScale(v.scale);
-      viewSaverRef.current!.schedule(storyboard.id, v);
-    },
-    [storyboard.id],
-  );
+  const {
+    initialViewState,
+    autoFit,
+    scale,
+    handleViewStateChange,
+  } = usePersistedBoardView({
+    storage: screenplayBoardViewStorage,
+    boardKey: resolvedBoardKey,
+  });
 
-  useEffect(() => {
-    const saver = viewSaverRef.current!;
-    const flushPending = () => saver.flush();
-    window.addEventListener('pagehide', flushPending);
-    window.addEventListener('beforeunload', flushPending);
-    return () => {
-      window.removeEventListener('pagehide', flushPending);
-      window.removeEventListener('beforeunload', flushPending);
-      saver.flush();
-    };
-  }, [storyboard.id]);
-
-  // `P` toggles Table-Read Signals drawer (yields in inputs/textareas)
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (isEditableKeyboardTarget(e.target) || isEditableKeyboardTarget(document.activeElement)) return;
-      if (e.key.toLowerCase() === 'p') {
-        e.preventDefault();
-        setShowSignals(v => !v);
-        setSelectedFrameId(null);
-        setSelectedConnectionId(null);
-        setEditingFrameId(null);
-      }
-    }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+  const cancelConnectMode = useCallback(() => {
+    setConnectArmed(false);
+    setConnectFromId(null);
+    setConnectToId(null);
   }, []);
+
+  useEffect(() => {
+    if (prevBoardKeyRef.current !== resolvedBoardKey) {
+      prevBoardKeyRef.current = resolvedBoardKey;
+      setSelectedFrameId(null);
+      setSelectedConnectionId(null);
+      cancelConnectMode();
+    }
+  }, [resolvedBoardKey, cancelConnectMode]);
+
+  useEffect(() => {
+    if (
+      editingFrameId !== null &&
+      !storyboard.frames.some(f => f.id === editingFrameId)
+    ) {
+      handleFrameDeleted(editingFrameId);
+    }
+  }, [storyboard.frames, editingFrameId, handleFrameDeleted]);
+
+  const toggleSignals = useCallback(() => {
+    requestCloseOrAction(() => {
+      setShowSignals(v => {
+        const next = !v;
+        if (next) {
+          setSelectedFrameId(null);
+          setSelectedConnectionId(null);
+        }
+        return next;
+      });
+    }, 'Toggle table-read signals');
+  }, [requestCloseOrAction]);
 
   const handleSelectFrame = useCallback(
     (id: string | null) => {
@@ -184,20 +219,90 @@ function ScreenplayStoryboardCanvasInner({
         else if (id !== connectFromId) setConnectToId(id);
         return;
       }
-      setSelectedFrameId(id);
-      setSelectedConnectionId(null);
-      setEditingFrameId(null);
-      if (id) setShowSignals(false);
+      if (id !== null && id === editingFrameIdRef.current) {
+        return;
+      }
+      if (
+        id === null &&
+        selectedFrameIdRef.current === null &&
+        editingFrameIdRef.current === null
+      ) {
+        return;
+      }
+      requestCloseOrAction(
+        () => {
+          setSelectedFrameId(id);
+          setSelectedConnectionId(null);
+          if (id) setShowSignals(false);
+        },
+        id ? 'Select another scene' : 'Close scene editor',
+      );
     },
-    [connectArmed, connectFromId],
+    [connectArmed, connectFromId, requestCloseOrAction],
   );
 
-  const handleSelectConnection = useCallback((id: string | null) => {
-    setSelectedConnectionId(id);
-    setSelectedFrameId(null);
-    setEditingFrameId(null);
-    if (id) setShowSignals(false);
-  }, []);
+  const handleSelectConnection = useCallback(
+    (id: string | null) => {
+      if (id === null && selectedConnectionIdRef.current === null) {
+        return;
+      }
+      requestCloseOrAction(
+        () => {
+          setSelectedConnectionId(id);
+          if (id) {
+            setSelectedFrameId(null);
+            setShowSignals(false);
+          }
+        },
+        id ? 'Select connection' : 'Clear connection selection',
+      );
+    },
+    [requestCloseOrAction],
+  );
+
+  const handleDeleteSelected = useCallback((): boolean => {
+    if (!topology) return false;
+    if (selectedConnectionId) {
+      if (topology.onRemoveConnection(selectedConnectionId)) {
+        setSelectedConnectionId(null);
+      }
+      return true;
+    }
+    if (selectedFrameId) {
+      if (topology.onRemoveFrame(selectedFrameId)) {
+        setSelectedFrameId(null);
+        handleFrameDeleted(selectedFrameId);
+      }
+      return true;
+    }
+    return false;
+  }, [topology, selectedConnectionId, selectedFrameId, handleFrameDeleted]);
+
+  const handleEscapeClear = useCallback(() => {
+    if (pendingActionRef.current !== null) {
+      cancelPendingAction();
+      return;
+    }
+    requestCloseOrAction(() => {
+      setSelectedFrameId(null);
+      setSelectedConnectionId(null);
+      setShowSignals(false);
+    }, 'Close scene editor');
+  }, [cancelPendingAction, requestCloseOrAction]);
+
+  useBoardShortcuts({
+    canvasRef,
+    isEditing: editingFrameId !== null,
+    onCancelConnect: cancelConnectMode,
+    onClearSelection: handleEscapeClear,
+    onDeleteSelected: handleDeleteSelected,
+    extraShortcuts: {
+      p: (e) => {
+        e.preventDefault();
+        toggleSignals();
+      },
+    },
+  });
 
   const readiness = useMemo(() => getScreenplayReadiness(storyboard), [storyboard]);
   const tableRead = useMemo(() => getScreenplayTableReadSignals(storyboard), [storyboard]);
@@ -265,12 +370,7 @@ function ScreenplayStoryboardCanvasInner({
 
         <button
           type="button"
-          onClick={() => {
-            setShowSignals(v => !v);
-            setSelectedFrameId(null);
-            setSelectedConnectionId(null);
-            setEditingFrameId(null);
-          }}
+          onClick={toggleSignals}
           style={{
             fontSize: 10,
             fontWeight: 800,
@@ -331,7 +431,7 @@ function ScreenplayStoryboardCanvasInner({
         >
           <KonvaBoard
             ref={canvasRef}
-            boardKey={storyboard.id}
+            boardKey={resolvedBoardKey}
             frames={canvasFrames}
             connections={storyboard.connections}
             config={SCREENPLAY_CANVAS_CONFIG}
@@ -340,8 +440,9 @@ function ScreenplayStoryboardCanvasInner({
             selectedConnectionId={selectedConnectionId}
             onSelectConnection={handleSelectConnection}
             onFramePositionChange={onFramePositionChange}
+            initialViewState={initialViewState}
+            autoFit={autoFit}
             onViewStateChange={handleViewStateChange}
-            autoFit
           />
 
           <ViewControls canvasRef={canvasRef} scale={scale} />
@@ -364,10 +465,12 @@ function ScreenplayStoryboardCanvasInner({
               connectFromId={connectFromId}
               connectToId={connectToId}
               onArmConnect={armed => {
-                setConnectArmed(armed);
-                if (!armed) {
-                  setConnectFromId(null);
-                  setConnectToId(null);
+                if (armed) {
+                  requestCloseOrAction(() => {
+                    setConnectArmed(true);
+                  }, 'Connect scenes');
+                } else {
+                  cancelConnectMode();
                 }
               }}
               onConnectFromChange={setConnectFromId}
@@ -380,20 +483,17 @@ function ScreenplayStoryboardCanvasInner({
               }
               onAddConnection={topology.onAddConnection}
               onDeleteSelected={() => {
-                if (selectedConnectionId) {
-                  if (topology.onRemoveConnection(selectedConnectionId)) {
-                    setSelectedConnectionId(null);
-                  }
-                  return;
-                }
-                if (selectedFrameId) {
-                  if (topology.onRemoveFrame(selectedFrameId)) {
-                    setSelectedFrameId(null);
-                    setEditingFrameId(null);
-                  }
-                }
+                handleDeleteSelected();
               }}
-              onOpenPatchReview={topology.onOpenPatchReview}
+              onOpenPatchReview={
+                topology.onOpenPatchReview
+                  ? () => {
+                    requestCloseOrAction(() => {
+                      topology.onOpenPatchReview?.();
+                    }, 'Open patch review');
+                  }
+                  : undefined
+              }
               onSavePackToDisk={topology.onSavePackToDisk}
               workspaceWatch={topology.workspaceWatch}
             />
@@ -402,19 +502,30 @@ function ScreenplayStoryboardCanvasInner({
 
         {selectedFrame && editingFrameId === selectedFrame.id && onBeatChange ? (
           <ScreenplayBeatEditPanel
+            ref={editPanelRef}
             frame={selectedFrame}
+            revision={boardRevision}
+            onDirtyChange={setDirty}
+            pendingAction={pendingAction}
+            onConfirmSave={() => {
+              confirmSave(() => editPanelRef.current?.save() ?? false);
+            }}
+            onConfirmDiscard={confirmDiscard}
+            onCancelPendingAction={cancelPendingAction}
             onSave={(basics, content) => {
               onBeatChange(selectedFrame.id, basics, content);
-              setEditingFrameId(null);
+              finishEdit();
             }}
-            onCancel={() => setEditingFrameId(null)}
+            onCancel={() => {
+              requestCloseOrAction(() => {}, 'Close scene editor');
+            }}
           />
         ) : selectedFrame ? (
           <ScreenplayFrameInspector
             frame={selectedFrame}
             frameHref={isStaticReference ? sceneFrameHref(storyboard.id, selectedFrame.id) : undefined}
             onClose={() => setSelectedFrameId(null)}
-            onEditBeat={onBeatChange ? () => setEditingFrameId(selectedFrame.id) : undefined}
+            onEditBeat={onBeatChange ? () => openEdit(selectedFrame.id) : undefined}
             frameProgress={projectProgress?.frames[selectedFrame.id]}
             onProgressChange={
               onProgressChange
@@ -427,8 +538,11 @@ function ScreenplayStoryboardCanvasInner({
             signals={tableRead}
             frames={storyboard.frames}
             onSelectFrame={id => {
-              setSelectedFrameId(id);
-              setShowSignals(false);
+              requestCloseOrAction(() => {
+                setSelectedFrameId(id);
+                setSelectedConnectionId(null);
+                setShowSignals(false);
+              }, 'Select scene');
             }}
             onClose={() => setShowSignals(false)}
           />
