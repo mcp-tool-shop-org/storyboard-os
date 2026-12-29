@@ -22,6 +22,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type {
+  BroadcastChannelLike,
+  ExternalChangeEvent,
   ImportProjectOptions,
   ProjectDelta,
   ProjectPack,
@@ -29,23 +31,63 @@ import type {
   ProjectStoreOptions,
   ReadWarning,
   SoftSanitizeResult,
+  StorageSyncMessage,
   StoreEnvelope,
   StoreHeader,
   StoreImportResult,
   StoredProjectBase,
+  WriteErrorResult,
   WriteResult,
 } from './types';
 import { isQuotaError, isRecord, safeErrorMessage } from './validate';
 import { exportProjectPack, parseProjectPack, serializeProjectPackJson } from './pack';
 import {
+  idbCommitPreHydrationDeltas,
   idbCommitProjectDeltas,
   idbMigrateToV2,
   idbReadEnvelope,
+  idbReadProjectsByIds,
   idbReadStartupState,
+  type IdbProjectsByIdsResult,
 } from './idb';
 import { createKeyedSingleFlightWriteQueue } from './coalescedWriteQueue';
 
 const LEGACY_SCHEMA_VERSION = 0;
+
+let tabIdSequence = 0;
+
+/**
+ * Tracks custom injected `IDBFactory` instances for stores using the default
+ * `globalThis.BroadcastChannel` so isolated in-memory `fake-indexeddb` test
+ * instances sharing a `dbName` never cross-pollinate, while stores sharing the
+ * same `IDBFactory` (and real browser tabs using `globalThis.indexedDB`) sync
+ * seamlessly without altering the BroadcastChannel wire payload.
+ */
+const injectedTabFactories = new Map<string, WeakRef<IDBFactory>>();
+
+type PreHydrationOp<TProject> =
+  | { kind: 'save'; project: TProject }
+  | { kind: 'delete'; id: string };
+
+function parseSyncMessage(data: unknown): StorageSyncMessage | null {
+  if (!isRecord(data)) return null;
+  if (
+    data.type === 'delta' &&
+    typeof data.tabId === 'string' &&
+    data.tabId.length > 0 &&
+    typeof data.dbName === 'string' &&
+    Array.isArray(data.ids) &&
+    data.ids.every((id) => typeof id === 'string')
+  ) {
+    return {
+      type: 'delta',
+      tabId: data.tabId,
+      dbName: data.dbName,
+      ids: data.ids,
+    };
+  }
+  return null;
+}
 
 type ParsedStore =
   | { kind: 'store'; schemaVersion: number; projects: unknown[] }
@@ -87,6 +129,11 @@ function defaultGenerateId(): string {
     return crypto.randomUUID();
   }
   return `proj-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function generateTabId(): string {
+  tabIdSequence += 1;
+  return `${defaultGenerateId()}-${tabIdSequence}`;
 }
 
 function sortMostRecent<TProject extends StoredProjectBase>(projects: TProject[]): TProject[] {
@@ -209,9 +256,18 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     return { projects, quarantinedEntries };
   }
 
-  // ── In-memory cache & keyed single-flight write queue ──────────────────────
+  // ── In-memory cache, pre-hydration guard, cross-tab sync & error surface ───
+  const broadcastChannelName = `storyboard-os:storage:${dbName}`;
+  const tabId = generateTabId();
+  const usingGlobalBroadcast =
+    options.broadcastChannel === undefined && options.createBroadcastChannel === undefined;
+
   let hydrated = false;
+  let activeHydratePromise: Promise<TProject[]> | null = null;
+  let cacheGeneration = 0;
+  let disposed = false;
   let lastReadWarning: ReadWarning | null = null;
+  let lastWriteError: WriteErrorResult | null = null;
   /** Raw unvalidated entries (`null` means the store root is corrupt). */
   let cachedRawEntries: unknown[] | null = [];
   let cachedValidProjects: TProject[] = [];
@@ -222,32 +278,309 @@ export function createProjectStore<TProject extends StoredProjectBase>(
   let persistedHeaderSchemaVersion: number | null = null;
   let headerDirty = false;
   let activeIdbFactory: IDBFactory | null = null;
+  const pendingPreHydrationOps = new Map<string, PreHydrationOp<TProject>>();
+  const localVersionById = new Map<string, number>();
+  const externalChangeListeners = new Set<(event: ExternalChangeEvent<TProject>) => void>();
+  const persistenceErrorListeners = new Set<(error: WriteErrorResult) => void>();
 
-  const idbWriteQueue = createKeyedSingleFlightWriteQueue<ProjectDelta>(async ({ deltas }) => {
-    const factory = activeIdbFactory ?? resolveIndexedDB();
-    if (!factory) {
-      throw new Error('IndexedDB is not available in this environment');
+  let pendingExternalIds = new Set<string>();
+  let latestExternalSourceTabId: string | null = null;
+  let externalSyncPromise: Promise<void> | null = null;
+  let broadcastChannel: BroadcastChannelLike | null = null;
+  let broadcastListenerAttachedViaAddEventListener = false;
+
+  function bumpLocalVersion(id: string): void {
+    localVersionById.set(id, (localVersionById.get(id) ?? 0) + 1);
+  }
+
+  function recordWriteOutcome(result: WriteResult): WriteResult {
+    if (result.ok) {
+      lastWriteError = null;
+      return result;
     }
-    const needsHeaderWrite =
-      !headerPersistedInIdb ||
-      headerDirty ||
-      persistedHeaderSchemaVersion !== cachedEnvelopeSchemaVersion;
-    const headerToWrite: StoreHeader | undefined = needsHeaderWrite
-      ? {
-          layoutVersion: 2,
-          schemaVersion: cachedEnvelopeSchemaVersion,
-          quarantinedEntries: cachedQuarantinedEntries,
+    lastWriteError = result;
+    for (const listener of Array.from(persistenceErrorListeners)) {
+      try {
+        listener(result);
+      } catch {
+        // Never let one failing persistence error listener break storage.
+      }
+    }
+    return result;
+  }
+
+  function notifyExternalChange(sourceTabId: string, ids: string[]): void {
+    if (disposed || externalChangeListeners.size === 0) return;
+    const event: ExternalChangeEvent<TProject> = {
+      dbName,
+      sourceTabId,
+      ids,
+      projects: sortMostRecent(cachedValidProjects),
+    };
+    for (const listener of Array.from(externalChangeListeners)) {
+      try {
+        listener(event);
+      } catch {
+        // Never let one failing external change listener break sync.
+      }
+    }
+  }
+
+  function postSyncMessage(ids: string[]): void {
+    if (disposed || !broadcastChannel || ids.length === 0) return;
+    const msg: StorageSyncMessage = {
+      type: 'delta',
+      tabId,
+      dbName,
+      ids,
+    };
+    try {
+      broadcastChannel.postMessage(msg);
+    } catch {
+      // Never let a closed/unavailable BroadcastChannel break committed writes.
+    }
+  }
+
+  function scheduleExternalSync(sourceTabId: string, ids: string[]): void {
+    if (disposed) return;
+    for (const id of ids) {
+      if (typeof id === 'string' && id.length > 0) {
+        pendingExternalIds.add(id);
+      }
+    }
+    if (pendingExternalIds.size === 0) return;
+    latestExternalSourceTabId = sourceTabId;
+    if (externalSyncPromise === null) {
+      externalSyncPromise = drainExternalSync();
+    }
+  }
+
+  async function drainExternalSync(): Promise<void> {
+    try {
+      while (!disposed && pendingExternalIds.size > 0) {
+        const ids = Array.from(pendingExternalIds);
+        const sourceTabId = latestExternalSourceTabId ?? '';
+        pendingExternalIds = new Set<string>();
+        const gen = cacheGeneration;
+
+        // Wait for local in-flight writes to commit first so external refresh
+        // never overwrites uncommitted local edits.
+        await idbWriteQueue.flush();
+        if (disposed || gen !== cacheGeneration) return;
+
+        const idb = resolveIndexedDB();
+        if (!idb) return;
+
+        if (!hydrated && externalChangeListeners.size === 0) {
+          // Store has not hydrated yet and nobody is subscribed to external changes;
+          // wait for explicit hydrate() so we never flip `hydrated = true` prematurely.
+          continue;
         }
-      : undefined;
 
-    await idbCommitProjectDeltas(factory, dbName, deltas, headerToWrite);
+        const versionSnapshot = new Map<string, number>();
+        for (const id of ids) {
+          versionSnapshot.set(id, localVersionById.get(id) ?? 0);
+        }
 
-    if (headerToWrite) {
-      headerPersistedInIdb = true;
-      persistedHeaderSchemaVersion = headerToWrite.schemaVersion;
-      headerDirty = false;
+        let fetched: IdbProjectsByIdsResult;
+        try {
+          fetched = await idbReadProjectsByIds(idb, dbName, ids);
+        } catch (err) {
+          devWarn('failed to refresh external IndexedDB change', {
+            error: safeErrorMessage(err),
+            ids,
+          });
+          continue;
+        }
+
+        if (disposed || gen !== cacheGeneration) return;
+
+        const parsedHeader = fetched.header !== undefined ? parseStoreHeader(fetched.header) : null;
+        if (
+          fetched.legacyEnvelope !== undefined ||
+          cachedRawEntries === null ||
+          (fetched.header !== undefined &&
+            (!parsedHeader || parsedHeader.schemaVersion !== cachedEnvelopeSchemaVersion))
+        ) {
+          await hydrate();
+          if (disposed || gen !== cacheGeneration) return;
+          notifyExternalChange(sourceTabId, ids);
+          continue;
+        }
+
+        if (parsedHeader) {
+          cachedQuarantinedEntries = parsedHeader.quarantinedEntries;
+          headerPersistedInIdb = true;
+          persistedHeaderSchemaVersion = parsedHeader.schemaVersion;
+        }
+
+        const appliedIds: string[] = [];
+        let nextRaw = cachedRawEntries;
+        let nextValid = cachedValidProjects;
+
+        for (const id of ids) {
+          if ((localVersionById.get(id) ?? 0) !== (versionSnapshot.get(id) ?? 0)) {
+            // A newer local edit occurred on this ID while reading IDB — do not clobber.
+            continue;
+          }
+          const value = fetched.projects.get(id);
+          nextRaw = nextRaw.filter((e) => !isMatchingValidProject(e, id));
+          nextValid = nextValid.filter((p) => p.id !== id);
+
+          if (value !== undefined) {
+            if (isValidProject(value)) {
+              nextRaw = [...nextRaw, value];
+              nextValid = [...nextValid, value];
+            } else {
+              nextRaw = [...nextRaw, value];
+            }
+          }
+          appliedIds.push(id);
+        }
+
+        cachedRawEntries = nextRaw;
+        cachedValidProjects = sortMostRecent(nextValid);
+
+        if (appliedIds.length > 0) {
+          notifyExternalChange(sourceTabId, appliedIds);
+        }
+      }
+    } finally {
+      externalSyncPromise = null;
     }
-  });
+  }
+
+  function handleBroadcastEvent(event: { data: unknown }): void {
+    if (disposed) return;
+    const msg = parseSyncMessage(event?.data);
+    if (!msg || msg.tabId === tabId || msg.dbName !== dbName) return;
+
+    if (usingGlobalBroadcast) {
+      const myFactory = resolveIndexedDB();
+      const senderRef = injectedTabFactories.get(msg.tabId);
+      if (senderRef) {
+        const senderFactory = senderRef.deref();
+        if (!senderFactory) {
+          injectedTabFactories.delete(msg.tabId);
+          return;
+        }
+        if (senderFactory !== myFactory) return;
+      } else if (
+        options.indexedDB != null &&
+        options.indexedDB !==
+          (typeof globalThis !== 'undefined'
+            ? (globalThis as { indexedDB?: unknown }).indexedDB
+            : undefined)
+      ) {
+        return;
+      }
+    }
+
+    scheduleExternalSync(msg.tabId, msg.ids);
+  }
+
+  function initBroadcastChannel(): void {
+    if (options.broadcastChannel !== undefined) {
+      broadcastChannel = options.broadcastChannel;
+    } else if (options.createBroadcastChannel !== undefined) {
+      try {
+        broadcastChannel = options.createBroadcastChannel(broadcastChannelName);
+      } catch (err) {
+        devWarn('failed to create BroadcastChannel from custom factory', {
+          error: safeErrorMessage(err),
+        });
+        broadcastChannel = null;
+      }
+    } else if (
+      typeof globalThis !== 'undefined' &&
+      typeof (globalThis as { BroadcastChannel?: unknown }).BroadcastChannel === 'function'
+    ) {
+      try {
+        const Ctor = (globalThis as unknown as {
+          BroadcastChannel: new (name: string) => BroadcastChannelLike & { unref?: () => void };
+        }).BroadcastChannel;
+        const ch = new Ctor(broadcastChannelName);
+        if (typeof ch.unref === 'function') {
+          ch.unref();
+        }
+        broadcastChannel = ch;
+        if (options.indexedDB != null) {
+          injectedTabFactories.set(tabId, new WeakRef(options.indexedDB));
+        }
+      } catch (err) {
+        devWarn('BroadcastChannel unavailable — cross-tab sync disabled', {
+          error: safeErrorMessage(err),
+        });
+        broadcastChannel = null;
+      }
+    }
+
+    if (broadcastChannel) {
+      if (typeof broadcastChannel.addEventListener === 'function') {
+        broadcastChannel.addEventListener('message', handleBroadcastEvent);
+        broadcastListenerAttachedViaAddEventListener = true;
+      } else {
+        broadcastChannel.onmessage = handleBroadcastEvent;
+        broadcastListenerAttachedViaAddEventListener = false;
+      }
+    }
+  }
+
+  initBroadcastChannel();
+
+  const idbWriteQueue = createKeyedSingleFlightWriteQueue<ProjectDelta>(
+    async ({ deltas }) => {
+      const factory = activeIdbFactory ?? resolveIndexedDB();
+      if (!factory) {
+        throw new Error('IndexedDB is not available in this environment');
+      }
+
+      if (!hydrated) {
+        const fallbackHeader: StoreHeader | undefined = hasPendingLegacyLocalStorage()
+          ? undefined
+          : {
+              layoutVersion: 2,
+              schemaVersion: cachedEnvelopeSchemaVersion,
+              quarantinedEntries: cachedQuarantinedEntries,
+            };
+        const preRes = await idbCommitPreHydrationDeltas(factory, dbName, deltas, fallbackHeader);
+        if (preRes.headerWritten && preRes.headerSchemaVersion !== undefined) {
+          headerPersistedInIdb = true;
+          persistedHeaderSchemaVersion = preRes.headerSchemaVersion;
+          headerDirty = false;
+        }
+        return;
+      }
+
+      const needsHeaderWrite =
+        !headerPersistedInIdb ||
+        headerDirty ||
+        persistedHeaderSchemaVersion !== cachedEnvelopeSchemaVersion;
+      const headerToWrite: StoreHeader | undefined = needsHeaderWrite
+        ? {
+            layoutVersion: 2,
+            schemaVersion: cachedEnvelopeSchemaVersion,
+            quarantinedEntries: cachedQuarantinedEntries,
+          }
+        : undefined;
+
+      await idbCommitProjectDeltas(factory, dbName, deltas, headerToWrite);
+
+      if (headerToWrite) {
+        headerPersistedInIdb = true;
+        persistedHeaderSchemaVersion = headerToWrite.schemaVersion;
+        headerDirty = false;
+      }
+    },
+    {
+      onSettled: ({ deltas }, result) => {
+        recordWriteOutcome(result);
+        if (result.ok) {
+          postSyncMessage(Array.from(deltas.keys()));
+        }
+      },
+    },
+  );
 
   function evaluateParsedStore(
     store: ParsedStore,
@@ -473,21 +806,78 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     };
   }
 
+  function hasPendingLegacyLocalStorage(): boolean {
+    if (!legacyLocalStorageKey) return false;
+    return readLocalStorageRaw().parsed !== 'empty';
+  }
+
   // ── IndexedDB keyed single-flight delta enqueue & single-tx hydration ──────
   function enqueueIdbDelta(factory: IDBFactory, key: string, delta: ProjectDelta): Promise<WriteResult> {
     activeIdbFactory = factory;
     return idbWriteQueue.enqueue(key, delta);
   }
 
-  async function hydrate(): Promise<TProject[]> {
+  async function finalizeHydration(
+    idb: IDBFactory | null,
+    needsRepersistAfterMigration: boolean,
+    gen: number,
+  ): Promise<TProject[]> {
+    if (gen !== cacheGeneration) {
+      return sortMostRecent(cachedValidProjects);
+    }
+
+    const pending = Array.from(pendingPreHydrationOps.entries());
+    pendingPreHydrationOps.clear();
+
+    if (cachedRawEntries === null) {
+      if (pending.length > 0 && lastWriteError?.code !== 'STORE_CORRUPT') {
+        const [id, op] = pending[pending.length - 1];
+        recordWriteOutcome(corruptWriteResult(op.kind === 'save' ? 'save' : 'delete', id));
+      }
+      hydrated = true;
+      return [];
+    }
+
+    const deltasToPersist: Array<{ key: string; delta: ProjectDelta }> = [];
+    for (const [, op] of pending) {
+      if (op.kind === 'save') {
+        const res = applyUpsertToCache(op.project);
+        if (res.ok) {
+          const delta: ProjectDelta = res.incomingValid
+            ? { kind: 'put', id: op.project.id, project: op.project }
+            : { kind: 'delete', id: op.project.id };
+          deltasToPersist.push({ key: op.project.id, delta });
+        }
+      } else {
+        const res = applyDeleteToCache(op.id);
+        if (res.ok) {
+          deltasToPersist.push({ key: op.id, delta: { kind: 'delete', id: op.id } });
+        }
+      }
+    }
+
+    hydrated = true;
+
+    if (idb && needsRepersistAfterMigration && deltasToPersist.length > 0) {
+      for (const item of deltasToPersist) {
+        void enqueueIdbDelta(idb, item.key, item.delta);
+      }
+      await idbWriteQueue.flush();
+    }
+
+    return sortMostRecent(cachedValidProjects);
+  }
+
+  async function runHydrate(gen: number): Promise<TProject[]> {
     // Wait for any in-flight writes before reading back.
     await idbWriteQueue.flush();
+    if (gen !== cacheGeneration) return sortMostRecent(cachedValidProjects);
+
     const idb = resolveIndexedDB();
 
     if (!idb) {
-      const list = readAllFromLocalStorage();
-      hydrated = true;
-      return list;
+      readAllFromLocalStorage();
+      return finalizeHydration(null, false, gen);
     }
 
     lastReadWarning = null;
@@ -500,10 +890,11 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       devWarn('IndexedDB read failed — falling back to localStorage', {
         error: safeErrorMessage(err),
       });
-      const list = readAllFromLocalStorage();
-      hydrated = true;
-      return list;
+      readAllFromLocalStorage();
+      return finalizeHydration(null, false, gen);
     }
+
+    if (gen !== cacheGeneration) return sortMostRecent(cachedValidProjects);
 
     // ── Path 1: Legacy v1 monolithic envelope (or untouched corrupt root) ──
     if (startup.legacyEnvelope !== undefined) {
@@ -528,8 +919,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           cachedCorruptRawBlob = null;
         }
         lastReadWarning = evaluated.warning;
-        hydrated = true;
-        return [];
+        return finalizeHydration(idb, false, gen);
       }
 
       const entriesToStore = evaluated.migratedEntries ?? evaluated.rawEntries;
@@ -568,13 +958,14 @@ export function createProjectStore<TProject extends StoredProjectBase>(
         });
       }
 
+      if (gen !== cacheGeneration) return sortMostRecent(cachedValidProjects);
+
       cachedRawEntries = entriesToStore;
       cachedValidProjects = evaluated.validProjects;
       cachedQuarantinedEntries = quarantinedEntries;
       cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
       lastReadWarning = evaluated.warning;
-      hydrated = true;
-      return evaluated.validProjects;
+      return finalizeHydration(idb, true, gen);
     }
 
     // ── Path 2: Native v2 per-project IndexedDB layout ─────────────────────
@@ -600,8 +991,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           message: 'Saved projects could not be read — the browser storage entry is corrupt.',
           dropped: 0,
         };
-        hydrated = true;
-        return [];
+        return finalizeHydration(idb, false, gen);
       }
 
       const combinedRaw = [...startup.projects, ...header.quarantinedEntries];
@@ -611,7 +1001,9 @@ export function createProjectStore<TProject extends StoredProjectBase>(
         projects: combinedRaw,
       });
 
+      let migratedV2 = false;
       if (evaluated.migratedEntries && header.schemaVersion < currentSchemaVersion) {
+        migratedV2 = true;
         const nextHeader: StoreHeader = {
           layoutVersion: 2,
           schemaVersion: evaluated.schemaVersion,
@@ -637,6 +1029,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
             error: safeErrorMessage(err),
           });
         }
+        if (gen !== cacheGeneration) return sortMostRecent(cachedValidProjects);
         cachedRawEntries = evaluated.migratedEntries;
         cachedQuarantinedEntries = evaluated.quarantinedEntries;
       } else {
@@ -653,8 +1046,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       cachedValidProjects = evaluated.validProjects;
       cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
       lastReadWarning = evaluated.warning;
-      hydrated = true;
-      return evaluated.validProjects;
+      return finalizeHydration(idb, migratedV2, gen);
     }
 
     // ── Path 3: Empty IndexedDB — one-time migration from legacy localStorage ─
@@ -672,8 +1064,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           message: 'Saved projects could not be read — the browser storage entry is corrupt.',
           dropped: 0,
         };
-        hydrated = true;
-        return [];
+        return finalizeHydration(idb, false, gen);
       }
 
       if (legacy.parsed !== 'empty') {
@@ -685,8 +1076,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           cachedQuarantinedEntries = [];
           cachedCorruptRawBlob = legacy.raw;
           lastReadWarning = evaluated.warning;
-          hydrated = true;
-          return [];
+          return finalizeHydration(idb, false, gen);
         }
 
         const entriesToStore = evaluated.migratedEntries ?? evaluated.rawEntries;
@@ -742,15 +1132,33 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           });
         }
 
+        if (gen !== cacheGeneration) return sortMostRecent(cachedValidProjects);
+
         cachedRawEntries = entriesToStore;
         cachedQuarantinedEntries = quarantinedEntries;
         lastReadWarning = evaluated.warning;
-        hydrated = true;
-        return evaluated.validProjects;
+        return finalizeHydration(idb, true, gen);
       }
     }
 
-    // ── Path 4: Empty store ────────────────────────────────────────────────
+    // ── Path 4: Empty store (or pre-hydration projects staged without header) ─
+    if (startup.projects.length > 0) {
+      const evaluated = evaluateParsedStore({
+        kind: 'store',
+        schemaVersion: currentSchemaVersion,
+        projects: startup.projects,
+      });
+      cachedRawEntries = evaluated.rawEntries;
+      cachedValidProjects = evaluated.validProjects;
+      cachedQuarantinedEntries = evaluated.quarantinedEntries;
+      cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
+      headerPersistedInIdb = false;
+      persistedHeaderSchemaVersion = null;
+      headerDirty = true;
+      lastReadWarning = evaluated.warning;
+      return finalizeHydration(idb, false, gen);
+    }
+
     cachedRawEntries = [];
     cachedValidProjects = [];
     cachedQuarantinedEntries = [];
@@ -759,8 +1167,21 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     persistedHeaderSchemaVersion = null;
     headerDirty = false;
     lastReadWarning = null;
-    hydrated = true;
-    return [];
+    return finalizeHydration(idb, false, gen);
+  }
+
+  function hydrate(): Promise<TProject[]> {
+    if (activeHydratePromise !== null) {
+      return activeHydratePromise;
+    }
+    const gen = cacheGeneration;
+    const promise = runHydrate(gen).finally(() => {
+      if (activeHydratePromise === promise) {
+        activeHydratePromise = null;
+      }
+    });
+    activeHydratePromise = promise;
+    return promise;
   }
 
   // ── Public read operations ─────────────────────────────────────────────────
@@ -772,7 +1193,11 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (!hydrated) {
       // Best-effort sync read before hydrate() completes: return cached items
       // if any were written synchronously, otherwise peek localStorage if legacy key exists.
-      if (cachedValidProjects.length > 0 || cachedRawEntries === null) {
+      if (
+        pendingPreHydrationOps.size > 0 ||
+        cachedValidProjects.length > 0 ||
+        cachedRawEntries === null
+      ) {
         return sortMostRecent(cachedValidProjects);
       }
       if (legacyLocalStorageKey) {
@@ -789,6 +1214,52 @@ export function createProjectStore<TProject extends StoredProjectBase>(
 
   function getLastReadWarning(): ReadWarning | null {
     return lastReadWarning;
+  }
+
+  function getLastWriteError(): WriteErrorResult | null {
+    return lastWriteError;
+  }
+
+  function onPersistenceError(listener: (error: WriteErrorResult) => void): () => void {
+    if (disposed) return () => {};
+    persistenceErrorListeners.add(listener);
+    return () => {
+      persistenceErrorListeners.delete(listener);
+    };
+  }
+
+  function onExternalChange(listener: (event: ExternalChangeEvent<TProject>) => void): () => void {
+    if (disposed) return () => {};
+    externalChangeListeners.add(listener);
+    return () => {
+      externalChangeListeners.delete(listener);
+    };
+  }
+
+  function dispose(): void {
+    if (disposed) return;
+    disposed = true;
+    pendingExternalIds.clear();
+    externalChangeListeners.clear();
+    persistenceErrorListeners.clear();
+    injectedTabFactories.delete(tabId);
+    if (broadcastChannel) {
+      try {
+        if (broadcastListenerAttachedViaAddEventListener) {
+          broadcastChannel.removeEventListener?.('message', handleBroadcastEvent);
+        } else {
+          broadcastChannel.onmessage = null;
+        }
+      } catch {
+        // Ignore teardown errors on custom channel stubs.
+      }
+      try {
+        broadcastChannel.close();
+      } catch {
+        // Ignore close errors on already-closed channels.
+      }
+      broadcastChannel = null;
+    }
   }
 
   // ── Shared cache mutation for upsert / delete (ID-first validation) ────────
@@ -846,10 +1317,14 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (!idb) {
       const storage = resolveStorage();
       if (!storage) {
-        return { ok: false, code: 'WRITE_FAILED', message: 'localStorage is not available in this environment' };
+        return recordWriteOutcome({
+          ok: false,
+          code: 'WRITE_FAILED',
+          message: 'localStorage is not available in this environment',
+        });
       }
       const entries = readRawLocalStorageEntries();
-      if (entries === null) return corruptWriteResult('save', project.id);
+      if (entries === null) return recordWriteOutcome(corruptWriteResult('save', project.id));
       const kept = entries.filter((e) => !isMatchingValidProject(e, project.id));
       const nextEntries = [...kept, project];
       const res = writeLocalStorage(nextEntries);
@@ -860,12 +1335,15 @@ export function createProjectStore<TProject extends StoredProjectBase>(
           project,
         ]);
       }
-      return res;
+      return recordWriteOutcome(res);
     }
 
     const updated = applyUpsertToCache(project);
-    if (!updated.ok) return updated.result;
-    hydrated = true;
+    if (!updated.ok) return recordWriteOutcome(updated.result);
+    bumpLocalVersion(project.id);
+    if (!hydrated) {
+      pendingPreHydrationOps.set(project.id, { kind: 'save', project });
+    }
     const delta: ProjectDelta = updated.incomingValid
       ? { kind: 'put', id: project.id, project }
       : { kind: 'delete', id: project.id };
@@ -878,9 +1356,12 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (!idb) {
       return saveProject(project);
     }
+    if (!hydrated) {
+      await hydrate();
+    }
     const updated = applyUpsertToCache(project);
-    if (!updated.ok) return updated.result;
-    hydrated = true;
+    if (!updated.ok) return recordWriteOutcome(updated.result);
+    bumpLocalVersion(project.id);
     const delta: ProjectDelta = updated.incomingValid
       ? { kind: 'put', id: project.id, project }
       : { kind: 'delete', id: project.id };
@@ -892,22 +1373,29 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (!idb) {
       const storage = resolveStorage();
       if (!storage) {
-        return { ok: false, code: 'WRITE_FAILED', message: 'localStorage is not available in this environment' };
+        return recordWriteOutcome({
+          ok: false,
+          code: 'WRITE_FAILED',
+          message: 'localStorage is not available in this environment',
+        });
       }
       const entries = readRawLocalStorageEntries();
-      if (entries === null) return corruptWriteResult('delete', id);
+      if (entries === null) return recordWriteOutcome(corruptWriteResult('delete', id));
       const nextEntries = entries.filter((e) => !isMatchingValidProject(e, id));
       const res = writeLocalStorage(nextEntries);
       if (res.ok) {
         cachedRawEntries = nextEntries;
         cachedValidProjects = cachedValidProjects.filter((p) => p.id !== id);
       }
-      return res;
+      return recordWriteOutcome(res);
     }
 
     const updated = applyDeleteToCache(id);
-    if (!updated.ok) return updated.result;
-    hydrated = true;
+    if (!updated.ok) return recordWriteOutcome(updated.result);
+    bumpLocalVersion(id);
+    if (!hydrated) {
+      pendingPreHydrationOps.set(id, { kind: 'delete', id });
+    }
     void enqueueIdbDelta(idb, id, { kind: 'delete', id });
     return { ok: true };
   }
@@ -917,9 +1405,12 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (!idb) {
       return deleteProject(id);
     }
+    if (!hydrated) {
+      await hydrate();
+    }
     const updated = applyDeleteToCache(id);
-    if (!updated.ok) return updated.result;
-    hydrated = true;
+    if (!updated.ok) return recordWriteOutcome(updated.result);
+    bumpLocalVersion(id);
     return enqueueIdbDelta(idb, id, { kind: 'delete', id });
   }
 
@@ -935,7 +1426,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
         // Ignore storage read failure.
       }
     }
-    if (hydrated && cachedRawEntries !== null && cachedRawEntries.length > 0) {
+    if (cachedRawEntries !== null && cachedRawEntries.length > 0) {
       try {
         return JSON.stringify({
           schemaVersion: cachedEnvelopeSchemaVersion,
@@ -1042,16 +1533,28 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     };
   }
 
+  async function flush(): Promise<void> {
+    while (idbWriteQueue.isInFlight() || externalSyncPromise !== null) {
+      await idbWriteQueue.flush();
+      if (externalSyncPromise !== null) {
+        await externalSyncPromise;
+      }
+    }
+  }
+
   return {
     dbName,
     domain,
     currentSchemaVersion,
     hydrate,
     isHydrated: () => hydrated,
-    flush: () => idbWriteQueue.flush(),
+    flush,
     resetCache: () => {
+      cacheGeneration += 1;
       hydrated = false;
+      activeHydratePromise = null;
       lastReadWarning = null;
+      lastWriteError = null;
       cachedRawEntries = [];
       cachedValidProjects = [];
       cachedQuarantinedEntries = [];
@@ -1061,11 +1564,18 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       persistedHeaderSchemaVersion = null;
       headerDirty = false;
       activeIdbFactory = null;
+      pendingPreHydrationOps.clear();
+      pendingExternalIds.clear();
+      localVersionById.clear();
       idbWriteQueue.reset();
     },
     listProjects,
     getProject,
     getLastReadWarning,
+    getLastWriteError,
+    onPersistenceError,
+    onExternalChange,
+    dispose,
     saveProject,
     saveProjectAsync,
     deleteProject,
