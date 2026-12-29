@@ -4,9 +4,15 @@
 // ─── @storyboard-os/storage — store.ts ────────────────────────────────────────
 //
 // Parameterized project store factory with:
-//   - IndexedDB primary backend (removing ~5 MiB localStorage ceilings)
-//   - Synchronous in-memory cache + single-flight latest-state coalescing async
-//     write queue (zero stale React closures, zero out-of-order overwrites)
+//   - IndexedDB v2 per-project primary backend (each project persisted under its
+//     own key in the `projects` object store; O(1) single-project writes with
+//     automatic lossless migration from v1 monolithic envelopes)
+//   - ID-first cache and localStorage fallback filtering (skips structural
+//     validation for untouched sibling projects while preserving quarantine)
+//   - Synchronous in-memory cache + keyed single-flight coalescing async write
+//     queue (zero stale React closures, zero out-of-order overwrites, per-ID
+//     coalescing with zero setTimeout debounce lag)
+//   - Single-transaction startup hydration (`idbReadStartupState`)
 //   - One-time non-destructive migration from a legacy localStorage key
 //     (leaving the legacy key intact for rollback safety)
 //   - Automatic localStorage fallback when IndexedDB is unavailable
@@ -17,20 +23,27 @@
 
 import type {
   ImportProjectOptions,
+  ProjectDelta,
   ProjectPack,
   ProjectStore,
   ProjectStoreOptions,
   ReadWarning,
   SoftSanitizeResult,
   StoreEnvelope,
+  StoreHeader,
   StoreImportResult,
   StoredProjectBase,
   WriteResult,
 } from './types';
 import { isQuotaError, isRecord, safeErrorMessage } from './validate';
 import { exportProjectPack, parseProjectPack, serializeProjectPackJson } from './pack';
-import { idbReadEnvelope, idbReadMeta, idbWriteEnvelope, idbWriteMeta } from './idb';
-import { createSingleFlightWriteQueue } from './coalescedWriteQueue';
+import {
+  idbCommitProjectDeltas,
+  idbMigrateToV2,
+  idbReadEnvelope,
+  idbReadStartupState,
+} from './idb';
+import { createKeyedSingleFlightWriteQueue } from './coalescedWriteQueue';
 
 const LEGACY_SCHEMA_VERSION = 0;
 
@@ -50,6 +63,23 @@ function parseStoreValue(parsed: unknown): ParsedStore {
     }
   }
   return { kind: 'unreadable' };
+}
+
+function parseStoreHeader(value: unknown): StoreHeader | null {
+  if (!isRecord(value)) return null;
+  if (
+    value.layoutVersion === 2 &&
+    typeof value.schemaVersion === 'number' &&
+    Number.isFinite(value.schemaVersion) &&
+    Array.isArray(value.quarantinedEntries)
+  ) {
+    return {
+      layoutVersion: 2,
+      schemaVersion: value.schemaVersion,
+      quarantinedEntries: value.quarantinedEntries,
+    };
+  }
+  return null;
 }
 
 function defaultGenerateId(): string {
@@ -113,6 +143,16 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     }
   }
 
+  /**
+   * ID-first predicate: checks the project identifier BEFORE running full
+   * structural validation so untouched sibling projects never pay deep
+   * validation cost while corrupt entries sharing `targetId` still fail
+   * `isValidProject` and remain safely quarantined.
+   */
+  function isMatchingValidProject(entry: unknown, targetId: string): boolean {
+    return isRecord(entry) && entry.id === targetId && isValidProject(entry);
+  }
+
   function runMigrationLadder(projects: unknown[], fromVersion: number): unknown[] {
     let data = projects;
     if (migrations) {
@@ -133,21 +173,80 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     return data;
   }
 
-  // ── In-memory cache & serialized write queue ───────────────────────────────
+  /**
+   * Partition a raw entry list into keyed `projects` records and `quarantinedEntries`
+   * for v2 IndexedDB persistence without losing corrupt or newer-schema records.
+   */
+  function partitionEntriesForV2(
+    entries: unknown[],
+    schemaVersion: number,
+  ): {
+    projects: Array<{ id: string; value: unknown }>;
+    quarantinedEntries: unknown[];
+  } {
+    const byId = new Map<string, unknown>();
+    const quarantinedEntries: unknown[] = [];
+
+    if (schemaVersion > currentSchemaVersion) {
+      for (const entry of entries) {
+        if (isRecord(entry) && typeof entry.id === 'string' && entry.id.length > 0 && !byId.has(entry.id)) {
+          byId.set(entry.id, entry);
+        } else {
+          quarantinedEntries.push(entry);
+        }
+      }
+    } else {
+      for (const entry of entries) {
+        if (isValidProject(entry)) {
+          byId.set(entry.id, entry);
+        } else {
+          quarantinedEntries.push(entry);
+        }
+      }
+    }
+
+    const projects = Array.from(byId.entries(), ([id, value]) => ({ id, value }));
+    return { projects, quarantinedEntries };
+  }
+
+  // ── In-memory cache & keyed single-flight write queue ──────────────────────
   let hydrated = false;
   let lastReadWarning: ReadWarning | null = null;
   /** Raw unvalidated entries (`null` means the store root is corrupt). */
   let cachedRawEntries: unknown[] | null = [];
   let cachedValidProjects: TProject[] = [];
+  let cachedQuarantinedEntries: unknown[] = [];
   let cachedEnvelopeSchemaVersion: number = currentSchemaVersion;
   let cachedCorruptRawBlob: string | null = null;
+  let headerPersistedInIdb = false;
+  let persistedHeaderSchemaVersion: number | null = null;
+  let headerDirty = false;
   let activeIdbFactory: IDBFactory | null = null;
-  const idbWriteQueue = createSingleFlightWriteQueue<StoreEnvelope>((envelope) => {
+
+  const idbWriteQueue = createKeyedSingleFlightWriteQueue<ProjectDelta>(async ({ deltas }) => {
     const factory = activeIdbFactory ?? resolveIndexedDB();
     if (!factory) {
-      return Promise.reject(new Error('IndexedDB is not available in this environment'));
+      throw new Error('IndexedDB is not available in this environment');
     }
-    return idbWriteEnvelope(factory, dbName, envelope);
+    const needsHeaderWrite =
+      !headerPersistedInIdb ||
+      headerDirty ||
+      persistedHeaderSchemaVersion !== cachedEnvelopeSchemaVersion;
+    const headerToWrite: StoreHeader | undefined = needsHeaderWrite
+      ? {
+          layoutVersion: 2,
+          schemaVersion: cachedEnvelopeSchemaVersion,
+          quarantinedEntries: cachedQuarantinedEntries,
+        }
+      : undefined;
+
+    await idbCommitProjectDeltas(factory, dbName, deltas, headerToWrite);
+
+    if (headerToWrite) {
+      headerPersistedInIdb = true;
+      persistedHeaderSchemaVersion = headerToWrite.schemaVersion;
+      headerDirty = false;
+    }
   });
 
   function evaluateParsedStore(
@@ -156,6 +255,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
   ): {
     rawEntries: unknown[] | null;
     validProjects: TProject[];
+    quarantinedEntries: unknown[];
     schemaVersion: number;
     warning: ReadWarning | null;
     migratedEntries?: unknown[];
@@ -167,6 +267,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       return {
         rawEntries: null,
         validProjects: [],
+        quarantinedEntries: [],
         schemaVersion: currentSchemaVersion,
         warning: {
           code: 'STORE_UNREADABLE',
@@ -216,6 +317,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       return {
         rawEntries: store.projects,
         validProjects: sortMostRecent(sanitized.map((r) => r.project)),
+        quarantinedEntries: [],
         schemaVersion: store.schemaVersion,
         warning: {
           code: 'NEWER_SCHEMA',
@@ -243,13 +345,22 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       });
     }
 
-    const valid = migrated.filter(isValidProject);
-    const dropped = migrated.length - valid.length;
+    const valid: TProject[] = [];
+    const quarantined: unknown[] = [];
+    for (const entry of migrated) {
+      if (isValidProject(entry)) {
+        valid.push(entry);
+      } else {
+        quarantined.push(entry);
+      }
+    }
+
+    const dropped = quarantined.length;
     let warning: ReadWarning | null = null;
     if (dropped > 0) {
-      const droppedIds = migrated
-        .filter((e) => !isValidProject(e))
-        .map((e) => (isRecord(e) && typeof e.id === 'string' ? e.id : '<no id>'));
+      const droppedIds = quarantined.map((e) =>
+        isRecord(e) && typeof e.id === 'string' ? e.id : '<no id>',
+      );
       devWarn('records dropped during read (failed validation)', {
         dropped,
         ids: droppedIds,
@@ -264,6 +375,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     return {
       rawEntries: store.projects,
       validProjects: sortMostRecent(valid),
+      quarantinedEntries: quarantined,
       schemaVersion: currentSchemaVersion,
       warning,
       migratedEntries: store.schemaVersion < currentSchemaVersion ? migrated : undefined,
@@ -300,12 +412,14 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     if (parsed === 'empty') {
       cachedRawEntries = [];
       cachedValidProjects = [];
+      cachedQuarantinedEntries = [];
       cachedEnvelopeSchemaVersion = currentSchemaVersion;
       return [];
     }
     if (parsed === 'json_error') {
       cachedRawEntries = null;
       cachedValidProjects = [];
+      cachedQuarantinedEntries = [];
       cachedCorruptRawBlob = raw;
       lastReadWarning = {
         code: 'STORE_UNREADABLE',
@@ -318,6 +432,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     const res = evaluateParsedStore(parsed, raw ?? undefined);
     cachedRawEntries = res.rawEntries;
     cachedValidProjects = res.validProjects;
+    cachedQuarantinedEntries = res.quarantinedEntries;
     cachedEnvelopeSchemaVersion = res.schemaVersion;
     if (res.rawEntries === null) cachedCorruptRawBlob = raw;
     lastReadWarning = res.warning;
@@ -358,10 +473,10 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     };
   }
 
-  // ── IndexedDB single-flight write coalescing & hydration ───────────────────
-  function enqueueIdbWrite(factory: IDBFactory, envelope: StoreEnvelope): Promise<WriteResult> {
+  // ── IndexedDB keyed single-flight delta enqueue & single-tx hydration ──────
+  function enqueueIdbDelta(factory: IDBFactory, key: string, delta: ProjectDelta): Promise<WriteResult> {
     activeIdbFactory = factory;
-    return idbWriteQueue.enqueue(envelope);
+    return idbWriteQueue.enqueue(key, delta);
   }
 
   async function hydrate(): Promise<TProject[]> {
@@ -378,11 +493,9 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     lastReadWarning = null;
     cachedCorruptRawBlob = null;
 
-    let storedEnvelope: unknown;
-    let meta;
+    let startup;
     try {
-      storedEnvelope = await idbReadEnvelope(idb, dbName);
-      meta = await idbReadMeta(idb, dbName);
+      startup = await idbReadStartupState(idb, dbName);
     } catch (err) {
       devWarn('IndexedDB read failed — falling back to localStorage', {
         error: safeErrorMessage(err),
@@ -392,14 +505,167 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       return list;
     }
 
-    // One-time zero-data-loss migration from legacy localStorage key.
-    if (storedEnvelope === undefined && !meta?.migratedFromLocalStorage && legacyLocalStorageKey) {
+    // ── Path 1: Legacy v1 monolithic envelope (or untouched corrupt root) ──
+    if (startup.legacyEnvelope !== undefined) {
+      const parsed = parseStoreValue(startup.legacyEnvelope);
+      const evaluated = evaluateParsedStore(
+        parsed,
+        typeof startup.legacyEnvelope === 'string' ? startup.legacyEnvelope : undefined,
+      );
+      if (evaluated.rawEntries === null) {
+        cachedRawEntries = null;
+        cachedValidProjects = [];
+        cachedQuarantinedEntries = [];
+        cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
+        headerPersistedInIdb = false;
+        persistedHeaderSchemaVersion = null;
+        headerDirty = false;
+        try {
+          cachedCorruptRawBlob = typeof startup.legacyEnvelope === 'string'
+            ? startup.legacyEnvelope
+            : JSON.stringify(startup.legacyEnvelope);
+        } catch {
+          cachedCorruptRawBlob = null;
+        }
+        lastReadWarning = evaluated.warning;
+        hydrated = true;
+        return [];
+      }
+
+      const entriesToStore = evaluated.migratedEntries ?? evaluated.rawEntries;
+      const { projects, quarantinedEntries } =
+        evaluated.schemaVersion > currentSchemaVersion
+          ? partitionEntriesForV2(entriesToStore, evaluated.schemaVersion)
+          : {
+              projects: Array.from(
+                new Map(evaluated.validProjects.map((p) => [p.id, p as unknown])).entries(),
+                ([id, value]) => ({ id, value }),
+              ),
+              quarantinedEntries: evaluated.quarantinedEntries,
+            };
+
+      const v2Header: StoreHeader = {
+        layoutVersion: 2,
+        schemaVersion: evaluated.schemaVersion,
+        quarantinedEntries,
+      };
+
+      try {
+        await idbMigrateToV2(idb, dbName, {
+          header: v2Header,
+          projects,
+          deleteLegacyEnvelope: true,
+        });
+        headerPersistedInIdb = true;
+        persistedHeaderSchemaVersion = v2Header.schemaVersion;
+        headerDirty = false;
+      } catch (err) {
+        headerPersistedInIdb = false;
+        persistedHeaderSchemaVersion = null;
+        headerDirty = true;
+        devWarn('failed to migrate v1 IndexedDB envelope to per-project v2 store', {
+          error: safeErrorMessage(err),
+        });
+      }
+
+      cachedRawEntries = entriesToStore;
+      cachedValidProjects = evaluated.validProjects;
+      cachedQuarantinedEntries = quarantinedEntries;
+      cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
+      lastReadWarning = evaluated.warning;
+      hydrated = true;
+      return evaluated.validProjects;
+    }
+
+    // ── Path 2: Native v2 per-project IndexedDB layout ─────────────────────
+    if (startup.header !== undefined) {
+      const header = parseStoreHeader(startup.header);
+      if (!header) {
+        cachedRawEntries = null;
+        cachedValidProjects = [];
+        cachedQuarantinedEntries = [];
+        cachedEnvelopeSchemaVersion = currentSchemaVersion;
+        headerPersistedInIdb = false;
+        persistedHeaderSchemaVersion = null;
+        headerDirty = false;
+        try {
+          cachedCorruptRawBlob = typeof startup.header === 'string'
+            ? startup.header
+            : JSON.stringify(startup.header);
+        } catch {
+          cachedCorruptRawBlob = null;
+        }
+        lastReadWarning = {
+          code: 'STORE_UNREADABLE',
+          message: 'Saved projects could not be read — the browser storage entry is corrupt.',
+          dropped: 0,
+        };
+        hydrated = true;
+        return [];
+      }
+
+      const combinedRaw = [...startup.projects, ...header.quarantinedEntries];
+      const evaluated = evaluateParsedStore({
+        kind: 'store',
+        schemaVersion: header.schemaVersion,
+        projects: combinedRaw,
+      });
+
+      if (evaluated.migratedEntries && header.schemaVersion < currentSchemaVersion) {
+        const nextHeader: StoreHeader = {
+          layoutVersion: 2,
+          schemaVersion: evaluated.schemaVersion,
+          quarantinedEntries: evaluated.quarantinedEntries,
+        };
+        const migratedProjects = Array.from(
+          new Map(evaluated.validProjects.map((p) => [p.id, p as unknown])).entries(),
+          ([id, value]) => ({ id, value }),
+        );
+        try {
+          await idbMigrateToV2(idb, dbName, {
+            header: nextHeader,
+            projects: migratedProjects,
+          });
+          headerPersistedInIdb = true;
+          persistedHeaderSchemaVersion = nextHeader.schemaVersion;
+          headerDirty = false;
+        } catch (err) {
+          headerPersistedInIdb = true;
+          persistedHeaderSchemaVersion = header.schemaVersion;
+          headerDirty = true;
+          devWarn('failed to persist migrated v2 projects to IndexedDB', {
+            error: safeErrorMessage(err),
+          });
+        }
+        cachedRawEntries = evaluated.migratedEntries;
+        cachedQuarantinedEntries = evaluated.quarantinedEntries;
+      } else {
+        headerPersistedInIdb = true;
+        persistedHeaderSchemaVersion = header.schemaVersion;
+        headerDirty = false;
+        cachedRawEntries = evaluated.rawEntries;
+        cachedQuarantinedEntries =
+          header.schemaVersion > currentSchemaVersion
+            ? header.quarantinedEntries
+            : evaluated.quarantinedEntries;
+      }
+
+      cachedValidProjects = evaluated.validProjects;
+      cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
+      lastReadWarning = evaluated.warning;
+      hydrated = true;
+      return evaluated.validProjects;
+    }
+
+    // ── Path 3: Empty IndexedDB — one-time migration from legacy localStorage ─
+    if (!startup.meta?.migratedFromLocalStorage && legacyLocalStorageKey) {
       const storage = resolveStorage();
       const legacy = readLocalStorageRaw();
 
       if (legacy.parsed === 'json_error') {
         cachedRawEntries = null;
         cachedValidProjects = [];
+        cachedQuarantinedEntries = [];
         cachedCorruptRawBlob = legacy.raw;
         lastReadWarning = {
           code: 'STORE_UNREADABLE',
@@ -416,26 +682,45 @@ export function createProjectStore<TProject extends StoredProjectBase>(
         cachedValidProjects = evaluated.validProjects;
         cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
         if (evaluated.rawEntries === null) {
+          cachedQuarantinedEntries = [];
           cachedCorruptRawBlob = legacy.raw;
           lastReadWarning = evaluated.warning;
           hydrated = true;
           return [];
         }
 
-        // Persist the migrated envelope into IndexedDB while keeping the
-        // legacy localStorage key intact for rollback safety.
-        const envelopeToWrite: StoreEnvelope = {
+        const entriesToStore = evaluated.migratedEntries ?? evaluated.rawEntries;
+        const { projects, quarantinedEntries } =
+          evaluated.schemaVersion > currentSchemaVersion
+            ? partitionEntriesForV2(entriesToStore, evaluated.schemaVersion)
+            : {
+                projects: Array.from(
+                  new Map(evaluated.validProjects.map((p) => [p.id, p as unknown])).entries(),
+                  ([id, value]) => ({ id, value }),
+                ),
+                quarantinedEntries: evaluated.quarantinedEntries,
+              };
+
+        const migratedAt = new Date().toISOString();
+        const v2Header: StoreHeader = {
+          layoutVersion: 2,
           schemaVersion: evaluated.schemaVersion,
-          projects: evaluated.migratedEntries ?? evaluated.rawEntries,
+          quarantinedEntries,
         };
+
         try {
-          await idbWriteEnvelope(idb, dbName, envelopeToWrite);
-          const migratedAt = new Date().toISOString();
-          await idbWriteMeta(idb, dbName, {
-            migratedFromLocalStorage: true,
-            migratedAt,
-            legacyKey: legacyLocalStorageKey,
+          await idbMigrateToV2(idb, dbName, {
+            header: v2Header,
+            projects,
+            meta: {
+              migratedFromLocalStorage: true,
+              migratedAt,
+              legacyKey: legacyLocalStorageKey,
+            },
           });
+          headerPersistedInIdb = true;
+          persistedHeaderSchemaVersion = v2Header.schemaVersion;
+          headerDirty = false;
           if (storage) {
             try {
               storage.setItem(migratedMarkerKey, migratedAt);
@@ -449,47 +734,33 @@ export function createProjectStore<TProject extends StoredProjectBase>(
             projectCount: evaluated.validProjects.length,
           });
         } catch (err) {
+          headerPersistedInIdb = false;
+          persistedHeaderSchemaVersion = null;
+          headerDirty = true;
           devWarn('failed to write migrated store to IndexedDB', {
             error: safeErrorMessage(err),
           });
         }
 
-        cachedRawEntries = envelopeToWrite.projects;
+        cachedRawEntries = entriesToStore;
+        cachedQuarantinedEntries = quarantinedEntries;
         lastReadWarning = evaluated.warning;
         hydrated = true;
         return evaluated.validProjects;
       }
     }
 
-    if (storedEnvelope === undefined) {
-      cachedRawEntries = [];
-      cachedValidProjects = [];
-      cachedEnvelopeSchemaVersion = currentSchemaVersion;
-      lastReadWarning = null;
-      hydrated = true;
-      return [];
-    }
-
-    const parsed = parseStoreValue(storedEnvelope);
-    const evaluated = evaluateParsedStore(
-      parsed,
-      typeof storedEnvelope === 'string' ? storedEnvelope : undefined,
-    );
-    cachedRawEntries = evaluated.rawEntries;
-    cachedValidProjects = evaluated.validProjects;
-    cachedEnvelopeSchemaVersion = evaluated.schemaVersion;
-    if (evaluated.rawEntries === null) {
-      try {
-        cachedCorruptRawBlob = typeof storedEnvelope === 'string'
-          ? storedEnvelope
-          : JSON.stringify(storedEnvelope);
-      } catch {
-        cachedCorruptRawBlob = null;
-      }
-    }
-    lastReadWarning = evaluated.warning;
+    // ── Path 4: Empty store ────────────────────────────────────────────────
+    cachedRawEntries = [];
+    cachedValidProjects = [];
+    cachedQuarantinedEntries = [];
+    cachedEnvelopeSchemaVersion = currentSchemaVersion;
+    headerPersistedInIdb = false;
+    persistedHeaderSchemaVersion = null;
+    headerDirty = false;
+    lastReadWarning = null;
     hydrated = true;
-    return evaluated.validProjects;
+    return [];
   }
 
   // ── Public read operations ─────────────────────────────────────────────────
@@ -520,34 +791,40 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     return lastReadWarning;
   }
 
-  // ── Shared cache mutation for upsert / delete ──────────────────────────────
+  // ── Shared cache mutation for upsert / delete (ID-first validation) ────────
   function applyUpsertToCache(project: TProject):
-    | { ok: true; nextEntries: unknown[] }
+    | { ok: true; incomingValid: boolean }
     | { ok: false; result: WriteResult } {
     if (cachedRawEntries === null) {
       return { ok: false, result: corruptWriteResult('save', project.id) };
     }
-    const kept = cachedRawEntries.filter((e) => !(isValidProject(e) && e.id === project.id));
+    const kept = cachedRawEntries.filter((e) => !isMatchingValidProject(e, project.id));
     const nextEntries = [...kept, project];
     cachedRawEntries = nextEntries;
     cachedEnvelopeSchemaVersion = currentSchemaVersion;
     const nextValid = cachedValidProjects.filter((p) => p.id !== project.id);
-    if (isValidProject(project)) nextValid.push(project);
+    const incomingValid = isValidProject(project);
+    if (incomingValid) {
+      nextValid.push(project);
+    } else {
+      cachedQuarantinedEntries = [...cachedQuarantinedEntries, project];
+      headerDirty = true;
+    }
     cachedValidProjects = sortMostRecent(nextValid);
-    return { ok: true, nextEntries };
+    return { ok: true, incomingValid };
   }
 
   function applyDeleteToCache(id: string):
-    | { ok: true; nextEntries: unknown[] }
+    | { ok: true }
     | { ok: false; result: WriteResult } {
     if (cachedRawEntries === null) {
       return { ok: false, result: corruptWriteResult('delete', id) };
     }
-    const nextEntries = cachedRawEntries.filter((e) => !(isValidProject(e) && e.id === id));
+    const nextEntries = cachedRawEntries.filter((e) => !isMatchingValidProject(e, id));
     cachedRawEntries = nextEntries;
     cachedEnvelopeSchemaVersion = currentSchemaVersion;
     cachedValidProjects = cachedValidProjects.filter((p) => p.id !== id);
-    return { ok: true, nextEntries };
+    return { ok: true };
   }
 
   // ── Sync localStorage write helpers (preserve exact AP-003 / F-956fcb6d contract) ─
@@ -573,7 +850,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       }
       const entries = readRawLocalStorageEntries();
       if (entries === null) return corruptWriteResult('save', project.id);
-      const kept = entries.filter((e) => !(isValidProject(e) && e.id === project.id));
+      const kept = entries.filter((e) => !isMatchingValidProject(e, project.id));
       const nextEntries = [...kept, project];
       const res = writeLocalStorage(nextEntries);
       if (res.ok) {
@@ -589,10 +866,10 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     const updated = applyUpsertToCache(project);
     if (!updated.ok) return updated.result;
     hydrated = true;
-    void enqueueIdbWrite(idb, {
-      schemaVersion: currentSchemaVersion,
-      projects: updated.nextEntries,
-    });
+    const delta: ProjectDelta = updated.incomingValid
+      ? { kind: 'put', id: project.id, project }
+      : { kind: 'delete', id: project.id };
+    void enqueueIdbDelta(idb, project.id, delta);
     return { ok: true };
   }
 
@@ -604,10 +881,10 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     const updated = applyUpsertToCache(project);
     if (!updated.ok) return updated.result;
     hydrated = true;
-    return enqueueIdbWrite(idb, {
-      schemaVersion: currentSchemaVersion,
-      projects: updated.nextEntries,
-    });
+    const delta: ProjectDelta = updated.incomingValid
+      ? { kind: 'put', id: project.id, project }
+      : { kind: 'delete', id: project.id };
+    return enqueueIdbDelta(idb, project.id, delta);
   }
 
   function deleteProject(id: string): WriteResult {
@@ -619,7 +896,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       }
       const entries = readRawLocalStorageEntries();
       if (entries === null) return corruptWriteResult('delete', id);
-      const nextEntries = entries.filter((e) => !(isValidProject(e) && e.id === id));
+      const nextEntries = entries.filter((e) => !isMatchingValidProject(e, id));
       const res = writeLocalStorage(nextEntries);
       if (res.ok) {
         cachedRawEntries = nextEntries;
@@ -631,10 +908,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     const updated = applyDeleteToCache(id);
     if (!updated.ok) return updated.result;
     hydrated = true;
-    void enqueueIdbWrite(idb, {
-      schemaVersion: currentSchemaVersion,
-      projects: updated.nextEntries,
-    });
+    void enqueueIdbDelta(idb, id, { kind: 'delete', id });
     return { ok: true };
   }
 
@@ -646,10 +920,7 @@ export function createProjectStore<TProject extends StoredProjectBase>(
     const updated = applyDeleteToCache(id);
     if (!updated.ok) return updated.result;
     hydrated = true;
-    return enqueueIdbWrite(idb, {
-      schemaVersion: currentSchemaVersion,
-      projects: updated.nextEntries,
-    });
+    return enqueueIdbDelta(idb, id, { kind: 'delete', id });
   }
 
   // ── Raw recovery blobs ─────────────────────────────────────────────────────
@@ -783,8 +1054,12 @@ export function createProjectStore<TProject extends StoredProjectBase>(
       lastReadWarning = null;
       cachedRawEntries = [];
       cachedValidProjects = [];
+      cachedQuarantinedEntries = [];
       cachedEnvelopeSchemaVersion = currentSchemaVersion;
       cachedCorruptRawBlob = null;
+      headerPersistedInIdb = false;
+      persistedHeaderSchemaVersion = null;
+      headerDirty = false;
       activeIdbFactory = null;
       idbWriteQueue.reset();
     },

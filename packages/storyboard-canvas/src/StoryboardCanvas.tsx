@@ -51,6 +51,10 @@ import {
   zoomAtPoint,
   zoomFromCenter,
 } from './viewport';
+import {
+  createRafViewStateNotifier,
+  type RafViewStateNotifier,
+} from './viewSync';
 import ConnectionLayer from './ConnectionLayer';
 import FrameCard from './FrameCard';
 import AccessibleFrameList from './AccessibleFrameList';
@@ -179,7 +183,8 @@ const SR_ONLY_STYLE: React.CSSProperties = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
+const StoryboardCanvas = React.memo(
+  React.forwardRef<ViewportHandle, Props>(
   function StoryboardCanvas(
     {
       frames,
@@ -208,15 +213,28 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
       ),
     );
 
-    // viewState is the React-side mirror of the Stage's actual transform.
-    // It is always in sync — updated immediately after every applyView call.
-    const [viewState, setViewState] = useState<ViewState>(DEFAULT_VIEW_STATE);
+    // Imperative ref mirror of the Stage's actual transform (never triggers
+    // React re-renders during wheel pan/zoom; read synchronously by getScale()).
+    const viewStateRef = useRef<ViewState>(DEFAULT_VIEW_STATE);
 
     const [containerSize, setContainerSize] = useState({ width: 1200, height: 800 });
 
     // ── Refs ───────────────────────────────────────────────────────────────
     const containerRef = useRef<HTMLDivElement>(null);
     const stageRef     = useRef<Konva.Stage>(null);
+
+    const onViewStateChangeRef = useRef(onViewStateChange);
+    onViewStateChangeRef.current = onViewStateChange;
+
+    const viewNotifierRef = useRef<RafViewStateNotifier | null>(null);
+    if (viewNotifierRef.current === null) {
+      viewNotifierRef.current = createRafViewStateNotifier((v) => {
+        onViewStateChangeRef.current?.(v);
+      });
+    }
+
+    const selectedFrameIdRef = useRef(selectedFrameId);
+    selectedFrameIdRef.current = selectedFrameId;
 
     // Pan tracking (manually managed — NOT Stage.draggable)
     const isPanning  = useRef(false);
@@ -256,6 +274,7 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
 
       if (swapped) {
         hasFitted.current = false;
+        viewNotifierRef.current?.cancel();
         setBoardSwapSeq(n => n + 1);
       }
 
@@ -288,6 +307,11 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
     const collapsedSet = useMemo(
       () => new Set(collapsedIds ?? []),
       [collapsedIds],
+    );
+
+    const framesById = useMemo(
+      () => new Map(frames.map(f => [f.id, f])),
+      [frames],
     );
 
     // ── Duplicate frame id warning (F-CV-006) ──────────────────────────────
@@ -334,21 +358,32 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
     }, [connections]);
 
     // ── Imperative apply ───────────────────────────────────────────────────
-    // All viewport changes go through here. Imperatively sets the Konva Stage
-    // (immediate visual update) and mirrors into React state (for controls display).
-    const applyView = useCallback(
-      (v: ViewState) => {
-        const stage = stageRef.current;
-        if (stage) {
-          stage.scale({ x: v.scale, y: v.scale });
-          stage.position({ x: v.x, y: v.y });
-          stage.batchDraw();
-        }
-        setViewState(v);
-        onViewStateChange?.(v);
-      },
-      [onViewStateChange],
-    );
+    // Discrete viewport changes (fit, reset, zoomIn, zoomOut, center, autoFit)
+    // apply imperatively to the Konva Stage and notify parent immediately.
+    const applyView = useCallback((v: ViewState) => {
+      const stage = stageRef.current;
+      if (stage) {
+        stage.scale({ x: v.scale, y: v.scale });
+        stage.position({ x: v.x, y: v.y });
+        stage.batchDraw();
+      }
+      viewStateRef.current = v;
+      viewNotifierRef.current!.emitNow(v);
+    }, []);
+
+    // Flush pending rAF view sync before page unload; cancel on unmount so
+    // detached callbacks never fire after navigation.
+    useEffect(() => {
+      const notifier = viewNotifierRef.current!;
+      const handleUnload = () => notifier.flush();
+      window.addEventListener('pagehide', handleUnload);
+      window.addEventListener('beforeunload', handleUnload);
+      return () => {
+        window.removeEventListener('pagehide', handleUnload);
+        window.removeEventListener('beforeunload', handleUnload);
+        notifier.cancel();
+      };
+    }, []);
 
     // ── Container sizing ───────────────────────────────────────────────────
     useEffect(() => {
@@ -444,7 +479,7 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
         applyView(fitViewToFrames(rects, containerSize.width, containerSize.height).view);
       },
       getScale() {
-        return stageRef.current?.scaleX() ?? viewState.scale;
+        return stageRef.current?.scaleX() ?? viewStateRef.current.scale;
       },
     }));
 
@@ -457,13 +492,13 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
     // for a listbox. Deselect is available via Escape (app-owned).
     const activateFrameById = useCallback(
       (id: string) => {
-        const frame = frames.find(f => f.id === id);
+        const frame = framesById.get(id);
         if (!frame) return;
         onSelectConnection?.(null);
         onSelectFrame?.(id);
         centerViewOnFrame(frame);
       },
-      [frames, onSelectFrame, onSelectConnection, centerViewOnFrame],
+      [framesById, onSelectFrame, onSelectConnection, centerViewOnFrame],
     );
 
     // ── Mouse pan ──────────────────────────────────────────────────────────
@@ -518,51 +553,54 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
         if (!stage) return;
         stage.container().style.cursor = '';
 
-        // Sync React state after pan ends
+        // Sync parent immediately after mouse pan ends
         const newView: ViewState = {
           scale: stage.scaleX(),
           x: stage.x(),
           y: stage.y(),
         };
-        setViewState(newView);
-        onViewStateChange?.(newView);
+        viewStateRef.current = newView;
+        viewNotifierRef.current!.emitNow(newView);
       }
 
       window.addEventListener('mouseup', handleWindowMouseUp);
       return () => window.removeEventListener('mouseup', handleWindowMouseUp);
-    }, [onViewStateChange]);
+    }, []);
 
     // ── Wheel handler ──────────────────────────────────────────────────────
     // Ctrl/Cmd + wheel → zoom at cursor
     // Plain scroll      → pan (natural trackpad two-finger scroll)
-    const handleWheel = useCallback(
-      (e: Konva.KonvaEventObject<WheelEvent>) => {
-        e.evt.preventDefault();
-        const stage = stageRef.current;
-        if (!stage) return;
+    // Konva Stage transforms apply immediately; parent `onViewStateChange` is
+    // coalesced via requestAnimationFrame with zero internal React re-renders.
+    const handleWheel = useCallback((e: Konva.KonvaEventObject<WheelEvent>) => {
+      e.evt.preventDefault();
+      const stage = stageRef.current;
+      if (!stage) return;
 
-        const cur: ViewState = { scale: stage.scaleX(), x: stage.x(), y: stage.y() };
+      const cur: ViewState = { scale: stage.scaleX(), x: stage.x(), y: stage.y() };
 
-        if (e.evt.ctrlKey || e.evt.metaKey) {
-          // Zoom at cursor
-          const pointer = stage.getPointerPosition();
-          if (!pointer) return;
-          const factor = e.evt.deltaY < 0 ? WHEEL_ZOOM_FACTOR : 1 / WHEEL_ZOOM_FACTOR;
-          applyView(zoomAtPoint(cur, pointer.x, pointer.y, factor));
-        } else {
-          // Pan — treat deltaX/Y as pixel offsets
-          const newX = stage.x() - e.evt.deltaX;
-          const newY = stage.y() - e.evt.deltaY;
-          stage.position({ x: newX, y: newY });
-          stage.batchDraw();
-          // Mirror to React state (debounced naturally by browser's scroll coalescing)
-          const newView: ViewState = { scale: cur.scale, x: newX, y: newY };
-          setViewState(newView);
-          onViewStateChange?.(newView);
-        }
-      },
-      [applyView, onViewStateChange],
-    );
+      if (e.evt.ctrlKey || e.evt.metaKey) {
+        // Zoom at cursor
+        const pointer = stage.getPointerPosition();
+        if (!pointer) return;
+        const factor = e.evt.deltaY < 0 ? WHEEL_ZOOM_FACTOR : 1 / WHEEL_ZOOM_FACTOR;
+        const nextView = zoomAtPoint(cur, pointer.x, pointer.y, factor);
+        stage.scale({ x: nextView.scale, y: nextView.scale });
+        stage.position({ x: nextView.x, y: nextView.y });
+        stage.batchDraw();
+        viewStateRef.current = nextView;
+        viewNotifierRef.current!.schedule(nextView);
+      } else {
+        // Pan — treat deltaX/Y as pixel offsets
+        const newX = stage.x() - e.evt.deltaX;
+        const newY = stage.y() - e.evt.deltaY;
+        stage.position({ x: newX, y: newY });
+        stage.batchDraw();
+        const nextView: ViewState = { scale: cur.scale, x: newX, y: newY };
+        viewStateRef.current = nextView;
+        viewNotifierRef.current!.schedule(nextView);
+      }
+    }, []);
 
     // ── Stage click (deselect on background click) ─────────────────────────
     // Shared by onClick (mouse) and onTap (touch). konva 10 / react-konva 19
@@ -588,9 +626,9 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
     const handleSelectFrame = useCallback(
       (id: string) => {
         onSelectConnection?.(null);
-        onSelectFrame?.(selectedFrameId === id ? null : id);
+        onSelectFrame?.(selectedFrameIdRef.current === id ? null : id);
       },
-      [onSelectFrame, onSelectConnection, selectedFrameId],
+      [onSelectFrame, onSelectConnection],
     );
 
     const handleSelectConnection = useCallback(
@@ -755,6 +793,7 @@ const StoryboardCanvas = React.forwardRef<ViewportHandle, Props>(
       </div>
     );
   },
+  ),
 );
 
 export default StoryboardCanvas;

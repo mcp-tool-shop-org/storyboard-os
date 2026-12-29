@@ -4,8 +4,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   StoryboardCanvas as KonvaBoard,
+  createDeferredViewSaver,
   type CanvasFrame,
   type ViewportHandle,
+  type ViewState,
 } from '@storyboard-os/canvas';
 import {
   BrandMark,
@@ -131,6 +133,32 @@ function ScreenplayStoryboardCanvasInner({
   const [scale, setScale] = useState(1);
 
   const canvasRef = useRef<ViewportHandle | null>(null);
+  const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
+  if (viewSaverRef.current === null) {
+    viewSaverRef.current = createDeferredViewSaver((id, view) =>
+      screenplayBoardViewStorage.save(id, view),
+    );
+  }
+
+  const handleViewStateChange = useCallback(
+    (v: ViewState) => {
+      setScale(v.scale);
+      viewSaverRef.current!.schedule(storyboard.id, v);
+    },
+    [storyboard.id],
+  );
+
+  useEffect(() => {
+    const saver = viewSaverRef.current!;
+    const flushPending = () => saver.flush();
+    window.addEventListener('pagehide', flushPending);
+    window.addEventListener('beforeunload', flushPending);
+    return () => {
+      window.removeEventListener('pagehide', flushPending);
+      window.removeEventListener('beforeunload', flushPending);
+      saver.flush();
+    };
+  }, [storyboard.id]);
 
   // `P` toggles Table-Read Signals drawer (yields in inputs/textareas)
   useEffect(() => {
@@ -312,10 +340,7 @@ function ScreenplayStoryboardCanvasInner({
             selectedConnectionId={selectedConnectionId}
             onSelectConnection={handleSelectConnection}
             onFramePositionChange={onFramePositionChange}
-            onViewStateChange={v => {
-              setScale(v.scale);
-              screenplayBoardViewStorage.save(storyboard.id, v);
-            }}
+            onViewStateChange={handleViewStateChange}
             autoFit
           />
 

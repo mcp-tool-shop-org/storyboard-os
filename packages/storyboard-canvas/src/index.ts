@@ -67,4 +67,17 @@ export {
   clampBadgeText,
   MAX_BADGE_TEXT_LENGTH,
   resolveFrameBadges,
+  accessibleConnectionName,
 } from './frameText';
+export type { FrameLookup } from './frameText';
+
+export {
+  DEFAULT_VIEW_SAVE_DELAY_MS,
+  createRafViewStateNotifier,
+  createDeferredViewSaver,
+} from './viewSync';
+export type {
+  RafViewStateNotifier,
+  RafViewStateNotifierOptions,
+  DeferredViewSaver,
+} from './viewSync';

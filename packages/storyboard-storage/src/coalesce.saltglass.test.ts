@@ -85,8 +85,8 @@ function createTimedIdbStub(options: {
   writeLatencyMs: number;
   shouldThrowOnPut?: (key: string, value: unknown, writeIndex: number) => Error | null;
 }) {
-  const databases = new Map<string, Map<string, unknown>>();
-  const committedEnvelopes: StoreEnvelope[] = [];
+  const databases = new Map<string, Map<string, Map<string, unknown>>>();
+  const committedProjects: SaltglassProject[] = [];
   let readwriteTransactions = 0;
   let activeReadwrites = 0;
   let maxConcurrentReadwrites = 0;
@@ -95,64 +95,137 @@ function createTimedIdbStub(options: {
     open(dbName: string) {
       const openReq: Record<string, unknown> = {};
       queueMicrotask(() => {
-        let storeMap = databases.get(dbName);
-        const isNew = !storeMap;
-        if (!storeMap) {
-          storeMap = new Map<string, unknown>();
-          databases.set(dbName, storeMap);
+        let stores = databases.get(dbName);
+        const isNew = !stores;
+        if (!stores) {
+          stores = new Map<string, Map<string, unknown>>();
+          databases.set(dbName, stores);
         }
-        const names = new Set<string>(isNew ? [] : ['store']);
         const db = {
           objectStoreNames: {
-            contains: (n: string) => names.has(n),
+            contains: (n: string) => stores!.has(n),
           },
           createObjectStore: (n: string) => {
-            names.add(n);
+            if (!stores!.has(n)) stores!.set(n, new Map<string, unknown>());
             return {};
           },
-          transaction: (_storeName: string, mode: IDBTransactionMode) => {
+          transaction: (_storeNames: string | string[], mode: IDBTransactionMode) => {
             const tx: Record<string, unknown> = {};
-            const objectStore = {
-              get(key: string) {
-                const req: Record<string, unknown> = {};
-                queueMicrotask(() => {
-                  req.result = storeMap!.get(key);
-                  (req.onsuccess as (() => void) | undefined)?.();
-                  (tx.oncomplete as (() => void) | undefined)?.();
-                });
-                return req;
-              },
-              put(value: unknown, key: string) {
-                const req: Record<string, unknown> = {};
-                if (mode === 'readwrite') {
-                  readwriteTransactions += 1;
-                  const writeIndex = readwriteTransactions;
-                  activeReadwrites += 1;
-                  maxConcurrentReadwrites = Math.max(maxConcurrentReadwrites, activeReadwrites);
+            const writeOps: Array<{
+              storeName: string;
+              op: 'put' | 'delete' | 'clear';
+              key?: string;
+              value?: unknown;
+              req: Record<string, unknown>;
+            }> = [];
+            let readonlyPending = 0;
+            let readonlyScheduled = false;
 
-                  setTimeout(() => {
-                    activeReadwrites -= 1;
-                    const injectedErr = options.shouldThrowOnPut?.(key, value, writeIndex) ?? null;
+            const scheduleReadonlyComplete = () => {
+              if (readonlyScheduled) return;
+              readonlyScheduled = true;
+              queueMicrotask(() => {
+                if (readonlyPending === 0) {
+                  (tx.oncomplete as (() => void) | undefined)?.();
+                }
+              });
+            };
+
+            if (mode === 'readwrite') {
+              readwriteTransactions += 1;
+              const writeIndex = readwriteTransactions;
+              activeReadwrites += 1;
+              maxConcurrentReadwrites = Math.max(maxConcurrentReadwrites, activeReadwrites);
+
+              setTimeout(() => {
+                activeReadwrites -= 1;
+                for (const op of writeOps) {
+                  if (op.op === 'put') {
+                    const injectedErr =
+                      options.shouldThrowOnPut?.(op.key ?? '', op.value, writeIndex) ?? null;
                     if (injectedErr) {
-                      req.error = injectedErr;
+                      op.req.error = injectedErr;
                       tx.error = injectedErr;
-                      (req.onerror as (() => void) | undefined)?.();
+                      (op.req.onerror as (() => void) | undefined)?.();
                       return;
                     }
-                    const cloned = JSON.parse(JSON.stringify(value)) as unknown;
-                    storeMap!.set(key, cloned);
-                    if (key === 'envelope') {
-                      committedEnvelopes.push(cloned as StoreEnvelope);
-                    }
-                    req.result = key;
-                    (req.onsuccess as (() => void) | undefined)?.();
-                    (tx.oncomplete as (() => void) | undefined)?.();
-                  }, options.writeLatencyMs);
+                  }
                 }
-                return req;
-              },
+                for (const op of writeOps) {
+                  let target = stores!.get(op.storeName);
+                  if (!target) {
+                    target = new Map<string, unknown>();
+                    stores!.set(op.storeName, target);
+                  }
+                  if (op.op === 'clear') {
+                    target.clear();
+                    op.req.result = undefined;
+                  } else if (op.op === 'delete') {
+                    target.delete(op.key!);
+                    op.req.result = undefined;
+                  } else {
+                    const cloned = JSON.parse(JSON.stringify(op.value)) as unknown;
+                    target.set(op.key!, cloned);
+                    if (op.storeName === 'projects') {
+                      committedProjects.push(cloned as SaltglassProject);
+                    }
+                    op.req.result = op.key;
+                  }
+                  (op.req.onsuccess as (() => void) | undefined)?.();
+                }
+                (tx.oncomplete as (() => void) | undefined)?.();
+              }, options.writeLatencyMs);
+            }
+
+            tx.objectStore = (storeName: string) => {
+              const getMap = () => {
+                let target = stores!.get(storeName);
+                if (!target) {
+                  target = new Map<string, unknown>();
+                  stores!.set(storeName, target);
+                }
+                return target;
+              };
+              return {
+                get(key: string) {
+                  const req: Record<string, unknown> = {};
+                  readonlyPending += 1;
+                  queueMicrotask(() => {
+                    req.result = getMap().get(key);
+                    (req.onsuccess as (() => void) | undefined)?.();
+                    readonlyPending -= 1;
+                    scheduleReadonlyComplete();
+                  });
+                  return req;
+                },
+                getAll() {
+                  const req: Record<string, unknown> = {};
+                  readonlyPending += 1;
+                  queueMicrotask(() => {
+                    req.result = Array.from(getMap().values());
+                    (req.onsuccess as (() => void) | undefined)?.();
+                    readonlyPending -= 1;
+                    scheduleReadonlyComplete();
+                  });
+                  return req;
+                },
+                put(value: unknown, key: string) {
+                  const req: Record<string, unknown> = {};
+                  writeOps.push({ storeName, op: 'put', key, value, req });
+                  return req;
+                },
+                delete(key: string) {
+                  const req: Record<string, unknown> = {};
+                  writeOps.push({ storeName, op: 'delete', key, req });
+                  return req;
+                },
+                clear() {
+                  const req: Record<string, unknown> = {};
+                  writeOps.push({ storeName, op: 'clear', req });
+                  return req;
+                },
+              };
             };
-            tx.objectStore = () => objectStore;
             return tx;
           },
           close: () => {},
@@ -172,7 +245,7 @@ function createTimedIdbStub(options: {
     factory,
     getReadwriteCount: () => readwriteTransactions,
     getMaxConcurrentReadwrites: () => maxConcurrentReadwrites,
-    getCommittedEnvelopes: () => committedEnvelopes,
+    getCommittedProjects: () => committedProjects,
   };
 }
 
@@ -294,10 +367,7 @@ describe('Project Saltglass — Single-Flight IndexedDB Rapid-Undo Write Coalesc
     expect(timedIdb.getReadwriteCount()).toBeLessThanOrEqual(8);
     expect(timedIdb.getReadwriteCount()).toBe(7);
 
-    const committedTitles = timedIdb.getCommittedEnvelopes().map((env) => {
-      const p = env.projects[0] as SaltglassProject;
-      return p.title;
-    });
+    const committedTitles = timedIdb.getCommittedProjects().map((p) => p.title);
     expect(committedTitles).toEqual([
       'Saltglass Sluice Revision #1',
       'Saltglass Sluice Revision #5',

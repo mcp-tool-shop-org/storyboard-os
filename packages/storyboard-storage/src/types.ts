@@ -67,11 +67,28 @@ export interface SoftSanitizeResult<TProject> {
   strippedConnectionIds: string[];
 }
 
-/** Versioned persistence envelope written to IndexedDB and localStorage. */
+/** Versioned persistence envelope written to IndexedDB (v1 legacy) and localStorage. */
 export interface StoreEnvelope {
   schemaVersion: number;
   projects: unknown[];
 }
+
+/**
+ * Lightweight metadata stored in IndexedDB (`store` object store, key `'header'`)
+ * for the v2 per-project storage layout. Valid projects live individually in the
+ * `'projects'` object store keyed by `project.id`; quarantined corrupt records stay
+ * here untouched so single-project saves never rewrite sibling projects.
+ */
+export interface StoreHeader {
+  layoutVersion: 2;
+  schemaVersion: number;
+  quarantinedEntries: unknown[];
+}
+
+/** Single-project mutation delta persisted to the v2 `'projects'` object store. */
+export type ProjectDelta =
+  | { kind: 'put'; id: string; project: unknown }
+  | { kind: 'delete'; id: string };
 
 /** Metadata recorded in IndexedDB alongside the envelope. */
 export interface StoreMeta {

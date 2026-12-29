@@ -4,22 +4,61 @@
 // ─── @storyboard-os/storage — idb.ts ──────────────────────────────────────────
 //
 // Minimal, zero-dependency Promise wrapper over browser IndexedDB.
-// Opens and closes cleanly per operation so multi-tab upgrades and test
-// teardowns never deadlock on open connections.
+// Opens and closes cleanly per operation (and handles `onversionchange`) so
+// multi-tab upgrades and test teardowns never deadlock on open connections.
+//
+// Schema layout (DB_VERSION = 2):
+//   - `store` object store:
+//       - `'header'`   → `StoreHeader` (`layoutVersion: 2`, `schemaVersion`, `quarantinedEntries`)
+//       - `'meta'`     → `StoreMeta` (legacy localStorage migration provenance)
+//       - `'envelope'` → legacy v1 monolithic `StoreEnvelope` (or untouched corrupt root)
+//   - `projects` object store:
+//       - keyed by `project.id` → individual project records (`O(1)` per-project writes)
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { StoreMeta } from './types';
+import type { ProjectDelta, StoreHeader, StoreMeta } from './types';
 
-const DB_VERSION = 1;
+export const IDB_SCHEMA_VERSION = 2;
 const STORE_NAME = 'store';
+const PROJECTS_STORE_NAME = 'projects';
 const ENVELOPE_KEY = 'envelope';
 const META_KEY = 'meta';
+const HEADER_KEY = 'header';
+
+export interface IdbStartupState {
+  legacyEnvelope: unknown;
+  meta: StoreMeta | undefined;
+  header: unknown;
+  projects: unknown[];
+}
+
+export interface IdbMigrateToV2Payload {
+  header: StoreHeader;
+  projects: ReadonlyArray<{ id: string; value: unknown }>;
+  deleteLegacyEnvelope?: boolean;
+  meta?: StoreMeta;
+}
+
+function isValidStoreHeader(value: unknown): value is StoreHeader {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  const rec = value as Record<string, unknown>;
+  return (
+    rec.layoutVersion === 2 &&
+    typeof rec.schemaVersion === 'number' &&
+    Number.isFinite(rec.schemaVersion) &&
+    Array.isArray(rec.quarantinedEntries)
+  );
+}
+
+function attachReqError(req: IDBRequest, fail: (err: unknown) => void): void {
+  req.onerror = () => fail(req.error ?? new Error('IndexedDB request failed'));
+}
 
 function openDb(factory: IDBFactory, dbName: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     let req: IDBOpenDBRequest;
     try {
-      req = factory.open(dbName, DB_VERSION);
+      req = factory.open(dbName, IDB_SCHEMA_VERSION);
     } catch (err) {
       reject(err);
       return;
@@ -30,12 +69,60 @@ function openDb(factory: IDBFactory, dbName: string): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(STORE_NAME)) {
         db.createObjectStore(STORE_NAME);
       }
+      if (!db.objectStoreNames.contains(PROJECTS_STORE_NAME)) {
+        db.createObjectStore(PROJECTS_STORE_NAME);
+      }
     };
 
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
     req.onerror = () => reject(req.error ?? new Error('Failed to open IndexedDB'));
     req.onblocked = () => reject(new Error('IndexedDB open blocked by another tab'));
   });
+}
+
+async function withTransaction<T>(
+  factory: IDBFactory,
+  dbName: string,
+  storeNames: string | string[],
+  mode: IDBTransactionMode,
+  fn: (tx: IDBTransaction, fail: (err: unknown) => void) => () => T,
+): Promise<T> {
+  const db = await openDb(factory, dbName);
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      let settled = false;
+      const fail = (err: unknown) => {
+        if (settled) return;
+        settled = true;
+        reject(err);
+      };
+
+      let tx: IDBTransaction;
+      let readResult: () => T;
+      try {
+        tx = db.transaction(storeNames, mode);
+        readResult = fn(tx, fail);
+      } catch (err) {
+        fail(err);
+        return;
+      }
+
+      tx.oncomplete = () => {
+        if (settled) return;
+        settled = true;
+        resolve(readResult());
+      };
+      const txFail = () => fail(tx.error ?? new Error('IndexedDB transaction failed'));
+      tx.onerror = txFail;
+      tx.onabort = txFail;
+    });
+  } finally {
+    db.close();
+  }
 }
 
 async function withStore<T>(
@@ -44,62 +131,188 @@ async function withStore<T>(
   mode: IDBTransactionMode,
   fn: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
-  const db = await openDb(factory, dbName);
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      let tx: IDBTransaction;
-      try {
-        tx = db.transaction(STORE_NAME, mode);
-      } catch (err) {
-        reject(err);
-        return;
+  return withTransaction<T>(factory, dbName, STORE_NAME, mode, (tx, fail) => {
+    const req = fn(tx.objectStore(STORE_NAME));
+    let value: T;
+    let hasResult = false;
+    req.onsuccess = () => {
+      value = req.result;
+      hasResult = true;
+    };
+    attachReqError(req, fail);
+    return () => (hasResult ? value : (undefined as unknown as T));
+  });
+}
+
+/**
+ * Fetch startup hydration state (legacy envelope, migration metadata, v2 header,
+ * and all per-project records) inside ONE `readonly` IndexedDB transaction.
+ */
+export function idbReadStartupState(
+  factory: IDBFactory,
+  dbName: string,
+): Promise<IdbStartupState> {
+  return withTransaction<IdbStartupState>(
+    factory,
+    dbName,
+    [STORE_NAME, PROJECTS_STORE_NAME],
+    'readonly',
+    (tx, fail) => {
+      const store = tx.objectStore(STORE_NAME);
+      const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+      let legacyEnvelope: unknown;
+      let rawMeta: unknown;
+      let header: unknown;
+      let projects: unknown[] = [];
+
+      const envReq = store.get(ENVELOPE_KEY);
+      envReq.onsuccess = () => { legacyEnvelope = envReq.result; };
+      attachReqError(envReq, fail);
+
+      const metaReq = store.get(META_KEY);
+      metaReq.onsuccess = () => { rawMeta = metaReq.result; };
+      attachReqError(metaReq, fail);
+
+      const headerReq = store.get(HEADER_KEY);
+      headerReq.onsuccess = () => { header = headerReq.result; };
+      attachReqError(headerReq, fail);
+
+      const projReq = projectsStore.getAll();
+      projReq.onsuccess = () => { projects = Array.isArray(projReq.result) ? projReq.result : []; };
+      attachReqError(projReq, fail);
+
+      return () => ({
+        legacyEnvelope,
+        meta: rawMeta && typeof rawMeta === 'object' ? (rawMeta as StoreMeta) : undefined,
+        header,
+        projects,
+      });
+    },
+  );
+}
+
+/**
+ * Persist a coalesced batch of per-project `put`/`delete` deltas in a single
+ * `readwrite` transaction without reading, cloning, or rewriting sibling projects.
+ * When `header` is supplied, updates `'header'` and clears any legacy `'envelope'`
+ * in the same atomic transaction.
+ */
+export function idbCommitProjectDeltas(
+  factory: IDBFactory,
+  dbName: string,
+  deltas: ReadonlyMap<string, ProjectDelta>,
+  header?: StoreHeader,
+): Promise<void> {
+  const storeNames: string | string[] = header
+    ? [STORE_NAME, PROJECTS_STORE_NAME]
+    : PROJECTS_STORE_NAME;
+
+  return withTransaction<void>(factory, dbName, storeNames, 'readwrite', (tx, fail) => {
+    const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+    for (const delta of deltas.values()) {
+      const req =
+        delta.kind === 'put'
+          ? projectsStore.put(delta.project, delta.id)
+          : projectsStore.delete(delta.id);
+      attachReqError(req, fail);
+    }
+
+    if (header) {
+      const store = tx.objectStore(STORE_NAME);
+      attachReqError(store.put(header, HEADER_KEY), fail);
+      attachReqError(store.delete(ENVELOPE_KEY), fail);
+    }
+
+    return () => undefined;
+  });
+}
+
+/**
+ * Migrate a v1 monolithic envelope (or legacy localStorage store) into the v2
+ * per-project layout inside a single atomic `readwrite` transaction.
+ */
+export function idbMigrateToV2(
+  factory: IDBFactory,
+  dbName: string,
+  payload: IdbMigrateToV2Payload,
+): Promise<void> {
+  return withTransaction<void>(
+    factory,
+    dbName,
+    [STORE_NAME, PROJECTS_STORE_NAME],
+    'readwrite',
+    (tx, fail) => {
+      const store = tx.objectStore(STORE_NAME);
+      const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+      attachReqError(projectsStore.clear(), fail);
+
+      for (const item of payload.projects) {
+        attachReqError(projectsStore.put(item.value, item.id), fail);
       }
 
-      const objectStore = tx.objectStore(STORE_NAME);
-      let req: IDBRequest<T>;
-      try {
-        req = fn(objectStore);
-      } catch (err) {
-        reject(err);
-        return;
+      attachReqError(store.put(payload.header, HEADER_KEY), fail);
+
+      if (payload.deleteLegacyEnvelope) {
+        attachReqError(store.delete(ENVELOPE_KEY), fail);
       }
 
-      let value: T;
-      let hasResult = false;
+      if (payload.meta) {
+        attachReqError(store.put(payload.meta, META_KEY), fail);
+      }
 
-      req.onsuccess = () => {
-        value = req.result;
-        hasResult = true;
+      return () => undefined;
+    },
+  );
+}
+
+/**
+ * Read the full logical envelope from IndexedDB in a single `readonly` transaction.
+ * Returns raw legacy `'envelope'` if present (e.g. corrupt v1 root), otherwise
+ * reconstructs `{ schemaVersion, projects }` losslessly from the v2 `'header'`
+ * and `'projects'` object store (including any quarantined records).
+ */
+export async function idbReadEnvelope(factory: IDBFactory, dbName: string): Promise<unknown> {
+  const { legacyEnvelope, header, projects } = await idbReadStartupState(factory, dbName);
+  if (legacyEnvelope !== undefined) return legacyEnvelope;
+  if (header !== undefined) {
+    if (isValidStoreHeader(header)) {
+      return {
+        schemaVersion: header.schemaVersion,
+        projects: [...projects, ...header.quarantinedEntries],
       };
-      req.onerror = () => {
-        reject(req.error ?? new Error('IndexedDB request failed'));
-      };
-      tx.oncomplete = () => {
-        resolve(hasResult ? value : (undefined as unknown as T));
-      };
-      tx.onerror = () => {
-        reject(tx.error ?? req.error ?? new Error('IndexedDB transaction failed'));
-      };
-      tx.onabort = () => {
-        reject(tx.error ?? req.error ?? new Error('IndexedDB transaction aborted'));
-      };
-    });
-  } finally {
-    db.close();
+    }
+    return header;
   }
+  return undefined;
 }
 
-export function idbReadEnvelope(factory: IDBFactory, dbName: string): Promise<unknown> {
-  return withStore(factory, dbName, 'readonly', (store) => store.get(ENVELOPE_KEY));
-}
-
+/**
+ * Write a raw monolithic envelope into `'envelope'` and clear any v2 `'header'`
+ * and `'projects'` entries atomically (preserves legacy seeding & recovery API).
+ */
 export function idbWriteEnvelope(
   factory: IDBFactory,
   dbName: string,
   envelope: unknown,
 ): Promise<void> {
-  return withStore(factory, dbName, 'readwrite', (store) => store.put(envelope, ENVELOPE_KEY)).then(
-    () => undefined,
+  return withTransaction<void>(
+    factory,
+    dbName,
+    [STORE_NAME, PROJECTS_STORE_NAME],
+    'readwrite',
+    (tx, fail) => {
+      const store = tx.objectStore(STORE_NAME);
+      const projectsStore = tx.objectStore(PROJECTS_STORE_NAME);
+
+      attachReqError(projectsStore.clear(), fail);
+      attachReqError(store.delete(HEADER_KEY), fail);
+      attachReqError(store.put(envelope, ENVELOPE_KEY), fail);
+
+      return () => undefined;
+    },
   );
 }
 

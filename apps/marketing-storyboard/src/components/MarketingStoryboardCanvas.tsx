@@ -19,8 +19,10 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
     StoryboardCanvas as KonvaBoard,
+    createDeferredViewSaver,
     type CanvasFrame,
     type ViewportHandle,
+    type ViewState,
 } from '@storyboard-os/canvas';
 import {
     ErrorBoundary,
@@ -233,6 +235,32 @@ function MarketingStoryboardCanvasInner({
     const [scale, setScale] = useState(1);
 
     const canvasRef = useRef<ViewportHandle | null>(null);
+    const viewSaverRef = useRef<ReturnType<typeof createDeferredViewSaver> | null>(null);
+    if (viewSaverRef.current === null) {
+        viewSaverRef.current = createDeferredViewSaver((id, view) =>
+            marketingBoardViewStorage.save(id, view),
+        );
+    }
+
+    const handleViewStateChange = useCallback(
+        (v: ViewState) => {
+            setScale(v.scale);
+            viewSaverRef.current!.schedule(storyboard.id, v);
+        },
+        [storyboard.id],
+    );
+
+    useEffect(() => {
+        const saver = viewSaverRef.current!;
+        const flushPending = () => saver.flush();
+        window.addEventListener('pagehide', flushPending);
+        window.addEventListener('beforeunload', flushPending);
+        return () => {
+            window.removeEventListener('pagehide', flushPending);
+            window.removeEventListener('beforeunload', flushPending);
+            saver.flush();
+        };
+    }, [storyboard.id]);
 
     const handleSelectFrame = useCallback((id: string | null) => {
         if (connectArmed && id) {
@@ -449,10 +477,7 @@ function MarketingStoryboardCanvasInner({
                         selectedConnectionId={selectedConnectionId}
                         onSelectConnection={handleSelectConnection}
                         onFramePositionChange={onFramePositionChange}
-                        onViewStateChange={v => {
-                            setScale(v.scale);
-                            marketingBoardViewStorage.save(storyboard.id, v);
-                        }}
+                        onViewStateChange={handleViewStateChange}
                         autoFit
                     />
 

@@ -148,22 +148,37 @@ export function connectionVisibleLabel(
   return 'Connection';
 }
 
+/** Array or pre-indexed Map lookup for resolving connection endpoint titles. */
+export type FrameLookup =
+  | ReadonlyArray<Pick<CanvasFrame, 'id' | 'title'>>
+  | ReadonlyMap<string, Pick<CanvasFrame, 'id' | 'title'>>;
+
+function lookupFrameById(
+  frames: FrameLookup,
+  id: unknown,
+): Pick<CanvasFrame, 'id' | 'title'> | undefined {
+  if (typeof id !== 'string') return undefined;
+  if (frames instanceof Map || (frames != null && typeof (frames as ReadonlyMap<string, unknown>).get === 'function')) {
+    const found = (frames as ReadonlyMap<string, Pick<CanvasFrame, 'id' | 'title'>>).get(id);
+    return found != null && typeof found === 'object' ? found : undefined;
+  }
+  if (Array.isArray(frames)) {
+    return frames.find(f => f != null && typeof f === 'object' && f.id === id);
+  }
+  return undefined;
+}
+
 /** Accessible connection name: label — from-title to to-title. */
 export function accessibleConnectionName(
   conn: Pick<CanvasConnection, 'fromFrameId' | 'toFrameId'> &
     Partial<Pick<CanvasConnection, 'label' | 'type'>>,
-  frames: ReadonlyArray<Pick<CanvasFrame, 'id' | 'title'>>,
+  frames: FrameLookup,
   typeLabelFor?: (type: string) => string,
 ): string {
   const safeConn =
     conn && typeof conn === 'object' ? conn : ({} as Partial<CanvasConnection>);
-  const frameList = Array.isArray(frames) ? frames : [];
-  const from = frameList.find(
-    f => f != null && typeof f === 'object' && f.id === safeConn.fromFrameId,
-  );
-  const to = frameList.find(
-    f => f != null && typeof f === 'object' && f.id === safeConn.toFrameId,
-  );
+  const from = lookupFrameById(frames, safeConn.fromFrameId);
+  const to = lookupFrameById(frames, safeConn.toFrameId);
   const fromId = typeof safeConn.fromFrameId === 'string' ? safeConn.fromFrameId : '';
   const toId = typeof safeConn.toFrameId === 'string' ? safeConn.toFrameId : '';
   const fromTitle = from ? frameDisplayTitle(from.title) : fromId;
