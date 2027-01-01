@@ -225,6 +225,26 @@ describe('CorruptStoreRecovery (happy-dom)', () => {
 });
 
 describe('ViewControls (happy-dom)', () => {
+  it('offers a shortcut preference and hides inactive key hints without hiding the buttons', () => {
+    const onShortcutsChange = vi.fn();
+    const controls = (enabled: boolean) => (
+      <ViewControls canvasRef={{ current: null }} scale={1}
+        shortcutsEnabled={enabled} onShortcutsChange={onShortcutsChange} />
+    );
+    const { rerender } = render(controls(true));
+    const toggle = () => screen.getByRole('checkbox', { name: 'Single-key shortcuts' }) as HTMLInputElement;
+    expect(toggle().checked).toBe(true);
+    fireEvent.click(toggle());
+    expect(onShortcutsChange).toHaveBeenLastCalledWith(false);
+    rerender(controls(false));
+    expect(toggle().checked).toBe(false);
+    for (const name of ['Fit board to screen', 'Reset zoom to 100%', 'Zoom out', 'Zoom in']) {
+      expect(screen.getByRole('button', { name })).toBeTruthy();
+    }
+    fireEvent.click(toggle());
+    expect(onShortcutsChange).toHaveBeenLastCalledWith(true);
+  });
+
   it('displays scale percentage, wires viewport handle buttons, and handles hover and null refs', () => {
     const handle: ViewportHandle = {
       fitToFrames: vi.fn(),

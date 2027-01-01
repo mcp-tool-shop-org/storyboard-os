@@ -657,6 +657,28 @@ describe('useBoardShortcuts (happy-dom)', () => {
     };
   }
 
+  it('keeps the preference on the mounted board when storage is unavailable', () => {
+    const handle = makeMockHandle();
+    const original = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() { throw new Error('Storage unavailable'); },
+    });
+    try {
+      const { result } = renderHook(() => useBoardShortcuts({ canvasRef: { current: handle } }));
+      expect(result.current.shortcutsEnabled).toBe(true);
+      act(() => result.current.onShortcutsChange(false));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F' }));
+      expect(handle.fitToFrames).not.toHaveBeenCalled();
+      act(() => result.current.onShortcutsChange(true));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F' }));
+      expect(handle.fitToFrames).toHaveBeenCalledOnce();
+    } finally {
+      if (original) Object.defineProperty(window, 'localStorage', original);
+      else Reflect.deleteProperty(window, 'localStorage');
+    }
+  });
+
   it('remembers disabled character shortcuts across mounts and keeps Escape available', () => {
     const handle = makeMockHandle();
     const extra = vi.fn();
