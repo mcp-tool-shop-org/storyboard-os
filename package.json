@@ -36,7 +36,7 @@
     "@cyclonedx/cyclonedx-npm": "7.0.1",
     "@types/node": "^26.6.12",
     "axe-core": "4.14.1",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "playwright-core": "1.66.1",
     "tsup": "^9.0.0"
   }

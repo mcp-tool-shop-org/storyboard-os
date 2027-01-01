@@ -45,7 +45,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@vitest/coverage-v8": "5.1.2",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "konva": "^10.14.0",
     "react": "^19.3.1",
     "react-konva": "^19.3.2",
