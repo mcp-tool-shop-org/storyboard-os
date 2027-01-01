@@ -1,0 +1,46 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+---
+
+<!-- Native fragment links also work before hydration and on the no-script pages.
+     Once a board mounts, bypass its header and project controls as well. -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="skip-link" href="#board-content">Skip to board content</a>
+
+<style is:global>
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10000;
+    padding: 10px 16px;
+    transform: translateY(-150%);
+    color: #0b1120;
+    background: #f1f5f9;
+    border-radius: 4px;
+    font: 600 16px/1.5 system-ui, sans-serif;
+  }
+  .skip-link:focus { transform: none; }
+  .skip-link[href="#board-content"] { display: none; }
+  body:has(#board-content) .skip-link[href="#main-content"]:not(:focus) { display: none; }
+  body:has(#board-content) .skip-link[href="#board-content"] { display: block; }
+  main.board-page { height: 100%; min-height: 0; }
+
+  :where(a[href]:not(p a)) { display: inline-block; }
+  :where(a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="option"]) {
+    min-width: 24px;
+    min-height: 24px;
+  }
+  :where(input, textarea)::placeholder { color: #aab9ce; opacity: 1; }
+
+  :focus-visible {
+    outline: 2px solid #7dd3fc !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #0b1120 !important;
+  }
+  :is(#main-content, #board-content):focus-visible { outline-offset: -3px; }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight !important; }
+  }
+</style>

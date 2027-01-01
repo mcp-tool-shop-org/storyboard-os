@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 // Landing page — entry point for the Marketing Campaign tool.
 import { listPublishedCampaigns } from '@storyboard-os/marketing-domain';
 import { textColors, surfaces } from '@storyboard-os/core';
@@ -18,7 +19,6 @@ const campaigns = listPublishedCampaigns();
   <style define:vars={{
     textHeading: textColors.heading,
     textSecondary: textColors.secondary,
-    textMuted: textColors.muted,
     bgPage: surfaces.bgPage,
     bgChrome: surfaces.bgChrome,
   }}>
@@ -59,7 +59,7 @@ const campaigns = listPublishedCampaigns();
     }
 
     .subtitle {
-      font-size: 15px; color: var(--textMuted); line-height: 1.7;
+      font-size: 15px; color: var(--textSecondary); line-height: 1.7;
       margin-bottom: 48px; max-width: 520px;
     }
 
@@ -100,7 +100,8 @@ const campaigns = listPublishedCampaigns();
   </style>
 </head>
 <body>
-  <div class="page">
+  <SkipLink />
+  <main id="main-content" tabindex="-1" class="page">
     <span class="label">Storyboard OS</span>
     <h1>Marketing Storyboard</h1>
     <p class="subtitle">
@@ -133,6 +134,6 @@ const campaigns = listPublishedCampaigns();
         </a>
       ))}
     </div>
-  </div>
+  </main>
 </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import ProjectBoard from '../../components/projects/ProjectBoard';
 ---
 
@@ -72,7 +73,7 @@ import ProjectBoard from '../../components/projects/ProjectBoard';
       }
       .noscript-label {
         font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; color: #475569; margin-bottom: 12px;
+        text-transform: uppercase; color: #94a3b8; margin-bottom: 12px;
       }
       .noscript-title {
         font-size: 18px; font-weight: 800; color: #f1f5f9; margin-bottom: 12px;
@@ -93,26 +94,29 @@ import ProjectBoard from '../../components/projects/ProjectBoard';
     </style>
   </head>
   <body>
-    <noscript>
-      <div class="noscript-fallback">
-        <div class="noscript-card">
-          <p class="noscript-label">JavaScript required</p>
-          <p class="noscript-title">The project board uses an interactive canvas.</p>
-          <p class="noscript-body">
-            Project authoring runs in your browser — boards, beats, and saved state all live
-            in client-side storage. To preview a fully-specced quest as static HTML, open the
-            demo handoff brief.
-          </p>
-          <a class="noscript-link" href="/storyboards/quest-01/handoff">
-            Open demo handoff →
-          </a>
+    <SkipLink />
+    <main id="main-content" tabindex="-1" class="board-page">
+      <noscript>
+        <div class="noscript-fallback">
+          <div class="noscript-card">
+            <p class="noscript-label">JavaScript required</p>
+            <p class="noscript-title">The project board uses an interactive canvas.</p>
+            <p class="noscript-body">
+              Project authoring runs in your browser — boards, beats, and saved state all live
+              in client-side storage. To preview a fully-specced quest as static HTML, open the
+              demo handoff brief.
+            </p>
+            <a class="noscript-link" href="/storyboards/quest-01/handoff">
+              Open demo handoff →
+            </a>
+          </div>
         </div>
+      </noscript>
+      <div class="canvas-loading" aria-hidden="true">
+        <div class="canvas-loading-spinner"></div>
+        <div>Loading canvas…</div>
       </div>
-    </noscript>
-    <div class="canvas-loading" aria-hidden="true">
-      <div class="canvas-loading-spinner"></div>
-      <div>Loading canvas…</div>
-    </div>
-    <ProjectBoard client:only="react" />
+      <ProjectBoard client:only="react" />
+    </main>
   </body>
 </html>

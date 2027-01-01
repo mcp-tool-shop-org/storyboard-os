@@ -23,6 +23,7 @@ import {
     type ViewportHandle,
 } from '@storyboard-os/canvas';
 import {
+    accentText,
     BrandMark,
     ErrorBoundary,
     TopologyToolbar,
@@ -463,7 +464,7 @@ function CinematicStoryboardCanvasInner({
                 <a href={backHref ?? '/'} style={{ fontSize: 11, color: textColors.secondary, textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                     {backLabel ? `← ${backLabel}` : 'Cinematic Storyboard'}
                 </a>
-                <span style={{ color: '#1e293b' }}>|</span>
+                <span style={{ color: '#cbd5e1' }}>|</span>
                 {reelControls && (
                     <button
                         type="button"
@@ -515,7 +516,7 @@ function CinematicStoryboardCanvasInner({
                                 padding: '2px 6px', borderRadius: 3,
                                 background: nestView.density.level === 'over' ? 'rgba(239,68,68,0.18)' : 'rgba(234,179,8,0.18)',
                                 border: nestView.density.level === 'over' ? '1px solid rgba(239,68,68,0.44)' : '1px solid rgba(234,179,8,0.44)',
-                                color: nestView.density.level === 'over' ? '#EF4444' : '#EAB308',
+                                color: nestView.density.level === 'over' ? '#fca5a5' : '#EAB308',
                             }}
                         >
                             Density {nestView.density.level}
@@ -554,7 +555,7 @@ function CinematicStoryboardCanvasInner({
             </header>
 
             {/* ── Canvas + side panel row ────────────────────────────────────────── */}
-            <div style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
+            <div id="board-content" tabIndex={-1} style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
 
                 {/* Canvas area */}
                 <div style={{
@@ -737,7 +738,7 @@ function CinematicStoryboardCanvasInner({
                             />
                             <polygon points="22,2 28,5 22,8" fill={entry.color} />
                         </svg>
-                        <span style={{ fontSize: 11, color: '#475569' }}>{entry.label}</span>
+                        <span style={{ fontSize: 11, color: '#94a3b8' }}>{entry.label}</span>
                     </div>
                 ))}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 'auto' }}>
@@ -753,7 +754,7 @@ function CinematicStoryboardCanvasInner({
                                 fontSize: 9, fontWeight: 700, letterSpacing: '0.05em',
                                 padding: '1px 5px', borderRadius: 3,
                                 border: `1px solid ${b.color}55`,
-                                color: b.color, background: `${b.color}1a`,
+                                color: accentText(b.color), background: `${b.color}1a`,
                             }}
                         >
                             {b.text}
@@ -797,7 +798,7 @@ function ReadinessCounts({ summary }: { summary: { ready: number; partial: numbe
                         padding: '2px 6px', borderRadius: 3,
                         background: `${STATUS_HEADER_COLORS[level]}18`,
                         border: `1px solid ${STATUS_HEADER_COLORS[level]}44`,
-                        color: STATUS_HEADER_COLORS[level],
+                        color: accentText(STATUS_HEADER_COLORS[level]),
                         letterSpacing: '0.04em',
                     }}
                 >
@@ -834,7 +835,7 @@ function HealthBadge({ health, reason }: { health: SequenceHealthLevel; reason: 
                 padding: '2px 7px', borderRadius: 3,
                 background: `${color}18`,
                 border: `1px solid ${color}44`,
-                color,
+                color: accentText(color),
                 letterSpacing: '0.04em',
                 cursor: 'default',
             }}
@@ -884,7 +885,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                     background: accentColor,
                     flexShrink: 0,
                 }} />
-                <span style={{ fontSize: 11, fontWeight: 700, color: accentColor, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: accentText(accentColor), textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     {typeLabel}
                 </span>
                 <button
@@ -892,7 +893,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                     style={{
                         marginLeft: 'auto',
                         background: 'none', border: 'none', cursor: 'pointer',
-                        color: '#475569', fontSize: 18, lineHeight: 1, padding: '0 2px',
+                        color: '#94a3b8', fontSize: 18, lineHeight: 1, padding: '0 2px',
                     }}
                     aria-label="Close connection panel"
                 >
@@ -904,7 +905,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
 
                 {/* Flow visualization */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <span style={{ fontSize: 10, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
+                    <span style={{ fontSize: 10, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
                         Edit Flow
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -932,7 +933,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                 {/* Cinematic grammar explanation */}
                 {explanation && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span style={{ fontSize: 10, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
+                        <span style={{ fontSize: 10, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
                             Cinematic Grammar
                         </span>
                         <p style={{
@@ -950,7 +951,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                 {/* Connection label */}
                 {connection.label && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span style={{ fontSize: 10, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
+                        <span style={{ fontSize: 10, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
                             Note
                         </span>
                         <p style={{

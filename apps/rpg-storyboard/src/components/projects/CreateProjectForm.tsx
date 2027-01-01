@@ -134,7 +134,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     letterSpacing: '0.12em',
     textTransform: 'uppercase',
-    color: '#8B5CF6',
+    color: '#c4b5fd',
     padding: '4px 10px',
     borderRadius: 4,
     background: 'rgba(139,92,246,0.12)',
@@ -149,7 +149,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   sub: {
     fontSize: 14,
-    color: '#64748b',
+    color: '#94a3b8',
     lineHeight: 1.6,
     margin: 0,
   },
@@ -166,11 +166,11 @@ const styles: Record<string, React.CSSProperties> = {
     textTransform: 'uppercase',
   },
   required: {
-    color: '#ef4444',
+    color: '#fca5a5',
   },
   optional: {
     fontWeight: 400,
-    color: '#475569',
+    color: '#94a3b8',
     textTransform: 'none',
     letterSpacing: 0,
   },
@@ -182,13 +182,12 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 14,
     padding: '10px 14px',
     fontFamily: 'inherit',
-    outline: 'none',
     width: '100%',
     boxSizing: 'border-box',
   },
   errorMsg: {
     fontSize: 12,
-    color: '#ef4444',
+    color: '#fca5a5',
     lineHeight: 1.5,
   },
   errorLink: {
@@ -204,7 +203,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   cancelLink: {
     fontSize: 13,
-    color: '#475569',
+    color: '#94a3b8',
     textDecoration: 'none',
   },
   submitBtn: {

@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import ProjectList from '../../components/projects/ProjectList';
 ---
 
@@ -42,21 +43,22 @@ import ProjectList from '../../components/projects/ProjectList';
       padding: 0 24px; height: 48px;
       display: flex; align-items: center; gap: 16px;
     }
-    .topbar-link { font-size: 11px; color: #475569; text-decoration: none; }
+    .topbar-link { font-size: 11px; color: #94a3b8; text-decoration: none; }
     .topbar-link:hover { color: #94a3b8; }
-    .topbar-sep  { font-size: 11px; color: #1e293b; }
+    .topbar-sep  { font-size: 11px; color: #cbd5e1; }
     .topbar-label {
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #475569;
+      text-transform: uppercase; color: #94a3b8;
     }
     .topbar-right {
-      margin-left: auto; font-size: 11px; color: #334155;
+      margin-left: auto; font-size: 11px; color: #cbd5e1;
       text-decoration: none;
     }
-    .topbar-right:hover { color: #475569; }
+    .topbar-right:hover { color: #94a3b8; }
   </style>
 </head>
 <body>
+  <SkipLink />
 
   <nav class="topbar">
     <a href="/" class="topbar-link">← Home</a>
@@ -64,16 +66,16 @@ import ProjectList from '../../components/projects/ProjectList';
     <span class="topbar-label">Projects</span>
     <a href="/templates" class="topbar-right">Templates →</a>
   </nav>
+  <main id="main-content" tabindex="-1">
+    <noscript>
+      <div class="noscript-banner">
+        Project lists are stored in this browser and rendered with JavaScript.
+        To preview a static, JavaScript-free handoff, open the
+        <a href="/storyboards/quest-01/handoff">demo quest handoff</a>.
+      </div>
+    </noscript>
 
-  <noscript>
-    <div class="noscript-banner">
-      Project lists are stored in this browser and rendered with JavaScript.
-      To preview a static, JavaScript-free handoff, open the
-      <a href="/storyboards/quest-01/handoff">demo quest handoff</a>.
-    </div>
-  </noscript>
-
-  <ProjectList client:only="react" />
-
+    <ProjectList client:only="react" />
+  </main>
 </body>
 </html>

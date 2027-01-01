@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
+import { accentText } from '@storyboard-os/app-shell';
 import {
   TABLE_READ_LEVEL_LABELS,
   screenplayColors,
@@ -63,7 +64,7 @@ export default function ScreenplayTableReadDrawer({
             borderRadius: 4,
             background: `${color}1a`,
             border: `1px solid ${color}44`,
-            color,
+            color: accentText(color),
           }}
         >
           {TABLE_READ_LEVEL_LABELS[signals.level]}
@@ -77,7 +78,7 @@ export default function ScreenplayTableReadDrawer({
             marginLeft: 'auto',
             background: 'none',
             border: 'none',
-            color: textColors.muted,
+            color: textColors.secondary,
             fontSize: 18,
             cursor: 'pointer',
           }}

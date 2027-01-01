@@ -27,7 +27,7 @@ import {
   downloadRawCinematicStoreBlobAsync,
   type ReadWarning,
 } from '../../lib/projectStorage';
-import { ErrorBoundary } from '@storyboard-os/app-shell';
+import { accentText, ErrorBoundary } from '@storyboard-os/app-shell';
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -65,7 +65,7 @@ function projectHealthColor(project: CinematicStoryboardProject): { label: strin
     }
     if (h === 'yellow') worst = 'yellow';
   }
-  if (worst === 'red') return { label: 'BLOCKED', color: '#EF4444' };
+  if (worst === 'red') return { label: 'BLOCKED', color: '#fca5a5' };
   if (worst === 'yellow') return { label: 'AT RISK', color: '#EAB308' };
   return { label: 'HEALTHY', color: '#22C55E' };
 }
@@ -348,7 +348,7 @@ function CinematicProjectListInner() {
                     <span
                       style={{
                         ...styles.badge,
-                        color: health.color,
+                        color: accentText(health.color),
                         borderColor: `${health.color}55`,
                         background: `${health.color}18`,
                       }}
@@ -406,7 +406,7 @@ const styles: Record<string, React.CSSProperties> = {
   heading: { fontSize: 28, fontWeight: 800, color: '#f1f5f9', margin: 0 },
   primaryBtn: { fontSize: 12, fontWeight: 700, padding: '8px 16px', borderRadius: 6, background: '#1e293b', color: '#f1f5f9', border: '1px solid rgba(255,255,255,0.14)', cursor: 'pointer' },
   secondaryBtn: { fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6, background: 'transparent', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.14)', cursor: 'pointer' },
-  btnDisabled: { fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6, background: '#0f172a', color: '#475569', border: '1px solid rgba(255,255,255,0.06)', cursor: 'not-allowed', opacity: 0.7 },
+  btnDisabled: { fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6, background: '#0f172a', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.06)', cursor: 'not-allowed', opacity: 0.7 },
   createForm: { display: 'flex', flexDirection: 'column', gap: 14, padding: 20, marginBottom: 28, borderRadius: 8, background: '#0f1825', border: '1px solid rgba(255,255,255,0.1)' },
   formRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 },
   label: { display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' },

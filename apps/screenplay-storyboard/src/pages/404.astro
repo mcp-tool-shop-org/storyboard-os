@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 ---
 
 <!DOCTYPE html>
@@ -16,7 +17,10 @@
   </style>
 </head>
 <body>
-  <h1>404 — Scene Not Found</h1>
-  <a href="/">← Return to Screenplay Storyboard</a>
+  <SkipLink />
+  <main id="main-content" tabindex="-1">
+    <h1>404 — Scene Not Found</h1>
+    <a href="/">← Return to Screenplay Storyboard</a>
+  </main>
 </body>
 </html>

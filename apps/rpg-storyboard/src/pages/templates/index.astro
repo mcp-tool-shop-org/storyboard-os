@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import { accentText } from '@storyboard-os/app-shell';
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import { STORYBOARD_TEMPLATES } from '@storyboard-os/rpg-domain';
 import { textColors } from '@storyboard-os/core';
 import { TEMPLATE_PREVIEW_META, getTemplatePreviewStoryboards } from '../../lib/storyboard/templatePreviews';
@@ -103,7 +105,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
       text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px;
     }
     .hero-title { font-size: 30px; font-weight: 800; color: #f1f5f9; line-height: 1.2; margin-bottom: 12px; }
-    .hero-body  { font-size: 14px; color: #64748b; line-height: 1.7; max-width: 600px; }
+    .hero-body  { font-size: 14px; color: #94a3b8; line-height: 1.7; max-width: 600px; }
 
     /* Template cards */
     .card-list  { display: flex; flex-direction: column; gap: 24px; }
@@ -132,7 +134,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
     .card-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
 
     /* Rationale */
-    .rationale { font-size: 13px; color: #64748b; line-height: 1.65; }
+    .rationale { font-size: 13px; color: #94a3b8; line-height: 1.65; }
 
     /* Beat sequence */
     .sequence-label {
@@ -171,7 +173,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
     }
     .btn-secondary:hover { color: var(--text-heading); }
     .btn-create {
-      background: rgba(139,92,246,0.12); color: #8B5CF6;
+      background: rgba(139,92,246,0.12); color: #c4b5fd;
       border: 1px solid rgba(139,92,246,0.28);
     }
     .btn-create:hover { opacity: 0.85; }
@@ -181,6 +183,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
   </style>
 </head>
 <body style={`--text-heading:${textColors.heading};--text-secondary:${textColors.secondary}`}>
+  <SkipLink />
 
   <nav class="topbar">
     <a href="/" class="topbar-home">← Home</a>
@@ -192,7 +195,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
     </div>
   </nav>
 
-  <main class="page">
+  <main id="main-content" tabindex="-1" class="page">
 
     <div class="hero">
       <p class="hero-label">RPG Authoring</p>
@@ -240,7 +243,7 @@ const TEMPLATE_RATIONALE: Record<string, string> = {
                         <span
                           class="beat-chip"
                           title={frame.title}
-                          style={`background: ${color}1a; border: 1px solid ${color}44; color: ${color};`}
+                          style={`background: ${color}1a; border: 1px solid ${color}44; color: ${accentText(color)};`}
                         >
                           {label}
                         </span>

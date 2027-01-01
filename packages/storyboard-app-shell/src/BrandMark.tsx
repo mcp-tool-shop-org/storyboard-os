@@ -9,6 +9,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { accentText } from './colorParity';
 import { useEffect, useState } from 'react';
 import type React from 'react';
 import { statusColors, textColors } from '@storyboard-os/core';
@@ -58,7 +59,7 @@ export function BrandMark({
           borderRadius: 5,
           background: `${accent}22`,
           border: `1px solid ${accent}66`,
-          color: accent,
+          color: accentText(accent),
           fontSize: 10,
           fontWeight: 800,
           letterSpacing: '0.06em',

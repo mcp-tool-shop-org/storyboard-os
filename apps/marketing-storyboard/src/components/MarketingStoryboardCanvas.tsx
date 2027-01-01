@@ -23,6 +23,7 @@ import {
     type ViewportHandle,
 } from '@storyboard-os/canvas';
 import {
+    accentText,
     ErrorBoundary,
     TopologyToolbar,
     ViewControls,
@@ -142,7 +143,7 @@ function SOBadge() {
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: 22, height: 22, borderRadius: 5,
                 background: `linear-gradient(135deg, ${statusColors.accent}, ${statusColors.state})`,
-                color: '#fff', fontSize: 10, fontWeight: 800, letterSpacing: '0.02em',
+                color: '#09090b', fontSize: 10, fontWeight: 800, letterSpacing: '0.02em',
                 flexShrink: 0,
             }}
         >
@@ -502,7 +503,7 @@ function MarketingStoryboardCanvasInner({
                             ✓ {progressSummary.doneChecklist}/{progressSummary.totalChecklist} tasks
                         </span>
                     )}
-                    <span style={{ fontSize: 11, color: textColors.muted }}>
+                    <span style={{ fontSize: 11, color: textColors.secondary }}>
                         {storyboard.frames.length} frames · {storyboard.connections.length} connections
                     </span>
                     <ReadinessCounts summary={readinessSummary} />
@@ -535,10 +536,10 @@ function MarketingStoryboardCanvasInner({
             </header>
 
             {/* ── Canvas + side panel row ────────────────────────────────────────── */}
-            <div style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
+            <div id="board-content" tabIndex={-1} style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
 
                 {/* Canvas area */}
-                <div role="main" aria-label={`Campaign board: ${storyboard.title}`} style={{
+                <div role="region" aria-label={`Campaign board: ${storyboard.title}`} style={{
                     flex: 1,
                     overflow: 'hidden',
                     display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative',
@@ -715,7 +716,7 @@ function MarketingStoryboardCanvasInner({
                             />
                             <polygon points="22,2 28,5 22,8" fill={entry.color} />
                         </svg>
-                        <span style={{ fontSize: 11, color: textColors.muted }}>
+                        <span style={{ fontSize: 11, color: textColors.secondary }}>
                             {CONNECTION_TYPE_SHORT_LABELS[entry.type]}
                         </span>
                     </div>
@@ -728,13 +729,13 @@ function MarketingStoryboardCanvasInner({
                                 fontSize: 9, fontWeight: 700, letterSpacing: typeScale.tracking.label,
                                 padding: '1px 5px', borderRadius: 3,
                                 border: `1px solid ${b.color}55`,
-                                color: b.color, background: `${b.color}1a`,
+                                color: accentText(b.color), background: `${b.color}1a`,
                             }}
                         >
                             {b.text}
                         </span>
                     ))}
-                    <span style={{ fontSize: 11, color: textColors.muted }}>
+                    <span style={{ fontSize: 11, color: textColors.secondary }}>
                         drag to pan · scroll to pan · ctrl+scroll to zoom · F fit · 0 reset
                     </span>
                 </div>
@@ -777,7 +778,7 @@ function ReadinessCounts({ summary }: { summary: ReturnType<typeof getCampaignRe
                         padding: '2px 6px', borderRadius: 3,
                         background: `${STATUS_HEADER_COLORS[level]}18`,
                         border: `1px solid ${STATUS_HEADER_COLORS[level]}44`,
-                        color: STATUS_HEADER_COLORS[level],
+                        color: accentText(STATUS_HEADER_COLORS[level]),
                         letterSpacing: '0.04em',
                     }}
                 >
@@ -828,7 +829,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                     background: accentColor,
                     flexShrink: 0,
                 }} />
-                <span style={{ fontSize: 11, fontWeight: 700, color: accentColor, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: accentText(accentColor), textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                     {typeLabel}
                 </span>
                 <button
@@ -836,7 +837,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
                     style={{
                         marginLeft: 'auto',
                         background: 'none', border: 'none', cursor: 'pointer',
-                        color: textColors.muted, fontSize: 18, lineHeight: 1, padding: '0 2px',
+                        color: textColors.secondary, fontSize: 18, lineHeight: 1, padding: '0 2px',
                     }}
                     aria-label="Close connection panel"
                 >
@@ -951,7 +952,7 @@ function LaunchReadinessBadge({ level, summary }: { level: LaunchReadinessLevel;
                 padding: '3px 8px', borderRadius: 4,
                 background: `${color}18`,
                 border: `1px solid ${color}55`,
-                color,
+                color: accentText(color),
             }}
         >
             ⚡ {LAUNCH_READINESS_LABELS[level]}
@@ -1030,7 +1031,7 @@ function LaunchBlockersPanel({
                 padding: '12px 16px',
                 borderBottom: '1px solid rgba(255,255,255,0.07)',
             }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: railColor, textTransform: 'uppercase', letterSpacing: typeScale.tracking.wide }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: accentText(railColor), textTransform: 'uppercase', letterSpacing: typeScale.tracking.wide }}>
                     {railTitle}
                 </span>
             </div>
@@ -1085,7 +1086,7 @@ function LaunchBlockersPanel({
 function BlockerSection({ title, color, children }: { title: string; color: string; children: React.ReactNode }) {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={{ fontSize: 10, fontWeight: 600, color, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <span style={{ fontSize: 10, fontWeight: 600, color: accentText(color), textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 {title}
             </span>
             {children}
@@ -1101,7 +1102,7 @@ function BlockerItem({ label, detail }: { label: string; detail: string }) {
             border: '1px solid rgba(255,255,255,0.06)',
         }}>
             <div style={{ fontSize: 12, color: textColors.primary, fontWeight: 500 }}>{label}</div>
-            <div style={{ fontSize: 11, color: textColors.muted, marginTop: 2 }}>{detail}</div>
+            <div style={{ fontSize: 11, color: textColors.secondary, marginTop: 2 }}>{detail}</div>
         </div>
     );
 }

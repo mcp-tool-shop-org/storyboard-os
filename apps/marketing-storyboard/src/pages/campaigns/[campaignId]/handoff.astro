@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import { accentText } from '@storyboard-os/app-shell';
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   listPublishedCampaigns,
   generateCampaignHandoff,
@@ -103,7 +105,6 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
   <style define:vars={{
     textHeading: textColors.heading,
     textSecondary: textColors.secondary,
-    textMuted: textColors.muted,
     bgPage: surfaces.bgPage,
     bgChrome: surfaces.bgChrome,
   }}>
@@ -135,7 +136,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
     }
     .topbar-back { font-size: 12px; color: var(--textSecondary); text-decoration: none; display: flex; align-items: center; gap: 4px; }
     .topbar-back:hover { color: var(--textHeading); }
-    .topbar-sep { color: #1e293b; }
+    .topbar-sep { color: #cbd5e1; }
     .topbar-title { font-size: 13px; font-weight: 700; color: var(--textHeading); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .topbar-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--textSecondary); text-transform: uppercase; }
     .btn-download {
@@ -189,7 +190,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
     .branch-arrow { color: var(--textSecondary); flex-shrink: 0; }
     .branch-dest { font-size: 12px; color: #cbd5e1; font-weight: 600; }
     .branch-type { font-size: 10px; color: var(--textSecondary); }
-    .branch-label { font-size: 11px; color: var(--textMuted); font-style: italic; }
+    .branch-label { font-size: 11px; color: var(--textSecondary); font-style: italic; }
 
     .beat-blocker {
       background: rgba(239,68,68,0.08);
@@ -223,10 +224,11 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
     .issue-indicator { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
     .issue-title { font-size: 13px; font-weight: 600; color: var(--textHeading); }
     .issue-id { font-size: 11px; color: var(--textHeading); font-family: ui-monospace, monospace; }
-    .issue-detail { font-size: 11px; color: var(--textMuted); }
+    .issue-detail { font-size: 11px; color: var(--textSecondary); }
   </style>
 </head>
 <body>
+  <SkipLink />
 
   <nav class="topbar">
     <a href={boardUrl} class="topbar-back">← Board</a>
@@ -240,7 +242,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
     <button id="btn-checklist" class="btn-download">↓ Checklist</button>
   </nav>
 
-  <main class="page">
+  <main id="main-content" tabindex="-1" class="page">
 
     <div class="hero">
       <h1 class="hero-title">{storyboard.title}</h1>
@@ -260,22 +262,22 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
       </p>
       <div class="readiness-chips">
         {handoff.readiness.ready > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${STATUS_COLORS.ready}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${accentText(STATUS_COLORS.ready)}`}>
             {handoff.readiness.ready} {statusLabels.ready}
           </span>
         )}
         {handoff.readiness.partial > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${STATUS_COLORS.partial}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${accentText(STATUS_COLORS.partial)}`}>
             {handoff.readiness.partial} {statusLabels.partial}
           </span>
         )}
         {handoff.readiness.blocked > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${STATUS_COLORS.blocked}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${accentText(STATUS_COLORS.blocked)}`}>
             {handoff.readiness.blocked} {statusLabels.blocked}
           </span>
         )}
         {handoff.readiness.draft > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${STATUS_COLORS.draft}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${accentText(STATUS_COLORS.draft)}`}>
             {handoff.readiness.draft} {statusLabels.draft}
           </span>
         )}
@@ -310,11 +312,11 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
           <article class="beat-card">
             <div class="beat-header">
               <span class="beat-num">#{idx + 1}</span>
-              <span class="beat-type" style={`background: ${typeColor}22; color: ${typeColor}; border: 1px solid ${typeColor}44`}>
+              <span class="beat-type" style={`background: ${typeColor}22; color: ${accentText(typeColor)}; border: 1px solid ${typeColor}44`}>
                 {typeLabel}
               </span>
               <span class="beat-title">{beat.title}</span>
-              <span class="beat-status" style={`background: ${statusColor}18; border: 1px solid ${statusColor}44; color: ${statusColor}`}>
+              <span class="beat-status" style={`background: ${statusColor}18; border: 1px solid ${statusColor}44; color: ${accentText(statusColor)}`}>
                 {humanizeBeatStatus(beat.status)}
               </span>
             </div>
@@ -370,7 +372,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
                   <div class="item-list">
                     {beat.proofPoints.map(p => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #8B5CF6">▸</span>
+                        <span class="item-bullet" style="color: #c4b5fd">▸</span>
                         <span class="item-text">{p}</span>
                       </div>
                     ))}
@@ -461,7 +463,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
                   <div class="item-list">
                     {beat.approvalRequirements.map(a => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #EF4444">⊘</span>
+                        <span class="item-bullet" style="color: #fca5a5">⊘</span>
                         <span class="item-text">{a}</span>
                       </div>
                     ))}
@@ -489,7 +491,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
                   <div class="item-list">
                     {beat.metrics.map(m => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #EC4899">◎</span>
+                        <span class="item-bullet" style="color: #f9a8d4">◎</span>
                         <span class="item-text">{m}</span>
                       </div>
                     ))}
@@ -503,7 +505,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
                   <div class="item-list">
                     {beat.measurementEvents!.map(ev => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #EC4899">◎</span>
+                        <span class="item-bullet" style="color: #f9a8d4">◎</span>
                         <span class="item-text" style="font-family: ui-monospace, monospace">{ev.id} — {ev.name} ({ev.source})</span>
                       </div>
                     ))}
@@ -545,7 +547,7 @@ function specGapsFor(missing: readonly MissingSpecReason[]): MissingSpecReason[]
                   <div class="item-list">
                     {beat.testCriteria.map(t => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #3B82F6">✦</span>
+                        <span class="item-bullet" style="color: #93c5fd">✦</span>
                         <span class="item-text">{t}</span>
                       </div>
                     ))}

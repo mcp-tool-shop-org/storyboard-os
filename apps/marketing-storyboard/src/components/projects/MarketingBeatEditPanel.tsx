@@ -201,7 +201,7 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
             style={{
               background: 'none',
               border: 'none',
-              color: textColors.muted,
+              color: textColors.secondary,
               cursor: 'pointer',
               fontSize: 20,
               lineHeight: 1,
@@ -314,7 +314,7 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
                 onClick={acceptExternalRevision}
                 style={{
                   padding: '6px 10px',
-                  background: '#8B5CF6',
+                  background: '#6d28d9',
                   color: '#fff',
                   border: 'none',
                   borderRadius: 5,

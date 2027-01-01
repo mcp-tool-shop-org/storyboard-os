@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import { SCREENPLAY_TEMPLATES } from '@storyboard-os/screenplay-domain';
 import { surfaces, textColors } from '@storyboard-os/core';
 import { sceneBoardHref, sceneHandoffHref } from '../lib/routes';
@@ -30,27 +31,30 @@ import { sceneBoardHref, sceneHandoffHref } from '../lib/routes';
   </style>
 </head>
 <body>
-  <main class="page">
+  <SkipLink />
+  <div class="page">
     <div class="top">
       <a href="/">← Home</a>
       <a href="/projects">Start Project →</a>
     </div>
-    <h1>Screenplay Gold Templates</h1>
-    <p style="color: #94a3b8; font-size: 14px;">Every template passes screenplay validation, setup/payoff balance, and Post-C4 Fountain/FDX compilation out of the box.</p>
+    <main id="main-content" tabindex="-1">
+      <h1>Screenplay Gold Templates</h1>
+      <p style="color: #94a3b8; font-size: 14px;">Every template passes screenplay validation, setup/payoff balance, and Post-C4 Fountain/FDX compilation out of the box.</p>
 
-    <div class="grid">
-      {SCREENPLAY_TEMPLATES.map(tpl => (
-        <article class="card">
-          <h2>{tpl.name}</h2>
-          <div class="meta">{tpl.frameCount} beats · Best for: {tpl.bestFor}</div>
-          <p>{tpl.description}</p>
-          <div class="links">
-            <a href={sceneBoardHref(`template-${tpl.id}`)}>Preview Board</a>
-            <a href={sceneHandoffHref(`template-${tpl.id}`)}>Table-Read &amp; Compile</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </main>
+      <div class="grid">
+        {SCREENPLAY_TEMPLATES.map(tpl => (
+          <article class="card">
+            <h2>{tpl.name}</h2>
+            <div class="meta">{tpl.frameCount} beats · Best for: {tpl.bestFor}</div>
+            <p>{tpl.description}</p>
+            <div class="links">
+              <a href={sceneBoardHref(`template-${tpl.id}`)}>Preview Board</a>
+              <a href={sceneHandoffHref(`template-${tpl.id}`)}>Table-Read &amp; Compile</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  </div>
 </body>
 </html>

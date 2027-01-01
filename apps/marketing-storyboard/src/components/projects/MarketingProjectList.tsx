@@ -34,7 +34,7 @@ import {
   downloadRawMarketingStoreBlobAsync,
   type ReadWarning,
 } from '../../lib/projectStorage';
-import { ErrorBoundary } from '@storyboard-os/app-shell';
+import { accentText, ErrorBoundary } from '@storyboard-os/app-shell';
 
 const TEMPLATE_LABELS: Record<string, string> = {
   product_launch: 'Product Launch',
@@ -351,7 +351,7 @@ function MarketingProjectListInner() {
                     <span
                       style={{
                         ...styles.badge,
-                        color: badgeColor,
+                        color: accentText(badgeColor),
                         borderColor: `${badgeColor}55`,
                         background: `${badgeColor}18`,
                       }}
@@ -426,7 +426,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   btnDisabled: {
     fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6,
-    background: '#0f172a', color: '#475569',
+    background: '#0f172a', color: '#94a3b8',
     border: '1px solid rgba(255,255,255,0.06)', cursor: 'not-allowed', opacity: 0.7,
   },
   createForm: {

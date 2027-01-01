@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import { accentText, pickBadgeTextColor } from '@storyboard-os/app-shell';
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import { tollhouseLedgerProject } from '@storyboard-os/rpg-domain';
 import type {
   StoryboardFrame,
@@ -122,12 +124,12 @@ const { content, annotations } = frame;
       }
       .topbar-back {
         display: flex; align-items: center; gap: 6px;
-        font-size: 12px; font-weight: 600; color: #64748b;
+        font-size: 12px; font-weight: 600; color: #94a3b8;
         text-decoration: none; letter-spacing: 0.04em;
         transition: color 0.15s;
       }
       .topbar-back:hover { color: #94a3b8; }
-      .topbar-sep { color: #1e293b; }
+      .topbar-sep { color: #cbd5e1; }
       .topbar-title { font-size: 13px; color: #94a3b8; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
       /* ─── Hero ─── */
@@ -194,7 +196,7 @@ const { content, annotations } = frame;
         background: #0e0c1a;
         border-color: rgba(139, 92, 246, 0.25);
       }
-      .section-author .section-label { color: #8B5CF6; }
+      .section-author .section-label { color: #c4b5fd; }
 
       /* Stakes */
       .section-stakes {
@@ -209,7 +211,7 @@ const { content, annotations } = frame;
         background: #080f1a;
         border-color: rgba(59, 130, 246, 0.2);
       }
-      .section-state .section-label { color: #3B82F6; }
+      .section-state .section-label { color: #93c5fd; }
       .section-state .section-body { color: #bfdbfe; font-family: ui-monospace, monospace; font-size: 13px; }
 
       /* Danger */
@@ -220,7 +222,7 @@ const { content, annotations } = frame;
 
       /* Neutral */
       .section-neutral { background: #0c1220; }
-      .section-neutral .section-label { color: #475569; }
+      .section-neutral .section-label { color: #94a3b8; }
 
       /* ─── Author-only badge ─── */
       .author-badge {
@@ -249,7 +251,7 @@ const { content, annotations } = frame;
         flex-shrink: 0; width: 22px; height: 22px;
         border-radius: 50%; background: rgba(255,255,255,0.06);
         display: flex; align-items: center; justify-content: center;
-        font-size: 11px; font-weight: 700; color: #64748b;
+        font-size: 11px; font-weight: 700; color: #94a3b8;
         margin-top: 2px;
       }
 
@@ -305,14 +307,14 @@ const { content, annotations } = frame;
       }
       .conn-frame-type {
         flex-shrink: 0; font-size: 10px; font-weight: 700;
-        letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8;
+        letter-spacing: 0.08em; text-transform: uppercase;
       }
       .conn-title { font-size: 13px; font-weight: 600; color: #e2e8f0; flex: 1; }
-      .conn-label { font-size: 12px; color: #475569; font-style: italic; }
-      .conn-arrow { font-size: 14px; color: #334155; flex-shrink: 0; }
+      .conn-label { font-size: 12px; color: #94a3b8; font-style: italic; }
+      .conn-arrow { font-size: 14px; color: #cbd5e1; flex-shrink: 0; }
       .conn-section-label {
         font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-        text-transform: uppercase; color: #334155; margin-bottom: 8px;
+        text-transform: uppercase; color: #cbd5e1; margin-bottom: 8px;
       }
 
       /* ─── Divider ─── */
@@ -327,6 +329,7 @@ const { content, annotations } = frame;
     </style>
   </head>
   <body style={`--accent: ${accentColor}`}>
+    <SkipLink />
 
     <!-- Top navigation bar -->
     <nav class="topbar">
@@ -336,284 +339,285 @@ const { content, annotations } = frame;
       <span class="topbar-sep">|</span>
       <span class="topbar-title">{storyboard.title}</span>
     </nav>
-
-    <!-- Hero: type, title, summary -->
-    <div class="hero">
-      <div class="type-badge" style={`background: ${accentColor}22; color: ${accentColor}; border: 1px solid ${accentColor}44`}>
-        {TYPE_LABELS[frame.type]}
+    <main id="main-content" tabindex="-1">
+      <!-- Hero: type, title, summary -->
+      <div class="hero">
+        <div class="type-badge" style={`background: ${accentColor}22; color: ${accentText(accentColor)}; border: 1px solid ${accentColor}44`}>
+          {TYPE_LABELS[frame.type]}
+        </div>
+        <h1 class="hero-title">{frame.title}</h1>
+        <p class="hero-summary">{frame.summary}</p>
       </div>
-      <h1 class="hero-title">{frame.title}</h1>
-      <p class="hero-summary">{frame.summary}</p>
-    </div>
 
-    <div class="content-grid">
+      <div class="content-grid">
 
-      <!-- ═══ IMPLEMENTATION SPEC ═══════════════════════════════════════════ -->
+        <!-- ═══ IMPLEMENTATION SPEC ═══════════════════════════════════════════ -->
 
-      <!-- 1. In-game text (player-visible) -->
-      {content.playerVisibleText && (
-        <div class="section section-player">
-          <div class="section-label">In-Game Text</div>
-          <div class="section-body">{content.playerVisibleText}</div>
-        </div>
-      )}
-
-      <!-- 2. Designer Notes -->
-      {content.designerNotes && (
-        <div class="section section-designer">
-          <div class="section-label">
-            Designer Notes <span class="author-badge">Author Only</span>
+        <!-- 1. In-game text (player-visible) -->
+        {content.playerVisibleText && (
+          <div class="section section-player">
+            <div class="section-label">In-Game Text</div>
+            <div class="section-body">{content.playerVisibleText}</div>
           </div>
-          <div class="section-body">{content.designerNotes}</div>
-        </div>
-      )}
+        )}
 
-      <!-- 3. Entry / Exit Conditions -->
-      {((content.entryConditions?.length ?? 0) > 0 || (content.exitConditions?.length ?? 0) > 0) && (
-        <div class="two-col">
-          {content.entryConditions && content.entryConditions.length > 0 && (
-            <div class="section section-neutral">
-              <div class="section-label">Entry Conditions</div>
-              <div class="section-body" style="font-family: ui-monospace, monospace; font-size: 13px; color: #94a3b8;">
-                {content.entryConditions.join('\n')}
-              </div>
+        <!-- 2. Designer Notes -->
+        {content.designerNotes && (
+          <div class="section section-designer">
+            <div class="section-label">
+              Designer Notes <span class="author-badge">Author Only</span>
             </div>
-          )}
-          {content.exitConditions && content.exitConditions.length > 0 && (
-            <div class="section section-neutral">
-              <div class="section-label">Exit Conditions</div>
-              <div class="section-body" style="font-family: ui-monospace, monospace; font-size: 13px; color: #94a3b8;">
-                {content.exitConditions.join('\n')}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      <!-- 4. State Changes -->
-      {content.stateChanges && content.stateChanges.length > 0 && (
-        <div class="section section-state">
-          <div class="section-label">State Changes</div>
-          <div class="section-body">{content.stateChanges.join('\n')}</div>
-        </div>
-      )}
-
-      <!-- 5. Required Assets -->
-      {content.requiredAssets && content.requiredAssets.length > 0 && (
-        <div class="section section-neutral">
-          <div class="section-label">Required Assets</div>
-          <div class="outcome-list">
-            {content.requiredAssets.map((asset, i) => (
-              <div class="outcome-item">
-                <span class="outcome-num">{i + 1}</span>
-                <span>{asset}</span>
-              </div>
-            ))}
+            <div class="section-body">{content.designerNotes}</div>
           </div>
-        </div>
-      )}
+        )}
 
-      <!-- 6. Test Criteria -->
-      {content.testCriteria && content.testCriteria.length > 0 && (
-        <div class="section section-neutral">
-          <div class="section-label">Test Criteria</div>
-          <div class="checklist">
-            {content.testCriteria.map((criterion, i) => (
-              <div class="checklist-item">
-                <input
-                  type="checkbox"
-                  id={`test-${i}`}
-                  style={`accent-color: ${accentColor}`}
-                />
-                <label for={`test-${i}`}>{criterion}</label>
+        <!-- 3. Entry / Exit Conditions -->
+        {((content.entryConditions?.length ?? 0) > 0 || (content.exitConditions?.length ?? 0) > 0) && (
+          <div class="two-col">
+            {content.entryConditions && content.entryConditions.length > 0 && (
+              <div class="section section-neutral">
+                <div class="section-label">Entry Conditions</div>
+                <div class="section-body" style="font-family: ui-monospace, monospace; font-size: 13px; color: #94a3b8;">
+                  {content.entryConditions.join('\n')}
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <!-- 7. Implementation Checklist -->
-      {content.implementationChecklist && content.implementationChecklist.length > 0 && (
-        <div class="section section-designer">
-          <div class="section-label">
-            Implementation Checklist <span class="author-badge">Author Only</span>
-          </div>
-          <div class="checklist">
-            {content.implementationChecklist.map((item, i) => (
-              <div class="checklist-item">
-                <input
-                  type="checkbox"
-                  id={`check-${i}`}
-                  style={`accent-color: ${accentColor}`}
-                />
-                <label for={`check-${i}`}>{item}</label>
+            )}
+            {content.exitConditions && content.exitConditions.length > 0 && (
+              <div class="section section-neutral">
+                <div class="section-label">Exit Conditions</div>
+                <div class="section-body" style="font-family: ui-monospace, monospace; font-size: 13px; color: #94a3b8;">
+                  {content.exitConditions.join('\n')}
+                </div>
               </div>
-            ))}
+            )}
           </div>
-        </div>
-      )}
+        )}
 
-      <!-- ═══ NARRATIVE CONTEXT ══════════════════════════════════════════════ -->
-
-      {((content.authorOnlyNotes?.length ?? 0) > 0 || (content.involvedCharacters?.length ?? 0) > 0 ||
-        (content.involvedFactions?.length ?? 0) > 0 || (content.possibleOutcomes?.length ?? 0) > 0 || Boolean(content.stakes)) && (
-        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px;">
-          <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1e293b;">
-            Narrative Context
-          </p>
-          <div style="border-top: 1px solid rgba(255,255,255,0.04);"></div>
-        </div>
-      )}
-
-      <!-- Author-Only Notes -->
-      {content.authorOnlyNotes && content.authorOnlyNotes.length > 0 && (
-        <div class="section section-author">
-          <div class="section-label">
-            Author Notes <span class="author-badge">Author Only</span>
+        <!-- 4. State Changes -->
+        {content.stateChanges && content.stateChanges.length > 0 && (
+          <div class="section section-state">
+            <div class="section-label">State Changes</div>
+            <div class="section-body">{content.stateChanges.join('\n')}</div>
           </div>
-          <div class="author-list">
-            {content.authorOnlyNotes.map(note => (
-              <div class="author-item">
-                <span class="author-glyph">🔒</span>
-                <span>{note}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+        )}
 
-      <!-- Characters + Factions side by side -->
-      {((content.involvedCharacters?.length ?? 0) > 0 || (content.involvedFactions?.length ?? 0) > 0) && (
-        <div class="two-col">
-          {content.involvedCharacters && content.involvedCharacters.length > 0 && (
-            <div class="section section-neutral">
-              <div class="section-label">Characters</div>
-              <div class="tag-group">
-                {content.involvedCharacters.map(c => <span class="tag">{c}</span>)}
-              </div>
-            </div>
-          )}
-          {content.involvedFactions && content.involvedFactions.length > 0 && (
-            <div class="section section-neutral">
-              <div class="section-label">Factions</div>
-              <div class="tag-group">
-                {content.involvedFactions.map(f => <span class="tag">{f}</span>)}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      <!-- Possible Outcomes -->
-      {content.possibleOutcomes && content.possibleOutcomes.length > 0 && (
-        <div class="section section-neutral">
-          <div class="section-label">Possible Outcomes</div>
-          <div class="outcome-list">
-            {content.possibleOutcomes.map((outcome, i) => (
-              <div class="outcome-item">
-                <span class="outcome-num">{i + 1}</span>
-                <span>{outcome}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <!-- Stakes -->
-      {content.stakes && (
-        <div class="section section-stakes">
-          <div class="section-label">Stakes</div>
-          <div class="section-body">{content.stakes}</div>
-        </div>
-      )}
-
-      <!-- ═══ ANNOTATIONS ════════════════════════════════════════════════════ -->
-
-      <!-- Annotations -->
-      {annotations.length > 0 && (
-        <div class="section section-neutral">
-          <div class="section-label">Annotations</div>
-          <div class="annotation-list">
-            {annotations.map(ann => (
-              <div class="annotation-item">
-                <span
-                  class="annotation-badge"
-                  style={`background: ${ANNOTATION_COLORS[ann.type]}33; color: ${ANNOTATION_COLORS[ann.type]}`}
-                >
-                  {ANNOTATION_LABELS[ann.type]}
-                </span>
-                <span class="annotation-text">{ann.text}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <hr class="divider" />
-
-      <!-- Connections -->
-      <div class="conn-section">
-        {incoming.length > 0 && (
-          <div>
-            <div class="conn-section-label">↳ Incoming</div>
-            <div class="conn-list">
-              {incoming.map(({ conn, from }) => from && (
-                <a href={frameRoute(storyboard.id, from.id)} class="conn-card">
-                  <span
-                    class="conn-frame-type"
-                    style={`color: ${TYPE_COLORS[from.type]}`}
-                  >
-                    {TYPE_LABELS[from.type]}
-                  </span>
-                  <span class="conn-title">{from.title}</span>
-                  {conn.label && <span class="conn-label">{conn.label}</span>}
-                  <span class="conn-arrow">→</span>
-                </a>
+        <!-- 5. Required Assets -->
+        {content.requiredAssets && content.requiredAssets.length > 0 && (
+          <div class="section section-neutral">
+            <div class="section-label">Required Assets</div>
+            <div class="outcome-list">
+              {content.requiredAssets.map((asset, i) => (
+                <div class="outcome-item">
+                  <span class="outcome-num">{i + 1}</span>
+                  <span>{asset}</span>
+                </div>
               ))}
             </div>
           </div>
         )}
 
-        {outgoing.length > 0 && (
-          <div>
-            <div class="conn-section-label">→ Outgoing</div>
-            <div class="conn-list">
-              {outgoing.map(({ conn, to }) => to && (
-                <a href={frameRoute(storyboard.id, to.id)} class="conn-card">
-                  <span
-                    class="conn-frame-type"
-                    style={`color: ${TYPE_COLORS[to.type]}`}
-                  >
-                    {TYPE_LABELS[to.type]}
-                  </span>
-                  <span class="conn-title">{to.title}</span>
-                  {conn.label && <span class="conn-label">{conn.label}</span>}
-                  <span class="conn-arrow">→</span>
-                </a>
+        <!-- 6. Test Criteria -->
+        {content.testCriteria && content.testCriteria.length > 0 && (
+          <div class="section section-neutral">
+            <div class="section-label">Test Criteria</div>
+            <div class="checklist">
+              {content.testCriteria.map((criterion, i) => (
+                <div class="checklist-item">
+                  <input
+                    type="checkbox"
+                    id={`test-${i}`}
+                    style={`accent-color: ${accentColor}`}
+                  />
+                  <label for={`test-${i}`}>{criterion}</label>
+                </div>
               ))}
             </div>
           </div>
         )}
 
-        {incoming.length === 0 && outgoing.length === 0 && (
-          <p style="font-size: 13px; color: #334155;">No connections defined for this frame.</p>
+        <!-- 7. Implementation Checklist -->
+        {content.implementationChecklist && content.implementationChecklist.length > 0 && (
+          <div class="section section-designer">
+            <div class="section-label">
+              Implementation Checklist <span class="author-badge">Author Only</span>
+            </div>
+            <div class="checklist">
+              {content.implementationChecklist.map((item, i) => (
+                <div class="checklist-item">
+                  <input
+                    type="checkbox"
+                    id={`check-${i}`}
+                    style={`accent-color: ${accentColor}`}
+                  />
+                  <label for={`check-${i}`}>{item}</label>
+                </div>
+              ))}
+            </div>
+          </div>
         )}
+
+        <!-- ═══ NARRATIVE CONTEXT ══════════════════════════════════════════════ -->
+
+        {((content.authorOnlyNotes?.length ?? 0) > 0 || (content.involvedCharacters?.length ?? 0) > 0 ||
+          (content.involvedFactions?.length ?? 0) > 0 || (content.possibleOutcomes?.length ?? 0) > 0 || Boolean(content.stakes)) && (
+          <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px;">
+            <p style="font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cbd5e1;">
+              Narrative Context
+            </p>
+            <div style="border-top: 1px solid rgba(255,255,255,0.04);"></div>
+          </div>
+        )}
+
+        <!-- Author-Only Notes -->
+        {content.authorOnlyNotes && content.authorOnlyNotes.length > 0 && (
+          <div class="section section-author">
+            <div class="section-label">
+              Author Notes <span class="author-badge">Author Only</span>
+            </div>
+            <div class="author-list">
+              {content.authorOnlyNotes.map(note => (
+                <div class="author-item">
+                  <span class="author-glyph">🔒</span>
+                  <span>{note}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Characters + Factions side by side -->
+        {((content.involvedCharacters?.length ?? 0) > 0 || (content.involvedFactions?.length ?? 0) > 0) && (
+          <div class="two-col">
+            {content.involvedCharacters && content.involvedCharacters.length > 0 && (
+              <div class="section section-neutral">
+                <div class="section-label">Characters</div>
+                <div class="tag-group">
+                  {content.involvedCharacters.map(c => <span class="tag">{c}</span>)}
+                </div>
+              </div>
+            )}
+            {content.involvedFactions && content.involvedFactions.length > 0 && (
+              <div class="section section-neutral">
+                <div class="section-label">Factions</div>
+                <div class="tag-group">
+                  {content.involvedFactions.map(f => <span class="tag">{f}</span>)}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- Possible Outcomes -->
+        {content.possibleOutcomes && content.possibleOutcomes.length > 0 && (
+          <div class="section section-neutral">
+            <div class="section-label">Possible Outcomes</div>
+            <div class="outcome-list">
+              {content.possibleOutcomes.map((outcome, i) => (
+                <div class="outcome-item">
+                  <span class="outcome-num">{i + 1}</span>
+                  <span>{outcome}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Stakes -->
+        {content.stakes && (
+          <div class="section section-stakes">
+            <div class="section-label">Stakes</div>
+            <div class="section-body">{content.stakes}</div>
+          </div>
+        )}
+
+        <!-- ═══ ANNOTATIONS ════════════════════════════════════════════════════ -->
+
+        <!-- Annotations -->
+        {annotations.length > 0 && (
+          <div class="section section-neutral">
+            <div class="section-label">Annotations</div>
+            <div class="annotation-list">
+              {annotations.map(ann => (
+                <div class="annotation-item">
+                  <span
+                    class="annotation-badge"
+                    style={`background: ${ANNOTATION_COLORS[ann.type]}33; color: ${accentText(ANNOTATION_COLORS[ann.type])}`}
+                  >
+                    {ANNOTATION_LABELS[ann.type]}
+                  </span>
+                  <span class="annotation-text">{ann.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <hr class="divider" />
+
+        <!-- Connections -->
+        <div class="conn-section">
+          {incoming.length > 0 && (
+            <div>
+              <div class="conn-section-label">↳ Incoming</div>
+              <div class="conn-list">
+                {incoming.map(({ conn, from }) => from && (
+                  <a href={frameRoute(storyboard.id, from.id)} class="conn-card">
+                    <span
+                      class="conn-frame-type"
+                      style={`color: ${accentText(TYPE_COLORS[from.type])}`}
+                    >
+                      {TYPE_LABELS[from.type]}
+                    </span>
+                    <span class="conn-title">{from.title}</span>
+                    {conn.label && <span class="conn-label">{conn.label}</span>}
+                    <span class="conn-arrow">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {outgoing.length > 0 && (
+            <div>
+              <div class="conn-section-label">→ Outgoing</div>
+              <div class="conn-list">
+                {outgoing.map(({ conn, to }) => to && (
+                  <a href={frameRoute(storyboard.id, to.id)} class="conn-card">
+                    <span
+                      class="conn-frame-type"
+                      style={`color: ${accentText(TYPE_COLORS[to.type])}`}
+                    >
+                      {TYPE_LABELS[to.type]}
+                    </span>
+                    <span class="conn-title">{to.title}</span>
+                    {conn.label && <span class="conn-label">{conn.label}</span>}
+                    <span class="conn-arrow">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {incoming.length === 0 && outgoing.length === 0 && (
+            <p style="font-size: 13px; color: #cbd5e1;">No connections defined for this frame.</p>
+          )}
+        </div>
+
+        <!-- Back to board -->
+        <a
+          href={boardUrl}
+          style={`
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 20px; border-radius: 6px; margin-top: 8px;
+            background: ${accentColor}; color: ${pickBadgeTextColor(accentColor)};
+            font-size: 13px; font-weight: 700; text-decoration: none;
+            letter-spacing: 0.02em; align-self: flex-start;
+          `}
+        >
+          ← Back to Board
+        </a>
+
       </div>
-
-      <!-- Back to board -->
-      <a
-        href={boardUrl}
-        style={`
-          display: inline-flex; align-items: center; gap: 8px;
-          padding: 10px 20px; border-radius: 6px; margin-top: 8px;
-          background: ${accentColor}; color: #fff;
-          font-size: 13px; font-weight: 700; text-decoration: none;
-          letter-spacing: 0.02em; align-self: flex-start;
-        `}
-      >
-        ← Back to Board
-      </a>
-
-    </div>
-  </body>
+    </main>
+</body>
 </html>

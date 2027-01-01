@@ -41,6 +41,7 @@ import { rpgBoardViewStorage } from '../lib/storyboard/boardViewStorage';
 import type { TopologyBanner } from '../lib/storyboard/topology';
 import { CONNECTION_TYPE_OPTIONS, FRAME_TYPE_OPTIONS } from '../lib/storyboard/topology';
 import {
+  accentText,
   ErrorBoundary,
   HANDBOOK_URL,
   TopologyToolbar,
@@ -487,7 +488,7 @@ function StoryboardCanvasInner({
             RPG Storyboard
           </span>
         </a>
-        <span aria-hidden="true" style={{ color: textColors.muted }}>|</span>
+        <span aria-hidden="true" style={{ color: textColors.secondary }}>|</span>
         <h1 style={{
           fontSize: typeScale.md, fontWeight: 700, color: textColors.heading,
           margin: 0, lineHeight: 1.3,
@@ -500,7 +501,7 @@ function StoryboardCanvasInner({
           </span>
         )}
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          <span style={{ fontSize: typeScale.xs, color: textColors.muted }}>
+          <span style={{ fontSize: typeScale.xs, color: textColors.secondary }}>
             {boardView.frames.length === storyboard.frames.length
               ? `${storyboard.frames.length} frames · ${storyboard.connections.length} connections`
               : `${boardView.frames.length}/${storyboard.frames.length} visible · ${boardView.connections.length} connections`}
@@ -536,7 +537,7 @@ function StoryboardCanvasInner({
       </header>
 
       {/* ── Canvas + side panel row ────────────────────────────────────────── */}
-      <main style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
+      <div id="board-content" tabIndex={-1} style={{ flex: 1, display: 'flex', overflow: 'hidden', position: 'relative' }}>
 
         {/* Canvas area — fills all remaining space, clip overflow */}
         <div
@@ -708,7 +709,7 @@ function StoryboardCanvasInner({
               : undefined}
           />
         )}
-      </main>
+      </div>
 
       {/* ── Legend footer ─────────────────────────────────────────────────── */}
       <footer style={{
@@ -749,13 +750,13 @@ function StoryboardCanvasInner({
                 fontSize: 9, fontWeight: 700, letterSpacing: typeScale.tracking.label,
                 padding: '1px 5px', borderRadius: 3,
                 border: `1px solid ${b.color}55`,
-                color: b.color, background: `${b.color}1a`,
+                color: accentText(b.color), background: `${b.color}1a`,
               }}
             >
               {b.text}
             </span>
           ))}
-          <span style={{ fontSize: typeScale.xs, color: textColors.muted }}>
+          <span style={{ fontSize: typeScale.xs, color: textColors.secondary }}>
             drag to pan · scroll to pan · ctrl+scroll to zoom · F fit · 0 reset
           </span>
         </div>
@@ -790,7 +791,7 @@ function ProgressCounts({ summary }: { summary: ProjectProgressSummary }) {
             fontSize: 10, fontWeight: 700, letterSpacing: '0.04em',
             padding: '2px 7px', borderRadius: 3,
             background: '#3B82F618', border: '1px solid #3B82F644',
-            color: '#3B82F6',
+            color: '#93c5fd',
           }}
         >
           ✦ {summary.doneTests}/{summary.totalTests}
@@ -819,7 +820,7 @@ function SaveStatusChip({ status }: { status: SaveStatus }) {
           padding: '3px 8px', borderRadius: 4,
           background: `${color}22`,
           border: `1px solid ${color}55`,
-          color,
+          color: accentText(color),
           maxWidth: 420,
         }}
       >
@@ -847,7 +848,7 @@ function SaveStatusChip({ status }: { status: SaveStatus }) {
       padding: '2px 8px', borderRadius: 4,
       background: `${color}18`,
       border: `1px solid ${color}44`,
-      color,
+      color: accentText(color),
     }}>
       {label}
     </span>
@@ -888,7 +889,7 @@ function ReadinessCounts({ summary }: { summary: ReturnType<typeof getStoryboard
             padding: '2px 6px', borderRadius: 3,
             background: `${STATUS_HEADER_COLORS[level]}18`,
             border: `1px solid ${STATUS_HEADER_COLORS[level]}44`,
-            color: STATUS_HEADER_COLORS[level],
+            color: accentText(STATUS_HEADER_COLORS[level]),
             letterSpacing: '0.04em',
           }}
         >
@@ -948,7 +949,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onChange, on
           background: accentColor,
           flexShrink: 0,
         }} />
-        <span style={{ fontSize: 11, fontWeight: 700, color: accentColor, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+        <span style={{ fontSize: 11, fontWeight: 700, color: accentText(accentColor), textTransform: 'uppercase', letterSpacing: '0.1em' }}>
           {typeLabel}
         </span>
         <button
@@ -1014,7 +1015,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onChange, on
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
-            <p style={{ margin: 0, fontSize: 12, color: textColors.muted, lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: 12, color: textColors.secondary, lineHeight: 1.5 }}>
               {connectionTypeDescription(connection.type)}
             </p>
           </div>
@@ -1023,7 +1024,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onChange, on
             <span style={{ fontSize: 10, color: textColors.secondary, textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600 }}>
               Connection Type
             </span>
-            <p style={{ margin: 0, fontSize: 12, color: textColors.muted, lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: 12, color: textColors.secondary, lineHeight: 1.5 }}>
               {connectionTypeDescription(connection.type)}
             </p>
           </div>

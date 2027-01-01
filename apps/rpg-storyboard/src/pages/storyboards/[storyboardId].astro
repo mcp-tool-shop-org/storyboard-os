@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import { tollhouseLedgerProject } from '@storyboard-os/rpg-domain';
 import StoryboardCanvas from '../../components/StoryboardCanvas';
 import type { Storyboard } from '../../lib/storyboard/schema';
@@ -90,7 +91,7 @@ const { storyboard } = Astro.props;
       }
       .noscript-label {
         font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; color: #475569; margin-bottom: 12px;
+        text-transform: uppercase; color: #94a3b8; margin-bottom: 12px;
       }
       .noscript-title {
         font-size: 18px; font-weight: 800; color: #f1f5f9; margin-bottom: 12px;
@@ -111,26 +112,29 @@ const { storyboard } = Astro.props;
     </style>
   </head>
   <body>
-    <noscript>
-      <div class="noscript-fallback">
-        <div class="noscript-card">
-          <p class="noscript-label">JavaScript required</p>
-          <p class="noscript-title">This board uses an interactive canvas.</p>
-          <p class="noscript-body">
-            The visual storyboard renders with JavaScript. If you can't run JavaScript,
-            the implementation handoff brief is available as static HTML — every beat,
-            every spec field, every connection.
-          </p>
-          <a class="noscript-link" href={`/storyboards/${storyboard.id}/handoff`}>
-            Open handoff brief →
-          </a>
+    <SkipLink />
+    <main id="main-content" tabindex="-1" class="board-page">
+      <noscript>
+        <div class="noscript-fallback">
+          <div class="noscript-card">
+            <p class="noscript-label">JavaScript required</p>
+            <p class="noscript-title">This board uses an interactive canvas.</p>
+            <p class="noscript-body">
+              The visual storyboard renders with JavaScript. If you can't run JavaScript,
+              the implementation handoff brief is available as static HTML — every beat,
+              every spec field, every connection.
+            </p>
+            <a class="noscript-link" href={`/storyboards/${storyboard.id}/handoff`}>
+              Open handoff brief →
+            </a>
+          </div>
         </div>
+      </noscript>
+      <div class="canvas-loading" aria-hidden="true">
+        <div class="canvas-loading-spinner"></div>
+        <div>Loading canvas…</div>
       </div>
-    </noscript>
-    <div class="canvas-loading" aria-hidden="true">
-      <div class="canvas-loading-spinner"></div>
-      <div>Loading canvas…</div>
-    </div>
-    <StoryboardCanvas storyboard={storyboard} client:only="react" />
+      <StoryboardCanvas storyboard={storyboard} client:only="react" />
+    </main>
   </body>
 </html>

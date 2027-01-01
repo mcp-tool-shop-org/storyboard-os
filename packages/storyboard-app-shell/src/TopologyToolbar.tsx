@@ -10,6 +10,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { accentText } from './colorParity';
 import { useState } from 'react';
 import type React from 'react';
 import { statusColors, textColors, type BoardDensity } from '@storyboard-os/core';
@@ -420,7 +421,7 @@ export function TopologyToolbar<
               fontWeight: 700,
               padding: '2px 6px',
               borderRadius: 4,
-              color: densityColor,
+              color: accentText(densityColor),
               border: `1px solid ${densityColor}55`,
               background: `${densityColor}18`,
               letterSpacing: '0.04em',

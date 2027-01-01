@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import MarketingProjectList from '../../components/projects/MarketingProjectList';
 ---
 
@@ -28,6 +29,9 @@ import MarketingProjectList from '../../components/projects/MarketingProjectList
   </style>
 </head>
 <body>
-  <MarketingProjectList client:only="react" />
+  <SkipLink />
+  <main id="main-content" tabindex="-1">
+    <MarketingProjectList client:only="react" />
+  </main>
 </body>
 </html>

@@ -181,6 +181,24 @@ export function compositeOver(fgHex: string, surfaceBgHex: string, extraOpacity 
 }
 
 /**
+ * Keep the original swatch on borders and fills. For text, allow for the
+ * lightest panel plus the strongest tint used by the translucent chips.
+ * Solid fills need pickBadgeTextColor instead.
+ */
+export function accentText(swatch: string): string {
+  const panel = '#1e293b';
+  const chip = compositeOver(swatch, panel, 0.2);
+  if (!chip) return BADGE_LIGHT_TOKEN;
+  // A dark swatch can darken the chip, leaving the bare panel harder to read.
+  const readable = (ink: string) =>
+    contrastRatio(ink, panel)! >= WCAG_AA_NORMAL_RATIO &&
+    contrastRatio(ink, chip)! >= WCAG_AA_NORMAL_RATIO;
+  if (readable(swatch)) return swatch;
+  const tint = compositeOver('#ffffff', swatch, 0.55)!;
+  return readable(tint) ? tint : BADGE_LIGHT_TOKEN;
+}
+
+/**
  * Resolve effective composited background hex, WCAG AA-compliant foreground text color,
  * and resulting contrast ratio for `solid`, `translucent` (~13% alpha), or `outline` badges.
  */

@@ -12,6 +12,7 @@ import {
   type ScreenplayTemplateId,
 } from '@storyboard-os/screenplay-domain';
 import {
+  accentText,
   BrandMark,
   CorruptStoreRecovery,
   ErrorBoundary,
@@ -246,7 +247,7 @@ function ScreenplayProjectListInner() {
                       style={{
                         fontSize: 10,
                         fontWeight: 800,
-                        color: badgeColor,
+                        color: accentText(badgeColor),
                         padding: '2px 6px',
                         borderRadius: 4,
                         border: `1px solid ${badgeColor}55`,

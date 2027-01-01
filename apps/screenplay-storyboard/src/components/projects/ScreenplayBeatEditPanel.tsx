@@ -181,7 +181,7 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
             type="button"
             onClick={onCancel}
             aria-label="Cancel scene editing"
-            style={{ background: 'none', border: 'none', color: textColors.muted, fontSize: 18, cursor: 'pointer' }}
+            style={{ background: 'none', border: 'none', color: textColors.secondary, fontSize: 18, cursor: 'pointer' }}
           >
             ×
           </button>
@@ -517,7 +517,7 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
               type="submit"
               style={{
                 flex: 1,
-                background: '#8B5CF6',
+                background: '#6d28d9',
                 border: 'none',
                 borderRadius: 6,
                 color: '#fff',
@@ -589,7 +589,7 @@ const GUARD_SAVE_BTN: React.CSSProperties = {
   fontWeight: 700,
   padding: '5px 10px',
   borderRadius: 4,
-  background: '#8B5CF6',
+  background: '#6d28d9',
   color: '#fff',
   border: 'none',
   cursor: 'pointer',

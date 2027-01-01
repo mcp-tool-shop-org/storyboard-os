@@ -6,6 +6,7 @@ import { createBoardViewStorage } from './boardViewStorage';
 import { formatRawStoreBackupFilename, triggerJsonDownload } from './packFileIo';
 import {
   compositeOver,
+  accentText,
   contrastRatio,
   normalizeHex,
   parseHexRgba,
@@ -154,6 +155,18 @@ describe('packFileIo', () => {
 });
 
 describe('colorParity', () => {
+  it('keeps accent copy legible on panels and tinted chips without changing light swatches', () => {
+    expect(accentText('invalid')).toBe('#fafafa');
+    expect(accentText('#f1f5f9')).toBe('#f1f5f9');
+    for (const swatch of ['#000000', '#334155', '#475569', '#3B82F6', '#8B5CF6', '#DC2626', '#22C55E', '#EAB308']) {
+      for (const surface of ['#0b1120', '#0f182a', '#1e293b']) {
+        const chip = compositeOver(swatch, surface, 0.2)!;
+        expect(contrastRatio(accentText(swatch), surface)!).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(accentText(swatch), chip)!).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   it('normalizes 3-digit and 6-digit hex and computes WCAG contrast ratio', () => {
     expect(normalizeHex('#abc')).toBe('#AABBCC');
     expect(normalizeHex(' #0f172a ')).toBe('#0F172A');
