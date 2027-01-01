@@ -284,7 +284,7 @@ jobs:
       # rather than whichever is newest.
       - name: Upload coverage to Codecov
         if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/coverage/lcov.info', 'apps/marketing-storyboard/coverage/lcov.info', 'apps/rpg-storyboard/coverage/lcov.info', 'apps/screenplay-storyboard/coverage/lcov.info', 'packages/storyboard-routing/coverage/lcov.info', 'packages/storyboard-storage/coverage/lcov.info', 'packages/storyboard-core/coverage/lcov.info', 'packages/storyboard-canvas/coverage/lcov.info', 'packages/storyboard-app-shell/coverage/lcov.info', 'packages/cinematic-storyboard-domain/coverage/lcov.info', 'packages/marketing-storyboard-domain/coverage/lcov.info', 'packages/rpg-storyboard-domain/coverage/lcov.info', 'packages/screenplay-storyboard-domain/coverage/lcov.info', 'packages/storyboard-sidecar/coverage/lcov.info', 'packages/storyboard-mcp/coverage/lcov.info') != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           version: v11.3.1
           use_oidc: true
@@ -294,7 +294,7 @@ jobs:
 
       - name: Upload test results to Codecov
         if: ${{ needs.verify.result == 'success' || hashFiles('apps/cinematic-storyboard/junit.xml', 'apps/marketing-storyboard/junit.xml', 'apps/rpg-storyboard/junit.xml', 'apps/screenplay-storyboard/junit.xml', 'packages/storyboard-routing/junit.xml', 'packages/storyboard-storage/junit.xml', 'packages/storyboard-core/junit.xml', 'packages/storyboard-canvas/junit.xml', 'packages/storyboard-app-shell/junit.xml', 'packages/cinematic-storyboard-domain/junit.xml', 'packages/marketing-storyboard-domain/junit.xml', 'packages/rpg-storyboard-domain/junit.xml', 'packages/screenplay-storyboard-domain/junit.xml', 'packages/storyboard-sidecar/junit.xml', 'packages/storyboard-mcp/junit.xml') != '' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           version: v11.3.1
           use_oidc: true
