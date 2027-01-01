@@ -17,6 +17,7 @@ import type { FrameBasicsPatch } from '../../lib/storyboard/project';
 import type { FrameContent } from '@storyboard-os/rpg-domain';
 import { textColors } from '@storyboard-os/core';
 import {
+  accentText, pickBadgeTextColor,
   useRevisionResync,
   type PendingEditSessionAction,
 } from '@storyboard-os/app-shell';
@@ -201,7 +202,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
           display: 'inline-block', padding: '2px 8px', borderRadius: 4,
           background: `${accent}22`, border: `1px solid ${accent}44`,
           fontSize: 10, fontWeight: 700,
-          color: accent, letterSpacing: '0.08em', textTransform: 'uppercase',
+          color: accentText(accent), letterSpacing: '0.08em', textTransform: 'uppercase',
         }}>
           {typeLabel}
         </span>
@@ -249,7 +250,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
               style={{
                 padding: '6px 10px',
                 background: accent,
-                color: '#fff',
+                color: pickBadgeTextColor(accent),
                 border: 'none',
                 borderRadius: 5,
                 fontSize: 11,
@@ -323,7 +324,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
               onClick={acceptExternalRevision}
               style={{
                 padding: '6px 10px',
-                background: '#8B5CF6',
+                background: '#6d28d9',
                 color: '#fff',
                 border: 'none',
                 borderRadius: 5,
@@ -594,7 +595,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
           onClick={handleSave}
           style={{
             flex: 1, padding: '10px 0',
-            background: accent, color: '#fff', border: 'none',
+            background: accent, color: pickBadgeTextColor(accent), border: 'none',
             borderRadius: 6, fontWeight: 700, fontSize: 13,
             cursor: 'pointer', letterSpacing: '0.03em',
           }}
@@ -625,15 +626,15 @@ export default BeatEditPanel;
 
 function Section({ label, accent, children }: { label: string; accent: string; children: React.ReactNode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <label style={{
-        fontSize: 10, fontWeight: 700, color: accent,
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <span style={{
+        fontSize: 10, fontWeight: 700, color: accentText(accent),
         textTransform: 'uppercase', letterSpacing: '0.1em',
       }}>
         {label}
-      </label>
+      </span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -648,7 +649,6 @@ const baseFieldStyle: React.CSSProperties = {
   fontFamily: 'ui-sans-serif, system-ui, sans-serif',
   padding: '8px 10px',
   resize: 'vertical',
-  outline: 'none',
   width: '100%',
   boxSizing: 'border-box',
 };

@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import { accentText } from '@storyboard-os/app-shell';
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   listSequenceStaticPaths,
   generateProductionBrief,
@@ -84,13 +86,13 @@ const TYPE_COLORS: Record<string, string> = {
     .page { width: 100%; max-width: 820px; }
 
     .back-link {
-      font-size: 11px; color: #475569; text-decoration: none; margin-bottom: 32px;
+      font-size: 11px; color: #94a3b8; text-decoration: none; margin-bottom: 32px;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .back-link:hover { color: #94a3b8; }
 
     h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-    .meta { font-size: 13px; color: #475569; margin-bottom: 24px; }
+    .meta { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
     .meta span { margin-right: 16px; }
 
     .summary-bar {
@@ -111,7 +113,7 @@ const TYPE_COLORS: Record<string, string> = {
 
     .section-title {
       font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: #334155; margin-bottom: 12px;
+      text-transform: uppercase; color: #cbd5e1; margin-bottom: 12px;
       padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);
     }
 
@@ -126,7 +128,7 @@ const TYPE_COLORS: Record<string, string> = {
       display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
     }
     .shot-number {
-      font-size: 10px; font-weight: 700; color: #334155; min-width: 28px;
+      font-size: 10px; font-weight: 700; color: #cbd5e1; min-width: 28px;
     }
     .shot-type-badge {
       font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px;
@@ -140,7 +142,7 @@ const TYPE_COLORS: Record<string, string> = {
 
     .shot-field { margin-top: 10px; }
     .shot-field-label {
-      font-size: 10px; font-weight: 600; color: #475569; text-transform: uppercase;
+      font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase;
       letter-spacing: 0.08em; margin-bottom: 4px;
     }
     .shot-field-value { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
@@ -150,13 +152,13 @@ const TYPE_COLORS: Record<string, string> = {
       padding-left: 12px; position: relative;
     }
     .shot-field-list li::before {
-      content: '•'; position: absolute; left: 0; color: #334155;
+      content: '•'; position: absolute; left: 0; color: #cbd5e1;
     }
 
     .conn-section { margin-top: 40px; }
     .conn-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .conn-table th {
-      text-align: left; font-size: 10px; font-weight: 600; color: #475569;
+      text-align: left; font-size: 10px; font-weight: 600; color: #94a3b8;
       text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 12px;
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
@@ -173,7 +175,7 @@ const TYPE_COLORS: Record<string, string> = {
     .export-tab {
       font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 4px;
       background: #0f1825; border: 1px solid rgba(255,255,255,0.07);
-      color: #64748b; cursor: pointer; transition: border-color 0.12s;
+      color: #94a3b8; cursor: pointer; transition: border-color 0.12s;
       font-family: inherit;
     }
     .export-tablist { display: flex; gap: 8px; }
@@ -194,7 +196,8 @@ const TYPE_COLORS: Record<string, string> = {
   </style>
 </head>
 <body>
-  <div class="page">
+  <SkipLink />
+  <main id="main-content" tabindex="-1" class="page">
     <a class="back-link" href={boardUrl}>← Back to board</a>
 
     <h1>{brief.title} — Production Brief</h1>
@@ -206,22 +209,22 @@ const TYPE_COLORS: Record<string, string> = {
 
     <div class="summary-bar">
       {readiness.ready > 0 && (
-        <span class="summary-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${STATUS_COLORS.ready};`}>
+        <span class="summary-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${accentText(STATUS_COLORS.ready)};`}>
           {readiness.ready} {STATUS_LABELS.ready}
         </span>
       )}
       {readiness.partial > 0 && (
-        <span class="summary-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${STATUS_COLORS.partial};`}>
+        <span class="summary-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${accentText(STATUS_COLORS.partial)};`}>
           {readiness.partial} {STATUS_LABELS.partial}
         </span>
       )}
       {readiness.draft > 0 && (
-        <span class="summary-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${STATUS_COLORS.draft};`}>
+        <span class="summary-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${accentText(STATUS_COLORS.draft)};`}>
           {readiness.draft} {STATUS_LABELS.draft}
         </span>
       )}
       {readiness.blocked > 0 && (
-        <span class="summary-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${STATUS_COLORS.blocked};`}>
+        <span class="summary-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${accentText(STATUS_COLORS.blocked)};`}>
           {readiness.blocked} {STATUS_LABELS.blocked}
         </span>
       )}
@@ -232,21 +235,21 @@ const TYPE_COLORS: Record<string, string> = {
     </div>
 
     <!-- Shot list -->
-    <div class="section-title">Shot List</div>
+    <h2 class="section-title">Shot List</h2>
     {brief.shots.map(shot => (
       <div class="shot-card">
         <div class="shot-header">
           <span class="shot-number">#{shot.shotNumber}</span>
           <span
             class="shot-type-badge"
-            style={`background: ${TYPE_COLORS[shot.type] ?? '#475569'}18; border: 1px solid ${TYPE_COLORS[shot.type] ?? '#475569'}44; color: ${TYPE_COLORS[shot.type] ?? '#475569'};`}
+            style={`background: ${TYPE_COLORS[shot.type] ?? '#475569'}18; border: 1px solid ${TYPE_COLORS[shot.type] ?? '#475569'}44; color: ${accentText(TYPE_COLORS[shot.type] ?? '#475569')};`}
           >
             {humanizeFrameType(shot.type)}
           </span>
-          <span class="shot-title">{shot.title}</span>
+          <h3 class="shot-title">{shot.title}</h3>
           <span
             class="shot-status-badge"
-            style={`background: ${STATUS_COLORS[shot.status] ?? '#475569'}18; border: 1px solid ${STATUS_COLORS[shot.status] ?? '#475569'}44; color: ${STATUS_COLORS[shot.status] ?? '#475569'};`}
+            style={`background: ${STATUS_COLORS[shot.status] ?? '#475569'}18; border: 1px solid ${STATUS_COLORS[shot.status] ?? '#475569'}44; color: ${accentText(STATUS_COLORS[shot.status] ?? '#475569')};`}
           >
             {humanizeStatus(shot.status)}
           </span>
@@ -377,13 +380,13 @@ const TYPE_COLORS: Record<string, string> = {
 
     <!-- Connections -->
     <div class="conn-section">
-      <div class="section-title">Sequence Flow</div>
-      <table class="conn-table">
+      <h2 class="section-title">Sequence Flow</h2>
+      <table class="conn-table" aria-label="Sequence flow">
         <thead>
           <tr>
-            <th>From</th>
-            <th>Type</th>
-            <th>To</th>
+            <th scope="col">From</th>
+            <th scope="col">Type</th>
+            <th scope="col">To</th>
           </tr>
         </thead>
         <tbody>
@@ -393,7 +396,7 @@ const TYPE_COLORS: Record<string, string> = {
               <tr>
                 <td>{conn.fromTitle}</td>
                 <td>
-                  <span class="conn-type-badge" style={`background: ${connColor}18; color: ${connColor};`}>
+                  <span class="conn-type-badge" style={`background: ${connColor}18; color: ${accentText(connColor)};`}>
                     {humanizeConnectionType(conn.type)}
                   </span>
                 </td>
@@ -407,7 +410,7 @@ const TYPE_COLORS: Record<string, string> = {
 
     <!-- Export -->
     <div class="export-section">
-      <div class="section-title">Export</div>
+      <h2 class="section-title">Export</h2>
       <div class="export-tabs">
         <div class="export-tablist" role="tablist" aria-label="Export format">
           <button type="button" class="export-tab active" id="tab-md" role="tab" aria-selected="true" aria-controls="export-content" tabindex="0">Markdown</button>
@@ -422,7 +425,7 @@ const TYPE_COLORS: Record<string, string> = {
       </div>
       <pre class="export-block" id="export-content" role="tabpanel" aria-labelledby="tab-md" tabindex="0">{markdownText}</pre>
     </div>
-  </div>
+  </main>
 
   <script define:vars={{ markdownText, jsonText, filename }}>
     const tabMd = document.getElementById('tab-md');

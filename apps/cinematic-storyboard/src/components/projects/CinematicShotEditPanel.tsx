@@ -208,7 +208,7 @@ const CinematicShotEditPanel = forwardRef<CinematicShotEditPanelHandle, Cinemati
             type="button"
             onClick={onCancel}
             aria-label="Cancel shot editing"
-            style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 20, lineHeight: 1 }}
+            style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: 20, lineHeight: 1 }}
           >
             ×
           </button>
@@ -552,12 +552,12 @@ const CANCEL_BTN: React.CSSProperties = {
 
 const SAVE_BTN: React.CSSProperties = {
   fontSize: 12, fontWeight: 700, padding: '7px 16px', borderRadius: 5,
-  background: '#3B82F6', color: '#fff', border: 'none', cursor: 'pointer',
+  background: '#1d4ed8', color: '#fff', border: 'none', cursor: 'pointer',
 };
 
 const GUARD_SAVE_BTN: React.CSSProperties = {
   fontSize: 11, fontWeight: 700, padding: '5px 10px', borderRadius: 4,
-  background: '#3B82F6', color: '#fff', border: 'none', cursor: 'pointer',
+  background: '#1d4ed8', color: '#fff', border: 'none', cursor: 'pointer',
 };
 
 const GUARD_DISCARD_BTN: React.CSSProperties = {

@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   listPublishedScreenplays,
   getScreenplayTableReadSignals,
@@ -48,7 +49,8 @@ const screenplays = listPublishedScreenplays();
   </style>
 </head>
 <body>
-  <main class="page">
+  <SkipLink />
+  <main id="main-content" tabindex="-1" class="page">
     <div class="eyebrow">Storyboard OS · Screenplay Vertical</div>
     <h1>Screenplay Storyboard</h1>
     <p class="lead">

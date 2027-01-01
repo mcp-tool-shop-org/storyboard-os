@@ -26,7 +26,7 @@ import {
   getMarketingProject,
   getLastMarketingReadWarning,
 } from '../../lib/projectStorage';
-import { ErrorBoundary } from '@storyboard-os/app-shell';
+import { accentText, ErrorBoundary } from '@storyboard-os/app-shell';
 
 function download(content: string, filename: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -192,7 +192,7 @@ function MarketingProjectHandoffInner() {
       }}>
         <span style={{
           fontSize: 11, fontWeight: 700, padding: '3px 9px', borderRadius: 4,
-          color: launchColor, border: `1px solid ${launchColor}55`, background: `${launchColor}18`,
+          color: accentText(launchColor), border: `1px solid ${launchColor}55`, background: `${launchColor}18`,
         }}>
           ⚡ {LAUNCH_READINESS_LABELS[handoff.launch.level]}
         </span>
@@ -213,7 +213,7 @@ function MarketingProjectHandoffInner() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 11, color: textColors.muted }}>#{idx + 1}</span>
+              <span style={{ fontSize: 11, color: textColors.secondary }}>#{idx + 1}</span>
               <h2 style={{ fontSize: 16, fontWeight: 700, color: textColors.heading, margin: 0 }}>
                 {beat.title}
               </h2>

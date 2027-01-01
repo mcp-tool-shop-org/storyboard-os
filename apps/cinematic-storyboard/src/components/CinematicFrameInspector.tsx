@@ -31,7 +31,7 @@ import {
     type CinematicFrameType,
     type CinematicFrameProgress,
 } from '@storyboard-os/cinematic-domain';
-import { pickBadgeTextColor } from '@storyboard-os/app-shell';
+import { accentText, pickBadgeTextColor } from '@storyboard-os/app-shell';
 import { humanizeReason } from '../lib/humanizeReason';
 
 // ─── Type display config ──────────────────────────────────────────────────────
@@ -153,7 +153,7 @@ export default function CinematicFrameInspector({
                     <button
                         onClick={onClose}
                         style={{
-                            background: 'none', border: 'none', color: '#475569',
+                            background: 'none', border: 'none', color: '#94a3b8',
                             cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
                             flexShrink: 0,
                         }}
@@ -211,12 +211,12 @@ export default function CinematicFrameInspector({
                         background: `${STATUS_COLORS[status.level]}22`,
                         border: `1px solid ${STATUS_COLORS[status.level]}55`,
                         fontSize: 10, fontWeight: 700,
-                        color: STATUS_COLORS[status.level],
+                        color: accentText(STATUS_COLORS[status.level]),
                         letterSpacing: '0.1em',
                     }}>
                         {STATUS_LABELS[status.level]}
                     </span>
-                    <span style={{ fontSize: 11, color: '#475569' }}>
+                    <span style={{ fontSize: 11, color: '#94a3b8' }}>
                         {signal.hasVfx && '🎬 VFX'}
                         {signal.hasVfx && signal.hasAudio && ' · '}
                         {signal.hasAudio && '🔊 Audio'}
@@ -228,7 +228,7 @@ export default function CinematicFrameInspector({
                 {status.missingReasons.length > 0 && status.level === 'blocked' && (
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                         {status.missingReasons.map(r => (
-                            <li key={r} style={{ fontSize: 11, color: '#EF4444', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+                            <li key={r} style={{ fontSize: 11, color: '#fca5a5', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
                                 <span style={{ flexShrink: 0, marginTop: 1 }}>⚠</span>
                                 <span>{humanizeReason(r)}</span>
                             </li>
@@ -280,19 +280,19 @@ export default function CinematicFrameInspector({
                             )}
                             {content.cameraAngle && (
                                 <div style={{ display: 'flex', gap: 6 }}>
-                                    <span style={{ fontSize: 10, color: '#475569', minWidth: 60 }}>Note</span>
+                                    <span style={{ fontSize: 10, color: '#94a3b8', minWidth: 60 }}>Note</span>
                                     <span style={{ fontSize: 12, color: '#cbd5e1' }}>{content.cameraAngle}</span>
                                 </div>
                             )}
                             {content.cameraMovement && (
                                 <div style={{ display: 'flex', gap: 6 }}>
-                                    <span style={{ fontSize: 10, color: '#475569', minWidth: 60 }}>Movement</span>
+                                    <span style={{ fontSize: 10, color: '#94a3b8', minWidth: 60 }}>Movement</span>
                                     <span style={{ fontSize: 12, color: '#cbd5e1' }}>{content.cameraMovement}</span>
                                 </div>
                             )}
                             {content.framing && (
                                 <div style={{ display: 'flex', gap: 6 }}>
-                                    <span style={{ fontSize: 10, color: '#475569', minWidth: 60 }}>Framing</span>
+                                    <span style={{ fontSize: 10, color: '#94a3b8', minWidth: 60 }}>Framing</span>
                                     <span style={{ fontSize: 12, color: '#cbd5e1' }}>{content.framing}</span>
                                 </div>
                             )}
@@ -325,7 +325,7 @@ export default function CinematicFrameInspector({
                     <ContentSection title="Dialogue">
                         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                             {content.dialogue.map((d, i) => (
-                                <li key={i} style={{ fontSize: 12, color: '#A855F7', lineHeight: 1.5, paddingLeft: 10, borderLeft: '2px solid #A855F755' }}>
+                                <li key={i} style={{ fontSize: 12, color: '#d8b4fe', lineHeight: 1.5, paddingLeft: 10, borderLeft: '2px solid #A855F755' }}>
                                     {d}
                                 </li>
                             ))}
@@ -395,7 +395,7 @@ export default function CinematicFrameInspector({
                                             </label>
                                         ) : (
                                             <>
-                                                <span style={{ color: '#334155', fontSize: 10 }}>☐</span>
+                                                <span style={{ color: '#cbd5e1', fontSize: 10 }}>☐</span>
                                                 <span>{item}</span>
                                             </>
                                         )}
@@ -426,7 +426,7 @@ export default function CinematicFrameInspector({
                                             </label>
                                         ) : (
                                             <>
-                                                <span style={{ color: '#334155', fontSize: 10 }}>✓</span>
+                                                <span style={{ color: '#cbd5e1', fontSize: 10 }}>✓</span>
                                                 <span>{item}</span>
                                             </>
                                         )}
@@ -447,7 +447,7 @@ function ContentSection({ title, children }: { title: string; children: React.Re
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{
-                fontSize: 10, fontWeight: 600, color: '#475569',
+                fontSize: 10, fontWeight: 600, color: '#94a3b8',
                 textTransform: 'uppercase', letterSpacing: '0.1em',
             }}>
                 {title}
@@ -461,8 +461,8 @@ function ListField({ items, color = '#94a3b8' }: { items: string[]; color?: stri
     return (
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
             {items.map((item, i) => (
-                <li key={i} style={{ fontSize: 11, color, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
-                    <span style={{ color: '#334155', fontSize: 10, flexShrink: 0 }}>•</span>
+                <li key={i} style={{ fontSize: 11, color: accentText(color), display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                    <span style={{ color: '#cbd5e1', fontSize: 10, flexShrink: 0 }}>•</span>
                     <span>{item}</span>
                 </li>
             ))}

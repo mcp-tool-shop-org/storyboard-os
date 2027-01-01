@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import ScreenplayProjectBoard from '../../components/projects/ScreenplayProjectBoard';
 ---
 
@@ -17,6 +18,9 @@ import ScreenplayProjectBoard from '../../components/projects/ScreenplayProjectB
   </style>
 </head>
 <body>
-  <ScreenplayProjectBoard client:only="react" />
+  <SkipLink />
+  <main id="main-content" tabindex="-1" class="board-page">
+    <ScreenplayProjectBoard client:only="react" />
+  </main>
 </body>
 </html>

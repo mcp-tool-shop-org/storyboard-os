@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   listSequenceStaticPaths,
   type Storyboard,
@@ -83,7 +84,7 @@ const { storyboard } = Astro.props;
       }
       .noscript-label {
         font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; color: #475569; margin-bottom: 12px;
+        text-transform: uppercase; color: #94a3b8; margin-bottom: 12px;
       }
       .noscript-title {
         font-size: 18px; font-weight: 800; color: #f1f5f9; margin-bottom: 12px;
@@ -104,26 +105,29 @@ const { storyboard } = Astro.props;
     </style>
   </head>
   <body>
-    <noscript>
-      <div class="noscript-fallback">
-        <div class="noscript-card">
-          <p class="noscript-label">JavaScript required</p>
-          <p class="noscript-title">This sequence board uses an interactive canvas.</p>
-          <p class="noscript-body">
-            The visual sequence canvas renders with JavaScript. If you can't run JavaScript,
-            the production brief is available as static HTML — every shot, every camera move,
-            every continuity note.
-          </p>
-          <a class="noscript-link" href={`/sequences/${storyboard.id}/handoff`}>
-            Open production brief →
-          </a>
+    <SkipLink />
+    <main id="main-content" tabindex="-1" class="board-page">
+      <noscript>
+        <div class="noscript-fallback">
+          <div class="noscript-card">
+            <p class="noscript-label">JavaScript required</p>
+            <p class="noscript-title">This sequence board uses an interactive canvas.</p>
+            <p class="noscript-body">
+              The visual sequence canvas renders with JavaScript. If you can't run JavaScript,
+              the production brief is available as static HTML — every shot, every camera move,
+              every continuity note.
+            </p>
+            <a class="noscript-link" href={`/sequences/${storyboard.id}/handoff`}>
+              Open production brief →
+            </a>
+          </div>
         </div>
+      </noscript>
+      <div class="canvas-loading" aria-hidden="true">
+        <div class="canvas-loading-spinner"></div>
+        <div>Loading canvas…</div>
       </div>
-    </noscript>
-    <div class="canvas-loading" aria-hidden="true">
-      <div class="canvas-loading-spinner"></div>
-      <div>Loading canvas…</div>
-    </div>
-    <CinematicStoryboardCanvas storyboard={storyboard} client:only="react" />
+      <CinematicStoryboardCanvas storyboard={storyboard} client:only="react" />
+    </main>
   </body>
 </html>

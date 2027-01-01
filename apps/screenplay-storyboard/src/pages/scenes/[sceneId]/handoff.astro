@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   TABLE_READ_LEVEL_LABELS,
   compileScreenplayToFdx,
@@ -57,33 +58,36 @@ const filename = storyboard.id;
   </style>
 </head>
 <body>
-  <main class="page">
+  <SkipLink />
+  <div class="page">
     <nav class="nav">
       <a href={sceneBoardHref(storyboard.id)}>← Back to Board</a>
       <a href="/">Home</a>
     </nav>
-    <h1>{storyboard.title}</h1>
-    <p class="summary">
-      {TABLE_READ_LEVEL_LABELS[handoff.tableRead.level]} · {handoff.tableRead.formattedLength} (~{handoff.tableRead.estimatedRuntimeMinutes} min) · {handoff.beats.length} ordered beats
-    </p>
+    <main id="main-content" tabindex="-1">
+      <h1>{storyboard.title}</h1>
+      <p class="summary">
+        {TABLE_READ_LEVEL_LABELS[handoff.tableRead.level]} · {handoff.tableRead.formattedLength} (~{handoff.tableRead.estimatedRuntimeMinutes} min) · {handoff.beats.length} ordered beats
+      </p>
 
-    <div class="downloads">
-      <button id="dl-fnt" type="button">Download Fountain (.fountain)</button>
-      <button id="dl-fdx" type="button">Download Final Draft (.fdx)</button>
-      <button id="dl-json" class="sec" type="button">Download Handoff JSON (v1)</button>
-      <button id="dl-md" class="sec" type="button">Download Markdown Brief (.md)</button>
-    </div>
+      <div class="downloads">
+        <button id="dl-fnt" type="button">Download Fountain (.fountain)</button>
+        <button id="dl-fdx" type="button">Download Final Draft (.fdx)</button>
+        <button id="dl-json" class="sec" type="button">Download Handoff JSON (v1)</button>
+        <button id="dl-md" class="sec" type="button">Download Markdown Brief (.md)</button>
+      </div>
 
-    {handoff.beats.map(beat => (
-      <section class="beat">
-        <h2>
-          <a href={sceneFrameHref(storyboard.id, beat.frameId)}>{beat.order}. {beat.title}</a>
-        </h2>
-        {beat.slugline && <div class="slug">{beat.slugline}</div>}
-        <p style="font-size: 13px; color: #cbd5e1;">{beat.summary}</p>
-      </section>
-    ))}
-  </main>
+      {handoff.beats.map(beat => (
+        <section class="beat">
+          <h2>
+            <a href={sceneFrameHref(storyboard.id, beat.frameId)}>{beat.order}. {beat.title}</a>
+          </h2>
+          {beat.slugline && <div class="slug">{beat.slugline}</div>}
+          <p style="font-size: 13px; color: #cbd5e1;">{beat.summary}</p>
+        </section>
+      ))}
+    </main>
+  </div>
 
   <script is:inline define:vars={{ fountainText, fdxText, jsonText, markdownText, filename }}>
     function downloadText(name, text, mime) {

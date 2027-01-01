@@ -9,6 +9,7 @@ export { triggerJsonDownload, formatRawStoreBackupFilename } from './packFileIo'
 export {
   normalizeHex,
   relativeLuminance,
+  accentText,
   contrastRatio,
   pickBadgeTextColor,
   parseHexRgba,

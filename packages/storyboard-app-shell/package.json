@@ -6,6 +6,7 @@
   "license": "MIT",
   "type": "module",
   "exports": {
+    "./SkipLink.astro": "./src/SkipLink.astro",
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"

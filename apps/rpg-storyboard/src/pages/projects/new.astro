@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import NewProjectPage from '../../components/projects/NewProjectPage';
 ---
 
@@ -42,16 +43,17 @@ import NewProjectPage from '../../components/projects/NewProjectPage';
       padding: 0 24px; height: 48px;
       display: flex; align-items: center; gap: 16px;
     }
-    .topbar-link { font-size: 11px; color: #475569; text-decoration: none; }
+    .topbar-link { font-size: 11px; color: #94a3b8; text-decoration: none; }
     .topbar-link:hover { color: #94a3b8; }
-    .topbar-sep  { font-size: 11px; color: #1e293b; }
+    .topbar-sep  { font-size: 11px; color: #cbd5e1; }
     .topbar-label {
       font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #475569;
+      text-transform: uppercase; color: #94a3b8;
     }
   </style>
 </head>
 <body>
+<SkipLink />
 
   <nav class="topbar">
     <a href="/" class="topbar-link">← Home</a>
@@ -60,15 +62,15 @@ import NewProjectPage from '../../components/projects/NewProjectPage';
     <span class="topbar-sep">|</span>
     <span class="topbar-label">New Project</span>
   </nav>
+<main id="main-content" tabindex="-1">
+    <noscript>
+      <div class="noscript-banner">
+        Project creation requires JavaScript. To preview a fully-specced quest as static HTML,
+        open the <a href="/storyboards/quest-01/handoff">demo quest handoff</a>.
+      </div>
+    </noscript>
 
-  <noscript>
-    <div class="noscript-banner">
-      Project creation requires JavaScript. To preview a fully-specced quest as static HTML,
-      open the <a href="/storyboards/quest-01/handoff">demo quest handoff</a>.
-    </div>
-  </noscript>
-
-  <NewProjectPage client:only="react" />
-
+    <NewProjectPage client:only="react" />
+</main>
 </body>
 </html>

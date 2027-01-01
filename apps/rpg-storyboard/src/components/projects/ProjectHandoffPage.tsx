@@ -27,7 +27,7 @@ import {
 import { hydrateProjectStore, getProject, getLastReadWarning } from '../../lib/storyboard/projectStorage';
 import { loadProjectHandoff } from '../../lib/storyboard/handoffLoad';
 import { statusLabels, textColors } from '@storyboard-os/core';
-import { ErrorBoundary } from '@storyboard-os/app-shell';
+import { accentText, ErrorBoundary } from '@storyboard-os/app-shell';
 import CorruptStoreRecovery from './CorruptStoreRecovery';
 
 // ─── Const display maps ───────────────────────────────────────────────────────
@@ -225,7 +225,7 @@ function ProjectHandoffPageInner() {
         display: 'flex', alignItems: 'center', gap: 16,
       }}>
         <a href={boardHref} style={{ fontSize: 12, color: textColors.secondary, textDecoration: 'none' }}>← Board</a>
-        <span style={{ color: textColors.muted }}>|</span>
+        <span style={{ color: textColors.secondary }}>|</span>
         <span style={{ fontSize: 13, fontWeight: 700, color: textColors.heading, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {handoff.title}
         </span>
@@ -254,7 +254,7 @@ function ProjectHandoffPageInner() {
       </nav>
 
       {/* ── Page content ─────────────────────────────────────────────────── */}
-      <main style={{ maxWidth: 860, margin: '0 auto', padding: '40px 24px 80px' }}>
+      <div id="board-content" tabIndex={-1} style={{ maxWidth: 860, margin: '0 auto', padding: '40px 24px 80px' }}>
 
         {/* Hero */}
         <div style={{ marginBottom: 40 }}>
@@ -358,7 +358,7 @@ function ProjectHandoffPageInner() {
           </div>
         )}
 
-      </main>
+      </div>
     </div>
   );
 }
@@ -400,16 +400,16 @@ function BeatCard({ beat, index }: { beat: ProjectHandoffBeat; index: number }) 
         borderBottom: '1px solid rgba(255,255,255,0.06)',
         display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
       }}>
-        <span style={{ fontSize: 11, color: '#334155', fontWeight: 600 }}>#{index + 1}</span>
+        <span style={{ fontSize: 11, color: '#cbd5e1', fontWeight: 600 }}>#{index + 1}</span>
         <span style={{
           fontSize: 9, fontWeight: 700, padding: '2px 7px', borderRadius: 3,
           textTransform: 'uppercase', letterSpacing: '0.08em',
-          background: `${accentColor}22`, color: accentColor, border: `1px solid ${accentColor}44`,
+          background: `${accentColor}22`, color: accentText(accentColor), border: `1px solid ${accentColor}44`,
         }}>{typeLabel}</span>
         <span style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', flex: 1 }}>{beat.title}</span>
         <span style={{
           fontSize: 10, fontWeight: 700, padding: '3px 8px', borderRadius: 3, letterSpacing: '0.06em',
-          background: `${accentColor}18`, border: `1px solid ${accentColor}44`, color: accentColor,
+          background: `${accentColor}18`, border: `1px solid ${accentColor}44`, color: accentText(accentColor),
         }}>{STATUS_LABELS[beat.status]}</span>
       </div>
 
@@ -449,7 +449,7 @@ function BeatCard({ beat, index }: { beat: ProjectHandoffBeat; index: number }) 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {beat.stateChanges.map((s, i) => (
                 <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-                  <span style={{ color: '#3B82F6', flexShrink: 0 }}>›</span>
+                  <span style={{ color: '#93c5fd', flexShrink: 0 }}>›</span>
                   <span style={{ fontSize: 12, color: '#93c5fd', fontFamily: 'ui-monospace, monospace' }}>{s}</span>
                 </div>
               ))}
@@ -520,7 +520,7 @@ function BeatCard({ beat, index }: { beat: ProjectHandoffBeat; index: number }) 
 
         {beat.designerNotes && (
           <BeatField label="Designer Notes">
-            <p style={{ fontSize: 12, color: '#64748b', lineHeight: 1.6, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>
+            <p style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.6, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>
               {beat.designerNotes}
             </p>
           </BeatField>
@@ -562,14 +562,14 @@ function BeatCard({ beat, index }: { beat: ProjectHandoffBeat; index: number }) 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {beat.outgoingBranches.map((branch, i) => (
                 <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <span style={{ color: '#475569', flexShrink: 0 }}>→</span>
+                  <span style={{ color: '#94a3b8', flexShrink: 0 }}>→</span>
                   <a
                     href={`#beat-${branch.toId}`}
                     style={{ fontSize: 12, color: '#cbd5e1', fontWeight: 600, textDecoration: 'none' }}
                   >
                     {branch.toTitle}
                   </a>
-                  <span style={{ fontSize: 10, color: '#475569' }}>
+                  <span style={{ fontSize: 10, color: '#94a3b8' }}>
                     ({CONN_LABELS[branch.type] ?? branch.type}
                     {branch.label && `: "${branch.label}"`})
                   </span>
@@ -633,7 +633,7 @@ function ProgressChip({ color, label, pct }: { color: string; label: string; pct
 function BeatField({ label, accentColor = textColors.secondary, children }: { label: string; accentColor?: string; children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: accentColor }}>
+      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: accentText(accentColor) }}>
         {label}
       </span>
       {children}
@@ -646,7 +646,7 @@ function ItemList({ items, mono = false }: { items: string[]; mono?: boolean }) 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       {items.map((item, i) => (
         <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
-          <span style={{ color: '#334155', flexShrink: 0, marginTop: 1 }}>–</span>
+          <span style={{ color: '#cbd5e1', flexShrink: 0, marginTop: 1 }}>–</span>
           <span style={{
             fontSize: 12, color: '#94a3b8', lineHeight: 1.5,
             fontFamily: mono ? 'ui-monospace, monospace' : undefined,
@@ -661,7 +661,7 @@ function ProgressList({ items, doneColor }: { items: Array<{ text: string; done:
   const doneCount = items.filter(i => i.done).length;
   return (
     <div>
-      <p style={{ fontSize: 10, color: '#475569', marginBottom: 6 }}>
+      <p style={{ fontSize: 10, color: '#94a3b8', marginBottom: 6 }}>
         {doneCount}/{items.length} complete
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -674,10 +674,10 @@ function ProgressList({ items, doneColor }: { items: Array<{ text: string; done:
               background: item.done ? `${doneColor}2a` : 'transparent',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              {item.done && <span style={{ fontSize: 9, color: doneColor, fontWeight: 900 }}>✓</span>}
+              {item.done && <span style={{ fontSize: 9, color: accentText(doneColor), fontWeight: 900 }}>✓</span>}
             </span>
             <span style={{
-              fontSize: 12, color: item.done ? '#475569' : '#94a3b8', lineHeight: 1.5,
+              fontSize: 12, color: '#94a3b8', lineHeight: 1.5,
               textDecoration: item.done ? 'line-through' : 'none',
             }}>
               {item.text}
@@ -700,8 +700,8 @@ function IssueGroup({ title, titleColor, subtitle, ids, beats, dotColor, gapFilt
 }) {
   return (
     <div style={{ marginBottom: 24 }}>
-      <p style={{ fontSize: 13, fontWeight: 700, color: titleColor, marginBottom: 8 }}>{title}</p>
-      <p style={{ fontSize: 12, color: '#64748b', marginBottom: 12 }}>{subtitle}</p>
+      <p style={{ fontSize: 13, fontWeight: 700, color: accentText(titleColor), marginBottom: 8 }}>{title}</p>
+      <p style={{ fontSize: 12, color: '#94a3b8', marginBottom: 12 }}>{subtitle}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {ids.map(id => {
           const beat = beats.find(b => b.id === id);
@@ -724,7 +724,7 @@ function IssueGroup({ title, titleColor, subtitle, ids, beats, dotColor, gapFilt
                   {id}
                 </span>
                 {gaps.length > 0 && (
-                  <p style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>
+                  <p style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
                     missing: {gaps.map(r => humanizeReasonShort(r)).join(', ')}
                   </p>
                 )}
@@ -772,7 +772,7 @@ function StateScreen({
         </span>
       )}
       {link && (
-        <a href={link} style={{ fontSize: 13, color: '#8B5CF6', textDecoration: 'none' }}>{linkLabel}</a>
+        <a href={link} style={{ fontSize: 13, color: '#c4b5fd', textDecoration: 'none' }}>{linkLabel}</a>
       )}
       {secondaryLink && (
         <a href={secondaryLink} style={{ fontSize: 12, color: textColors.secondary, textDecoration: 'none' }}>

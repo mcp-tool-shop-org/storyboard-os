@@ -8,6 +8,7 @@ import {
   type ViewportHandle,
 } from '@storyboard-os/canvas';
 import {
+  accentText,
   BrandMark,
   ErrorBoundary,
   TopologyToolbar,
@@ -380,7 +381,7 @@ function ScreenplayStoryboardCanvasInner({
             cursor: 'pointer',
             background: `${trColor}18`,
             border: `1px solid ${trColor}55`,
-            color: trColor,
+            color: accentText(trColor),
           }}
           title={tableRead.summary}
         >
@@ -418,7 +419,7 @@ function ScreenplayStoryboardCanvasInner({
         </div>
       </header>
 
-      <div style={{ flex: 1, display: 'flex', minHeight: 0, position: 'relative' }}>
+      <div id="board-content" tabIndex={-1} style={{ flex: 1, display: 'flex', minHeight: 0, position: 'relative' }}>
         <div
           style={{
             flex: 1,
@@ -563,13 +564,13 @@ function ScreenplayStoryboardCanvasInner({
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <strong style={{ fontSize: 12, color: SCREENPLAY_CONNECTION_COLORS[selectedConnection.type] ?? '#94a3b8' }}>
+              <strong style={{ fontSize: 12, color: accentText(SCREENPLAY_CONNECTION_COLORS[selectedConnection.type] ?? '#94a3b8') }}>
                 {humanizeConnectionType(selectedConnection.type)}
               </strong>
               <button
                 type="button"
                 onClick={() => setSelectedConnectionId(null)}
-                style={{ background: 'none', border: 'none', color: textColors.muted, fontSize: 18, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: textColors.secondary, fontSize: 18, cursor: 'pointer' }}
               >
                 ×
               </button>
@@ -620,7 +621,7 @@ function ScreenplayStoryboardCanvasInner({
         }}
       >
         {SCREENPLAY_LEGEND.map(entry => (
-          <span key={entry.type} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, color: textColors.muted }}>
+          <span key={entry.type} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11, color: textColors.secondary }}>
             <svg width="24" height="10" aria-hidden="true">
               <line
                 x1="0" y1="5" x2="18" y2="5"
@@ -640,7 +641,7 @@ function ScreenplayStoryboardCanvasInner({
               style={{
                 fontSize: 10,
                 fontWeight: 700,
-                color: b.color,
+                color: accentText(b.color),
                 padding: '1px 5px',
                 borderRadius: 3,
                 border: `1px solid ${b.color}55`,

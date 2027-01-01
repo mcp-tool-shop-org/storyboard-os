@@ -25,7 +25,7 @@ import {
     type MarketingFrameType,
     type FrameProgress,
 } from '@storyboard-os/marketing-domain';
-import { pickBadgeTextColor } from '@storyboard-os/app-shell';
+import { accentText, pickBadgeTextColor } from '@storyboard-os/app-shell';
 import { statusColors, statusLabels, textColors, typeScale, spacing } from '@storyboard-os/core';
 import { resolveInspectorContent } from '../lib/frameContent';
 
@@ -147,7 +147,7 @@ export default function MarketingFrameInspector({
                     <button
                         onClick={onClose}
                         style={{
-                            background: 'none', border: 'none', color: textColors.muted,
+                            background: 'none', border: 'none', color: textColors.secondary,
                             cursor: 'pointer', fontSize: 20, lineHeight: 1, padding: '0 2px',
                             flexShrink: 0,
                         }}
@@ -173,7 +173,7 @@ export default function MarketingFrameInspector({
                         background: `${STATUS_COLORS[status.level]}22`,
                         border: `1px solid ${STATUS_COLORS[status.level]}55`,
                         fontSize: 10, fontWeight: 700,
-                        color: STATUS_COLORS[status.level],
+                        color: accentText(STATUS_COLORS[status.level]),
                         letterSpacing: '0.1em',
                     }}>
                         {STATUS_LABELS[status.level]}
@@ -190,7 +190,7 @@ export default function MarketingFrameInspector({
                 {blockers.length > 0 && (
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                         {blockers.map(r => (
-                            <li key={r} style={{ fontSize: 11, color: '#EF4444', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+                            <li key={r} style={{ fontSize: 11, color: '#fca5a5', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
                                 <span style={{ flexShrink: 0, marginTop: 1 }}>⚠</span>
                                 <span>{humanizeMissingReason(r)}</span>
                             </li>
@@ -201,7 +201,7 @@ export default function MarketingFrameInspector({
                 {specGaps.length > 0 && (
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
                         {specGaps.map(r => (
-                            <li key={r} style={{ fontSize: 11, color: '#64748b', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
+                            <li key={r} style={{ fontSize: 11, color: '#94a3b8', display: 'flex', alignItems: 'flex-start', gap: 5 }}>
                                 <span style={{ flexShrink: 0 }}>–</span>
                                 <span>{humanizeMissingReason(r)}</span>
                             </li>
@@ -262,7 +262,7 @@ export default function MarketingFrameInspector({
                     <ContentSection title="Customer State Transition">
                         {content.customerStateBefore && content.customerStateBefore.length > 0 && (
                             <div style={{ marginBottom: 8 }}>
-                                <span style={{ fontSize: 10, color: '#EF4444', fontWeight: 600, letterSpacing: '0.06em' }}>BEFORE</span>
+                                <span style={{ fontSize: 10, color: '#fca5a5', fontWeight: 600, letterSpacing: '0.06em' }}>BEFORE</span>
                                 <ul style={{ margin: '4px 0 0', padding: '0 0 0 14px', listStyle: 'disc' }}>
                                     {content.customerStateBefore.map((s, i) => (
                                         <li key={i} style={{ fontSize: 11, color: '#94a3b8', lineHeight: 1.5 }}>{s}</li>
@@ -321,7 +321,7 @@ export default function MarketingFrameInspector({
                     <ContentSection title="Approval Requirements">
                         <ul style={{ margin: 0, padding: '0 0 0 14px', listStyle: 'disc' }}>
                             {content.approvalRequirements.map((a, i) => (
-                                <li key={i} style={{ fontSize: 11, color: '#EF4444', lineHeight: 1.5 }}>{a}</li>
+                                <li key={i} style={{ fontSize: 11, color: '#fca5a5', lineHeight: 1.5 }}>{a}</li>
                             ))}
                         </ul>
                     </ContentSection>
@@ -376,17 +376,17 @@ export default function MarketingFrameInspector({
                         )}
                         {content.metrics && content.metrics.length > 0 && (
                             <div style={{ marginBottom: (content.measurementEvents?.length ?? 0) > 0 ? 8 : 0 }}>
-                                <span style={{ fontSize: 10, color: '#EC4899', fontWeight: 600, letterSpacing: '0.06em' }}>METRICS</span>
+                                <span style={{ fontSize: 10, color: '#f9a8d4', fontWeight: 600, letterSpacing: '0.06em' }}>METRICS</span>
                                 <ul style={{ margin: '4px 0 0', padding: '0 0 0 14px', listStyle: 'disc' }}>
                                     {content.metrics.map((m, i) => (
-                                        <li key={i} style={{ fontSize: 11, color: '#EC4899', lineHeight: 1.5 }}>{m}</li>
+                                        <li key={i} style={{ fontSize: 11, color: '#f9a8d4', lineHeight: 1.5 }}>{m}</li>
                                     ))}
                                 </ul>
                             </div>
                         )}
                         {content.measurementEvents && content.measurementEvents.length > 0 && (
                             <div>
-                                <span style={{ fontSize: 10, color: '#EC4899', fontWeight: 600, letterSpacing: '0.06em' }}>MEASUREMENT EVENTS</span>
+                                <span style={{ fontSize: 10, color: '#f9a8d4', fontWeight: 600, letterSpacing: '0.06em' }}>MEASUREMENT EVENTS</span>
                                 <ul style={{ margin: '4px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                                     {content.measurementEvents.map((ev, i) => (
                                         <li key={ev.id || i} style={{ fontSize: 11, color: '#cbd5e1', lineHeight: 1.5, fontFamily: 'ui-monospace, monospace' }}>
@@ -453,7 +453,7 @@ export default function MarketingFrameInspector({
                                             </label>
                                         ) : (
                                             <>
-                                                <span style={{ color: '#3B82F6', flexShrink: 0 }}>✦</span>
+                                                <span style={{ color: '#93c5fd', flexShrink: 0 }}>✦</span>
                                                 <span>{t}</span>
                                             </>
                                         )}

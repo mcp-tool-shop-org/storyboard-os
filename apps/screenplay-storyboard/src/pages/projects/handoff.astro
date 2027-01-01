@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import ScreenplayProjectHandoffPage from '../../components/projects/ScreenplayProjectHandoffPage';
 ---
 
@@ -17,6 +18,9 @@ import ScreenplayProjectHandoffPage from '../../components/projects/ScreenplayPr
   </style>
 </head>
 <body>
-  <ScreenplayProjectHandoffPage client:only="react" />
+  <SkipLink />
+  <main id="main-content" tabindex="-1">
+    <ScreenplayProjectHandoffPage client:only="react" />
+  </main>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
 
+import { accentText } from '@storyboard-os/app-shell';
 import {
   BEAT_STATUS_LABELS,
   formatPageEighths,
@@ -64,7 +65,7 @@ export default function ScreenplayFrameInspector({
             fontWeight: 800,
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
-            color: statusColor,
+            color: accentText(statusColor),
             padding: '2px 6px',
             borderRadius: 4,
             background: `${statusColor}18`,
@@ -86,7 +87,7 @@ export default function ScreenplayFrameInspector({
             marginLeft: 'auto',
             background: 'none',
             border: 'none',
-            color: textColors.muted,
+            color: textColors.secondary,
             fontSize: 18,
             cursor: 'pointer',
           }}

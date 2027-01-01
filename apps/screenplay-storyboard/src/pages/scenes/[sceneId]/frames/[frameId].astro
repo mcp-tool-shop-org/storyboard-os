@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   formatPageEighths,
   humanizeFrameType,
@@ -49,46 +50,49 @@ const c = frame.content;
   </style>
 </head>
 <body>
-  <main class="page">
+  <SkipLink />
+  <div class="page">
     <nav>
       <a href={sceneBoardHref(storyboard.id)}>← Board</a>
       <a href={sceneHandoffHref(storyboard.id)}>Table-Read &amp; Compile</a>
     </nav>
-    <h1>{frame.title}</h1>
-    <div class="meta">
-      {humanizeFrameType(frame.type)}
-      {c.act ? ` · Act ${c.act}` : ''}
-      {c.pageEighths ? ` · ${formatPageEighths(c.pageEighths)}p` : ''}
-    </div>
-
-    {c.slugline && <div class="slug">{c.slugline}</div>}
-
-    <div class="box">
-      <h2>Dramatic Spine</h2>
-      {c.dramaticGoal && <p><strong>Goal:</strong> {c.dramaticGoal}</p>}
-      {c.conflict && <p><strong>Conflict:</strong> {c.conflict}</p>}
-      {c.turn && <p><strong>Turn:</strong> {c.turn}</p>}
-    </div>
-
-    {Array.isArray(c.actionLines) && c.actionLines.length > 0 && (
-      <div class="box">
-        <h2>Action</h2>
-        {c.actionLines.map(line => <p>{line}</p>)}
+    <main id="main-content" tabindex="-1">
+      <h1>{frame.title}</h1>
+      <div class="meta">
+        {humanizeFrameType(frame.type)}
+        {c.act ? ` · Act ${c.act}` : ''}
+        {c.pageEighths ? ` · ${formatPageEighths(c.pageEighths)}p` : ''}
       </div>
-    )}
 
-    {Array.isArray(c.dialogueBlocks) && c.dialogueBlocks.length > 0 && (
+      {c.slugline && <div class="slug">{c.slugline}</div>}
+
       <div class="box">
-        <h2>Dialogue</h2>
-        {c.dialogueBlocks.map(b => (
-          <div style="margin-bottom: 10px;">
-            <strong>{b.speaker}{b.dual ? ' ^ (DUAL)' : ''}</strong>
-            {b.parenthetical && <div style="font-style: italic; color: #94a3b8;">({b.parenthetical})</div>}
-            {b.lines.map(l => <div>{l}</div>)}
-          </div>
-        ))}
+        <h2>Dramatic Spine</h2>
+        {c.dramaticGoal && <p><strong>Goal:</strong> {c.dramaticGoal}</p>}
+        {c.conflict && <p><strong>Conflict:</strong> {c.conflict}</p>}
+        {c.turn && <p><strong>Turn:</strong> {c.turn}</p>}
       </div>
-    )}
-  </main>
+
+      {Array.isArray(c.actionLines) && c.actionLines.length > 0 && (
+        <div class="box">
+          <h2>Action</h2>
+          {c.actionLines.map(line => <p>{line}</p>)}
+        </div>
+      )}
+
+      {Array.isArray(c.dialogueBlocks) && c.dialogueBlocks.length > 0 && (
+        <div class="box">
+          <h2>Dialogue</h2>
+          {c.dialogueBlocks.map(b => (
+            <div style="margin-bottom: 10px;">
+              <strong>{b.speaker}{b.dual ? ' ^ (DUAL)' : ''}</strong>
+              {b.parenthetical && <div style="font-style: italic; color: #94a3b8;">({b.parenthetical})</div>}
+              {b.lines.map(l => <div>{l}</div>)}
+            </div>
+          ))}
+        </div>
+      )}
+    </main>
+  </div>
 </body>
 </html>

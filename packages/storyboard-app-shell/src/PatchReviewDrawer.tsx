@@ -407,7 +407,7 @@ export function PatchReviewDrawer<
               style={{
                 background: 'none',
                 border: 'none',
-                color: textColors.muted,
+                color: textColors.secondary,
                 fontSize: 20,
                 cursor: 'pointer',
                 padding: '0 4px',
@@ -572,7 +572,7 @@ export function PatchReviewDrawer<
                               />
                             )}
                           </div>
-                          <div style={{ fontSize: 11, color: textColors.muted }}>
+                          <div style={{ fontSize: 11, color: textColors.secondary }}>
                             {sim.variant.operations.length} op(s) · digest <code>{sim.resultDigest}</code>
                           </div>
                           <button
@@ -585,7 +585,7 @@ export function PatchReviewDrawer<
                             }}
                             style={{
                               marginTop: 'auto',
-                              background: '#8B5CF6',
+                              background: '#6d28d9',
                               border: 'none',
                               borderRadius: 6,
                               color: '#fff',

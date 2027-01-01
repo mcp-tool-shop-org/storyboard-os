@@ -437,7 +437,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   stateLink: {
     fontSize: 13,
-    color: '#8B5CF6',
+    color: '#c4b5fd',
     textDecoration: 'none',
     marginTop: 8,
   },

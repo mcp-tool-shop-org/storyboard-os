@@ -23,7 +23,7 @@ import {
   type MissingSpecReason,
   type CombatSpec,
 } from '@storyboard-os/rpg-domain';
-import { resolveBadgeColors } from '@storyboard-os/app-shell';
+import { accentText, pickBadgeTextColor, resolveBadgeColors } from '@storyboard-os/app-shell';
 import { statusColors, statusLabels, textColors } from '@storyboard-os/core';
 import type { FrameProgress } from '../../lib/storyboard/project';
 import { frameRoute } from '../../lib/storyboard/routes';
@@ -198,13 +198,13 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
             background: `${STATUS_COLORS[status.level]}22`,
             border: `1px solid ${STATUS_COLORS[status.level]}55`,
             fontSize: 10, fontWeight: 700,
-            color: STATUS_COLORS[status.level],
+            color: accentText(STATUS_COLORS[status.level]),
             letterSpacing: '0.1em',
           }}>
             {STATUS_LABELS[status.level]}
           </span>
           {/* Coverage numbers */}
-          <span style={{ fontSize: 11, color: textColors.muted }}>
+          <span style={{ fontSize: 11, color: textColors.secondary }}>
             {status.assetCount} {status.assetCount === 1 ? 'asset' : 'assets'}
             {' · '}
             {status.testCriteriaCount} {status.testCriteriaCount === 1 ? 'test' : 'tests'}
@@ -218,7 +218,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
             {blockers.map(r => (
               <li key={r} style={{
-                fontSize: 11, color: statusColors.blocked,
+                fontSize: 11, color: accentText(statusColors.blocked),
                 display: 'flex', alignItems: 'flex-start', gap: 5,
               }}>
                 <span style={{ flexShrink: 0, marginTop: 1 }}>⚠</span>
@@ -233,7 +233,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
             {specGaps.map(r => (
               <li key={r} style={{
-                fontSize: 11, color: textColors.muted,
+                fontSize: 11, color: textColors.secondary,
                 display: 'flex', alignItems: 'flex-start', gap: 5,
               }}>
                 <span style={{ flexShrink: 0 }}>–</span>
@@ -335,7 +335,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
             onClick={onEditClick}
             style={{
               display: 'block', width: '100%', padding: '10px 16px', textAlign: 'center',
-              background: accent, color: '#fff', border: 'none',
+              background: accent, color: pickBadgeTextColor(accent), border: 'none',
               fontWeight: 700, fontSize: 13, cursor: 'pointer',
               borderRadius: 6, letterSpacing: '0.02em',
             }}
@@ -365,7 +365,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
               style={{
                 display: 'block', padding: '10px 16px', textAlign: 'center',
                 background: onEditClick ? 'rgba(255,255,255,0.05)' : accent,
-                color: onEditClick ? textColors.secondary : '#fff',
+                color: onEditClick ? textColors.secondary : pickBadgeTextColor(accent),
                 border: onEditClick ? '1px solid rgba(255,255,255,0.1)' : 'none',
                 fontWeight: 700, fontSize: 13, textDecoration: 'none',
                 borderRadius: 6, letterSpacing: '0.02em',
@@ -373,7 +373,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
             >
               Open Frame Page →
             </a>
-            <p style={{ marginTop: 0, fontSize: 10, color: textColors.muted, textAlign: 'center', fontFamily: 'monospace' }}>
+            <p style={{ marginTop: 0, fontSize: 10, color: textColors.secondary, textAlign: 'center', fontFamily: 'monospace' }}>
               {route}
             </p>
           </>
@@ -401,12 +401,12 @@ function ProgressChecklist({ label, items, progress, accentColor, onChange }: Pr
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
         <p id={`checklist-${label}`} style={{
-          fontSize: 10, fontWeight: 700, color: accentColor,
+          fontSize: 10, fontWeight: 700, color: accentText(accentColor),
           textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
         }}>
           {label}
         </p>
-        <span style={{ fontSize: 10, color: textColors.muted }}>
+        <span style={{ fontSize: 10, color: textColors.secondary }}>
           {doneCount}/{items.length}
         </span>
       </div>
@@ -452,12 +452,12 @@ function ProgressChecklist({ label, items, progress, accentColor, onChange }: Pr
                   transition: 'border-color 0.1s',
                 }}>
                   {done && (
-                    <span style={{ fontSize: 9, color: accentColor, lineHeight: 1, fontWeight: 900 }}>✓</span>
+                    <span style={{ fontSize: 9, color: accentText(accentColor), lineHeight: 1, fontWeight: 900 }}>✓</span>
                   )}
                 </span>
                 {/* Item text */}
                 <span style={{
-                  fontSize: 12, color: done ? textColors.muted : textColors.secondary,
+                  fontSize: 12, color: textColors.secondary,
                   lineHeight: 1.5,
                   textDecoration: done ? 'line-through' : 'none',
                 }}>
@@ -499,7 +499,7 @@ function Field({ label, value, color = '#94a3b8' }: { label: string; value: stri
   return (
     <div>
       <p style={{
-        fontSize: 10, fontWeight: 700, color, textTransform: 'uppercase',
+        fontSize: 10, fontWeight: 700, color: accentText(color), textTransform: 'uppercase',
         letterSpacing: '0.1em', marginBottom: 6,
       }}>
         {label}

@@ -9,6 +9,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { accentText } from './colorParity';
 import React from 'react';
 import { statusColors, surfaces, textColors } from '@storyboard-os/core';
 
@@ -116,7 +117,7 @@ const fallbackStyles: Record<string, React.CSSProperties> = {
   },
   icon: {
     fontSize: 24,
-    color: statusColors.blocked,
+    color: accentText(statusColors.blocked),
     lineHeight: 1,
   },
   title: {
@@ -141,7 +142,7 @@ const fallbackStyles: Record<string, React.CSSProperties> = {
   },
   details: {
     fontSize: 11,
-    color: textColors.muted,
+    color: textColors.secondary,
     marginTop: 4,
   },
   summary: {

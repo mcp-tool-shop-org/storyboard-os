@@ -9,7 +9,7 @@
 
 :root[data-theme='dark'] {
   --sl-color-accent-low: #2e1065;
-  --sl-color-accent: #8b5cf6;
-  --sl-color-accent-high: #a78bfa;
+  --sl-color-accent: #b9a3ff;
+  --sl-color-accent-high: #ddd6fe;
   --sl-color-text-accent: var(--sl-color-accent-high);
 }

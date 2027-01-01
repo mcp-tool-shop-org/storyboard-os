@@ -554,7 +554,7 @@ function CinematicProjectBoardInner() {
                 requestCloseOrAction(() => setShowReelDrawer(false), 'Close reel drawer');
               }}
               aria-label="Close reel drawer"
-              style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 18, cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 18, cursor: 'pointer' }}
             >
               ×
             </button>
@@ -708,12 +708,14 @@ function CinematicProjectBoardInner() {
               Add Sequence to Reel
             </span>
             <input
+              aria-label="New sequence title"
               value={addTitle}
               onChange={(e) => setAddTitle(e.target.value)}
               placeholder="Optional sequence title"
               style={DRAWER_INPUT}
             />
             <select
+              aria-label="New sequence template"
               value={addTemplate}
               onChange={(e) => setAddTemplate(e.target.value as CinematicTemplateId)}
               style={DRAWER_INPUT}

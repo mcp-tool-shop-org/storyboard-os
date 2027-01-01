@@ -233,7 +233,7 @@ function CinematicProjectHandoffInner() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 11, color: '#64748b' }}>Shot {shot.shotNumber}</span>
+                <span style={{ fontSize: 11, color: '#94a3b8' }}>Shot {shot.shotNumber}</span>
                 <h2 style={{ fontSize: 16, fontWeight: 700, color: '#f1f5f9', margin: 0 }}>{shot.title}</h2>
                 <span style={{ fontSize: 10, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>
                   {humanizeFrameType(shot.type)} · {humanizeStatus(shot.status)}

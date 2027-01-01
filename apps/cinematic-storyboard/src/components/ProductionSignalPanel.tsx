@@ -12,6 +12,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { accentText } from '@storyboard-os/app-shell';
 import { useState } from 'react';
 import type { ProductionSignals, SequenceHealthLevel } from '@storyboard-os/cinematic-domain';
 import { cinematicColors } from '@storyboard-os/cinematic-domain';
@@ -35,7 +36,7 @@ const HEALTH_LABELS: Record<SequenceHealthLevel, string> = {
 
 const SECTION_LABEL: React.CSSProperties = {
   fontSize: 10,
-  color: '#475569',
+  color: '#94a3b8',
   textTransform: 'uppercase',
   letterSpacing: '0.1em',
   fontWeight: 600,
@@ -120,7 +121,7 @@ export default function ProductionSignalPanel({
           borderRadius: 3,
           background: `${healthColor}18`,
           border: `1px solid ${healthColor}44`,
-          color: healthColor,
+          color: accentText(healthColor),
         }}>
           {HEALTH_LABELS[signals.health]}
         </span>
@@ -131,7 +132,7 @@ export default function ProductionSignalPanel({
           onClick={onClose}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
-            color: '#475569', fontSize: 18, lineHeight: 1, padding: '0 2px',
+            color: '#94a3b8', fontSize: 18, lineHeight: 1, padding: '0 2px',
           }}
           aria-label="Close production signals panel"
         >
@@ -197,9 +198,9 @@ export default function ProductionSignalPanel({
             <span style={{ fontSize: 18, fontWeight: 700, color: '#f1f5f9' }}>
               {signals.durationRollup.formatted}
             </span>
-            <span style={{ fontSize: 11, color: '#475569' }}>estimated</span>
+            <span style={{ fontSize: 11, color: '#94a3b8' }}>estimated</span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 11, color: '#64748b', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 11, color: '#94a3b8', flexWrap: 'wrap' }}>
             <span>{signals.durationRollup.coveredFrames} timed</span>
             {signals.durationRollup.uncoveredFrames > 0 && (
               <span style={{ color: '#EAB308' }}>
@@ -245,7 +246,7 @@ export default function ProductionSignalPanel({
               {signals.blockedShots.map(shot => (
                 <div key={shot.frameId} style={ITEM_CHIP}>
                   <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{shot.frameTitle}</span>
-                  <span style={{ color: '#64748b', marginLeft: 8 }}>
+                  <span style={{ color: '#94a3b8', marginLeft: 8 }}>
                     {shot.reasons.map(humanizeReason).join(', ')}
                   </span>
                 </div>
@@ -268,12 +269,12 @@ export default function ProductionSignalPanel({
                 <div key={risk.frameId} style={ITEM_CHIP}>
                   <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{risk.frameTitle}</span>
                   {risk.requirements.length > 0 && (
-                    <div style={{ marginTop: 3, fontSize: 11, color: '#64748b' }}>
+                    <div style={{ marginTop: 3, fontSize: 11, color: '#94a3b8' }}>
                       {risk.requirements.map((r, i) => <div key={i}>• {r}</div>)}
                     </div>
                   )}
                   {risk.linkedFrameIds.length > 0 && (
-                    <div style={{ marginTop: 2, fontSize: 10, color: '#475569' }}>
+                    <div style={{ marginTop: 2, fontSize: 10, color: '#94a3b8' }}>
                       Linked: {risk.linkedFrameIds.length} shot{risk.linkedFrameIds.length > 1 ? 's' : ''}
                     </div>
                   )}
@@ -296,7 +297,7 @@ export default function ProductionSignalPanel({
               {signals.vfxBurden.shots.map(shot => (
                 <div key={shot.frameId} style={ITEM_CHIP}>
                   <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{shot.frameTitle}</span>
-                  <div style={{ marginTop: 3, fontSize: 11, color: '#64748b' }}>
+                  <div style={{ marginTop: 3, fontSize: 11, color: '#94a3b8' }}>
                     {shot.items.map((item, i) => <div key={i}>• {item}</div>)}
                   </div>
                 </div>
@@ -318,7 +319,7 @@ export default function ProductionSignalPanel({
               {signals.audioBurden.shots.map(shot => (
                 <div key={shot.frameId} style={ITEM_CHIP}>
                   <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{shot.frameTitle}</span>
-                  <div style={{ marginTop: 3, fontSize: 11, color: '#64748b' }}>
+                  <div style={{ marginTop: 3, fontSize: 11, color: '#94a3b8' }}>
                     {shot.items.map((item, i) => <div key={i}>• {item}</div>)}
                   </div>
                 </div>
@@ -340,7 +341,7 @@ export default function ProductionSignalPanel({
               {signals.cameraComplexity.complexShots.map(shot => (
                 <div key={shot.frameId} style={ITEM_CHIP}>
                   <span style={{ fontWeight: 600, color: '#f1f5f9' }}>{shot.frameTitle}</span>
-                  <div style={{ marginTop: 3, fontSize: 11, color: '#64748b' }}>
+                  <div style={{ marginTop: 3, fontSize: 11, color: '#94a3b8' }}>
                     {shot.movement}
                     {shot.angle && ` · ${shot.angle}`}
                     {shot.framing && ` · ${shot.framing}`}
@@ -413,7 +414,7 @@ function SignalSection({ title, sectionKey, expanded, onToggle, accentColor, chi
           flexShrink: 0,
         }} />
         <span style={{ flex: 1 }}>{title}</span>
-        <span style={{ fontSize: 12, color: '#334155' }} aria-hidden="true">
+        <span style={{ fontSize: 12, color: '#cbd5e1' }} aria-hidden="true">
           {expanded ? '▾' : '▸'}
         </span>
       </button>

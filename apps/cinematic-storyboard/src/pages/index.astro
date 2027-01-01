@@ -1,6 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import {
   storyboardOsDemoReel,
   getPublishedSequence,
@@ -49,7 +50,7 @@ const sequences = reel.items.map(item => {
 
     .label {
       font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: #334155; margin-bottom: 16px;
+      text-transform: uppercase; color: #cbd5e1; margin-bottom: 16px;
     }
 
     h1 {
@@ -58,7 +59,7 @@ const sequences = reel.items.map(item => {
     }
 
     .subtitle {
-      font-size: 15px; color: #64748b; line-height: 1.7;
+      font-size: 15px; color: #94a3b8; line-height: 1.7;
       margin-bottom: 48px; max-width: 560px;
     }
 
@@ -81,16 +82,16 @@ const sequences = reel.items.map(item => {
     .sequence-card:hover { border-color: rgba(255,255,255,0.18); }
     .sequence-card-label {
       font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #334155;
+      text-transform: uppercase; color: #cbd5e1;
     }
     .sequence-card-title {
       font-size: 17px; font-weight: 700; color: #f1f5f9;
     }
     .sequence-card-desc {
-      font-size: 13px; color: #475569; line-height: 1.55;
+      font-size: 13px; color: #94a3b8; line-height: 1.55;
     }
     .sequence-card-meta {
-      font-size: 11px; color: #334155; margin-top: 4px;
+      font-size: 11px; color: #cbd5e1; margin-top: 4px;
       display: flex; gap: 12px;
     }
     .sequence-card-cta {
@@ -99,7 +100,8 @@ const sequences = reel.items.map(item => {
   </style>
 </head>
 <body>
-  <div class="page">
+  <SkipLink />
+  <main id="main-content" tabindex="-1" class="page">
     <span class="label">Storyboard OS</span>
     <h1>Cinematic Storyboard</h1>
     <p class="subtitle">
@@ -144,6 +146,6 @@ const sequences = reel.items.map(item => {
         </a>
       ))}
     </div>
-  </div>
+  </main>
 </body>
 </html>

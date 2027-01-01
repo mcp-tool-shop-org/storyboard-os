@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 mcp-tool-shop
+import { accentText } from '@storyboard-os/app-shell';
+import SkipLink from '@storyboard-os/app-shell/SkipLink.astro';
 import { tollhouseLedgerProject } from '@storyboard-os/rpg-domain';
 import { generateHandoff, generateMarkdown, serializeHandoffJson } from '@storyboard-os/rpg-domain';
 import { statusLabels } from '@storyboard-os/core';
@@ -130,18 +132,18 @@ function humanizeReasonShort(code: string): string {
       display: flex; align-items: center; gap: 16px;
     }
     .topbar-back {
-      font-size: 12px; color: #475569; text-decoration: none;
+      font-size: 12px; color: #94a3b8; text-decoration: none;
       display: flex; align-items: center; gap: 4px;
     }
     .topbar-back:hover { color: #94a3b8; }
-    .topbar-sep { color: #1e293b; }
+    .topbar-sep { color: #cbd5e1; }
     .topbar-title {
       font-size: 13px; font-weight: 700; color: #f1f5f9;
       flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .topbar-label {
       font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-      color: #475569; text-transform: uppercase;
+      color: #94a3b8; text-transform: uppercase;
     }
     .btn-download {
       font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
@@ -159,11 +161,11 @@ function humanizeReasonShort(code: string): string {
     .hero { margin-bottom: 40px; }
     .hero-title { font-size: 28px; font-weight: 800; color: #f1f5f9; line-height: 1.2; margin-bottom: 10px; }
     .hero-desc  { font-size: 15px; color: #94a3b8; line-height: 1.65; margin-bottom: 10px; }
-    .hero-meta  { font-size: 11px; color: #334155; font-family: ui-monospace, monospace; }
+    .hero-meta  { font-size: 11px; color: #cbd5e1; font-family: ui-monospace, monospace; }
 
     /* Section headings */
     .section-title {
-      font-size: 11px; font-weight: 700; color: #475569;
+      font-size: 11px; font-weight: 700; color: #94a3b8;
       text-transform: uppercase; letter-spacing: 0.12em;
       margin-bottom: 16px;
       padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -193,7 +195,7 @@ function humanizeReasonShort(code: string): string {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-    .beat-num  { font-size: 11px; color: #334155; font-weight: 600; flex-shrink: 0; }
+    .beat-num  { font-size: 11px; color: #cbd5e1; font-weight: 600; flex-shrink: 0; }
     .beat-type {
       font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 3px;
       text-transform: uppercase; letter-spacing: 0.08em; flex-shrink: 0;
@@ -210,7 +212,7 @@ function humanizeReasonShort(code: string): string {
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field-label {
       font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: #475569;
+      text-transform: uppercase; color: #94a3b8;
     }
     .field-value { font-size: 12px; color: #94a3b8; line-height: 1.6; }
     .field-value.mono { font-family: ui-monospace, monospace; font-size: 11px; }
@@ -218,7 +220,7 @@ function humanizeReasonShort(code: string): string {
     /* Lists */
     .item-list { display: flex; flex-direction: column; gap: 4px; }
     .item-row  { display: flex; gap: 8px; align-items: flex-start; }
-    .item-bullet { color: #334155; flex-shrink: 0; margin-top: 1px; }
+    .item-bullet { color: #cbd5e1; flex-shrink: 0; margin-top: 1px; }
     .item-check  {
       width: 14px; height: 14px; border-radius: 2px;
       border: 1px solid #334155; flex-shrink: 0; margin-top: 2px;
@@ -238,10 +240,10 @@ function humanizeReasonShort(code: string): string {
     /* Branches */
     .branch-list { display: flex; flex-direction: column; gap: 6px; }
     .branch-row  { display: flex; gap: 8px; align-items: center; }
-    .branch-arrow { color: #475569; flex-shrink: 0; }
+    .branch-arrow { color: #94a3b8; flex-shrink: 0; }
     .branch-dest { font-size: 12px; color: #cbd5e1; font-weight: 600; }
-    .branch-type { font-size: 10px; color: #475569; }
-    .branch-label { font-size: 11px; color: #64748b; font-style: italic; }
+    .branch-type { font-size: 10px; color: #94a3b8; }
+    .branch-label { font-size: 11px; color: #94a3b8; font-style: italic; }
 
     /* Blocker warning */
     .beat-blocker {
@@ -260,11 +262,12 @@ function humanizeReasonShort(code: string): string {
     .issue-row    { display: flex; gap: 10px; align-items: flex-start; }
     .issue-indicator { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
     .issue-title  { font-size: 13px; font-weight: 600; color: #f1f5f9; }
-    .issue-id     { font-size: 11px; color: #334155; font-family: ui-monospace, monospace; }
-    .issue-detail { font-size: 11px; color: #64748b; }
+    .issue-id     { font-size: 11px; color: #cbd5e1; font-family: ui-monospace, monospace; }
+    .issue-detail { font-size: 11px; color: #94a3b8; }
   </style>
 </head>
 <body>
+<SkipLink />
 
   <!-- ── Top bar ─────────────────────────────────────────────────────────── -->
   <nav class="topbar">
@@ -277,7 +280,7 @@ function humanizeReasonShort(code: string): string {
   </nav>
 
   <!-- ── Page content ────────────────────────────────────────────────────── -->
-  <main class="page">
+  <main id="main-content" tabindex="-1" class="page">
 
     <!-- Hero -->
     <div class="hero">
@@ -293,28 +296,28 @@ function humanizeReasonShort(code: string): string {
       <p class="section-title">Implementation Readiness</p>
       <p class="readiness-fraction">
         {handoff.readiness.ready} / {handoff.readiness.total} beats ready
-        <span style="font-size: 14px; font-weight: 400; color: #475569; margin-left: 8px;">
+        <span style="font-size: 14px; font-weight: 400; color: #94a3b8; margin-left: 8px;">
           ({readyPct}%)
         </span>
       </p>
       <div class="readiness-chips">
         {handoff.readiness.ready > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${STATUS_COLORS.ready}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.ready}18; border: 1px solid ${STATUS_COLORS.ready}44; color: ${accentText(STATUS_COLORS.ready)}`}>
             {handoff.readiness.ready} {STATUS_LABELS.ready}
           </span>
         )}
         {handoff.readiness.partial > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${STATUS_COLORS.partial}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.partial}18; border: 1px solid ${STATUS_COLORS.partial}44; color: ${accentText(STATUS_COLORS.partial)}`}>
             {handoff.readiness.partial} {STATUS_LABELS.partial}
           </span>
         )}
         {handoff.readiness.blocked > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${STATUS_COLORS.blocked}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.blocked}18; border: 1px solid ${STATUS_COLORS.blocked}44; color: ${accentText(STATUS_COLORS.blocked)}`}>
             {handoff.readiness.blocked} {STATUS_LABELS.blocked}
           </span>
         )}
         {handoff.readiness.draft > 0 && (
-          <span class="readiness-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${STATUS_COLORS.draft}`}>
+          <span class="readiness-chip" style={`background: ${STATUS_COLORS.draft}18; border: 1px solid ${STATUS_COLORS.draft}44; color: ${accentText(STATUS_COLORS.draft)}`}>
             {handoff.readiness.draft} {STATUS_LABELS.draft}
           </span>
         )}
@@ -334,11 +337,11 @@ function humanizeReasonShort(code: string): string {
             <!-- Beat header -->
             <div class="beat-header" style={`border-left: 3px solid ${accentColor}44`}>
               <span class="beat-num">#{i + 1}</span>
-              <span class="beat-type" style={`background: ${accentColor}22; color: ${accentColor}; border: 1px solid ${accentColor}44`}>
+              <span class="beat-type" style={`background: ${accentColor}22; color: ${accentText(accentColor)}; border: 1px solid ${accentColor}44`}>
                 {typeLabel}
               </span>
               <span class="beat-title">{beat.title}</span>
-              <span class="beat-status" style={`background: ${accentColor}18; border: 1px solid ${accentColor}44; color: ${accentColor}`}>
+              <span class="beat-status" style={`background: ${accentColor}18; border: 1px solid ${accentColor}44; color: ${accentText(accentColor)}`}>
                 {STATUS_LABELS[beat.status] ?? beat.status}
               </span>
             </div>
@@ -374,7 +377,7 @@ function humanizeReasonShort(code: string): string {
                     ))}
                   </div>
                 ) : (
-                  <span class="field-value" style="color: #334155;">none required</span>
+                  <span class="field-value" style="color: #cbd5e1;">none required</span>
                 )}
               </div>
 
@@ -395,11 +398,11 @@ function humanizeReasonShort(code: string): string {
               <!-- State changes -->
               {beat.stateChanges.length > 0 && (
                 <div class="field">
-                  <span class="field-label" style="color: #3B82F6;">State Changes</span>
+                  <span class="field-label" style="color: #93c5fd;">State Changes</span>
                   <div class="item-list">
                     {beat.stateChanges.map(s => (
                       <div class="item-row">
-                        <span class="item-bullet" style="color: #3B82F6;">›</span>
+                        <span class="item-bullet" style="color: #93c5fd;">›</span>
                         <span class="item-text mono" style="color: #93c5fd;">{s}</span>
                       </div>
                     ))}
@@ -501,7 +504,7 @@ function humanizeReasonShort(code: string): string {
               {beat.designerNotes && (
                 <div class="field">
                   <span class="field-label">Designer Notes</span>
-                  <p class="field-value" style="color: #64748b; font-style: italic;">{beat.designerNotes}</p>
+                  <p class="field-value" style="color: #94a3b8; font-style: italic;">{beat.designerNotes}</p>
                 </div>
               )}
 
@@ -510,9 +513,9 @@ function humanizeReasonShort(code: string): string {
                 <span class="field-label">Outgoing</span>
                 {beat.outgoingBranches.length === 0 ? (
                   beat.status !== 'draft' ? (
-                    <span class="field-value" style="color: #334155;">terminal beat</span>
+                    <span class="field-value" style="color: #cbd5e1;">terminal beat</span>
                   ) : (
-                    <span class="field-value" style="color: #1e293b;">—</span>
+                    <span class="field-value" style="color: #cbd5e1;">—</span>
                   )
                 ) : (
                   <div class="branch-list">
@@ -544,10 +547,10 @@ function humanizeReasonShort(code: string): string {
 
         {handoff.blockedBeatIds.length > 0 && (
           <div class="issues-group">
-            <p style="font-size: 13px; font-weight: 700; color: #EF4444; margin-bottom: 8px;">
+            <p style="font-size: 13px; font-weight: 700; color: #fca5a5; margin-bottom: 8px;">
               Blocked ({handoff.blockedBeatIds.length})
             </p>
-            <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">
               Domain rule violations — must be resolved before implementation.
             </p>
             <div class="issues-list">
@@ -581,7 +584,7 @@ function humanizeReasonShort(code: string): string {
             <p style="font-size: 13px; font-weight: 700; color: #F97316; margin-bottom: 8px;">
               Partial ({handoff.partialBeatIds.length})
             </p>
-            <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 12px;">
               Spec is incomplete — expect rework during implementation.
             </p>
             <div class="issues-list">
