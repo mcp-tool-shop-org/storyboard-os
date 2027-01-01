@@ -112,9 +112,10 @@ describe('StoryboardCanvas nest + filter (F-7cc8d8a5 / F-e8f5777f)', () => {
 });
 
 describe('AccessibleFrameList nest a11y', () => {
-  it('sets aria-expanded on parent options', () => {
+  it('keeps expansion on a fan button outside the listbox', () => {
     const src = readSrc('AccessibleFrameList.tsx');
-    expect(src).toContain('aria-expanded={isFanParent ? !isCollapsedParent : undefined}');
+    expect(src.slice(src.indexOf('<ul'), src.indexOf('</ul>'))).not.toContain('aria-expanded');
+    expect(src).toContain('aria-expanded={!collapsedSet.has(selected.id)}');
   });
 });
 

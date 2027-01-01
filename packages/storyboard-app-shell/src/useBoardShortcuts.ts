@@ -19,7 +19,7 @@
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ViewportHandle } from '@storyboard-os/canvas';
 import { isEditableKeyboardTarget, isModalDialogOpen } from './history';
 
@@ -60,7 +60,18 @@ function findExtraShortcut(
   return undefined;
 }
 
-export function useBoardShortcuts(options: UseBoardShortcutsOptions): void {
+const SHORTCUT_KEY = 'storyboard-os.character-shortcuts';
+
+export function useBoardShortcuts(options: UseBoardShortcutsOptions) {
+  const [shortcutsEnabled, setEnabled] = useState(() => {
+    try { return window.localStorage.getItem(SHORTCUT_KEY) !== 'off'; }
+    catch { return true; }
+  });
+  function onShortcutsChange(enabled: boolean) {
+    setEnabled(enabled);
+    try { window.localStorage.setItem(SHORTCUT_KEY, enabled ? 'on' : 'off'); }
+    catch { /* The preference still applies to this mounted board. */ }
+  }
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const disabled = Boolean(options.disabled);
@@ -70,7 +81,8 @@ export function useBoardShortcuts(options: UseBoardShortcutsOptions): void {
 
     function handleKeyDown(e: KeyboardEvent) {
       const opts = optionsRef.current;
-      if (opts.disabled) return;
+      if (opts.disabled || e.defaultPrevented || e.isComposing) return;
+      if (!shortcutsEnabled && e.key.length === 1) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
       const doc = typeof document !== 'undefined' ? document : null;
@@ -130,5 +142,7 @@ export function useBoardShortcuts(options: UseBoardShortcutsOptions): void {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [disabled]);
+  }, [disabled, shortcutsEnabled]);
+
+  return { shortcutsEnabled, onShortcutsChange };
 }

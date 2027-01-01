@@ -75,9 +75,12 @@ interface Props {
   onActivateConnection?: (id: string) => void;
   /**
    * Author-owned collapsed parent ids. Hidden children must already be omitted
-   * from `frames`; this set only drives aria-expanded on remaining parents.
+   * from `frames`; only the separate fan button exposes expanded state.
    */
   collapsedIds?: readonly string[];
+  onToggleCollapse?: (id: string) => void;
+  onPan?: (dx: number, dy: number) => void;
+  onMoveFrame?: (id: string, dx: number, dy: number) => void;
   /** Direct child counts (not filter-hidden), keyed by parent id. */
   childCountById?: Readonly<Record<string, number>>;
 }
@@ -89,7 +92,7 @@ type ListItem =
 // ─── Presentation ─────────────────────────────────────────────────────────────
 // Visually subtle but genuinely present (NOT display:none — that would remove it
 // from the accessibility tree and defeat the purpose). A compact panel pinned to
-// the top-left of the canvas; low-contrast at rest, lifted on focus-within so a
+// the top-left of the canvas; opaque at rest and lifted on focus-within so a
 // sighted keyboard user gets a clear focus affordance.
 
 const PANEL_STYLE: React.CSSProperties = {
@@ -97,21 +100,23 @@ const PANEL_STYLE: React.CSSProperties = {
   top: 8,
   left: 8,
   zIndex: 15,
-  maxWidth: 240,
+  width: 240,
+  maxWidth: 'calc(100% - 16px)',
+  boxSizing: 'border-box',
+  overflowY: 'auto',
   maxHeight: 'calc(100% - 16px)',
   display: 'flex',
   flexDirection: 'column',
-  background: 'rgba(15,23,42,0.55)',
+  background: '#0f172a',
   border: '1px solid rgba(255,255,255,0.06)',
   borderRadius: 6,
-  opacity: 0.45,
-  transition: 'opacity 0.12s ease, box-shadow 0.12s ease',
+  transition: 'box-shadow 0.12s ease',
   pointerEvents: 'auto',
   fontFamily: 'inherit',
 };
 
 const PANEL_FOCUSED_STYLE: React.CSSProperties = {
-  opacity: 1,
+  zIndex: 25,
   boxShadow: '0 4px 18px rgba(0,0,0,0.45)',
   background: 'rgba(15,23,42,0.96)',
   border: '1px solid rgba(255,255,255,0.14)',
@@ -133,7 +138,7 @@ const LIST_STYLE: React.CSSProperties = {
   margin: 0,
   padding: 4,
   overflowY: 'auto',
-  minHeight: 0,
+  minHeight: 48,
 };
 
 const OPTION_STYLE: React.CSSProperties = {
@@ -145,7 +150,8 @@ const OPTION_STYLE: React.CSSProperties = {
   fontSize: 12,
   color: '#cbd5e1',
   cursor: 'pointer',
-  outline: 'none',
+  minHeight: 28,
+  boxSizing: 'border-box',
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
@@ -157,7 +163,8 @@ const OPTION_SELECTED_STYLE: React.CSSProperties = {
 };
 
 const OPTION_FOCUSED_OUTLINE: React.CSSProperties = {
-  boxShadow: 'inset 0 0 0 1.5px rgba(148,163,184,0.8)',
+  outline: '2px solid #7dd3fc',
+  outlineOffset: -2,
 };
 
 // Secondary text (#94a3b8) — AA normal on the navy chrome. Empty boards have
@@ -171,6 +178,35 @@ const EMPTY_STYLE: React.CSSProperties = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+const ACTION_STYLE: React.CSSProperties = {
+  minWidth: 30, minHeight: 30, padding: '3px 6px', borderRadius: 4,
+  border: '1px solid #64748b', background: '#1e293b', color: '#f1f5f9',
+  fontSize: 14, cursor: 'pointer',
+};
+
+const DIRECTIONS = [
+  ['left', '←', -1, 0], ['up', '↑', 0, -1],
+  ['down', '↓', 0, 1], ['right', '→', 1, 0],
+] as const;
+
+function DirectionButtons({ action, onStep }: {
+  action: 'Pan' | 'Move frame';
+  onStep: (dx: number, dy: number) => void;
+}) {
+  return (
+    <div role="group" aria-label={action} style={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+      <span style={{ marginRight: 'auto' }}>{action}</span>
+      {DIRECTIONS.map(([name, arrow, dx, dy]) => (
+        <button key={name} type="button" style={ACTION_STYLE}
+          aria-label={`${action} ${name}`} title={`${action} ${name}`}
+          onClick={() => onStep(dx, dy)}>
+          {arrow}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function AccessibleFrameList({
   frames,
   selectedFrameId,
@@ -183,6 +219,9 @@ function AccessibleFrameList({
   onActivateConnection,
   collapsedIds,
   childCountById,
+  onToggleCollapse,
+  onPan,
+  onMoveFrame,
 }: Props) {
   const includeConnections = !!onActivateConnection;
   const frameMap = useMemo(
@@ -303,8 +342,8 @@ function AccessibleFrameList({
     [activateItem],
   );
 
-  // Empty boards have no tabbable option, so force the focused/opaque treatment
-  // or the role=status copy stays a low-contrast ghost in the corner.
+  const selected = selectedFrameId ? frameMap.get(selectedFrameId) : undefined;
+  const hasFan = selected && (childCountById?.[selected.id] ?? 0) > 0;
   const panelStyle: React.CSSProperties =
     focusWithin || isEmpty
       ? { ...PANEL_STYLE, ...PANEL_FOCUSED_STYLE }
@@ -378,7 +417,6 @@ function AccessibleFrameList({
                 role="option"
                 aria-selected={isSelected}
                 aria-current={isSelected ? 'true' : undefined}
-                aria-expanded={isFanParent ? !isCollapsedParent : undefined}
                 aria-label={name}
                 title={name}
                 // Roving tabindex: exactly one option is tabbable at a time.
@@ -421,6 +459,19 @@ function AccessibleFrameList({
           })}
         </ul>
       )}
+      <div style={{ display: 'grid', gap: 5, padding: 6, flexShrink: 0, fontSize: 12, color: '#e2e8f0' }}>
+        {onPan && <DirectionButtons action="Pan" onStep={onPan} />}
+        {selected && onMoveFrame && (
+          <DirectionButtons action="Move frame" onStep={(dx, dy) => onMoveFrame(selected.id, dx, dy)} />
+        )}
+        {selected && hasFan && onToggleCollapse && (
+          <button type="button" style={ACTION_STYLE}
+            aria-expanded={!collapsedSet.has(selected.id)}
+            onClick={() => onToggleCollapse(selected.id)}>
+            {collapsedSet.has(selected.id) ? 'Expand' : 'Collapse'} fan
+          </button>
+        )}
+      </div>
     </nav>
   );
 }
