@@ -11,9 +11,9 @@
     "verify": "node scripts/verify-site.mjs"
   },
   "dependencies": {
-    "@mcptoolshop/site-theme": "^2.3.0",
+    "@mcptoolshop/site-theme": "^2.4.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
+    "astro": "^7.5.4",
     "tailwindcss": "^4.3.5",
     "@astrojs/starlight": "^0.42.6"
   },
