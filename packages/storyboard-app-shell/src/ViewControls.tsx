@@ -3,7 +3,7 @@
 
 // ─── storyboard-app-shell / ViewControls.tsx ─────────────────────────────────
 //
-// Shared lower-right floating viewport controls calling ViewportHandle methods.
+// Shared viewport controls calling ViewportHandle methods.
 //
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -14,6 +14,8 @@ import { textColors } from '@storyboard-os/core';
 export interface ViewControlsProps {
   canvasRef: React.RefObject<ViewportHandle | null>;
   scale: number;
+  shortcutsEnabled?: boolean;
+  onShortcutsChange?: (enabled: boolean) => void;
 }
 
 const BTN: React.CSSProperties = {
@@ -21,6 +23,8 @@ const BTN: React.CSSProperties = {
   border: '1px solid rgba(255,255,255,0.1)',
   borderRadius: 5,
   color: '#94a3b8',
+  minHeight: 30,
+  minWidth: 30,
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: 700,
@@ -62,15 +66,15 @@ function CtrlBtn({
   );
 }
 
-export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
+export function ViewControls({ canvasRef, scale, shortcutsEnabled = true, onShortcutsChange }: ViewControlsProps) {
   const pct = Math.round(scale * 100);
 
   return (
     <div
       style={{
-        position: 'absolute',
-        bottom: 16,
-        right: 16,
+        marginLeft: 'auto',
+        minWidth: 0,
+        maxWidth: '100%',
         display: 'flex',
         alignItems: 'center',
         gap: 4,
@@ -81,6 +85,7 @@ export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: 4,
           pointerEvents: 'auto',
@@ -91,14 +96,21 @@ export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
           border: '1px solid rgba(255,255,255,0.07)',
         }}
       >
+        {onShortcutsChange && (
+          <label style={{ display: 'flex', gap: 4, alignItems: 'center', minHeight: 30, color: textColors.primary, fontSize: 12 }}>
+            <input type="checkbox" checked={shortcutsEnabled}
+              onChange={e => onShortcutsChange(e.currentTarget.checked)} />
+            Single-key shortcuts
+          </label>
+        )}
         <CtrlBtn
           label="Fit"
-          title="Fit board to screen (F)"
+          title={shortcutsEnabled ? 'Fit board to screen (F)' : 'Fit board to screen'}
           onClick={() => canvasRef.current?.fitToFrames()}
         />
         <CtrlBtn
           label="1:1"
-          title="Reset zoom to 100% (0)"
+          title={shortcutsEnabled ? 'Reset zoom to 100% (0)' : 'Reset zoom to 100%'}
           onClick={() => canvasRef.current?.resetView()}
         />
         <div
@@ -111,7 +123,7 @@ export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
         />
         <CtrlBtn
           label="−"
-          title="Zoom out (−)"
+          title={shortcutsEnabled ? 'Zoom out (−)' : 'Zoom out'}
           onClick={() => canvasRef.current?.zoomOut()}
         />
         <span
@@ -129,7 +141,7 @@ export function ViewControls({ canvasRef, scale }: ViewControlsProps) {
         </span>
         <CtrlBtn
           label="+"
-          title="Zoom in (+)"
+          title={shortcutsEnabled ? 'Zoom in (+)' : 'Zoom in'}
           onClick={() => canvasRef.current?.zoomIn()}
         />
       </div>

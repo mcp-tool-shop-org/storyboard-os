@@ -201,10 +201,10 @@ export function TopologyToolbar<
   return (
     <div
       style={{
-        position: 'absolute',
-        top: 12,
-        left: 12,
-        zIndex: 21,
+        flexShrink: 0,
+        maxHeight: '35%',
+        overflow: 'auto',
+        padding: 6,
         display: 'flex',
         flexDirection: 'column',
         gap: 8,

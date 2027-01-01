@@ -409,7 +409,7 @@ function StoryboardCanvasInner({
     : undefined;
 
   // ── Unified keyboard shortcuts (guarded against inputs & modal drawers) ────
-  useBoardShortcuts({
+  const shortcutControls = useBoardShortcuts({
     canvasRef,
     isEditing: editingFrameId !== null,
     onCancelConnect: () => {
@@ -543,50 +543,13 @@ function StoryboardCanvasInner({
           style={{
             flex: 1,
             overflow: 'hidden',
-            position: 'relative',
+            display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative',
             backgroundImage: 'radial-gradient(circle, #1e293b 1px, transparent 1px)',
             backgroundSize: '32px 32px',
             backgroundPosition: '0 0',
             backgroundColor: surfaces.bgPage,
           }}
         >
-          <KonvaBoard
-            ref={canvasRef}
-            boardKey={boardViewKey}
-            frames={canvasFrames}
-            connections={boardView.connections}
-            config={RPG_CANVAS_CONFIG}
-            selectedFrameId={selectedFrameId}
-            onSelectFrame={handleSelectFrame}
-            selectedConnectionId={selectedConnectionId}
-            onSelectConnection={handleSelectConnection}
-            onViewStateChange={handleViewStateChange}
-            onFramePositionChange={onFramePositionChange}
-            initialViewState={initialViewState}
-            autoFit={autoFit}
-          />
-
-          {/* Viewport controls — absolutely positioned over canvas */}
-          <ViewControls canvasRef={canvasRef} scale={scale} />
-
-          <FanControls
-            fans={boardView.fans}
-            expandedFanIds={new Set(expandedFanIds)}
-            onToggleFan={id => {
-              setExpandedFanIds(current =>
-                current.includes(id) ? current.filter(x => x !== id) : [...current, id],
-              );
-            }}
-            onExpandAll={() => setExpandedFanIds(boardView.fans.map(f => f.parentId))}
-            onCollapseAll={() => setExpandedFanIds([])}
-            typeFilter={typeFilter}
-            readinessFilter={readinessFilter}
-            onTypeFilter={setTypeFilter}
-            onReadinessFilter={setReadinessFilter}
-            visibleCount={boardView.frames.length}
-            totalCount={storyboard.frames.length}
-          />
-
           {topology && (
             <TopologyToolbar
               frameTypeOptions={FRAME_TYPE_OPTIONS}
@@ -647,6 +610,42 @@ function StoryboardCanvasInner({
               workspaceWatch={topology.workspaceWatch}
             />
           )}
+          <KonvaBoard
+            ref={canvasRef}
+            boardKey={boardViewKey}
+            frames={canvasFrames}
+            connections={boardView.connections}
+            config={RPG_CANVAS_CONFIG}
+            selectedFrameId={selectedFrameId}
+            onSelectFrame={handleSelectFrame}
+            selectedConnectionId={selectedConnectionId}
+            onSelectConnection={handleSelectConnection}
+            onViewStateChange={handleViewStateChange}
+            onFramePositionChange={onFramePositionChange}
+            initialViewState={initialViewState}
+            autoFit={autoFit}
+          />
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
+            flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>
+            <FanControls
+              fans={boardView.fans}
+              expandedFanIds={new Set(expandedFanIds)}
+              onToggleFan={id => {
+                setExpandedFanIds(current =>
+                  current.includes(id) ? current.filter(x => x !== id) : [...current, id],
+                );
+              }}
+              onExpandAll={() => setExpandedFanIds(boardView.fans.map(f => f.parentId))}
+              onCollapseAll={() => setExpandedFanIds([])}
+              typeFilter={typeFilter}
+              readinessFilter={readinessFilter}
+              onTypeFilter={setTypeFilter}
+              onReadinessFilter={setReadinessFilter}
+              visibleCount={boardView.frames.length}
+              totalCount={storyboard.frames.length}
+            />
+            <ViewControls canvasRef={canvasRef} scale={scale} {...shortcutControls} />
+          </div>
         </div>
 
         {/* Beat edit panel — shown when editing a frame (project boards only) */}

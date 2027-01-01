@@ -728,6 +728,19 @@ const StoryboardCanvas = React.memo(
       onFramePositionChange?.(id, next);
     }, [onFramePositionChange]);
 
+    // Pan by screen pixels. Moving a frame uses board units and exactly the
+    // same position validation and persistence callback as a completed drag.
+    const panStep = useCallback((dx: number, dy: number) => {
+      const stage = stageRef.current;
+      if (!stage) return;
+      applyView({ x: stage.x() - dx * 80, y: stage.y() - dy * 80, scale: stage.scaleX() });
+    }, [applyView]);
+
+    const moveStep = useCallback((id: string, dx: number, dy: number) => {
+      const pos = positions[id] ?? framesById.get(id)?.position;
+      if (pos) handleDragEnd(id, pos.x + dx * 16, pos.y + dy * 16);
+    }, [positions, framesById, handleDragEnd]);
+
     // ── Style helper ───────────────────────────────────────────────────────
     function styleFor(type: string) {
       return (
@@ -766,15 +779,15 @@ const StoryboardCanvas = React.memo(
         ref={containerRef}
         // position:relative so the accessible frame-list overlay can be
         // absolutely positioned within the canvas area.
-        style={{ width: '100%', height: '100%', position: 'relative' }}
+        style={{ width: '100%', height: '100%', minHeight: 0, position: 'relative' }}
       >
         {/* Keyboard-model copy for listbox aria-describedby only. aria-hidden
             so browse mode does not also announce this as a preceding sibling. */}
         <span id={descId} style={SR_ONLY_STYLE} aria-hidden="true">
           Interactive storyboard canvas. Use the frames list to move between
           frames with the arrow keys; press Enter or Space to open a frame and
-          center it. Selectable connections appear in the same list. Fit, zoom,
-          reset, and pan are available from the toolbar.
+          center it. Selectable connections appear in the same list. Tab to pan,
+          move the selected frame, or toggle its fan when available.
         </span>
 
         {/* HU-001: accessible frame list — a real focusable HTML element tree
@@ -794,6 +807,9 @@ const StoryboardCanvas = React.memo(
           }
           collapsedIds={collapsedIds}
           childCountById={visible.childCountById}
+          onPan={panStep}
+          onMoveFrame={moveStep}
+          onToggleCollapse={onToggleCollapse}
         />
 
         {densityLevel !== 'ok' && (

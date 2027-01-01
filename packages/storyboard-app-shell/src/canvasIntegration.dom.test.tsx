@@ -12,7 +12,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import React from 'react';
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MAX_SCALE,
@@ -129,6 +129,36 @@ afterEach(() => {
 });
 
 describe('StoryboardCanvas initialViewState, setView, and boardKey swap (real Konva Stage, happy-dom)', () => {
+  it('pans, moves a selected card and toggles its fan without dragging', () => {
+    const frames = makeFrames('a');
+    const child = { ...frames[1]!, parentFrameId: 'a-1' };
+    const onViewStateChange = vi.fn();
+    const onFramePositionChange = vi.fn();
+    const onToggleCollapse = vi.fn();
+    const props = {
+      frames: [frames[0]!, child], connections: [], config: CONFIG,
+      selectedFrameId: 'a-1', initialViewState: { scale: 1.5, x: 40, y: 20 },
+      onViewStateChange, onFramePositionChange, onToggleCollapse,
+    };
+    const ui = render(<StoryboardCanvas {...props} />);
+    const press = (name: string) => fireEvent.click(ui.getByRole('button', { name }));
+    press('Pan right');
+    press('Pan up');
+    expect(onViewStateChange).toHaveBeenLastCalledWith({ scale: 1.5, x: -40, y: 100 });
+    press('Move frame left');
+    press('Move frame down');
+    expect(onFramePositionChange).toHaveBeenLastCalledWith('a-1', { x: -16, y: 16 });
+    expect(ui.getAllByRole('option')).toHaveLength(2);
+    expect(ui.container.querySelector('[role=option][aria-expanded]')).toBeNull();
+    press('Collapse fan');
+    expect(onToggleCollapse).toHaveBeenCalledWith('a-1');
+    ui.rerender(<StoryboardCanvas {...props} collapsedIds={['a-1']} />);
+    expect(ui.getAllByRole('option')).toHaveLength(1);
+    expect(ui.getByRole('button', { name: 'Expand fan' }).getAttribute('aria-expanded')).toBe('false');
+    press('Expand fan');
+    expect(onToggleCollapse).toHaveBeenCalledTimes(2);
+  });
+
   it('applies valid initialViewState on mount without running autoFit or echoing onViewStateChange', () => {
     const onViewStateChange = vi.fn();
     const ref = React.createRef<ViewportHandle>();

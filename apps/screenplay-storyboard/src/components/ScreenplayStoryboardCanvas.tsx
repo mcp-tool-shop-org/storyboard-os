@@ -290,7 +290,7 @@ function ScreenplayStoryboardCanvasInner({
     }, 'Close scene editor');
   }, [cancelPendingAction, requestCloseOrAction]);
 
-  useBoardShortcuts({
+  const shortcutControls = useBoardShortcuts({
     canvasRef,
     isEditing: editingFrameId !== null,
     onCancelConnect: cancelConnectMode,
@@ -422,31 +422,13 @@ function ScreenplayStoryboardCanvasInner({
         <div
           style={{
             flex: 1,
-            position: 'relative',
+            display: 'flex', flexDirection: 'column', position: 'relative',
             minWidth: 0,
             backgroundImage: 'radial-gradient(rgba(148,163,184,0.14) 1px, transparent 1px)',
             backgroundSize: '32px 32px',
             backgroundColor: '#0b1120',
           }}
         >
-          <KonvaBoard
-            ref={canvasRef}
-            boardKey={resolvedBoardKey}
-            frames={canvasFrames}
-            connections={storyboard.connections}
-            config={SCREENPLAY_CANVAS_CONFIG}
-            selectedFrameId={selectedFrameId}
-            onSelectFrame={handleSelectFrame}
-            selectedConnectionId={selectedConnectionId}
-            onSelectConnection={handleSelectConnection}
-            onFramePositionChange={onFramePositionChange}
-            initialViewState={initialViewState}
-            autoFit={autoFit}
-            onViewStateChange={handleViewStateChange}
-          />
-
-          <ViewControls canvasRef={canvasRef} scale={scale} />
-
           {topology && (
             <TopologyToolbar
               frameTypeOptions={FRAME_TYPE_OPTIONS}
@@ -498,6 +480,26 @@ function ScreenplayStoryboardCanvasInner({
               workspaceWatch={topology.workspaceWatch}
             />
           )}
+          <KonvaBoard
+            ref={canvasRef}
+            boardKey={resolvedBoardKey}
+            frames={canvasFrames}
+            connections={storyboard.connections}
+            config={SCREENPLAY_CANVAS_CONFIG}
+            selectedFrameId={selectedFrameId}
+            onSelectFrame={handleSelectFrame}
+            selectedConnectionId={selectedConnectionId}
+            onSelectConnection={handleSelectConnection}
+            onFramePositionChange={onFramePositionChange}
+            initialViewState={initialViewState}
+            autoFit={autoFit}
+            onViewStateChange={handleViewStateChange}
+          />
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
+            flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>
+            <ViewControls canvasRef={canvasRef} scale={scale} {...shortcutControls} />
+          </div>
         </div>
 
         {selectedFrame && editingFrameId === selectedFrame.id && onBeatChange ? (

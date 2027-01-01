@@ -85,10 +85,8 @@ export default function FanControls({
   return (
     <div
       style={{
-        position: 'absolute',
-        bottom: 16,
-        left: 16,
-        zIndex: 20,
+        minWidth: 0,
+        flex: '1 1 300px',
         display: 'flex',
         flexDirection: 'column',
         gap: 6,

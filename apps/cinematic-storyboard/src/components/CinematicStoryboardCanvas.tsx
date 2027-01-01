@@ -427,7 +427,7 @@ function CinematicStoryboardCanvasInner({
         : null;
 
     // ── Keyboard shortcuts ─────────────────────────────────────────────────────
-    useBoardShortcuts({
+    const shortcutControls = useBoardShortcuts({
         canvasRef,
         isEditing: editingFrameId !== null,
         onCancelConnect: cancelConnectMode,
@@ -560,32 +560,12 @@ function CinematicStoryboardCanvasInner({
                 <div style={{
                     flex: 1,
                     overflow: 'hidden',
-                    position: 'relative',
+                    display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative',
                     backgroundImage: 'radial-gradient(circle, #1e293b 1px, transparent 1px)',
                     backgroundSize: '32px 32px',
                     backgroundPosition: '0 0',
                     backgroundColor: '#0b1120',
                 }}>
-                    <KonvaBoard
-                        ref={canvasRef}
-                        boardKey={resolvedBoardKey}
-                        frames={canvasFrames}
-                        connections={nestView.connections}
-                        config={CINEMATIC_CANVAS_CONFIG}
-                        selectedFrameId={selectedFrameId}
-                        onSelectFrame={handleSelectFrame}
-                        selectedConnectionId={selectedConnectionId}
-                        onSelectConnection={handleSelectConnection}
-                        onFramePositionChange={onFramePositionChange}
-                        initialViewState={initialViewState}
-                        autoFit={autoFit}
-                        onViewStateChange={handleViewStateChange}
-                    />
-
-                    {/* Viewport controls */}
-                    <ViewControls canvasRef={canvasRef} scale={scale} />
-
-                    {/* Authoring topology toolbar (project boards only, active sequence scoped) */}
                     {topology && (
                         <TopologyToolbar
                             frameTypeOptions={CINEMATIC_FRAME_TYPE_OPTIONS}
@@ -637,6 +617,25 @@ function CinematicStoryboardCanvasInner({
                             workspaceWatch={topology.workspaceWatch}
                         />
                     )}
+                    <KonvaBoard
+                        ref={canvasRef}
+                        boardKey={resolvedBoardKey}
+                        frames={canvasFrames}
+                        connections={nestView.connections}
+                        config={CINEMATIC_CANVAS_CONFIG}
+                        selectedFrameId={selectedFrameId}
+                        onSelectFrame={handleSelectFrame}
+                        selectedConnectionId={selectedConnectionId}
+                        onSelectConnection={handleSelectConnection}
+                        onFramePositionChange={onFramePositionChange}
+                        initialViewState={initialViewState}
+                        autoFit={autoFit}
+                        onViewStateChange={handleViewStateChange}
+                    />
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
+                      flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>
+                      <ViewControls canvasRef={canvasRef} scale={scale} {...shortcutControls} />
+                    </div>
                 </div>
 
                 {/* Inline shot editor (authored project boards only) */}

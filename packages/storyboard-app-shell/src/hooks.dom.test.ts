@@ -657,6 +657,56 @@ describe('useBoardShortcuts (happy-dom)', () => {
     };
   }
 
+  it('keeps the preference on the mounted board when storage is unavailable', () => {
+    const handle = makeMockHandle();
+    const original = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() { throw new Error('Storage unavailable'); },
+    });
+    try {
+      const { result } = renderHook(() => useBoardShortcuts({ canvasRef: { current: handle } }));
+      expect(result.current.shortcutsEnabled).toBe(true);
+      act(() => result.current.onShortcutsChange(false));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F' }));
+      expect(handle.fitToFrames).not.toHaveBeenCalled();
+      act(() => result.current.onShortcutsChange(true));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F' }));
+      expect(handle.fitToFrames).toHaveBeenCalledOnce();
+    } finally {
+      if (original) Object.defineProperty(window, 'localStorage', original);
+      else Reflect.deleteProperty(window, 'localStorage');
+    }
+  });
+
+  it('remembers disabled character shortcuts across mounts and keeps Escape available', () => {
+    const handle = makeMockHandle();
+    const extra = vi.fn();
+    const clear = vi.fn();
+    const useKeys = () => useBoardShortcuts({
+      canvasRef: { current: handle }, extraShortcuts: { p: extra }, onClearSelection: clear,
+    });
+    const first = renderHook(useKeys);
+    act(() => first.result.current.onShortcutsChange(false));
+    first.unmount();
+    const second = renderHook(useKeys);
+    try {
+      expect(second.result.current.shortcutsEnabled).toBe(false);
+      for (const key of ['F', '0', '+', '-', 'p', 'Escape']) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+      }
+      expect(clear).toHaveBeenCalledOnce();
+      for (const fn of [extra, handle.fitToFrames, handle.resetView, handle.zoomIn, handle.zoomOut]) {
+        expect(fn).not.toHaveBeenCalled();
+      }
+      act(() => second.result.current.onShortcutsChange(true));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p' }));
+      expect(extra).toHaveBeenCalledOnce();
+    } finally {
+      localStorage.removeItem('storyboard-os.character-shortcuts');
+    }
+  });
+
   it('handles F/0/+/=/-/Escape/Delete and case-insensitive extraShortcuts while respecting editable, modifier, modal, editing, and disabled guards', () => {
     const handle = makeMockHandle();
     const canvasRef = { current: handle };

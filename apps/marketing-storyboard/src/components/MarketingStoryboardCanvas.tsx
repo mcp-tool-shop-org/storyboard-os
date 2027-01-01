@@ -420,7 +420,7 @@ function MarketingStoryboardCanvasInner({
         : null;
 
     // ── Unified keyboard shortcuts (guarded against inputs & modal drawers) ────
-    useBoardShortcuts({
+    const shortcutControls = useBoardShortcuts({
         canvasRef,
         isEditing: editingFrameId !== null,
         onCancelConnect: () => {
@@ -541,32 +541,12 @@ function MarketingStoryboardCanvasInner({
                 <div role="main" aria-label={`Campaign board: ${storyboard.title}`} style={{
                     flex: 1,
                     overflow: 'hidden',
-                    position: 'relative',
+                    display: 'flex', flexDirection: 'column', minWidth: 0, position: 'relative',
                     backgroundImage: 'radial-gradient(circle, #1e293b 1px, transparent 1px)',
                     backgroundSize: '32px 32px',
                     backgroundPosition: '0 0',
                     backgroundColor: '#0b1120',
                 }}>
-                    <KonvaBoard
-                        ref={canvasRef}
-                        boardKey={boardViewKey}
-                        frames={canvasFrames}
-                        connections={storyboard.connections}
-                        config={MARKETING_CANVAS_CONFIG}
-                        selectedFrameId={selectedFrameId}
-                        onSelectFrame={handleSelectFrame}
-                        selectedConnectionId={selectedConnectionId}
-                        onSelectConnection={handleSelectConnection}
-                        onFramePositionChange={onFramePositionChange}
-                        onViewStateChange={handleViewStateChange}
-                        initialViewState={initialViewState}
-                        autoFit={autoFit}
-                    />
-
-                    {/* Viewport controls */}
-                    <ViewControls canvasRef={canvasRef} scale={scale} />
-
-                    {/* Authoring topology toolbar (project boards only) */}
                     {topology && (
                         <TopologyToolbar
                             frameTypeOptions={MARKETING_FRAME_TYPE_OPTIONS}
@@ -625,6 +605,25 @@ function MarketingStoryboardCanvasInner({
                             workspaceWatch={topology.workspaceWatch}
                         />
                     )}
+                    <KonvaBoard
+                        ref={canvasRef}
+                        boardKey={boardViewKey}
+                        frames={canvasFrames}
+                        connections={storyboard.connections}
+                        config={MARKETING_CANVAS_CONFIG}
+                        selectedFrameId={selectedFrameId}
+                        onSelectFrame={handleSelectFrame}
+                        selectedConnectionId={selectedConnectionId}
+                        onSelectConnection={handleSelectConnection}
+                        onFramePositionChange={onFramePositionChange}
+                        onViewStateChange={handleViewStateChange}
+                        initialViewState={initialViewState}
+                        autoFit={autoFit}
+                    />
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
+                      flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>
+                      <ViewControls canvasRef={canvasRef} scale={scale} {...shortcutControls} />
+                    </div>
                 </div>
 
                 {/* Inline beat editor (authored project boards only) */}
