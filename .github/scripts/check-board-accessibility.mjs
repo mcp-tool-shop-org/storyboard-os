@@ -34,6 +34,33 @@ async function inspect(page, name) {
   if (violations.length) failures.push({ name, violations });
 }
 
+async function openBuiltFiles(browser, files) {
+  const page = await browser.newPage({ colorScheme: 'dark', reducedMotion: 'reduce', serviceWorkers: 'block' });
+  page.setDefaultTimeout(10_000);
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    const path = url.pathname.replace(/\/$/, '');
+    const file = files.get(path + '/index.html') ?? files.get(path);
+    if (url.origin !== origin || !file) return route.abort();
+    return route.fulfill({ path: file });
+  });
+
+  return page;
+}
+
+async function checkDocs(browser) {
+  const root = join('site', 'dist');
+  const files = new Map(readdirSync(root, { recursive: true }).map(file => [
+    '/storyboard-os/' + file.replaceAll('\\', '/'), join(root, file),
+  ]));
+  const page = await openBuiltFiles(browser, files);
+  await page.goto(origin + '/storyboard-os/handbook/');
+  await page.locator('html[data-theme="dark"] main h1').waitFor();
+  await inspect(page, 'dark handbook');
+  await page.close();
+  console.log('Dark handbook checked');
+}
+
 async function checkApp(browser, app, board) {
   const root = join('apps', app + '-storyboard', 'dist');
   const files = new Map();
@@ -51,16 +78,7 @@ async function checkApp(browser, app, board) {
     pages++;
   }
 
-  const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' });
-  page.setDefaultTimeout(10_000);
-  await page.route('**/*', route => {
-    const url = new URL(route.request().url());
-    const path = url.pathname.replace(/\/$/, '');
-    const file = files.get(path) ?? files.get(path + '/index.html');
-    if (url.origin !== origin || !file) return route.abort();
-    return route.fulfill({ path: file });
-  });
-
+  const page = await openBuiltFiles(browser, files);
   const brief = board + '/handoff';
   const frame = [...files.keys()].find(path => path.startsWith(board + '/frames/'));
   const samples = ['/', '/projects', board, brief];
@@ -114,7 +132,14 @@ async function checkApp(browser, app, board) {
 
 const browser = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] });
 try {
-  for (const [app, board] of Object.entries(boards)) await checkApp(browser, app, board);
+  for (const [app, board] of Object.entries(boards)) {
+    try {
+      await checkApp(browser, app, board);
+    } catch (error) {
+      failures.push({ app, error: error.stack });
+    }
+  }
+  await checkDocs(browser);
   assert.deepEqual(failures, [], JSON.stringify(failures, null, 2));
 } finally {
   await browser.close();

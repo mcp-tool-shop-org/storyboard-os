@@ -186,11 +186,16 @@ export function compositeOver(fgHex: string, surfaceBgHex: string, extraOpacity 
  * Solid fills need pickBadgeTextColor instead.
  */
 export function accentText(swatch: string): string {
-  const backdrop = compositeOver(swatch, '#1e293b', 0.2);
-  if (!backdrop) return BADGE_LIGHT_TOKEN;
-  if (contrastRatio(swatch, backdrop)! >= WCAG_AA_NORMAL_RATIO) return swatch;
+  const panel = '#1e293b';
+  const chip = compositeOver(swatch, panel, 0.2);
+  if (!chip) return BADGE_LIGHT_TOKEN;
+  // A dark swatch can darken the chip, leaving the bare panel harder to read.
+  const readable = (ink: string) =>
+    contrastRatio(ink, panel)! >= WCAG_AA_NORMAL_RATIO &&
+    contrastRatio(ink, chip)! >= WCAG_AA_NORMAL_RATIO;
+  if (readable(swatch)) return swatch;
   const tint = compositeOver('#ffffff', swatch, 0.55)!;
-  return contrastRatio(tint, backdrop)! >= WCAG_AA_NORMAL_RATIO ? tint : BADGE_LIGHT_TOKEN;
+  return readable(tint) ? tint : BADGE_LIGHT_TOKEN;
 }
 
 /**

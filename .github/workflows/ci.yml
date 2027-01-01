@@ -162,11 +162,11 @@ jobs:
       - name: Build app
         run: pnpm build
 
-      - name: Check built app accessibility in headless Chrome
-        run: node .github/scripts/check-board-accessibility.mjs
-
       - name: Build site
         run: pnpm --filter site build
+
+      - name: Check app and handbook accessibility in headless Chrome
+        run: node .github/scripts/check-board-accessibility.mjs
 
       - name: Assert site dist artifacts and internal links
         run: |

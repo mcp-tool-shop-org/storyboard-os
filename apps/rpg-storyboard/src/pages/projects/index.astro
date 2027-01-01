@@ -58,7 +58,7 @@ import ProjectList from '../../components/projects/ProjectList';
   </style>
 </head>
 <body>
-<SkipLink />
+  <SkipLink />
 
   <nav class="topbar">
     <a href="/" class="topbar-link">← Home</a>
@@ -66,7 +66,7 @@ import ProjectList from '../../components/projects/ProjectList';
     <span class="topbar-label">Projects</span>
     <a href="/templates" class="topbar-right">Templates →</a>
   </nav>
-<main id="main-content" tabindex="-1">
+  <main id="main-content" tabindex="-1">
     <noscript>
       <div class="noscript-banner">
         Project lists are stored in this browser and rendered with JavaScript.
@@ -76,6 +76,6 @@ import ProjectList from '../../components/projects/ProjectList';
     </noscript>
 
     <ProjectList client:only="react" />
-</main>
+  </main>
 </body>
 </html>
