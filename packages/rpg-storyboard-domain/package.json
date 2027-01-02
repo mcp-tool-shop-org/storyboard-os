@@ -1,6 +1,6 @@
 {
   "name": "@storyboard-os/rpg-domain",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "RPG game-authoring contract \u2014 frame types, content fields, templates, validation rules, and demo data for rpg-storyboard.",
   "license": "MIT",
   "type": "module",

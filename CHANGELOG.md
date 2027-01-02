@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.9.2] - 2027-01-02
+
+### Fixed, Performance & Accessibility
+- **Cross-tab storage sync, MCP subgraph `updatedAt` & native AI RPG encounter export (`#119`, `#122`):** Included pack `updatedAt` timestamps in MCP subgraph inspection, wired cross-tab storage synchronization across all four vertical apps, emitted native AI RPG encounter types on export, and accelerated `autoLayout`.
+- **Four-vertical board & Starlight WCAG 2.2 AA (`#115`, `#116`, `#118`, `#119`, `#120`, `#121`, `#123`):** Added keyboard and pointer alternatives to canvas dragging, handled `Escape` cleanly inside Cinematic and Screenplay edit fields, added Screenplay delete confirmation and modal Cinematic reel drawer semantics, gated canvas fan/read-only controls, raised over-density canvas badge contrast (`#FCA5A5`), and mounted a persistent Starlight Search live status region with mobile menu ARIA and focusable scroll regions.
+
 ## [1.9.1] - 2026-12-29
 
 ### Storage Cross-Tab Sync & Write Guards, Modal Drawer & Unified Vertical App UX Hooks, MCP/Sidecar Lifecycle & Contract Hardening (PRs #109–#113)
