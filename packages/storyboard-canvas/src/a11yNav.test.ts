@@ -72,6 +72,19 @@ describe('StoryboardCanvas a11y wiring', () => {
     const src = readSrc('StoryboardCanvas.tsx');
     expect(src).toContain('connectionTypeLabelFor={humanizeType}');
   });
+
+  it('gates move controls and card dragging on onFramePositionChange and forwards childCountById', () => {
+    const canvasSrc = readSrc('StoryboardCanvas.tsx');
+    expect(canvasSrc).toContain('onMoveFrame={onFramePositionChange ? moveStep : undefined}');
+    expect(canvasSrc).toContain('draggable={!!onFramePositionChange}');
+    expect(canvasSrc).toContain('const effectiveChildCountById = childCountById ?? visible.childCountById;');
+    expect(canvasSrc).toContain('childCountById={effectiveChildCountById}');
+    expect(canvasSrc).toContain('fanCount={effectiveChildCountById[frame.id] ?? 0}');
+
+    const cardSrc = readSrc('FrameCard.tsx');
+    expect(cardSrc).toContain('draggable = true');
+    expect(cardSrc).toContain('draggable={draggable}');
+  });
 });
 
 describe('package index viewport math re-exports', () => {

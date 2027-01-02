@@ -991,11 +991,18 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     });
     expect(testDom.container.querySelector('aside[aria-label^="Edit shot:"]')).toBeNull();
 
-    // Open Reel drawer first while clean, then open Edit Shot and make it DIRTY
+    // Verify Reel drawer opens as a modal dialog, then close it before editing a shot
     act(() => {
       findButton(testDom.container, /Reel \(2\)/).click();
     });
-    expect(testDom.container.querySelector('aside[aria-label="Custom Reel & Sequences"]')).not.toBeNull();
+    const reelDialog = testDom.container.querySelector('aside[aria-label="Custom Reel & Sequences"]');
+    expect(reelDialog).not.toBeNull();
+    expect(reelDialog?.getAttribute('role')).toBe('dialog');
+    expect(reelDialog?.getAttribute('aria-modal')).toBe('true');
+    act(() => {
+      findButton(testDom.container, 'Close reel drawer').click();
+    });
+    expect(testDom.container.querySelector('aside[aria-label="Custom Reel & Sequences"]')).toBeNull();
 
     act(() => {
       findOptionByText(testDom.container, firstShot.title).click();
@@ -1071,18 +1078,18 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
       findButton(testDom.container, /Reel \(2\)/).click();
     });
     expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')?.textContent).toContain(
-      'Close reel drawer',
+      'Open reel drawer',
     );
     act(() => {
       findButton(testDom.container, 'Keep Editing').click();
     });
 
-    // 4. Cinematic sequence switch while dirty -> blocked; test validation failure then Save & Continue!
+    // 4. Open Reel drawer while dirty -> blocked; test validation failure then Save & Continue + sequence switch!
     act(() => {
-      findButton(testDom.container, `2. ${seq2.title}`).click();
+      findButton(testDom.container, /Reel \(2\)/).click();
     });
     expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')?.textContent).toContain(
-      'Switch sequence',
+      'Open reel drawer',
     );
 
     // Clear title to whitespace -> Save & Continue returns false, shows validation error & stays on seq1
@@ -1095,7 +1102,7 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     expect(testDom.container.textContent).toContain('Title is required.');
     expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).not.toBeNull();
 
-    // Restore valid title -> Save & Continue saves shot to seq1 AND switches cleanly to seq2!
+    // Restore valid title -> Save & Continue saves shot to seq1, opens Reel drawer, then switch cleanly to seq2!
     act(() => {
       setControlValue(titleInput, 'Saved Before Switch');
     });
@@ -1105,13 +1112,20 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     await flushAsync();
 
     expect(testDom.container.querySelector('aside[aria-label^="Edit shot:"]')).toBeNull();
+    expect(testDom.container.querySelector('aside[role="dialog"][aria-modal="true"]')).not.toBeNull();
+    act(() => {
+      findButton(testDom.container, `2. ${seq2.title}`).click();
+    });
+    act(() => {
+      findButton(testDom.container, 'Close reel drawer').click();
+    });
     expect(testDom.win.location.search).toContain(encodeURIComponent(seq2.id));
     const storedAfterSave = getCinematicProject(project.id);
     expect(
       storedAfterSave?.storyboards.find((s) => s.id === seq1.id)?.frames[0].title,
     ).toBe('Saved Before Switch');
 
-    // 5. Switch back cleanly, edit dirty, and verify Discard Changes discards edits & switches back!
+    // 5. Edit dirty on seq2, open Reel drawer -> Discard Changes discards edits & opens Reel drawer -> switch back to seq1!
     const seq2Shot = seq2.frames[0];
     act(() => {
       findOptionByText(testDom.container, seq2Shot.title).click();
@@ -1124,11 +1138,18 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
       setControlValue(seq2TitleInput, 'Throwaway Edit');
     });
     act(() => {
-      findButton(testDom.container, `1. ${seq1.title}`).click();
+      findButton(testDom.container, /Reel \(2\)/).click();
     });
     expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).not.toBeNull();
     act(() => {
       findButton(testDom.container, 'Discard Changes').click();
+    });
+    expect(testDom.container.querySelector('aside[role="dialog"][aria-modal="true"]')).not.toBeNull();
+    act(() => {
+      findButton(testDom.container, `1. ${seq1.title}`).click();
+    });
+    act(() => {
+      findButton(testDom.container, 'Close reel drawer').click();
     });
     expect(testDom.win.location.search).toContain(encodeURIComponent(seq1.id));
     const storedAfterDiscard = getCinematicProject(project.id);
@@ -1287,6 +1308,16 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     });
     expect(testDom.container.querySelector('button[aria-expanded]')?.getAttribute('aria-expanded')).toBe('false');
 
+    // AccessibleFrameList Expand/Collapse fan button is wired to the same state
+    act(() => {
+      findButton(testDom.container, 'Expand fan').click();
+    });
+    expect(findButton(testDom.container, 'Collapse fan').getAttribute('aria-expanded')).toBe('true');
+    act(() => {
+      findButton(testDom.container, 'Collapse fan').click();
+    });
+    expect(findButton(testDom.container, 'Expand fan').getAttribute('aria-expanded')).toBe('false');
+
     // Switch back to seq1 for connect, editable, modal, and delete checks
     act(() => {
       findButton(testDom.container, /Reel \(2\)/).click();
@@ -1309,21 +1340,45 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     expect(testDom.container.textContent).not.toContain('Cancel wire');
     expect(testDom.container.querySelector('button[aria-label="Close inspector"]')).toBeNull();
 
-    // 5. Editable target guard: focus an input inside Reel drawer -> shortcuts MUST be blocked!
+    // 5. Modal Reel drawer guard: blocks P, +, and Delete even without input focus, cancels inline rename on Escape, closes on Escape, and restores focus!
+    const reelBtn = findButton(testDom.container, /Reel \(2\)/);
+    reelBtn.focus();
     act(() => {
-      findButton(testDom.container, /Reel \(2\)/).click();
+      reelBtn.click();
     });
-    const reelInput = testDom.container.querySelector('input[placeholder="Optional sequence title"]') as MiniInputElement;
-    reelInput.focus();
+    const openReelDialog = testDom.doc.querySelector('aside[role="dialog"][aria-modal="true"]');
+    expect(openReelDialog).not.toBeNull();
+    expect(openReelDialog?.contains(testDom.doc.activeElement)).toBe(true);
+
+    const scaleBeforeReel = konvaSpy.stageHandle!.scaleX();
     act(() => {
       fireWindowKey(testDom.win, 'p');
       fireWindowKey(testDom.win, '+');
+      fireWindowKey(testDom.win, 'Delete');
     });
+    expect(konvaSpy.stageHandle!.scaleX()).toBeCloseTo(scaleBeforeReel, 5);
     expect(testDom.container.querySelector('button[aria-label="Close production signals panel"]')).toBeNull();
-    reelInput.blur();
+    expect(testDom.container.textContent).toContain(`of ${initialCount} shots`);
+
+    // Rename Escape cancels rename WITHOUT closing the drawer
+    const renameBtn = testDom.container.querySelector(`button[aria-label="Rename ${seq1.title}"]`);
+    expect(renameBtn).not.toBeNull();
     act(() => {
-      findButton(testDom.container, 'Close reel drawer').click();
+      renameBtn!.click();
     });
+    expect(testDom.container.querySelector(`input[aria-label="Rename ${seq1.title}"]`)).not.toBeNull();
+    act(() => {
+      fireWindowKey(testDom.win, 'Escape');
+    });
+    expect(testDom.container.querySelector(`input[aria-label="Rename ${seq1.title}"]`)).toBeNull();
+    expect(testDom.doc.querySelector('aside[role="dialog"][aria-modal="true"]')).not.toBeNull();
+
+    // Next Escape closes the drawer and restores focus to the Reel button
+    act(() => {
+      fireWindowKey(testDom.win, 'Escape');
+    });
+    expect(testDom.doc.querySelector('aside[role="dialog"][aria-modal="true"]')).toBeNull();
+    expect(testDom.doc.activeElement).toBe(reelBtn);
 
     // 6. Modal PatchReviewDrawer open -> blocks P, +, Delete, and board Escape!
     const deletableShot = seq1.frames[seq1.frames.length - 1];
@@ -1433,13 +1488,19 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     expect(konvaSpy.stageHandle!.x()).toBeCloseTo(84, 5);
     expect(konvaSpy.stageHandle!.y()).toBeCloseTo(-26, 5);
 
-    // 3. Zoom in on seq2 -> persists new scale for seq2 when switching back to seq1 -> reloads seq1 -> switch back to seq2 reloads updated view!
+    // 3. Close Reel drawer, zoom in on seq2 -> persists new scale for seq2 when switching back to seq1 -> reloads seq1 -> switch back to seq2 reloads updated view!
+    act(() => {
+      findButton(dom!.container, 'Close reel drawer').click();
+    });
     act(() => {
       fireWindowKey(dom!.win, '+');
     });
     const seq2UpdatedScale = konvaSpy.stageHandle!.scaleX();
     expect(seq2UpdatedScale).toBeGreaterThan(0.78);
 
+    act(() => {
+      findButton(dom!.container, /Reel \(2\)/).click();
+    });
     act(() => {
       findButton(dom!.container, `1. ${seq1.title}`).click();
     });

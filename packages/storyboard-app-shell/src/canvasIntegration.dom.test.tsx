@@ -159,6 +159,28 @@ describe('StoryboardCanvas initialViewState, setView, and boardKey swap (real Ko
     expect(onToggleCollapse).toHaveBeenCalledTimes(2);
   });
 
+  it('omits Move frame controls on read-only boards and supports controlled childCountById for pre-filtered fans', () => {
+    const frames = makeFrames('ro');
+    const onToggleCollapse = vi.fn();
+    const ui = render(
+      <StoryboardCanvas
+        frames={[frames[0]!]}
+        connections={[]}
+        config={CONFIG}
+        selectedFrameId="ro-1"
+        collapsedIds={['ro-1']}
+        childCountById={{ 'ro-1': 2 }}
+        onToggleCollapse={onToggleCollapse}
+      />,
+    );
+    expect(ui.getByRole('button', { name: 'Pan right' })).toBeTruthy();
+    expect(ui.queryByRole('button', { name: 'Move frame left' })).toBeNull();
+    const expandBtn = ui.getByRole('button', { name: 'Expand fan' });
+    expect(expandBtn.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(expandBtn);
+    expect(onToggleCollapse).toHaveBeenCalledWith('ro-1');
+  });
+
   it('applies valid initialViewState on mount without running autoFit or echoing onViewStateChange', () => {
     const onViewStateChange = vi.fn();
     const ref = React.createRef<ViewportHandle>();

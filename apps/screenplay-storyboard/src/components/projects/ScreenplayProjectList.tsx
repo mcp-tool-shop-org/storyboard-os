@@ -102,12 +102,17 @@ function ScreenplayProjectListInner() {
     }
   }
 
-  async function handleDelete(id: string) {
-    const res = await deleteScreenplayProjectAsync(id);
+  async function handleDelete(project: ScreenplayStoryboardProject, e: React.MouseEvent) {
+    e.preventDefault();
+    e.stopPropagation();
+    const ok = window.confirm(`Delete “${project.title}”? This cannot be undone.`);
+    if (!ok) return;
+    const res = await deleteScreenplayProjectAsync(project.id);
     if (!res.ok) {
       setFeedback({ text: res.message, tone: 'error' });
       return;
     }
+    setFeedback(null);
     setProjects(listScreenplayProjects());
   }
 
@@ -263,12 +268,18 @@ function ScreenplayProjectListInner() {
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <a href={`/projects/board?id=${encodeURIComponent(proj.id)}`} style={PRIMARY_BTN}>Open Board</a>
                   <a href={`/projects/handoff?id=${encodeURIComponent(proj.id)}`} style={LINK_BTN}>Compile / Handoff</a>
-                  <button type="button" onClick={() => downloadScreenplayProjectPack(proj)} style={LINK_BTN}>
+                  <button
+                    type="button"
+                    onClick={() => downloadScreenplayProjectPack(proj)}
+                    aria-label={`Export Project Pack for ${proj.title}`}
+                    style={LINK_BTN}
+                  >
                     Export Pack
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleDelete(proj.id)}
+                    onClick={(e) => { void handleDelete(proj, e); }}
+                    aria-label={`Delete project ${proj.title}`}
                     style={{ ...LINK_BTN, color: '#fca5a5', borderColor: 'rgba(239,68,68,0.35)' }}
                   >
                     Delete
