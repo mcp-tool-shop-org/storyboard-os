@@ -144,6 +144,7 @@ vi.mock('react-konva', async () => {
 });
 
 import ScreenplayProjectBoard from './projects/ScreenplayProjectBoard';
+import ScreenplayBeatEditPanel from './projects/ScreenplayBeatEditPanel';
 
 // ── Lightweight interactive DOM harness for React 19 createRoot ──────────────
 
@@ -866,6 +867,37 @@ describe('Screenplay UX hooks integration (ScreenplayProjectBoard + Canvas + Bea
     }
   });
 
+  it.each(['already prevented', 'composing', 'no pending callback'])(
+    'handles Escape in the mounted editor when %s',
+    (scenario) => {
+      dom = installTestDom('');
+      root = createRoot(dom.container as unknown as Element);
+      const onCancel = vi.fn();
+      const run = vi.fn();
+      const onSave = vi.fn();
+      const frame = createScreenplayProject({ title: 'Ferry', templateId: 'three_act_feature' }).storyboard.frames[0];
+      act(() => {
+        root!.render(React.createElement(ScreenplayBeatEditPanel, {
+          frame, onCancel, onSave, pendingAction: { label: 'Close editor', run },
+        }));
+      });
+      const title = dom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
+      expect(Boolean(title)).toBe(true);
+      const event = Object.assign(new MiniEvent('keydown', {
+        key: 'Escape', bubbles: true, cancelable: true,
+      }), { isComposing: scenario === 'composing' });
+      if (scenario === 'already prevented') event.preventDefault();
+      act(() => { title.dispatchEvent(event); });
+
+      const shouldCancel = scenario === 'no pending callback';
+      expect(onCancel).toHaveBeenCalledTimes(shouldCancel ? 1 : 0);
+      expect(event._stopPropagation).toBe(shouldCancel);
+      expect(event.defaultPrevented).toBe(scenario !== 'composing');
+      expect(run).not.toHaveBeenCalled();
+      expect(onSave).not.toHaveBeenCalled();
+    },
+  );
+
   async function mountScreenplayBoard(seedView?: { scale: number; x: number; y: number }) {
     await hydrateScreenplayStore();
     const project = createScreenplayProject({
@@ -932,7 +964,7 @@ describe('Screenplay UX hooks integration (ScreenplayProjectBoard + Canvas + Bea
     act(() => {
       cleanTitle.dispatchEvent(new MiniEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     });
-    expect(testDom.container.querySelector('input[aria-label="Title"]')).toBeNull();
+    expect(testDom.container.querySelector('input[aria-label="Title"]') === null).toBe(true);
     act(() => {
       findButton(testDom.container, 'Edit Scene').click();
     });

@@ -119,76 +119,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 11,
+      "added": 0,
       "assigned": 0,
-      "changed": 117,
+      "changed": 2,
       "moved": 0,
-      "parts": 19,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs .github/scripts/check-board-accessibility.mjs, packages/storyboard-mcp/src/cli-and-hardening.test.ts, packages/storyboard-mcp/src/list-templates-guard.test.ts and 1 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          ".github/scripts/check-board-accessibility.mjs",
-          "packages/storyboard-mcp/src/cli-and-hardening.test.ts",
-          "packages/storyboard-mcp/src/list-templates-guard.test.ts",
-          "packages/storyboard-sidecar/src/contracts.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-mcp/src/cli-and-hardening.test.ts, packages/storyboard-mcp/src/list-templates-guard.test.ts and packages/storyboard-sidecar/src/contracts.test.ts.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/storyboard-mcp/src/cli-and-hardening.test.ts",
-          "packages/storyboard-mcp/src/list-templates-guard.test.ts",
-          "packages/storyboard-sidecar/src/contracts.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "apps/* is now read by .github/scripts/check-board-accessibility.mjs.",
-        "subjects": [
-          "apps/*",
-          ".github/scripts/check-board-accessibility.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/cinematic-storyboard-domain/src/compileGate.ts is now read by packages/storyboard-sidecar/src/contracts.test.ts.",
-        "subjects": [
-          "packages/cinematic-storyboard-domain/src/compileGate.ts",
-          "packages/storyboard-sidecar/src/contracts.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/marketing-storyboard-domain/src/compileGate.ts is now read by packages/storyboard-sidecar/src/contracts.test.ts.",
-        "subjects": [
-          "packages/marketing-storyboard-domain/src/compileGate.ts",
-          "packages/storyboard-sidecar/src/contracts.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 6 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "11 files added and 117 changed content, across 19 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "18a53f123eb3590bf71f13c45eda2ced657aa0fc",
-      "generatedAt": "2026-12-29T07:02:35.132Z"
+      "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187",
+      "generatedAt": "2027-01-02T03:20:28.471Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -272,7 +222,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187",
+  "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
   "defaultBranch": "main",
   "derived": "20 parts, mostly TypeScript (341 files), Astro (35), JavaScript (14), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
@@ -1074,7 +1024,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T03:20:28.471Z",
+  "generatedAt": "2027-01-02T03:32:21.428Z",
   "limits": [
     "4 writes and 13 reads use paths built at run time and are not named here.",
     "71 reads go to a path their caller passes, not to this repository.",

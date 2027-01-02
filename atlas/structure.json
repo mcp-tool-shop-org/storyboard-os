@@ -963,7 +963,7 @@
           "path": "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx"
         },
         {
-          "hash": "d22b228f7ad2087fb2a970591bb522e6518409cf539ff4d57487d1fb59405aeb",
+          "hash": "1b2e1c6621f45bc9e386fb2b26781f0034d5b43bb839c869f598f06a808c3003",
           "importNames": [
             {
               "form": "import",
@@ -1069,10 +1069,12 @@
           "importOrder": [
             "packages/cinematic-storyboard-domain/src/index.ts",
             "apps/cinematic-storyboard/src/lib/projectStorage.ts",
-            "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx"
+            "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx",
+            "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx"
           ],
           "importsFiles": [
             "apps/cinematic-storyboard/src/components/projects/CinematicProjectBoard.tsx",
+            "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx",
             "apps/cinematic-storyboard/src/lib/projectStorage.ts",
             "packages/cinematic-storyboard-domain/src/index.ts"
           ],
@@ -14083,7 +14085,7 @@
           "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectList.tsx"
         },
         {
-          "hash": "2f82e5bfc991222d03d97be7efb2eab20c4ed64c0f2d9c1ac2328a9ebd8e4278",
+          "hash": "f2c49e2e30f6ffc5e7a410e2d08c74261955cee84c02ca2130210887913d4268",
           "importNames": [
             {
               "form": "import",
@@ -14186,9 +14188,11 @@
           "importOrder": [
             "packages/screenplay-storyboard-domain/src/index.ts",
             "apps/screenplay-storyboard/src/lib/projectStorage.ts",
-            "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx"
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx",
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx"
           ],
           "importsFiles": [
+            "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx",
             "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectBoard.tsx",
             "apps/screenplay-storyboard/src/lib/projectStorage.ts",
             "packages/screenplay-storyboard-domain/src/index.ts"
@@ -27920,7 +27924,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187",
+    "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
     "tracked": 564
   },
   "landings": [

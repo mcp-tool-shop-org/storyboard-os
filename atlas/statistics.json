@@ -49,7 +49,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "cinematic-storyboard",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
@@ -220,7 +220,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "screenplay-storyboard",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -692,8 +692,8 @@
         "path": "apps/cinematic-storyboard/src/components/ProductionSignalPanel.tsx"
       },
       {
-        "commits": 1,
-        "lines": 1399,
+        "commits": 2,
+        "lines": 1421,
         "path": "apps/cinematic-storyboard/src/components/cinematicUxHooks.dom.test.tsx"
       },
       {
@@ -712,8 +712,8 @@
         "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
       },
       {
-        "commits": 4,
-        "lines": 981,
+        "commits": 5,
+        "lines": 991,
         "path": "apps/cinematic-storyboard/src/components/projects/CinematicShotEditPanel.tsx"
       },
       {
@@ -1227,8 +1227,8 @@
         "path": "apps/screenplay-storyboard/src/components/ScreenplayTableReadDrawer.tsx"
       },
       {
-        "commits": 3,
-        "lines": 1171,
+        "commits": 4,
+        "lines": 1181,
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayBeatEditPanel.tsx"
       },
       {
@@ -1247,8 +1247,8 @@
         "path": "apps/screenplay-storyboard/src/components/projects/ScreenplayProjectList.tsx"
       },
       {
-        "commits": 1,
-        "lines": 1274,
+        "commits": 2,
+        "lines": 1296,
         "path": "apps/screenplay-storyboard/src/components/screenplayUxHooks.dom.test.tsx"
       },
       {
@@ -1352,8 +1352,8 @@
         "path": "apps/screenplay-storyboard/vitest.config.ts"
       },
       {
-        "commits": 36,
-        "lines": 1106,
+        "commits": 37,
+        "lines": 1147,
         "path": "atlas/README.md"
       },
       {
@@ -1362,18 +1362,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 36,
-        "lines": 5142,
+        "commits": 37,
+        "lines": 5327,
         "path": "atlas/page.json"
       },
       {
-        "commits": 36,
-        "lines": 14376,
+        "commits": 37,
+        "lines": 15954,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 36,
-        "lines": 39820,
+        "commits": 37,
+        "lines": 45826,
         "path": "atlas/structure.json"
       },
       {
@@ -3182,9 +3182,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T03:20:28.471Z",
+  "generatedAt": "2027-01-02T03:32:21.428Z",
   "generatedFrom": {
-    "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187"
+    "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -3604,43 +3604,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 32,
-      "shared": 32,
+      "either": 33,
+      "shared": 33,
       "strength": 1
     },
     {
@@ -4543,16 +4543,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T01:08:31-05:00",
+    "headDate": "2027-01-01T22:24:04-05:00",
     "inScopeFiles": 569,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 84,
+    "qualifyingCommits": 85,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T06:08:31.000Z",
+    "since": "2026-07-06T03:24:04.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

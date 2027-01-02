@@ -1,20 +1,14 @@
 # storyboard-os: how it works
 
-Mapped at 2027-01-02 from commit 8e37fbd by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 4d897e8 by Atlas 1.28.0.
 
 ## What this is
 
 20 parts, mostly TypeScript (341 files), Astro (35), JavaScript (14), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.
 
-## What changed since 2026-12-29 (18a53f1)
+## What changed since 2027-01-02 (8e37fbd)
 
-- CI now also runs .github/scripts/check-board-accessibility.mjs, packages/storyboard-mcp/src/cli-and-hardening.test.ts, packages/storyboard-mcp/src/list-templates-guard.test.ts and 1 more.
-- Publish to npm now also runs packages/storyboard-mcp/src/cli-and-hardening.test.ts, packages/storyboard-mcp/src/list-templates-guard.test.ts and packages/storyboard-sidecar/src/contracts.test.ts.
-- apps/* is now read by .github/scripts/check-board-accessibility.mjs.
-- packages/cinematic-storyboard-domain/src/compileGate.ts is now read by packages/storyboard-sidecar/src/contracts.test.ts.
-- packages/marketing-storyboard-domain/src/compileGate.ts is now read by packages/storyboard-sidecar/src/contracts.test.ts.
-- And 6 more new writers and readers of places.
-- 11 files added and 117 changed content, across 19 parts.
+Nothing structural changed since 2027-01-02; 2 files changed content.
 
 ## What comes in
 
