@@ -525,21 +525,14 @@ function CinematicProjectBoardInner() {
       )}
 
       {showReelDrawer && (
-        <aside
-          aria-label="Custom Reel & Sequences"
-          style={{
-            position: 'fixed',
-            top: 48,
-            left: 0,
-            bottom: 36,
-            width: 'min(320px, 100%)',
-            maxWidth: '100%',
-            background: '#0c1220',
-            borderRight: '1px solid rgba(255,255,255,0.42)',
-            display: 'flex',
-            flexDirection: 'column',
-            zIndex: 40,
-            overflowY: 'auto',
+        <ReelDrawerDialog
+          isRenaming={renamingSeqId !== null}
+          onCancelRename={() => {
+            setRenamingSeqId(null);
+            setRenameDraft('');
+          }}
+          onRequestClose={() => {
+            requestCloseOrAction(() => setShowReelDrawer(false), 'Close reel drawer');
           }}
         >
           <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(255,255,255,0.42)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -605,6 +598,8 @@ function CinematicProjectBoardInner() {
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') handleRenameSequenceSubmit(seq.id);
                           if (e.key === 'Escape') {
+                            e.preventDefault();
+                            e.stopPropagation();
                             setRenamingSeqId(null);
                             setRenameDraft('');
                           }
@@ -729,9 +724,150 @@ function CinematicProjectBoardInner() {
               + Add Sequence
             </button>
           </div>
-        </aside>
+        </ReelDrawerDialog>
       )}
     </div>
+  );
+}
+
+const REEL_FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'area[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function getReelFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(REEL_FOCUSABLE_SELECTOR)).filter((el) => {
+    let cur: HTMLElement | null = el;
+    while (cur && cur !== container) {
+      if (cur.hidden || cur.getAttribute('aria-hidden') === 'true') return false;
+      if (cur.style.display === 'none' || cur.style.visibility === 'hidden') return false;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        const computed = window.getComputedStyle(cur);
+        if (computed.display === 'none' || computed.visibility === 'hidden') return false;
+      }
+      cur = cur.parentElement;
+    }
+    return true;
+  });
+}
+
+function ReelDrawerDialog({
+  isRenaming,
+  onCancelRename,
+  onRequestClose,
+  children,
+}: {
+  isRenaming: boolean;
+  onCancelRename: () => void;
+  onRequestClose: () => void;
+  children: React.ReactNode;
+}) {
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const isRenamingRef = useRef(isRenaming);
+  isRenamingRef.current = isRenaming;
+  const onCancelRenameRef = useRef(onCancelRename);
+  onCancelRenameRef.current = onCancelRename;
+  const onRequestCloseRef = useRef(onRequestClose);
+  onRequestCloseRef.current = onRequestClose;
+
+  useEffect(() => {
+    const previousActive = typeof document !== 'undefined' ? document.activeElement : null;
+    const drawer = drawerRef.current;
+    if (drawer) {
+      const focusables = getReelFocusableElements(drawer);
+      if (focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        drawer.focus();
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isRenamingRef.current) {
+          onCancelRenameRef.current();
+        } else {
+          onRequestCloseRef.current();
+        }
+        return;
+      }
+      if (e.key === 'Tab') {
+        const container = drawerRef.current;
+        if (!container) return;
+        const focusables = getReelFocusableElements(container);
+        if (focusables.length === 0) {
+          e.preventDefault();
+          container.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active =
+          typeof document !== 'undefined'
+            ? (document.activeElement as HTMLElement | null)
+            : null;
+        if (e.shiftKey) {
+          if (!active || active === first || active === container || !container.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !container.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyDown, true);
+    }
+
+    return () => {
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('keydown', handleKeyDown, true);
+      }
+      if (
+        previousActive &&
+        'isConnected' in previousActive &&
+        previousActive.isConnected &&
+        typeof (previousActive as HTMLElement).focus === 'function'
+      ) {
+        (previousActive as HTMLElement).focus();
+      }
+    };
+  }, []);
+
+  return (
+    <aside
+      ref={drawerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Custom Reel & Sequences"
+      tabIndex={-1}
+      style={{
+        position: 'fixed',
+        top: 48,
+        left: 0,
+        bottom: 36,
+        width: 'min(320px, 100%)',
+        maxWidth: '100%',
+        background: '#0c1220',
+        borderRight: '1px solid rgba(255,255,255,0.42)',
+        display: 'flex',
+        flexDirection: 'column',
+        zIndex: 40,
+        overflowY: 'auto',
+      }}
+    >
+      {children}
+    </aside>
   );
 }
 

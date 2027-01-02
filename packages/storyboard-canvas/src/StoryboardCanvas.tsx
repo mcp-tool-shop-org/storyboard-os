@@ -165,6 +165,13 @@ export interface StoryboardCanvasProps {
   /** Toggle a parent id in the author's collapsed set. */
   onToggleCollapse?: (id: string) => void;
   /**
+   * Optional direct child counts keyed by parent id. Supply this when the app
+   * pre-filters nested frames using domain nesting rules (e.g. RPG choice fans
+   * or Cinematic sequence/fan nests) so `AccessibleFrameList` and `FrameCard`
+   * still expose collapse/expand controls when children are omitted from `frames`.
+   */
+  childCountById?: Readonly<Record<string, number>>;
+  /**
    * Non-hierarchical filter. Frames in this set are omitted from cards, edges,
    * and the accessible list. Default: show-all.
    */
@@ -222,6 +229,7 @@ const StoryboardCanvas = React.memo(
       positionEpoch,
       collapsedIds,
       onToggleCollapse,
+      childCountById,
       hiddenFrameIds,
       hiddenConnectionTypes,
     },
@@ -347,6 +355,8 @@ const StoryboardCanvas = React.memo(
       () => new Set(collapsedIds ?? []),
       [collapsedIds],
     );
+
+    const effectiveChildCountById = childCountById ?? visible.childCountById;
 
     const framesById = useMemo(
       () => new Map(frames.map(f => [f.id, f])),
@@ -806,9 +816,9 @@ const StoryboardCanvas = React.memo(
             onSelectConnection ? activateConnectionById : undefined
           }
           collapsedIds={collapsedIds}
-          childCountById={visible.childCountById}
+          childCountById={effectiveChildCountById}
           onPan={panStep}
-          onMoveFrame={moveStep}
+          onMoveFrame={onFramePositionChange ? moveStep : undefined}
           onToggleCollapse={onToggleCollapse}
         />
 
@@ -873,7 +883,8 @@ const StoryboardCanvas = React.memo(
                   isSelected={selectedFrameId === frame.id}
                   onSelect={handleSelectFrame}
                   onDragEnd={handleDragEnd}
-                  fanCount={visible.childCountById[frame.id] ?? 0}
+                  draggable={!!onFramePositionChange}
+                  fanCount={effectiveChildCountById[frame.id] ?? 0}
                   collapsed={collapsedSet.has(frame.id)}
                   onToggleCollapse={onToggleCollapse}
                 />

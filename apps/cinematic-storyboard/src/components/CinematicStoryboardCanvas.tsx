@@ -51,7 +51,6 @@ import {
     CINEMATIC_CONNECTION_TYPES,
     CONNECTION_TYPE_LABELS as DOMAIN_CONNECTION_TYPE_LABELS,
     visibleCinematicBoard,
-    collapsedChildBadgeText,
     cinematicNestChildIds,
     type CinematicBeatStatusLevel,
     type SequenceHealthLevel,
@@ -388,13 +387,25 @@ function CinematicStoryboardCanvasInner({
             .map(type => ({ type, label: FRAME_TYPE_LABELS[type] }));
     }, [storyboard.frames]);
 
+    const nestChildCountById = useMemo<Record<string, number>>(() => {
+        const counts: Record<string, number> = {};
+        for (const [parentId, children] of nestView.index.childrenByParent) {
+            if (children.length > 0) counts[parentId] = children.length;
+        }
+        return counts;
+    }, [nestView.index]);
+
+    const collapsedNestIds = useMemo<string[]>(() => {
+        const ids: string[] = [];
+        for (const [parentId, children] of nestView.index.childrenByParent) {
+            if (children.length > 0 && !expandedIds.has(parentId)) ids.push(parentId);
+        }
+        return ids;
+    }, [nestView.index, expandedIds]);
+
     const canvasFrames = useMemo<CanvasFrame[]>(() => {
         return nestView.frames.map(frame => {
             const badges = [...getCinematicFrameBadges(frame)];
-            const nested = collapsedChildBadgeText(nestView.index, frame.id, expandedIds);
-            if (nested) {
-                badges.push({ text: nested, color: '#94a3b8' });
-            }
             return {
                 id: frame.id,
                 type: frame.type,
@@ -408,7 +419,7 @@ function CinematicStoryboardCanvasInner({
                 badges,
             };
         });
-    }, [nestView, expandedIds]);
+    }, [nestView]);
 
     // ── Selected entities ──────────────────────────────────────────────────────
     const selectedFrame = selectedFrameId
@@ -632,6 +643,9 @@ function CinematicStoryboardCanvasInner({
                         initialViewState={initialViewState}
                         autoFit={autoFit}
                         onViewStateChange={handleViewStateChange}
+                        collapsedIds={collapsedNestIds}
+                        childCountById={nestChildCountById}
+                        onToggleCollapse={toggleExpand}
                     />
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
                       flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>

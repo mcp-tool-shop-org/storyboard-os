@@ -365,6 +365,22 @@ function StoryboardCanvasInner({
     [storyboard, expandedFanIds, typeFilter, readinessFilter],
   );
 
+  const handleToggleFan = useCallback((id: string) => {
+    setExpandedFanIds(current =>
+      current.includes(id) ? current.filter(x => x !== id) : [...current, id],
+    );
+  }, []);
+
+  const fanChildCountById = useMemo<Record<string, number>>(
+    () => Object.fromEntries(boardView.fans.map(fan => [fan.parentId, fan.memberIds.length])),
+    [boardView.fans],
+  );
+
+  const collapsedFanIds = useMemo<string[]>(
+    () => boardView.fans.filter(fan => !expandedFanIds.includes(fan.parentId)).map(fan => fan.parentId),
+    [boardView.fans, expandedFanIds],
+  );
+
   const canvasFrames = useMemo<CanvasFrame[]>(() => {
     return boardView.frames.map(frame => ({
       id: frame.id,
@@ -625,17 +641,16 @@ function StoryboardCanvasInner({
             onFramePositionChange={onFramePositionChange}
             initialViewState={initialViewState}
             autoFit={autoFit}
+            collapsedIds={collapsedFanIds}
+            childCountById={fanChildCountById}
+            onToggleCollapse={handleToggleFan}
           />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end',
             flexShrink: 0, maxHeight: '35%', overflow: 'auto', padding: 6 }}>
             <FanControls
               fans={boardView.fans}
               expandedFanIds={new Set(expandedFanIds)}
-              onToggleFan={id => {
-                setExpandedFanIds(current =>
-                  current.includes(id) ? current.filter(x => x !== id) : [...current, id],
-                );
-              }}
+              onToggleFan={handleToggleFan}
               onExpandAll={() => setExpandedFanIds(boardView.fans.map(f => f.parentId))}
               onCollapseAll={() => setExpandedFanIds([])}
               typeFilter={typeFilter}

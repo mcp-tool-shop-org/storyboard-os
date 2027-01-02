@@ -436,6 +436,7 @@ describe('64d9b1d0 — Mounted React 19 render-count proof for StoryboardCanvas'
       }, []);
 
       const handleSelectConnection = useCallback(() => {}, []);
+      const handleFramePositionChange = useCallback(() => {}, []);
 
       useEffect(() => {
         const saver = saverRef.current!;
@@ -462,6 +463,7 @@ describe('64d9b1d0 — Mounted React 19 render-count proof for StoryboardCanvas'
           selectedFrameId,
           onSelectFrame: handleSelectFrame,
           onSelectConnection: handleSelectConnection,
+          onFramePositionChange: handleFramePositionChange,
           onViewStateChange: handleViewStateChange,
         }),
       );

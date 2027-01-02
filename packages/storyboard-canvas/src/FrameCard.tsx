@@ -83,6 +83,8 @@ interface Props {
   fanCount?: number;
   collapsed?: boolean;
   onToggleCollapse?: (id: string) => void;
+  /** Whether the frame can be dragged on the canvas. Default: true. */
+  draggable?: boolean;
 }
 
 // A badge positioned within the card's badge area.
@@ -214,6 +216,7 @@ function FrameCard({
   fanCount = 0,
   collapsed = false,
   onToggleCollapse,
+  draggable = true,
 }: Props) {
   const { width, height } = ensureFiniteSize(frame.size, frame.id);
   const title = frameDisplayTitle(frame.title);
@@ -298,7 +301,7 @@ function FrameCard({
       ref={groupRef}
       x={position.x}
       y={position.y}
-      draggable
+      draggable={draggable}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onClick={handleClick}
