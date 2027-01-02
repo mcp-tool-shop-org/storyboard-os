@@ -19,3 +19,25 @@ header a > span.inline-flex.h-8.w-8 {
   line-height: 0;
   overflow: hidden;
 }
+
+/* WCAG 2.2 SC 1.4.10 reflow, SC 2.4.7 focus-visible, and SC 2.5.8 24x24px targets */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible,
+pre:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+header a,
+header button,
+nav a,
+footer a {
+  min-height: 24px;
+  min-width: 24px;
+}

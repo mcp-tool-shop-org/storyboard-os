@@ -1,0 +1,107 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mcp-tool-shop
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+<DefaultSearch><slot /></DefaultSearch>
+<div
+	class="sl-search-status"
+	role="status"
+	aria-live="polite"
+	aria-atomic="true"
+	data-search-status
+/>
+
+<script is:inline>
+	(() => {
+		const shortcut = document.querySelector('button[data-open-modal] > kbd');
+		if (shortcut) shortcut.setAttribute('aria-hidden', 'true');
+	})();
+</script>
+
+<script>
+	function initSearchA11y() {
+		const siteSearch = document.querySelector('site-search');
+		const statusRegion = document.querySelector<HTMLElement>('[data-search-status]');
+		if (!siteSearch || !statusRegion) return;
+
+		const shortcut = siteSearch.querySelector('button[data-open-modal] > kbd');
+		if (shortcut) shortcut.setAttribute('aria-hidden', 'true');
+
+		// Reparent status live region inside the modal dialog so it stays active
+		// in the top layer while dialog.showModal() makes background DOM inert.
+		const dialog = siteSearch.querySelector('dialog');
+		const searchContainer = siteSearch.querySelector('.search-container') ?? dialog;
+		if (searchContainer && !searchContainer.contains(statusRegion)) {
+			searchContainer.appendChild(statusRegion);
+		}
+
+		if (dialog) {
+			dialog.addEventListener('close', () => {
+				statusRegion.textContent = '';
+			});
+		}
+
+		const searchRoot = siteSearch.querySelector<HTMLElement>('#starlight__search');
+		if (!searchRoot) return;
+
+		const syncSearchStatus = () => {
+			const message =
+				searchRoot.querySelector('.pagefind-ui__message')?.textContent?.trim() ?? '';
+			if (statusRegion.textContent !== message) {
+				statusRegion.textContent = message;
+			}
+		};
+
+		const observer = new MutationObserver(syncSearchStatus);
+		observer.observe(searchRoot, {
+			childList: true,
+			subtree: true,
+			characterData: true,
+		});
+		syncSearchStatus();
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initSearchA11y, { once: true });
+	} else {
+		initSearchA11y();
+	}
+</script>
+
+<style is:global>
+	@layer starlight.core {
+		@media (min-width: 50rem) {
+			site-search button[data-open-modal] {
+				border: 1px solid var(--sl-color-hairline);
+			}
+		}
+
+		site-search dialog {
+			border: 1px solid var(--sl-color-hairline);
+		}
+
+		#starlight__search {
+			--pagefind-ui-border: var(--sl-color-hairline);
+		}
+
+		#starlight__search .pagefind-ui__search-input::placeholder {
+			color: var(--sl-color-gray-3);
+			opacity: 1;
+		}
+
+		.sl-search-status {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			clip-path: inset(50%);
+			white-space: nowrap;
+			border: 0;
+		}
+	}
+</style>
