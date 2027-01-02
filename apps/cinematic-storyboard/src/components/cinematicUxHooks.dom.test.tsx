@@ -161,6 +161,7 @@ vi.mock('react-konva', async () => {
 });
 
 import CinematicProjectBoard from './projects/CinematicProjectBoard';
+import CinematicShotEditPanel from './projects/CinematicShotEditPanel';
 
 // ── Lightweight interactive DOM harness for React 19 createRoot ──────────────
 
@@ -901,6 +902,37 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     }
   });
 
+  it.each(['already prevented', 'composing', 'no pending callback'])(
+    'handles Escape in the mounted editor when %s',
+    (scenario) => {
+      dom = installTestDom('');
+      root = createRoot(dom.container as unknown as Element);
+      const onCancel = vi.fn();
+      const run = vi.fn();
+      const onSave = vi.fn();
+      const frame = createCinematicProject({ title: 'Reel', templateId: 'trailer_flow' }).storyboards[0].frames[0];
+      act(() => {
+        root!.render(React.createElement(CinematicShotEditPanel, {
+          frame, onCancel, onSave, pendingAction: { label: 'Close editor', run },
+        }));
+      });
+      const title = dom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
+      expect(Boolean(title)).toBe(true);
+      const event = Object.assign(new MiniEvent('keydown', {
+        key: 'Escape', bubbles: true, cancelable: true,
+      }), { isComposing: scenario === 'composing' });
+      if (scenario === 'already prevented') event.preventDefault();
+      act(() => { title.dispatchEvent(event); });
+
+      const shouldCancel = scenario === 'no pending callback';
+      expect(onCancel).toHaveBeenCalledTimes(shouldCancel ? 1 : 0);
+      expect(event._stopPropagation).toBe(shouldCancel);
+      expect(event.defaultPrevented).toBe(scenario !== 'composing');
+      expect(run).not.toHaveBeenCalled();
+      expect(onSave).not.toHaveBeenCalled();
+    },
+  );
+
   async function mountMultiSequenceBoard(seedViews?: Record<string, { scale: number; x: number; y: number }>) {
     await hydrateCinematicStore();
     const base = createCinematicProject({ title: 'Neon Harbor Reel', templateId: 'trailer_flow' });
@@ -971,12 +1003,34 @@ describe('Cinematic UX hooks integration (CinematicProjectBoard + Canvas + ShotE
     act(() => {
       findButton(testDom.container, 'Edit Shot').click();
     });
+    // Escape from a field closes a clean editor without clearing the selection.
+    const cleanTitle = testDom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
+    act(() => {
+      cleanTitle.dispatchEvent(new MiniEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(testDom.container.querySelector('input[aria-label="Title"]') === null).toBe(true);
+    act(() => {
+      findButton(testDom.container, 'Edit Shot').click();
+    });
     const titleInput = testDom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
     expect(titleInput).not.toBeNull();
 
     act(() => {
       setControlValue(titleInput, 'Dirty Harbor Draft');
     });
+
+    // Board shortcuts skip editable targets. The panel owns Escape here.
+    const fieldKey = (key: string) => {
+      const event = new MiniEvent('keydown', { key, bubbles: true, cancelable: true });
+      act(() => { titleInput.dispatchEvent(event); });
+      return event;
+    };
+    expect(fieldKey('Delete').defaultPrevented).toBe(false);
+    expect(fieldKey('Escape').defaultPrevented).toBe(true);
+    expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).not.toBeNull();
+    expect(fieldKey('Escape')._stopPropagation).toBe(true);
+    expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).toBeNull();
+    expect(titleInput.value).toBe('Dirty Harbor Draft');
 
     // 1. Canvas background click while dirty -> blocked, shows inline guard banner
     act(() => {

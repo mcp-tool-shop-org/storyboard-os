@@ -119,83 +119,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 21,
+      "added": 0,
       "assigned": 0,
-      "changed": 73,
+      "changed": 2,
       "moved": 0,
-      "parts": 19,
-      "removed": 1,
+      "parts": 2,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx, packages/storyboard-canvas/src/viewSync.test.ts, packages/storyboard-storage/src/storage.perf.test.ts and 1 more.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx",
-          "packages/storyboard-canvas/src/viewSync.test.ts",
-          "packages/storyboard-storage/src/storage.perf.test.ts",
-          "packages/storyboard-storage/src/storage.sync.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx, packages/storyboard-canvas/src/viewSync.test.ts, packages/storyboard-storage/src/storage.perf.test.ts and 1 more.",
-        "subjects": [
-          ".github/workflows/publish.yml",
-          "packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx",
-          "packages/storyboard-canvas/src/viewSync.test.ts",
-          "packages/storyboard-storage/src/storage.perf.test.ts",
-          "packages/storyboard-storage/src/storage.sync.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "docs/schemas/project-campaign-handoff.schema.json is now read by packages/marketing-storyboard-domain/src/handoff.test.ts.",
-        "subjects": [
-          "docs/schemas/project-campaign-handoff.schema.json",
-          "packages/marketing-storyboard-domain/src/handoff.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "docs/schemas/storyboard-patch.schema.json is now also read by packages/storyboard-core/src/patchProposal.test.ts.",
-        "subjects": [
-          "docs/schemas/storyboard-patch.schema.json",
-          "packages/storyboard-core/src/patchProposal.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "packages/marketing-storyboard-domain/schema/project-campaign-handoff.schema.json is now read by packages/marketing-storyboard-domain/src/handoff.test.ts.",
-        "subjects": [
-          "packages/marketing-storyboard-domain/schema/project-campaign-handoff.schema.json",
-          "packages/marketing-storyboard-domain/src/handoff.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "21 files added, 1 removed and 73 changed content, across 19 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "f5c66ad545748df9be78ac0330a6b484098711ad",
-      "generatedAt": "2026-12-29T00:56:14.956Z"
+      "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187",
+      "generatedAt": "2027-01-02T03:20:28.471Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "packages/cinematic-storyboard-domain/src/version.ts",
       "b": "packages/marketing-storyboard-domain/src/version.ts",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "cinematic-storyboard-domain",
         "marketing-storyboard-domain"
@@ -205,12 +154,12 @@
         "marketing-storyboard-domain"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "packages/cinematic-storyboard-domain/src/version.ts",
       "b": "packages/rpg-storyboard-domain/src/version.ts",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "cinematic-storyboard-domain",
         "rpg-storyboard-domain"
@@ -220,12 +169,12 @@
         "rpg-storyboard-domain"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "packages/cinematic-storyboard-domain/src/version.ts",
       "b": "packages/storyboard-canvas/src/version.ts",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "cinematic-storyboard-domain",
         "storyboard-canvas"
@@ -235,12 +184,12 @@
         "storyboard-canvas"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "packages/cinematic-storyboard-domain/src/version.ts",
       "b": "packages/storyboard-core/src/version.ts",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "cinematic-storyboard-domain",
         "storyboard-core"
@@ -250,12 +199,12 @@
         "storyboard-core"
       ],
       "relation": "a-imports-b",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "packages/cinematic-storyboard-domain/src/version.ts",
       "b": "packages/storyboard-routing/src/version.ts",
-      "either": 5,
+      "either": 6,
       "partLabels": [
         "cinematic-storyboard-domain",
         "storyboard-routing"
@@ -265,7 +214,7 @@
         "storyboard-routing"
       ],
       "relation": "none",
-      "shared": 5
+      "shared": 6
     }
   ],
   "changesTogetherNote": [
@@ -273,9 +222,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "18a53f123eb3590bf71f13c45eda2ced657aa0fc",
+  "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
   "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (332 files), Astro (34), JavaScript (13), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "derived": "20 parts, mostly TypeScript (341 files), Astro (35), JavaScript (14), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -303,12 +252,12 @@
         {
           "boundary": ".github",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 26
+          "files": 29
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -338,7 +287,7 @@
         {
           "boundary": "screenplay-storyboard",
           "depth": 0,
-          "files": 24
+          "files": 27
         },
         {
           "boundary": "screenplay-storyboard-domain",
@@ -353,7 +302,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "storyboard-canvas",
@@ -368,7 +317,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 7
+          "files": 9
         },
         {
           "boundary": "storyboard-routing",
@@ -378,7 +327,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "storyboard-storage",
@@ -387,6 +336,7 @@
         }
       ],
       "runs": [
+        ".github/scripts/check-board-accessibility.mjs",
         ".github/scripts/check-docs-commands.mjs",
         ".github/scripts/check-pack-contents.mjs",
         ".github/scripts/check-site-dist.mjs",
@@ -482,12 +432,15 @@
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/cli-and-hardening.test.ts",
+        "packages/storyboard-mcp/src/list-templates-guard.test.ts",
         "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
+        "packages/storyboard-sidecar/src/contracts.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
         "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
@@ -497,8 +450,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 109,
-      "runsMore": 187,
+      "runsCount": 113,
+      "runsMore": 197,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -546,7 +499,7 @@
         {
           "boundary": "cinematic-storyboard",
           "depth": 0,
-          "files": 26
+          "files": 29
         },
         {
           "boundary": "cinematic-storyboard-domain",
@@ -576,7 +529,7 @@
         {
           "boundary": "screenplay-storyboard",
           "depth": 0,
-          "files": 24
+          "files": 27
         },
         {
           "boundary": "screenplay-storyboard-domain",
@@ -591,7 +544,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 27
+          "files": 28
         },
         {
           "boundary": "storyboard-canvas",
@@ -606,7 +559,7 @@
         {
           "boundary": "storyboard-mcp",
           "depth": 0,
-          "files": 8
+          "files": 10
         },
         {
           "boundary": "storyboard-routing",
@@ -616,7 +569,7 @@
         {
           "boundary": "storyboard-sidecar",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "storyboard-storage",
@@ -716,12 +669,15 @@
         "packages/storyboard-core/src/schema.lockstep.test.ts",
         "packages/storyboard-core/src/tokens.test.ts",
         "packages/storyboard-core/src/validate.test.ts",
+        "packages/storyboard-mcp/src/cli-and-hardening.test.ts",
+        "packages/storyboard-mcp/src/list-templates-guard.test.ts",
         "packages/storyboard-mcp/src/saltglassC4.test.ts",
         "packages/storyboard-mcp/src/server.test.ts",
         "packages/storyboard-routing/src/routes.fuzz.test.ts",
         "packages/storyboard-routing/src/routes.test.ts",
         "packages/storyboard-sidecar/src/compass.test.ts",
         "packages/storyboard-sidecar/src/confinement-and-c3.fuzz.test.ts",
+        "packages/storyboard-sidecar/src/contracts.test.ts",
         "packages/storyboard-sidecar/src/sidecar.test.ts",
         "packages/storyboard-storage/src/coalesce.saltglass.test.ts",
         "packages/storyboard-storage/src/storage.fuzz.test.ts",
@@ -729,8 +685,8 @@
         "packages/storyboard-storage/src/storage.sync.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 103,
-      "runsMore": 180,
+      "runsCount": 106,
+      "runsMore": 189,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -843,38 +799,38 @@
           "files": 4
         },
         {
+          "boundary": "storyboard-sidecar",
+          "depth": 1,
+          "files": 9
+        },
+        {
           "boundary": "storyboard-core",
           "depth": 2,
           "files": 12
         },
         {
-          "boundary": "storyboard-sidecar",
-          "depth": 2,
-          "files": 9
-        },
-        {
           "boundary": "cinematic-storyboard-domain",
-          "depth": 4,
+          "depth": 3,
           "files": 22
         },
         {
           "boundary": "marketing-storyboard-domain",
-          "depth": 4,
+          "depth": 3,
           "files": 15
         },
         {
           "boundary": "rpg-storyboard-domain",
-          "depth": 4,
+          "depth": 3,
           "files": 19
         },
         {
           "boundary": "screenplay-storyboard-domain",
-          "depth": 4,
+          "depth": 3,
           "files": 15
         },
         {
           "boundary": "storyboard-storage",
-          "depth": 4,
+          "depth": 3,
           "files": 8
         }
       ],
@@ -1068,10 +1024,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-29T07:02:35.132Z",
+  "generatedAt": "2027-01-02T03:32:21.428Z",
   "limits": [
     "4 writes and 13 reads use paths built at run time and are not named here.",
-    "69 reads go to a path their caller passes, not to this repository.",
+    "71 reads go to a path their caller passes, not to this repository.",
     "2 reads go to a temporary directory, not to this repository.",
     "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -1102,7 +1058,36 @@
   "parts": 20,
   "readers": [],
   "repo": "mcp-tool-shop-org/storyboard-os",
-  "sequences": [],
+  "sequences": [
+    {
+      "entry": "main",
+      "file": "packages/storyboard-mcp/src/cli.ts",
+      "inner": [],
+      "part": "storyboard-mcp",
+      "partLabel": "storyboard-mcp",
+      "phrase": "`main`",
+      "steps": [
+        {
+          "name": "createStoryboardMcpServer",
+          "part": "storyboard-mcp",
+          "partLabel": "storyboard-mcp",
+          "phrase": "`createStoryboardMcpServer`"
+        },
+        {
+          "name": "toCliError",
+          "part": "storyboard-sidecar",
+          "partLabel": "storyboard-sidecar",
+          "phrase": "`toCliError`"
+        },
+        {
+          "name": "redactSecrets",
+          "part": "storyboard-sidecar",
+          "partLabel": "storyboard-sidecar",
+          "phrase": "`redactSecrets`"
+        }
+      ]
+    }
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
@@ -1116,19 +1101,19 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 115,
+  "testFiles": 122,
   "testedBy": {
-    "cinematic-storyboard-domain": 22,
+    "cinematic-storyboard-domain": 24,
     "marketing-storyboard-domain": 20,
     "rpg-storyboard-domain": 18,
-    "screenplay-storyboard-domain": 6,
-    "storyboard-app-shell": 20,
-    "storyboard-canvas": 21,
-    "storyboard-core": 65,
-    "storyboard-mcp": 2,
+    "screenplay-storyboard-domain": 8,
+    "storyboard-app-shell": 23,
+    "storyboard-canvas": 23,
+    "storyboard-core": 68,
+    "storyboard-mcp": 4,
     "storyboard-routing": 3,
-    "storyboard-sidecar": 5,
-    "storyboard-storage": 9
+    "storyboard-sidecar": 8,
+    "storyboard-storage": 11
   },
   "testedCodeParts": 11,
   "unnamedWrites": 4,
