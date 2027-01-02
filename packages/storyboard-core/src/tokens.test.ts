@@ -48,10 +48,12 @@ describe('token module shape', () => {
     });
   });
 
-  it('surfaces has two named navies plus a border rule (VP-006)', () => {
+  it('surfaces has two named navies plus border and SC 1.4.11 controlBorder tokens (VP-006)', () => {
     expect(surfaces.bgPage).toBe('#0b1120');
     expect(surfaces.bgChrome).toBe('#0f172a');
     expect(surfaces.border).toBe('rgba(255,255,255,0.07)');
+    expect(surfaces.controlBorder).toBe('rgba(255,255,255,0.42)');
+    expect(surfaces.controlBorderHover).toBe('rgba(255,255,255,0.58)');
     // The page backdrop must be strictly darker than the chrome above it.
     expect(surfaces.bgPage).not.toBe(surfaces.bgChrome);
   });
@@ -162,6 +164,22 @@ describe('measured contrast on navy surfaces', () => {
   it('muted is chrome/non-text (≥3:1), not implied AA-normal', () => {
     expect(contrastRatio(textColors.muted, surfaces.bgPage)).toBeGreaterThanOrEqual(NON_TEXT);
     expect(contrastRatio(textColors.muted, surfaces.bgChrome)).toBeGreaterThanOrEqual(NON_TEXT);
+  });
+
+  it('controlBorder and controlBorderHover clear WCAG 2.2 SC 1.4.11 (≥3:1) on dark surfaces', () => {
+    const parseWhiteAlpha = (rgba: string): number => {
+      const m = /^rgba\(255,\s*255,\s*255,\s*([0-9.]+)\)$/.exec(rgba);
+      if (!m) throw new Error(`Expected white rgba, got ${rgba}`);
+      return Number(m[1]);
+    };
+    const elevatedSurface = '#1e293b';
+    for (const token of [surfaces.controlBorder, surfaces.controlBorderHover]) {
+      const alpha = parseWhiteAlpha(token);
+      for (const bg of [surfaces.bgPage, surfaces.bgChrome, elevatedSurface]) {
+        const composited = compositeHex('#ffffff', bg, alpha);
+        expect(contrastRatio(composited, bg)).toBeGreaterThanOrEqual(NON_TEXT);
+      }
+    }
   });
 
   it('onError on blocked is AA-normal (≥4.5:1)', () => {

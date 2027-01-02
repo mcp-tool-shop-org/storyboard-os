@@ -324,4 +324,50 @@ describe('autoLayoutFrames & hydratePatchProposalLayout (Steering Governor v1.8.
       { numRuns: 100 },
     );
   });
+
+  it('scales cleanly to 300-frame multi-component and parent-fan graphs in full and incremental modes without overlaps', () => {
+    const frames: MinimalLayoutFrame[] = [];
+    const conns: MinimalLayoutConnection[] = [];
+    // 10 weakly connected components x 30 frames (chains + parent fans + branches)
+    for (let comp = 0; comp < 10; comp++) {
+      const base = comp * 30;
+      for (let i = 0; i < 30; i++) {
+        const id = `c${comp}-f${i}`;
+        const parentFrameId = i >= 20 ? `c${comp}-f${i - 10}` : undefined;
+        frames.push({ id, parentFrameId });
+        if (i > 0 && i < 20) {
+          conns.push({
+            id: `e-${comp}-${i}`,
+            fromFrameId: `c${comp}-f${Math.floor((i - 1) / 2)}`,
+            toFrameId: id,
+          });
+        }
+      }
+      // Exercise negative pinned coordinates + oversized frames in incremental mode
+      if (comp === 0) {
+        frames[base] = {
+          id: `c${comp}-f0`,
+          position: { x: -320, y: -160 },
+          size: { width: 520, height: 340 },
+        };
+      }
+    }
+
+    const full1 = autoLayoutFrames(frames, conns, { mode: 'full' });
+    const full2 = autoLayoutFrames(frames, conns, { mode: 'full' });
+    expect([...full1.placements.entries()]).toEqual([...full2.placements.entries()]);
+    const fullRects = [...full1.placements.values()];
+    expect(fullRects).toHaveLength(300);
+    expect(nonOverlapping(fullRects)).toBe(true);
+    for (const r of fullRects) {
+      expect(r.x % 8).toBe(0);
+      expect(r.y % 8).toBe(0);
+    }
+
+    const inc = autoLayoutFrames(frames, conns, { mode: 'incremental' });
+    const incRects = [...inc.placements.values()];
+    expect(incRects).toHaveLength(300);
+    expect(inc.placements.get('c0-f0')).toEqual({ x: -320, y: -160, width: 520, height: 340 });
+    expect(nonOverlapping(incRects)).toBe(true);
+  });
 });

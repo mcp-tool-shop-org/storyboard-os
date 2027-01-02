@@ -119,112 +119,67 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 2,
+      "changed": 61,
       "moved": 0,
-      "parts": 2,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/storyboard-app-shell/src/contrastReflow.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/storyboard-app-shell/src/contrastReflow.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Publish to npm now also runs packages/storyboard-app-shell/src/contrastReflow.test.ts.",
+        "subjects": [
+          ".github/workflows/publish.yml",
+          "packages/storyboard-app-shell/src/contrastReflow.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "apps/ is now also read by packages/storyboard-app-shell/src/contrastReflow.test.ts.",
+        "subjects": [
+          "apps/",
+          "packages/storyboard-app-shell/src/contrastReflow.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/storyboard-canvas/src/ is now read by packages/storyboard-app-shell/src/contrastReflow.test.ts.",
+        "subjects": [
+          "packages/storyboard-canvas/src/",
+          "packages/storyboard-app-shell/src/contrastReflow.test.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 2 files changed content.",
+        "sentence": "1 file added and 61 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "8e37fbd8883d247d095667daf32d5a63c9f32187",
-      "generatedAt": "2027-01-02T03:20:28.471Z"
+      "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
+      "generatedAt": "2027-01-02T03:32:21.428Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
-  "changesTogether": [
-    {
-      "a": "packages/cinematic-storyboard-domain/src/version.ts",
-      "b": "packages/marketing-storyboard-domain/src/version.ts",
-      "either": 6,
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "marketing-storyboard-domain"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "marketing-storyboard-domain"
-      ],
-      "relation": "none",
-      "shared": 6
-    },
-    {
-      "a": "packages/cinematic-storyboard-domain/src/version.ts",
-      "b": "packages/rpg-storyboard-domain/src/version.ts",
-      "either": 6,
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "rpg-storyboard-domain"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "rpg-storyboard-domain"
-      ],
-      "relation": "none",
-      "shared": 6
-    },
-    {
-      "a": "packages/cinematic-storyboard-domain/src/version.ts",
-      "b": "packages/storyboard-canvas/src/version.ts",
-      "either": 6,
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "storyboard-canvas"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "storyboard-canvas"
-      ],
-      "relation": "none",
-      "shared": 6
-    },
-    {
-      "a": "packages/cinematic-storyboard-domain/src/version.ts",
-      "b": "packages/storyboard-core/src/version.ts",
-      "either": 6,
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "storyboard-core"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "storyboard-core"
-      ],
-      "relation": "a-imports-b",
-      "shared": 6
-    },
-    {
-      "a": "packages/cinematic-storyboard-domain/src/version.ts",
-      "b": "packages/storyboard-routing/src/version.ts",
-      "either": 6,
-      "partLabels": [
-        "cinematic-storyboard-domain",
-        "storyboard-routing"
-      ],
-      "parts": [
-        "cinematic-storyboard-domain",
-        "storyboard-routing"
-      ],
-      "relation": "none",
-      "shared": 6
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
-  "defaultBranch": "main",
-  "derived": "20 parts, mostly TypeScript (341 files), Astro (35), JavaScript (14), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
+  "commit": "83f657987b352b4f338dbb08ce9e72ea450a9c1b",
+  "defaultBranch": "stitch/wave-y-storyboard-os",
+  "derived": "20 parts, mostly TypeScript (342 files), Astro (35), JavaScript (14), CSS (2) and shell (1). Work enters through 7 doors; CI and Publish to npm each reach 17 parts, and CI is followed because a pull request goes through it. It deploys a site to GitHub Pages. People run storyboard-os and storyboard-os-mcp.",
   "doors": [
     {
       "builds": [
@@ -302,7 +257,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 28
+          "files": 29
         },
         {
           "boundary": "storyboard-canvas",
@@ -405,6 +360,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx",
         "packages/storyboard-app-shell/src/components.dom.test.tsx",
+        "packages/storyboard-app-shell/src/contrastReflow.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/hooks.dom.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
@@ -450,8 +406,8 @@
         "site/astro.config.mjs",
         "site/src/"
       ],
-      "runsCount": 113,
-      "runsMore": 197,
+      "runsCount": 114,
+      "runsMore": 198,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -544,7 +500,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 28
+          "files": 29
         },
         {
           "boundary": "storyboard-canvas",
@@ -642,6 +598,7 @@
         "packages/storyboard-app-shell/src/appShell.test.ts",
         "packages/storyboard-app-shell/src/canvasIntegration.dom.test.tsx",
         "packages/storyboard-app-shell/src/components.dom.test.tsx",
+        "packages/storyboard-app-shell/src/contrastReflow.test.ts",
         "packages/storyboard-app-shell/src/history.test.ts",
         "packages/storyboard-app-shell/src/hooks.dom.test.ts",
         "packages/storyboard-app-shell/src/patchReview.test.ts",
@@ -685,8 +642,8 @@
         "packages/storyboard-storage/src/storage.sync.test.ts",
         "packages/storyboard-storage/src/storage.test.ts"
       ],
-      "runsCount": 106,
-      "runsMore": 189,
+      "runsCount": 107,
+      "runsMore": 190,
       "sends": [
         "creates a GitHub release",
         "uploads storyboard-os.cdx.json to the release"
@@ -1024,13 +981,13 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T03:32:21.428Z",
+  "generatedAt": "2027-01-02T08:54:16.618Z",
   "limits": [
     "4 writes and 13 reads use paths built at run time and are not named here.",
-    "71 reads go to a path their caller passes, not to this repository.",
+    "68 reads go to a path their caller passes, not to this repository.",
     "2 reads go to a temporary directory, not to this repository.",
     "1 command is built at run time and not followed.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -1101,7 +1058,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 122,
+  "testFiles": 123,
   "testedBy": {
     "cinematic-storyboard-domain": 24,
     "marketing-storyboard-domain": 20,
@@ -1109,7 +1066,7 @@
     "screenplay-storyboard-domain": 8,
     "storyboard-app-shell": 23,
     "storyboard-canvas": 23,
-    "storyboard-core": 68,
+    "storyboard-core": 69,
     "storyboard-mcp": 4,
     "storyboard-routing": 3,
     "storyboard-sidecar": 8,

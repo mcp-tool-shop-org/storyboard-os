@@ -111,16 +111,16 @@ export default function CinematicFrameInspector({
 
     return (
         <div style={{
-            position: 'absolute', top: 48, right: 0, bottom: 0, width: 380,
+            position: 'absolute', top: 48, right: 0, bottom: 0, width: 'min(380px, 100%)', maxWidth: '100%',
             background: '#0c1220',
-            borderLeft: '1px solid rgba(255,255,255,0.07)',
+            borderLeft: '1px solid rgba(255,255,255,0.42)',
             display: 'flex', flexDirection: 'column',
             overflowY: 'auto', zIndex: 20,
         }}>
             {/* ── Header ──────────────────────────────────────────────────────────── */}
             <div style={{
                 padding: '14px 18px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10,
             }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -163,7 +163,7 @@ export default function CinematicFrameInspector({
             </div>
 
             {/* ── Summary ─────────────────────────────────────────────────────────── */}
-            <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+            <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.42)' }}>
                 <p style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.65 }}>{frame.summary}</p>
             </div>
 
@@ -171,7 +171,7 @@ export default function CinematicFrameInspector({
             {nestedChildren && nestedChildren.length > 0 && onToggleNested && (
                 <div style={{
                     padding: '14px 18px',
-                    borderBottom: '1px solid rgba(255,255,255,0.07)',
+                    borderBottom: '1px solid rgba(255,255,255,0.42)',
                     display: 'flex', flexDirection: 'column', gap: 8,
                 }}>
                     <button
@@ -202,7 +202,7 @@ export default function CinematicFrameInspector({
             {/* ── Production readiness status ──────────────────────────────────────── */}
             <div style={{
                 padding: '14px 18px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', flexDirection: 'column', gap: 10,
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

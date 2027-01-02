@@ -176,7 +176,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   input: {
     background: '#0f1825',
-    border: '1px solid rgba(255,255,255,0.12)',
+    border: '1px solid rgba(255,255,255,0.42)',
     borderRadius: 6,
     color: '#f1f5f9',
     fontSize: 14,
@@ -213,7 +213,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 6,
     background: '#1e293b',
     color: '#f1f5f9',
-    border: '1px solid rgba(255,255,255,0.14)',
+    border: '1px solid rgba(255,255,255,0.42)',
     cursor: 'pointer',
   },
 };

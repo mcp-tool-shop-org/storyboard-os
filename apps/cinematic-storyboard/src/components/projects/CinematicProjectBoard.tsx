@@ -532,16 +532,17 @@ function CinematicProjectBoardInner() {
             top: 48,
             left: 0,
             bottom: 36,
-            width: 320,
+            width: 'min(320px, 100%)',
+            maxWidth: '100%',
             background: '#0c1220',
-            borderRight: '1px solid rgba(255,255,255,0.1)',
+            borderRight: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             flexDirection: 'column',
             zIndex: 40,
             overflowY: 'auto',
           }}
         >
-          <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(255,255,255,0.42)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#60a5fa' }}>
                 Custom Reel Playlist
@@ -703,7 +704,7 @@ function CinematicProjectBoardInner() {
             })}
           </div>
 
-          <div style={{ marginTop: 'auto', padding: '14px 16px', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ marginTop: 'auto', padding: '14px 16px', borderTop: '1px solid rgba(255,255,255,0.42)', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8' }}>
               Add Sequence to Reel
             </span>
@@ -736,7 +737,7 @@ function CinematicProjectBoardInner() {
 
 const MINI_BTN: React.CSSProperties = {
   background: 'transparent',
-  border: '1px solid rgba(255,255,255,0.14)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 3,
   color: '#cbd5e1',
   fontSize: 10,
@@ -746,7 +747,7 @@ const MINI_BTN: React.CSSProperties = {
 
 const DRAWER_INPUT: React.CSSProperties = {
   background: '#0f1825',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 4,
   color: '#f1f5f9',
   fontSize: 12,

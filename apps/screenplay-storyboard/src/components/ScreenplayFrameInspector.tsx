@@ -41,10 +41,11 @@ export default function ScreenplayFrameInspector({
     <aside
       aria-label="Scene inspector"
       style={{
-        width: 340,
+        width: 'min(340px, 100%)',
+        maxWidth: '100%',
         flexShrink: 0,
         background: '#0f1825',
-        borderLeft: '1px solid rgba(255,255,255,0.08)',
+        borderLeft: '1px solid rgba(255,255,255,0.42)',
         display: 'flex',
         flexDirection: 'column',
         overflowY: 'auto',
@@ -53,7 +54,7 @@ export default function ScreenplayFrameInspector({
       <div
         style={{
           padding: '12px 16px',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           alignItems: 'center',
           gap: 8,
@@ -326,7 +327,7 @@ export default function ScreenplayFrameInspector({
                   padding: '6px 8px',
                   borderRadius: 4,
                   background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                 }}
               >
                 <strong style={{ color: textColors.primary }}>{humanizeAnnotationType(ann.type)}:</strong> {ann.text}

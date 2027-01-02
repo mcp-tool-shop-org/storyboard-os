@@ -159,7 +159,7 @@ function CinematicProjectHandoffInner() {
               value={activeSequence.id}
               onChange={(e) => setSeqId(e.target.value)}
               style={{
-                background: '#0f1825', border: '1px solid rgba(255,255,255,0.14)',
+                background: '#0f1825', border: '1px solid rgba(255,255,255,0.42)',
                 borderRadius: 6, color: '#f1f5f9', fontSize: 12, padding: '7px 10px',
               }}
             >
@@ -184,7 +184,7 @@ function CinematicProjectHandoffInner() {
         style={{
           display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
           marginBottom: 18, padding: '8px 12px', borderRadius: 6,
-          background: 'rgba(15,24,37,0.65)', border: '1px solid rgba(255,255,255,0.06)',
+          background: 'rgba(15,24,37,0.65)', border: '1px solid rgba(255,255,255,0.42)',
         }}
       >
         <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#94a3b8' }}>
@@ -205,7 +205,7 @@ function CinematicProjectHandoffInner() {
       <div style={{
         display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center',
         padding: '14px 18px', borderRadius: 8, background: '#0f1825',
-        border: '1px solid rgba(255,255,255,0.08)', marginBottom: 28, fontSize: 12, color: '#cbd5e1',
+        border: '1px solid rgba(255,255,255,0.42)', marginBottom: 28, fontSize: 12, color: '#cbd5e1',
       }}>
         <span><strong>Shots:</strong> {brief.totalShots}</span>
         <span><strong>Duration:</strong> {brief.totalDuration}</span>
@@ -228,7 +228,7 @@ function CinematicProjectHandoffInner() {
               key={shot.frameId}
               style={{
                 padding: '18px 20px', borderRadius: 8,
-                background: '#0f1825', border: '1px solid rgba(255,255,255,0.07)',
+                background: '#0f1825', border: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', flexDirection: 'column', gap: 8,
               }}
             >
@@ -294,7 +294,7 @@ function CinematicProjectHandoffInner() {
 
 const BTN: React.CSSProperties = {
   fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6,
-  background: 'transparent', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.14)', cursor: 'pointer',
+  background: 'transparent', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.42)', cursor: 'pointer',
 };
 
 const BTN_PRIMARY: React.CSSProperties = {

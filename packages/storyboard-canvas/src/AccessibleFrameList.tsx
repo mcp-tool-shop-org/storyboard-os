@@ -108,7 +108,7 @@ const PANEL_STYLE: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   background: '#0f172a',
-  border: '1px solid rgba(255,255,255,0.06)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 6,
   transition: 'box-shadow 0.12s ease',
   pointerEvents: 'auto',
@@ -119,7 +119,7 @@ const PANEL_FOCUSED_STYLE: React.CSSProperties = {
   zIndex: 25,
   boxShadow: '0 4px 18px rgba(0,0,0,0.45)',
   background: 'rgba(15,23,42,0.96)',
-  border: '1px solid rgba(255,255,255,0.14)',
+  border: '1px solid rgba(255,255,255,0.42)',
 };
 
 const HEADER_STYLE: React.CSSProperties = {
@@ -129,7 +129,7 @@ const HEADER_STYLE: React.CSSProperties = {
   textTransform: 'uppercase',
   color: '#94a3b8', // textColors.secondary
   padding: '6px 10px',
-  borderBottom: '1px solid rgba(255,255,255,0.06)',
+  borderBottom: '1px solid rgba(255,255,255,0.42)',
   userSelect: 'none',
 };
 

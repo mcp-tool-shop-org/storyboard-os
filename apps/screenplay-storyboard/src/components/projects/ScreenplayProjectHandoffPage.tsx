@@ -131,7 +131,7 @@ function ScreenplayProjectHandoffInner() {
           padding: 16,
           borderRadius: 8,
           background: 'rgba(15,24,42,0.85)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.42)',
           marginBottom: 20,
         }}
       >
@@ -194,7 +194,7 @@ function ScreenplayProjectHandoffInner() {
           padding: 18,
           borderRadius: 8,
           background: '#0f1825',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.42)',
           color: '#e2e8f0',
           overflowX: 'auto',
         }}
@@ -207,7 +207,7 @@ function ScreenplayProjectHandoffInner() {
 
 const BTN: React.CSSProperties = {
   background: 'rgba(15,24,42,0.9)',
-  border: '1px solid rgba(255,255,255,0.14)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#e2e8f0',
   fontSize: 12,

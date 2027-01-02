@@ -829,7 +829,7 @@ const StoryboardCanvas = React.memo(
               textTransform: 'uppercase',
               color: densityLevel === 'over' ? '#DC2626' : '#F97316',
               background: 'rgba(15,23,42,0.92)',
-              border: '1px solid rgba(255,255,255,0.14)',
+              border: '1px solid rgba(255,255,255,0.42)',
               borderRadius: 6,
               padding: '6px 10px',
             }}

@@ -723,7 +723,7 @@ function CinematicStoryboardCanvasInner({
                 height: 36,
                 padding: '0 20px',
                 background: 'rgba(15,23,42,0.97)',
-                borderTop: '1px solid rgba(255,255,255,0.06)',
+                borderTop: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', alignItems: 'center', gap: 20,
                 flexShrink: 0,
             }}>
@@ -862,17 +862,18 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
 
     return (
         <aside style={{
-            width: 320,
+            width: 'min(320px, 100%)',
+            maxWidth: '100%',
             flexShrink: 0,
             background: '#0f1825',
-            borderLeft: '1px solid rgba(255,255,255,0.07)',
+            borderLeft: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             flexDirection: 'column',
             overflowY: 'auto',
         }}>
             <div style={{
                 padding: '12px 16px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,

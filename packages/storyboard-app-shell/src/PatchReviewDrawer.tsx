@@ -252,7 +252,7 @@ export function PatchReviewDrawer<
           width: 'min(780px, 94vw)',
           height: '100%',
           background: '#0c1324',
-          borderLeft: '1px solid rgba(255,255,255,0.12)',
+          borderLeft: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           flexDirection: 'column',
           overflowY: 'auto',
@@ -262,7 +262,7 @@ export function PatchReviewDrawer<
         <div
           style={{
             padding: '14px 18px',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
+            borderBottom: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -303,7 +303,7 @@ export function PatchReviewDrawer<
                     onClick={() => onSelectProposalIndex(Math.max(0, activeProposalIndex - 1))}
                     style={{
                       background: 'none',
-                      border: '1px solid rgba(255,255,255,0.16)',
+                      border: '1px solid rgba(255,255,255,0.42)',
                       borderRadius: 4,
                       color: '#e2e8f0',
                       cursor: activeProposalIndex > 0 ? 'pointer' : 'not-allowed',
@@ -322,7 +322,7 @@ export function PatchReviewDrawer<
                     }
                     style={{
                       background: 'none',
-                      border: '1px solid rgba(255,255,255,0.16)',
+                      border: '1px solid rgba(255,255,255,0.42)',
                       borderRadius: 4,
                       color: '#e2e8f0',
                       cursor: activeProposalIndex < pendingProposals.length - 1 ? 'pointer' : 'not-allowed',
@@ -365,7 +365,7 @@ export function PatchReviewDrawer<
                 }}
                 style={{
                   background: 'rgba(15,24,42,0.9)',
-                  border: '1px solid rgba(255,255,255,0.16)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                   borderRadius: 5,
                   color: '#cbd5e1',
                   fontSize: 12,
@@ -424,7 +424,7 @@ export function PatchReviewDrawer<
               style={{
                 padding: 24,
                 borderRadius: 8,
-                border: '1px dashed rgba(255,255,255,0.16)',
+                border: '1px dashed rgba(255,255,255,0.42)',
                 color: textColors.secondary,
                 fontSize: 13,
                 lineHeight: 1.6,
@@ -502,7 +502,7 @@ export function PatchReviewDrawer<
                         padding: 14,
                         borderRadius: 8,
                         background: 'rgba(15,24,42,0.9)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        border: '1px solid rgba(255,255,255,0.42)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: 8,

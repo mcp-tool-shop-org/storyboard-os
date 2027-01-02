@@ -936,7 +936,7 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onChange, on
     >
       <div style={{
         padding: '12px 16px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex',
         alignItems: 'center',
         gap: 8,

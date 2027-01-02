@@ -142,9 +142,9 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
       aria-label={`Frame inspector: ${frame.title}`}
       tabIndex={-1}
       style={{
-        position: 'absolute', top: 48, right: 0, bottom: 0, width: 360,
+        position: 'absolute', top: 48, right: 0, bottom: 0, width: 'min(360px, 100%)', maxWidth: '100%',
         background: '#0c1220',
-        borderLeft: '1px solid rgba(255,255,255,0.07)',
+        borderLeft: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', flexDirection: 'column',
         overflowY: 'auto', zIndex: 20,
       }}
@@ -152,7 +152,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <div style={{
         padding: '14px 18px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10,
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -181,14 +181,14 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
       </div>
 
       {/* ── Summary ─────────────────────────────────────────────────────────── */}
-      <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+      <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.42)' }}>
         <p style={{ fontSize: 12, color: '#cbd5e1', lineHeight: 1.65 }}>{frame.summary}</p>
       </div>
 
       {/* ── Implementation status ────────────────────────────────────────────── */}
       <div style={{
         padding: '14px 18px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', flexDirection: 'column', gap: 10,
       }}>
         {/* Status badge row */}
@@ -257,7 +257,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
       ) && (
         <div style={{
           padding: '14px 18px',
-          borderBottom: '1px solid rgba(255,255,255,0.07)',
+          borderBottom: '1px solid rgba(255,255,255,0.42)',
           display: 'flex', flexDirection: 'column', gap: 16,
         }}>
           {content.implementationChecklist && content.implementationChecklist.length > 0 && (
@@ -329,7 +329,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
       </div>
 
       {/* ── Footer actions ────────────────────────────────────────────────────── */}
-      <div style={{ padding: '14px 18px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ padding: '14px 18px', borderTop: '1px solid rgba(255,255,255,0.42)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         {onEditClick && (
           <button
             onClick={onEditClick}
@@ -366,7 +366,7 @@ export default function FrameInspector({ frame, storyboardId, onClose, onEditCli
                 display: 'block', padding: '10px 16px', textAlign: 'center',
                 background: onEditClick ? 'rgba(255,255,255,0.05)' : accent,
                 color: onEditClick ? textColors.secondary : pickBadgeTextColor(accent),
-                border: onEditClick ? '1px solid rgba(255,255,255,0.1)' : 'none',
+                border: onEditClick ? '1px solid rgba(255,255,255,0.42)' : 'none',
                 fontWeight: 700, fontSize: 13, textDecoration: 'none',
                 borderRadius: 6, letterSpacing: '0.02em',
               }}

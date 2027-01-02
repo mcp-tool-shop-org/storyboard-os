@@ -25,13 +25,46 @@ export const WORLD_FORGE_PACK_FORMAT = 'world-forge-pack' as const;
 export const WORLD_FORGE_PACK_VERSION = 1 as const;
 export const WORLD_FORGE_PACK_SCHEMA_VERSION = '1.1.0' as const;
 
+export const AI_RPG_NATIVE_ENCOUNTER_TYPES = [
+  'ambush',
+  'patrol',
+  'horde',
+  'duel',
+] as const;
+
+export type AiRpgNativeEncounterType =
+  (typeof AI_RPG_NATIVE_ENCOUNTER_TYPES)[number];
+
 export type WorldForgeEncounterType =
-  | 'combat'
+  | AiRpgNativeEncounterType
   | 'boss'
-  | 'ambush'
   | 'social'
   | 'puzzle'
-  | 'hazard';
+  | 'hazard'
+  | 'combat';
+
+export type AiRpgEncounterFidelity =
+  | 'native'
+  | 'translated_to_duel'
+  | 'omitted_non_combat';
+
+const AI_RPG_NATIVE_SET: ReadonlySet<string> = new Set(AI_RPG_NATIVE_ENCOUNTER_TYPES);
+
+/**
+ * Resolve how AI RPG Engine handles a Storyboard OS encounter type when
+ * imported via World Forge:
+ * - `ambush` / `patrol` / `horde` / `duel` load natively.
+ * - `boss` is translated to `duel` by World Forge.
+ * - `hazard`, `social`, `puzzle` (and legacy `combat`) are not native combat
+ *   anchors in AI RPG Engine.
+ */
+export function resolveAiRpgEncounterFidelity(
+  encounterType: WorldForgeEncounterType,
+): AiRpgEncounterFidelity {
+  if (AI_RPG_NATIVE_SET.has(encounterType)) return 'native';
+  if (encounterType === 'boss') return 'translated_to_duel';
+  return 'omitted_non_combat';
+}
 
 export type WorldForgeTriggerKind =
   | 'zone_enter'
@@ -135,7 +168,7 @@ export interface WorldForgeEncounterBinding {
   readonly victoryEmitsFlags: readonly string[];
   readonly defeatFallbackZoneId?: string;
   readonly engineFidelity: {
-    readonly aiRpgEngine: 'native';
+    readonly aiRpgEngine: AiRpgEncounterFidelity;
     readonly unreal5: 'native' | 'dialogue_trigger_volume';
     readonly godot4: 'native' | 'area2d_interaction_scene';
   };
@@ -590,7 +623,7 @@ export function compileHandoffToWorldForgePack(input: unknown): WorldForgePack {
     if (beat.type === 'encounter') {
       const combinedText = `${beat.title} ${beat.summary} ${beat.stakes ?? ''}`.toLowerCase();
       const hasCombatSpec = combat[beat.id] !== undefined;
-      let encounterType: WorldForgeEncounterType = 'combat';
+      let encounterType: WorldForgeEncounterType = 'patrol';
       if (!hasCombatSpec && /\b(parley|negotiate|interrogate|persuade|debate|bribe)\b/.test(combinedText)) {
         encounterType = 'social';
       } else if (!hasCombatSpec && /\b(riddle|cipher|lock|mechanism|puzzle)\b/.test(combinedText)) {
@@ -601,15 +634,32 @@ export function compileHandoffToWorldForgePack(input: unknown): WorldForgePack {
         encounterType = 'boss';
       } else if (/\b(ambush|trap|surprise)\b/.test(combinedText)) {
         encounterType = 'ambush';
+      } else if (/\b(horde|swarm|wave|pack|mob|squad)\b/.test(combinedText)) {
+        encounterType = 'horde';
+      } else if (/\b(duel|1v1|single combat|solo)\b/.test(combinedText)) {
+        encounterType = 'duel';
       }
 
+      const aiRpgFidelity = resolveAiRpgEncounterFidelity(encounterType);
       const isNonCombatEngineTranslated =
         encounterType === 'social' || encounterType === 'puzzle';
       if (isNonCombatEngineTranslated) {
         advisories.push({
           code: 'ENCOUNTER_TRANSLATED_FOR_ENGINE',
           frameId: beat.id,
-          message: `Encounter "${beat.title}" (${encounterType}) maps to dialogue_trigger_volume in Unreal 5 and area2d_interaction_scene in Godot 4 so no beat is dropped.`,
+          message: `Encounter "${beat.title}" (${encounterType}) is non-combat for AI RPG Engine (${aiRpgFidelity}); maps to dialogue_trigger_volume in Unreal 5 and area2d_interaction_scene in Godot 4 so no beat is dropped.`,
+        });
+      } else if (aiRpgFidelity === 'translated_to_duel') {
+        advisories.push({
+          code: 'ENCOUNTER_TRANSLATED_FOR_ENGINE',
+          frameId: beat.id,
+          message: `Encounter "${beat.title}" (${encounterType}) translates to duel in AI RPG Engine while remaining native in Unreal 5 and Godot 4.`,
+        });
+      } else if (aiRpgFidelity === 'omitted_non_combat') {
+        advisories.push({
+          code: 'ENCOUNTER_TRANSLATED_FOR_ENGINE',
+          frameId: beat.id,
+          message: `Encounter "${beat.title}" (${encounterType}) is omitted from AI RPG Engine combat anchors (author via zone hazards) while remaining native in Unreal 5 and Godot 4.`,
         });
       }
 
@@ -651,7 +701,7 @@ export function compileHandoffToWorldForgePack(input: unknown): WorldForgePack {
         victoryEmitsFlags: emitsFlags,
         ...(fallbackZone ? { defeatFallbackZoneId: fallbackZone } : {}),
         engineFidelity: {
-          aiRpgEngine: 'native',
+          aiRpgEngine: aiRpgFidelity,
           unreal5: isNonCombatEngineTranslated ? 'dialogue_trigger_volume' : 'native',
           godot4: isNonCombatEngineTranslated ? 'area2d_interaction_scene' : 'native',
         },

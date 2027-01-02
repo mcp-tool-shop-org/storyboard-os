@@ -20,7 +20,7 @@ export interface ViewControlsProps {
 
 const BTN: React.CSSProperties = {
   background: 'rgba(15,24,42,0.92)',
-  border: '1px solid rgba(255,255,255,0.1)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#94a3b8',
   minHeight: 30,
@@ -38,7 +38,7 @@ const BTN: React.CSSProperties = {
 };
 
 const BTN_HOVER: React.CSSProperties = {
-  borderColor: 'rgba(255,255,255,0.22)',
+  borderColor: 'rgba(255,255,255,0.58)',
   color: '#f1f5f9',
 };
 
@@ -93,7 +93,7 @@ export function ViewControls({ canvasRef, scale, shortcutsEnabled = true, onShor
           backdropFilter: 'blur(6px)',
           borderRadius: 7,
           padding: '4px 6px',
-          border: '1px solid rgba(255,255,255,0.07)',
+          border: '1px solid rgba(255,255,255,0.42)',
         }}
       >
         {onShortcutsChange && (

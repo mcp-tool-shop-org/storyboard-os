@@ -48,6 +48,8 @@ export { compileHandoffToTres } from './compileTres';
 
 export {
   compileHandoffToWorldForgePack,
+  resolveAiRpgEncounterFidelity,
+  AI_RPG_NATIVE_ENCOUNTER_TYPES,
   WORLD_FORGE_PACK_FORMAT,
   WORLD_FORGE_PACK_VERSION,
   WORLD_FORGE_PACK_SCHEMA_VERSION,
@@ -60,6 +62,8 @@ export type {
   WorldForgePackNode,
   WorldForgePackBranch,
   WorldForgePackCombat,
+  AiRpgNativeEncounterType,
+  AiRpgEncounterFidelity,
   WorldForgeEncounterType,
   WorldForgeTriggerKind,
   WorldForgeGateKind,

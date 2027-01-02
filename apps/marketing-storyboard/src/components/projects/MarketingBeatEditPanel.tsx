@@ -161,10 +161,10 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
           top: 48,
           right: 0,
           bottom: 0,
-          width: spacing.panelWidth.wide,
-          maxWidth: '42vw',
+          width: `min(${spacing.panelWidth.wide}, 100%)`,
+          maxWidth: '100%',
           background: '#0c1220',
-          borderLeft: '1px solid rgba(255,255,255,0.09)',
+          borderLeft: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           flexDirection: 'column',
           zIndex: 25,
@@ -173,7 +173,7 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
         <div
           style={{
             padding: '12px 18px',
-            borderBottom: '1px solid rgba(255,255,255,0.07)',
+            borderBottom: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -273,7 +273,7 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
                   padding: '6px 10px',
                   background: 'rgba(255,255,255,0.06)',
                   color: '#cbd5e1',
-                  border: '1px solid rgba(255,255,255,0.16)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                   borderRadius: 5,
                   fontSize: 11,
                   fontWeight: 600,
@@ -332,7 +332,7 @@ const MarketingBeatEditPanel = forwardRef<MarketingBeatEditPanelHandle, Props>(
                   padding: '6px 10px',
                   background: 'rgba(255,255,255,0.06)',
                   color: '#cbd5e1',
-                  border: '1px solid rgba(255,255,255,0.16)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                   borderRadius: 5,
                   fontSize: 11,
                   fontWeight: 600,
@@ -537,7 +537,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 const INPUT: React.CSSProperties = {
   background: '#0f1825',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#f1f5f9',
   fontSize: 12,
@@ -560,7 +560,7 @@ const CANCEL_BTN: React.CSSProperties = {
   borderRadius: 5,
   background: 'transparent',
   color: '#94a3b8',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   cursor: 'pointer',
 };
 

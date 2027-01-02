@@ -477,7 +477,7 @@ function MarketingStoryboardCanvasInner({
                 minHeight: HEADER_HEIGHT,
                 padding: '6px 20px',
                 background: 'rgba(15,23,42,0.97)',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
                 flexShrink: 0, zIndex: 30,
             }}>
@@ -701,7 +701,7 @@ function MarketingStoryboardCanvasInner({
                 minHeight: FOOTER_HEIGHT,
                 padding: '6px 20px',
                 background: 'rgba(15,23,42,0.97)',
-                borderTop: '1px solid rgba(255,255,255,0.06)',
+                borderTop: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap',
                 flexShrink: 0,
             }}>
@@ -806,17 +806,18 @@ function ConnectionPanel({ connection, fromTitle, toTitle, onClose, onDelete }: 
 
     return (
         <aside style={{
-            width: 300,
+            width: 'min(300px, 100%)',
+            maxWidth: '100%',
             flexShrink: 0,
             background: '#0f1825',
-            borderLeft: '1px solid rgba(255,255,255,0.07)',
+            borderLeft: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             flexDirection: 'column',
             overflowY: 'auto',
         }}>
             <div style={{
                 padding: '12px 16px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
@@ -1022,14 +1023,14 @@ function LaunchBlockersPanel({
             width: 280,
             flexShrink: 0,
             background: '#0f1825',
-            borderLeft: '1px solid rgba(255,255,255,0.07)',
+            borderLeft: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             flexDirection: 'column',
             overflowY: 'auto',
         }}>
             <div style={{
                 padding: '12px 16px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
+                borderBottom: '1px solid rgba(255,255,255,0.42)',
             }}>
                 <span style={{ fontSize: 11, fontWeight: 700, color: accentText(railColor), textTransform: 'uppercase', letterSpacing: typeScale.tracking.wide }}>
                     {railTitle}
@@ -1099,7 +1100,7 @@ function BlockerItem({ label, detail }: { label: string; detail: string }) {
         <div style={{
             padding: '6px 10px', borderRadius: 4,
             background: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            border: '1px solid rgba(255,255,255,0.42)',
         }}>
             <div style={{ fontSize: 12, color: textColors.primary, fontWeight: 500 }}>{label}</div>
             <div style={{ fontSize: 11, color: textColors.secondary, marginTop: 2 }}>{detail}</div>
