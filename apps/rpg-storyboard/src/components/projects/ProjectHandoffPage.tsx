@@ -220,7 +220,7 @@ function ProjectHandoffPageInner() {
       <nav style={{
         position: 'sticky', top: 0, zIndex: 40,
         background: 'rgba(11,17,32,0.97)',
-        borderBottom: '1px solid rgba(255,255,255,0.08)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         padding: '0 24px', height: 48,
         display: 'flex', alignItems: 'center', gap: 16,
       }}>
@@ -391,13 +391,13 @@ function BeatCard({ beat, index }: { beat: ProjectHandoffBeat; index: number }) 
   return (
     <div id={`beat-${beat.id}`} style={{
       background: '#0f1825',
-      border: '1px solid rgba(255,255,255,0.07)',
+      border: '1px solid rgba(255,255,255,0.42)',
       borderRadius: 8, overflow: 'hidden',
     }}>
       {/* Header */}
       <div style={{
         padding: '14px 20px', borderLeft: `3px solid ${accentColor}44`,
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: 11, color: '#cbd5e1', fontWeight: 600 }}>#{index + 1}</span>
@@ -592,7 +592,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
       fontSize: 11, fontWeight: 700, color: textColors.secondary,
       textTransform: 'uppercase', letterSpacing: '0.12em',
       marginBottom: 16, paddingBottom: 8,
-      borderBottom: '1px solid rgba(255,255,255,0.06)',
+      borderBottom: '1px solid rgba(255,255,255,0.42)',
     }}>
       {children}
     </p>

@@ -35,7 +35,7 @@ const READINESS_OPTIONS: ReadonlyArray<{ value: BeatStatusLevel | 'all'; label: 
 
 const SELECT: React.CSSProperties = {
   background: 'rgba(15, 24, 42, 0.95)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#e2e8f0',
   fontSize: 11,
@@ -44,7 +44,7 @@ const SELECT: React.CSSProperties = {
 
 const BTN: React.CSSProperties = {
   background: 'rgba(15,24,42,0.92)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#cbd5e1',
   cursor: 'pointer',
@@ -106,7 +106,7 @@ export default function FanControls({
           backdropFilter: 'blur(6px)',
           borderRadius: 8,
           padding: '6px 8px',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.42)',
         }}
       >
         <span style={{ fontSize: 11, color: textColors.secondary, fontWeight: 600 }}>

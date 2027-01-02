@@ -443,7 +443,7 @@
           "exports": [
             "CinematicFrameInspector"
           ],
-          "hash": "f35b83be6243b688645d2fe018020bd496591ef6168b5b74d3b6e98dd0d4006c",
+          "hash": "8de53d87354868fd4cf04a6a5a2852f7593725ef0e17ea75581df6ba660a6540",
           "importNames": [
             {
               "form": "import",
@@ -524,7 +524,7 @@
           "exports": [
             "CinematicStoryboardCanvas"
           ],
-          "hash": "a1584bc3750eb5b1d7771f5d3636d2bd3c2d151979494a7e3028917de0f17e7f",
+          "hash": "1abd5246423d7771f2550e01a46916826bf17e23c9b9d6c6c8307bae1070f808",
           "importNames": [
             {
               "form": "import",
@@ -880,7 +880,7 @@
           "exports": [
             "ProductionSignalPanel"
           ],
-          "hash": "0054099a442cb3ff4e1c1c32ebfd80807e90434a2c4b2ac282304496e65f41e0",
+          "hash": "d058081100d8a0bf0fb5670f94067ff97697644690dbe2008f247c2024f4124f",
           "importNames": [
             {
               "form": "import",
@@ -1107,7 +1107,7 @@
           "exports": [
             "CinematicProjectBoard"
           ],
-          "hash": "6131050518d5c30cbc699300221531b5a5fdfe3ad03e895ef0514d910f33c850",
+          "hash": "c83bb82f967e3e5592ce5d40b51bce645fb4a76b788438fedd1f0b3850f65991",
           "importNames": [
             {
               "form": "import",
@@ -1362,7 +1362,7 @@
               "line": 96
             }
           ],
-          "hash": "b3d565a1615ba0d0b6cbc5cc8b93a012504d9808eebc8c82ccc94addb903f119",
+          "hash": "911103c0e7b212149a8f40d774b1c19e0f516640544156ebf33ac73d9aac29a8",
           "importNames": [
             {
               "form": "import",
@@ -1488,7 +1488,7 @@
               "line": 167
             }
           ],
-          "hash": "270b452dab60051f45156dd35d90229d49df334a32cb8e35d300db44db4a0d8d",
+          "hash": "9e9569fd943bb4bec6db1593b268535a97b7e859abcaa9f9c8dc47fc612c8af5",
           "importNames": [
             {
               "form": "import",
@@ -1583,7 +1583,7 @@
           "path": "apps/cinematic-storyboard/src/components/projects/CinematicProjectList.tsx"
         },
         {
-          "hash": "2362bed92d878750fa5c5ec01a32385ac923dc89456ef914d0b97265b7bb9408",
+          "hash": "3f2d2e49514fd5c446c0a81f084aa9bc73d6dcf1fe2983e822b4dfd0708aa705",
           "importNames": [
             {
               "form": "import",
@@ -2358,7 +2358,7 @@
           "path": "apps/cinematic-storyboard/src/lib/shotEditDraft.ts"
         },
         {
-          "hash": "95e30d6b4e04705289725e09c330102962ac458ef06aaae7b47e73b995df7547",
+          "hash": "47e3c915d9c7e6b9aec7f64fde0ea300d14d98b5d0df2e172d57ac64ebc075b8",
           "importNames": [
             {
               "form": "import",
@@ -2406,7 +2406,7 @@
           "path": "apps/cinematic-storyboard/src/pages/404.astro"
         },
         {
-          "hash": "0dda8405060b9de38091ec0c9f3cabe5140448b01679e9bbe38b07f2e38b577b",
+          "hash": "cda6a85d0743be68bbd9c3f85ea3e8f9e212b07e4b24bbca988f42837da4fecb",
           "importNames": [
             {
               "form": "import",
@@ -2556,7 +2556,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "a938cd7d43ac2d8e830af6a106ac5caa18c291ad59f0d86412f6ad0b86220d40",
+          "hash": "f99d257c1e5c88b36546a2ccf020aed11d6fa94031d7d91dd7f8831ce9fedbe1",
           "importNames": [
             {
               "form": "import",
@@ -2614,7 +2614,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "cdcc21aecb4a3b536b100101e933a783b944c65cfd17abb8bad3a4cdd4146e06",
+          "hash": "5959336d76c16036560baf17bfcf579a2f417729dca8aa0bce271a4551479bc9",
           "importNames": [
             {
               "form": "import",
@@ -2671,7 +2671,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "eb8acbfcee098e7a71f1bd3bb87d55e77ed46db8b8e9cf7599acaa9475b552f5",
+          "hash": "c594518dee4cf2903b57ef2cd2a86b0e1f326eb86778c797104b330632283b58",
           "importNames": [
             {
               "form": "import",
@@ -4584,7 +4584,7 @@
           "exports": [
             "MarketingFrameInspector"
           ],
-          "hash": "a15bb2a4a21d64b0089db372f706633ae3cb326af5d4c5eb50b3888a7383265a",
+          "hash": "c84a82b14c5f6eb311a609ceb675f0c9dee5a0cfbe869688e100576b89a6c9da",
           "importNames": [
             {
               "form": "import",
@@ -4701,7 +4701,7 @@
           "exports": [
             "MarketingStoryboardCanvas"
           ],
-          "hash": "91101cca7e2106489de7a64d313d268d32ffe4ea3a86993bf275164f9d8d2253",
+          "hash": "e72d08dccff9a3d211e71151c4080d975c45d82044acb4ed09d9db36c4b72c66",
           "importNames": [
             {
               "form": "import",
@@ -5122,7 +5122,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "986b3ac218db7af1be08165eb1ed76b46cec7d2b4519ed49c21e2fc010f742c5",
+          "hash": "962d227f11b8012d07019327c71e6930774534f8ed0a5a308a9e56c3650dc445",
           "importNames": [
             {
               "form": "import",
@@ -5473,7 +5473,7 @@
               "line": 72
             }
           ],
-          "hash": "18e0d762ea83cfa0e475467e6b451abb8b3088d916a98406b5eb4629382b24c6",
+          "hash": "5811aef3b44702fcc96204b0ec2986457b357702384b9bab381de5580a73e2df",
           "importNames": [
             {
               "form": "import",
@@ -5607,7 +5607,7 @@
               "line": 165
             }
           ],
-          "hash": "410db6c080d3940514defb585867d5f907f3330c732d9dae2e325116ecca7244",
+          "hash": "3ad2d6e4021aad532caa873fb97333c1b8545254cd64361e0eeb84c99a1da8cc",
           "importNames": [
             {
               "form": "import",
@@ -6588,7 +6588,7 @@
           "path": "apps/marketing-storyboard/src/lib/projectStorage.ts"
         },
         {
-          "hash": "f1a1f0d1efc87d4b1bfe1cd70056b8bce2818050e5d9176e1b71949aa6f7c046",
+          "hash": "00dec1894a12de0dfa2f023b45ba8e841ebf2df4b21147ec7ac52ef931cc66a9",
           "importNames": [
             {
               "form": "import",
@@ -6660,7 +6660,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "28c083570e11a1933d616b5d12ced08f3e2cb6726040d2e6d35ef8503314a074",
+          "hash": "92e22de43cf97ee0277cb1e09f8bfa285ab8e40455c70a6707cdcf10c85ecb5b",
           "importNames": [
             {
               "form": "import",
@@ -6732,7 +6732,7 @@
               "line": 44
             }
           ],
-          "hash": "e028df50916f6dfe92ddd3f82fdfcbc520576dd2a6e52f341e1689b5729d50b8",
+          "hash": "381310c5e9b20b354f05a6718493af7b7e451ff95b822004dafa9f61686542e0",
           "importNames": [
             {
               "form": "import",
@@ -6872,7 +6872,7 @@
           "path": "apps/marketing-storyboard/src/pages/campaigns/[campaignId]/handoff.astro"
         },
         {
-          "hash": "3fe3ccf77eb7174ada2409f192d2179f9fcc0b7532daeb1367d9b5ba7d90949c",
+          "hash": "843d2cef50a1283f267f6570bafe24abc29fb34ebf414b5eb62dd08623602056",
           "importNames": [
             {
               "form": "import",
@@ -8629,7 +8629,7 @@
           "exports": [
             "StoryboardCanvas"
           ],
-          "hash": "0b2bf0bafc6576e9b163b92fade4e387cac3d15fcc3be39f49c131b6368d10a8",
+          "hash": "660e6bd2e4d0f7a5be60ca796403cce1c6836df93e286cb9d8b444d197d20687",
           "importNames": [
             {
               "form": "import",
@@ -8962,7 +8962,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "66572ad87064be783f98f04c6c74cd68dcc7326208516bbd370f0927b6d3da8e",
+          "hash": "76c54857404cf09e441f12872640d17e7fe880178a5ee9a1c2ca5a769e76b606",
           "importNames": [
             {
               "form": "import",
@@ -9116,7 +9116,7 @@
           "exports": [
             "CreateProjectForm"
           ],
-          "hash": "6d702a4b5b4afd25a7e55a8915e20348236c81b13e8d6e577da736765a1f7fb8",
+          "hash": "73f7ce6da08e72a8094c5b09f788184227ebb20628c1d8b29f45203c3d159901",
           "importNames": [
             {
               "form": "import",
@@ -9437,7 +9437,7 @@
               "line": 183
             }
           ],
-          "hash": "4b25deee2e1b3c9b05d708221f4ac76b4dae376a5636973d66e07cd45de5a311",
+          "hash": "530807a585c1c86d32415c07153b5c928fd1bba71ba1c7ca2d7f63892e4e8371",
           "importNames": [
             {
               "form": "import",
@@ -9568,7 +9568,7 @@
               "line": 146
             }
           ],
-          "hash": "01143f44976703e01185459b5bc6e6742fd851f7f7ca79db58ff430deb72b0b0",
+          "hash": "d085ad4978a775371ed59b7f1aa3af9d28e6eecc4e87b3b84886dc5e38129b2c",
           "importNames": [
             {
               "form": "import",
@@ -9820,7 +9820,7 @@
           "exports": [
             "FanControls"
           ],
-          "hash": "b2fde150c74f4734ef94b52e35f2e92bd08a4920003d93dabdb0da1854db48e4",
+          "hash": "5ed170ae14cb72fc8535518bd86672e777407ad29fba343ba2e1d0bea761bd13",
           "importNames": [
             {
               "form": "import",
@@ -9887,7 +9887,7 @@
           "exports": [
             "FrameInspector"
           ],
-          "hash": "7ae7d30380b4fac248cb044e303314bd2f0035745bcc27ffcc10d2f6eecc74fc",
+          "hash": "a7763e329bc00592c42c3cd6130c5bcf369604d91b97d60131c0eb32dcb8093b",
           "importNames": [
             {
               "form": "import",
@@ -11053,7 +11053,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "a03355be5bfa6991bb5dd5772575f8291ff0da492a8d9e0f983c63bf66f201df",
+          "hash": "6d1ea8d324e224b327d6bf58f5157d6844f3ab85ff69cbad5a77dec2623ad22d",
           "importNames": [
             {
               "form": "import",
@@ -11097,7 +11097,7 @@
           "path": "apps/rpg-storyboard/src/pages/index.astro"
         },
         {
-          "hash": "7af876c6b7780c147c8c434396deea1033b6f87fe7606ce731fcd169065b8948",
+          "hash": "1f5176d27cd549d433c84951b5a94e5268f97fee983cbc5f9e8910b030ff1adf",
           "importNames": [
             {
               "form": "import",
@@ -11129,7 +11129,7 @@
           "path": "apps/rpg-storyboard/src/pages/projects/board.astro"
         },
         {
-          "hash": "e9a2671e69fa270bc48e55539c38dee0a3967fcebefcc47a024acfb7b61d8743",
+          "hash": "30f5ff91200f2a42b5fd6a46e9417da5b8ad87afb9b7354762bd87fa6776d185",
           "importNames": [
             {
               "form": "import",
@@ -11161,7 +11161,7 @@
           "path": "apps/rpg-storyboard/src/pages/projects/handoff.astro"
         },
         {
-          "hash": "fc51bd4753b487470a79e856b3fedb2848c3043b6b9d56dd0b1bd8ca327c222f",
+          "hash": "5e5ff5e21b6eeea786ad19b70e271b6237fd3f471c9a83d3d07e84c5737ba430",
           "importNames": [
             {
               "form": "import",
@@ -11193,7 +11193,7 @@
           "path": "apps/rpg-storyboard/src/pages/projects/index.astro"
         },
         {
-          "hash": "c842dfc99a7c0e3d509ff10b3f5eeef21c5e47cd88997c0dc3a3066989651096",
+          "hash": "116cf5f590ebd3374ca9f586abb206fe86cd0cfd0215b9c95931dec2f72da83d",
           "importNames": [
             {
               "form": "import",
@@ -11228,7 +11228,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "fd871908cdbfd08770aadc6f5b77512969a90f81d96746d1ddb2d9d57f41d83d",
+          "hash": "e72c22f5c890b910714276dbbfe7a5e05d0d532f8992e6392e8c2edb01b65683",
           "importNames": [
             {
               "form": "import",
@@ -11285,7 +11285,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "9b9658d4cf11a009c5b9009296761737570449a9bbe808caf83893658e294854",
+          "hash": "e492095a199fde660ff119b7898558bc74bd7a338724074fd0c94d7f58bf2633",
           "importNames": [
             {
               "form": "import",
@@ -11365,7 +11365,7 @@
               "line": 34
             }
           ],
-          "hash": "91964a0c2aba7482212db218d48c8f00587c8c8a12bda70abf144fb323601878",
+          "hash": "9367e2f38a4a46e3c950d90e1e1b96e6f56dc90cbe76f29b2939e12572905d0d",
           "importNames": [
             {
               "form": "import",
@@ -11467,7 +11467,7 @@
           "path": "apps/rpg-storyboard/src/pages/storyboards/[storyboardId]/handoff.astro"
         },
         {
-          "hash": "5736966669f4ab8dc33662d303e3d20856cdd1bbcf1aa9058d31632344a58f14",
+          "hash": "8fc2a9f631e9ab347a3c5bf89b3fd4f0b905bdd60369bcd69b735c257fe7465f",
           "importNames": [
             {
               "form": "import",
@@ -12472,7 +12472,7 @@
           "path": "packages/rpg-storyboard-domain/src/handoffValidate.ts"
         },
         {
-          "hash": "28f149532b5164850107d67bb70777fd063b796c0168e1d1ead9f92866f7f364",
+          "hash": "8f359af75586850e6efb3b455447493d7cd40e041e0789baae9c9d2e8bbba223",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/version.ts",
             "packages/rpg-storyboard-domain/src/schema.ts",
@@ -12902,7 +12902,7 @@
           "path": "packages/rpg-storyboard-domain/src/version.ts"
         },
         {
-          "hash": "d4b6ec44cdc841ee86d42e1fa31eca31a8ee32b55aa061300cbfd3aea77aab7e",
+          "hash": "0733e4590f37df1a9a968ddb12d38d9a69ac9f30ef9eb16f367655bf4aa53acb",
           "importNames": [
             {
               "form": "import",
@@ -12950,9 +12950,10 @@
         },
         {
           "exports": [
-            "compileHandoffToWorldForgePack"
+            "compileHandoffToWorldForgePack",
+            "resolveAiRpgEncounterFidelity"
           ],
-          "hash": "17adc24422ffbafa730c81fa2071f03518d11baee4a5f6ede1f45439ef349e1b",
+          "hash": "3b23ccf9d94076310c9ea8947334ec6bb34b5dfbf3309823336689a05b3cd7b3",
           "importOrder": [
             "packages/rpg-storyboard-domain/src/schema.ts",
             "packages/rpg-storyboard-domain/src/handoff.ts",
@@ -13075,7 +13076,7 @@
           "exports": [
             "ScreenplayFrameInspector"
           ],
-          "hash": "1351d5bc121cd31635ec73865b8f36dd2ea199d9c35a71bb3fabb9e1a5fc24ff",
+          "hash": "edbdcae0a4f15a59306e7e2b592c54dde050aa2d1c7dd8668d728a6ff7cf6e84",
           "importNames": [
             {
               "form": "import",
@@ -13174,7 +13175,7 @@
           "exports": [
             "ScreenplayStoryboardCanvas"
           ],
-          "hash": "3dcb17c3d38f5c7712d50c74591104216964e24e407698c8a49019f01dcc9260",
+          "hash": "b305736f7339251e8c7e771a9979cf611bc456e1aaf1f30adbb70ece26ca862a",
           "importNames": [
             {
               "form": "import",
@@ -13413,7 +13414,7 @@
           "exports": [
             "ScreenplayTableReadDrawer"
           ],
-          "hash": "812444ef78162f3fb3ac33789f1062f50eac18c71f4740703a5d5f6e7ae38181",
+          "hash": "68c3ad807f03f1f1eccae1e51ff32d3631d48dd906cc014c887d6f55ecb5e659",
           "importNames": [
             {
               "form": "import",
@@ -13490,7 +13491,7 @@
           "path": "apps/screenplay-storyboard/src/components/ScreenplayTableReadDrawer.tsx"
         },
         {
-          "hash": "ac8cb67d47f93e6876fd871821b45ed2295517e8115f983c17dbc303c36e0dfb",
+          "hash": "40cdaf62f03c2c02dc1d17c31da1b5a0532b4c2a4c599ced5df6a13b55b7da66",
           "importNames": [
             {
               "form": "import",
@@ -13835,7 +13836,7 @@
           "exports": [
             "ScreenplayProjectHandoffPage"
           ],
-          "hash": "a86f54d955daa87ece70e4995c43cca6383f9008612ac527edee9f33412dad9c",
+          "hash": "a479e582e414432599d02aa6c76844148f8878fb75de3e33a4b1966f1a3073af",
           "importNames": [
             {
               "form": "import",
@@ -13963,7 +13964,7 @@
               "line": 97
             }
           ],
-          "hash": "8aa374b5bf8ebd4c6d97852cfc9e06cddb78424ce703e838fffb06246c472971",
+          "hash": "3fb02ae2502df877116abedafd64e4fff506f3aba6fc6844fc9c4f187de26568",
           "importNames": [
             {
               "form": "import",
@@ -14804,7 +14805,7 @@
           "path": "apps/screenplay-storyboard/src/pages/404.astro"
         },
         {
-          "hash": "9e31d7b317b6650d7d3579bba57582f074926e6d31c096256744635d954f783f",
+          "hash": "e1306999134b7671ec874e4ce2baa3cdbea858d172ed45aebe95d7ab66874f5f",
           "importNames": [
             {
               "form": "import",
@@ -15034,7 +15035,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "28661be1976dd939ebd4debb7d9bf5e8bd3f70fbcf54ad1181caf9698f161e3b",
+          "hash": "912db0d580be1d2b196905b80e50aa5ae39045191e02cc1e081198eab015c48d",
           "importNames": [
             {
               "form": "import",
@@ -15101,7 +15102,7 @@
           "exports": [
             "getStaticPaths"
           ],
-          "hash": "53124a3a9a18e01f5c8b7e28a5886aae2a21df7036d95f0809304e0966b03d2e",
+          "hash": "f1bb8116e9732247ed51d2c0700c550635c2ef976c7a44ff01c28f66efe3041b",
           "importNames": [
             {
               "form": "import",
@@ -15173,7 +15174,7 @@
           "path": "apps/screenplay-storyboard/src/pages/scenes/[sceneId]/handoff.astro"
         },
         {
-          "hash": "3ea660a4763e711cf5b75c72f60aa891d9ab90641587dbe4a51a5ac021794de2",
+          "hash": "8466c3016a86da4c5571f71b6eb148ce1ee37966bad0ab001f2f14bce5d3121e",
           "importNames": [
             {
               "form": "import",
@@ -16547,7 +16548,7 @@
             "BrandMark",
             "useCompactViewport"
           ],
-          "hash": "96092c4764ba00971eb85c9c8c3b46bc2c3d4228536ba53f9cadeb9cbdf4392b",
+          "hash": "ccd1b10fe8267b7c61c40e48c42a87cff14272da22b6755031a4f9d98230ebfe",
           "importNames": [
             {
               "form": "import",
@@ -16669,7 +16670,7 @@
           "path": "packages/storyboard-app-shell/src/CorruptStoreRecovery.tsx"
         },
         {
-          "hash": "af1179a7b1ae3c649611a1ff642383b6e9fad10463604700ffeaf079daf72a61",
+          "hash": "999ead2595e8c03bb501224bee961d7252721f5e34f6c52ab4b27154e853512c",
           "importNames": [
             {
               "form": "import",
@@ -16722,7 +16723,7 @@
           "exports": [
             "PatchReviewDrawer"
           ],
-          "hash": "7cc3bb6df7a8a7853639062b8a728d48595b173fe3592c6622533f58f86695f4",
+          "hash": "21b83d0e8cfa4567df2cf12e9b2ad4e7664098d9a637b6518956261c16a6d6f6",
           "importNames": [
             {
               "form": "import",
@@ -16803,7 +16804,7 @@
           "exports": [
             "TopologyToolbar"
           ],
-          "hash": "53c38cb53a04bc92b8f307c81cf27ca61429342c1861770e64f3f8499b407cff",
+          "hash": "f5b9bf9815dbc3de7ca6544066fe5eb292e58524f18361998c7965e8111a99f5",
           "importNames": [
             {
               "form": "import",
@@ -16876,7 +16877,7 @@
           "exports": [
             "ViewControls"
           ],
-          "hash": "8f2d9807fd7049ae70ca474917852e237466f803891a5510c4a3a8cae386f2d1",
+          "hash": "4be9089dddb30acf6ded371ce888d224a30f99fd7ba4ec1cafc4f06311097de9",
           "importNames": [
             {
               "form": "import",
@@ -17398,6 +17399,56 @@
             }
           ],
           "path": "packages/storyboard-app-shell/src/components.dom.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "e32169dc3f8267b4d5af0e1f1f83f001ef2e5330b8b1f80ea2e4deee7652a73e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 15,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 16,
+              "names": [
+                {
+                  "name": "surfaces"
+                }
+              ],
+              "purl": "pkg:npm/%40storyboard-os/core",
+              "specifier": "@storyboard-os/core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/storyboard-core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/%40storyboard-os/core"
+            },
+            {
+              "manifest": "packages/storyboard-app-shell/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -18340,7 +18391,7 @@
           "path": "packages/storyboard-canvas/package.json"
         },
         {
-          "hash": "af0590a905422066c8d0203a69a92d090f9c40a29958cc362abbb7b8c693e8a3",
+          "hash": "fce4aa1f213b1693a06ded9c4a341f35c9bdb92038010b8e93df87cc0b70ba12",
           "importNames": [
             {
               "form": "import",
@@ -18587,7 +18638,7 @@
           "path": "packages/storyboard-canvas/src/FrameCard.tsx"
         },
         {
-          "hash": "8f6e1b2698e1e71a880185f1fa38a27372567def1a468ab1e3eb2a2cb160b86a",
+          "hash": "0ec6af6f670fded684fbd38c2480c8c3f27bf443698403ef1da90e0a47c1b956",
           "importNames": [
             {
               "form": "import",
@@ -19353,7 +19404,7 @@
           "path": "packages/storyboard-core/schema/storyboard.schema.json"
         },
         {
-          "hash": "4eaf40adab62ce0039d25628a4f92d1e00a40d5ba783e0c18132854235b48957",
+          "hash": "10093cbca95bca5f443b05018752423b59871ccd2ad794531d0ddacdfbb06839",
           "importNames": [
             {
               "form": "import",
@@ -19410,7 +19461,7 @@
             "hydratePatchProposalLayout",
             "hydrateVariantOperationsLayout"
           ],
-          "hash": "4fd8558216713d123607003e65636005c9a4efe9c521939fa90b39c116331403",
+          "hash": "c6608bb0218745c3cc226f9d74fc01532420be3c8ab9ffa94641d22c1b2b9c2a",
           "importOrder": [
             "packages/storyboard-core/src/schema.ts",
             "packages/storyboard-core/src/patchProposal.ts"
@@ -19999,7 +20050,7 @@
           "path": "packages/storyboard-core/src/schema.ts"
         },
         {
-          "hash": "3b43f25c2571cbea5e458aeaacc305bba6b40963060e7b401192ec61d58db919",
+          "hash": "e75a29115e44d711d1b8241e5d2a23182e8ac32b3a7a190a74dd799b9c42c14b",
           "importNames": [
             {
               "form": "import",
@@ -20033,7 +20084,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9826231183f8bbea20fb1295585a0f9b47b8781fa0e713cdd0126abd4b474e43",
+          "hash": "6ecf0c5e84ea3c0a72b863b66273a47187242fd6933807efa14cb3b7ad634d31",
           "path": "packages/storyboard-core/src/tokens.ts"
         },
         {
@@ -20127,19 +20178,19 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 43,
+          "reads": 40,
           "where": [
             "caller"
           ],
           "writes": 0
         }
       ],
-      "outsideReads": 43,
+      "outsideReads": 40,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 68,
+      "testedBy": 69,
       "unresolvedSites": 0
     },
     {
@@ -23566,7 +23617,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 28
+          "files": 29
         },
         {
           "boundary": "storyboard-canvas",
@@ -24547,6 +24598,20 @@
         {
           "job": "node-compat",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "node-compat",
+          "matched": true,
           "path": "packages/storyboard-app-shell/src/history.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
@@ -25277,7 +25342,7 @@
           "via": "astro build"
         }
       ],
-      "runsCount": 124,
+      "runsCount": 125,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -25405,7 +25470,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 8,
+          "files": 9,
           "job": "verify",
           "runner": "vitest",
           "step": "Run tests",
@@ -25593,7 +25658,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 8,
+          "files": 9,
           "job": "node-compat",
           "runner": "vitest",
           "step": "Verify workspace",
@@ -26366,7 +26431,7 @@
         {
           "boundary": "storyboard-app-shell",
           "depth": 0,
-          "files": 28
+          "files": 29
         },
         {
           "boundary": "storyboard-canvas",
@@ -26868,6 +26933,13 @@
         {
           "job": "publish",
           "matched": true,
+          "path": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
+        },
+        {
+          "job": "publish",
+          "matched": true,
           "path": "packages/storyboard-app-shell/src/history.test.ts",
           "runKind": "executes",
           "via": "vitest packages/storyboard-app-shell/vitest.config.ts"
@@ -27234,7 +27306,7 @@
           "via": "astro check"
         }
       ],
-      "runsCount": 122,
+      "runsCount": 123,
       "secrets": [
         "NPM_TOKEN"
       ],
@@ -27352,7 +27424,7 @@
         {
           "config": "packages/storyboard-app-shell/vitest.config.ts",
           "dir": "packages/storyboard-app-shell",
-          "files": 8,
+          "files": 9,
           "job": "publish",
           "runner": "vitest",
           "step": "Verify build before publish (trust-but-verify)",
@@ -27924,8 +27996,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "4d897e83a9197d7dcc595174ca586b7107f3ca6d",
-    "tracked": 564
+    "commit": "83f657987b352b4f338dbb08ce9e72ea450a9c1b",
+    "tracked": 565
   },
   "landings": [
     {
@@ -27976,6 +28048,12 @@
           "by": ".github/scripts/check-spdx.mjs",
           "call": "statSync",
           "confidence": "ast"
+        },
+        {
+          "by": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
+          "call": "readdirSync",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "apps",
@@ -28585,6 +28663,18 @@
         }
       ],
       "target": "packages/storyboard-canvas/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/storyboard-app-shell/src/contrastReflow.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/storyboard-canvas/src",
       "writers": []
     },
     {
@@ -30965,7 +31055,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 122,
+  "testFiles": 123,
   "unassigned": [],
   "workspaces": [
     "apps/cinematic-storyboard",

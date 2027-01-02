@@ -352,7 +352,7 @@ function ScreenplayStoryboardCanvasInner({
           minHeight: 48,
           padding: '6px 16px',
           background: 'rgba(15,23,42,0.97)',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           alignItems: 'center',
           gap: 12,
@@ -553,10 +553,11 @@ function ScreenplayStoryboardCanvasInner({
           <aside
             aria-label="Connection details"
             style={{
-              width: 300,
+              width: 'min(300px, 100%)',
+              maxWidth: '100%',
               flexShrink: 0,
               background: '#0f1825',
-              borderLeft: '1px solid rgba(255,255,255,0.08)',
+              borderLeft: '1px solid rgba(255,255,255,0.42)',
               padding: 16,
               display: 'flex',
               flexDirection: 'column',
@@ -612,7 +613,7 @@ function ScreenplayStoryboardCanvasInner({
           minHeight: 34,
           padding: '6px 16px',
           background: 'rgba(15,23,42,0.97)',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
+          borderTop: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           alignItems: 'center',
           gap: 14,

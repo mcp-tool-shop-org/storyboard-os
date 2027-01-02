@@ -160,7 +160,7 @@ function ScreenplayProjectListInner() {
           padding: 18,
           borderRadius: 8,
           background: 'rgba(15,24,42,0.85)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.42)',
           display: 'grid',
           gridTemplateColumns: '1fr 1fr auto',
           gap: 10,
@@ -208,7 +208,7 @@ function ScreenplayProjectListInner() {
           style={{
             padding: 28,
             borderRadius: 8,
-            border: '1px dashed rgba(255,255,255,0.14)',
+            border: '1px dashed rgba(255,255,255,0.42)',
             textAlign: 'center',
             color: textColors.secondary,
             fontSize: 13,
@@ -233,7 +233,7 @@ function ScreenplayProjectListInner() {
                   padding: 16,
                   borderRadius: 8,
                   background: 'rgba(15,24,42,0.8)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 14,
@@ -285,7 +285,7 @@ function ScreenplayProjectListInner() {
 
 const INPUT: React.CSSProperties = {
   background: '#0b1120',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#f1f5f9',
   fontSize: 13,
@@ -295,7 +295,7 @@ const INPUT: React.CSSProperties = {
 
 const LINK_BTN: React.CSSProperties = {
   background: 'rgba(15,24,42,0.9)',
-  border: '1px solid rgba(255,255,255,0.14)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#e2e8f0',
   fontSize: 12,

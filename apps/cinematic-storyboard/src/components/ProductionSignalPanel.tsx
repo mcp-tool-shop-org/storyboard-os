@@ -54,7 +54,7 @@ const ITEM_CHIP: React.CSSProperties = {
   color: '#94a3b8',
   padding: '3px 8px',
   background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.08)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 4,
 };
 
@@ -96,10 +96,11 @@ export default function ProductionSignalPanel({
 
   return (
     <aside style={{
-      width: 340,
+      width: 'min(340px, 100%)',
+      maxWidth: '100%',
       flexShrink: 0,
       background: '#0f1825',
-      borderLeft: '1px solid rgba(255,255,255,0.07)',
+      borderLeft: '1px solid rgba(255,255,255,0.42)',
       display: 'flex',
       flexDirection: 'column',
       overflowY: 'auto',
@@ -107,7 +108,7 @@ export default function ProductionSignalPanel({
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{
         padding: '12px 16px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex',
         alignItems: 'center',
         gap: 8,

@@ -235,6 +235,17 @@ export function autoLayoutFrames<
     }
   }
 
+  // Pre-index parent -> children once in O(V) so component discovery avoids O(V^2) scans
+  const childrenByParent = new Map<string, string[]>();
+  for (const [childId, parentId] of parentMap) {
+    let list = childrenByParent.get(parentId);
+    if (!list) {
+      list = [];
+      childrenByParent.set(parentId, list);
+    }
+    list.push(childId);
+  }
+
   // Stage 2: Tarjan SCC condensation & feedback back-edge detection
   const validConns: TConn[] = [];
   const adj = new Map<string, Array<{ to: string; connId: string }>>();
@@ -386,17 +397,54 @@ export function autoLayoutFrames<
   const sccRank = new Map<number, number>();
   for (let s = 0; s < sccCount; s++) sccRank.set(s, 0);
 
-  const readyScc: number[] = [];
-  for (let s = 0; s < sccCount; s++) {
-    if ((sccInDeg.get(s) ?? 0) === 0) readyScc.push(s);
-  }
-  const sortSccQueue = () => {
-    readyScc.sort((a, b) => (sccMinBoardIdx.get(a) ?? 0) - (sccMinBoardIdx.get(b) ?? 0));
+  // Binary min-heap ordered by sccMinBoardIdx (O(log V) push/pop instead of O(V log V) re-sort)
+  const readyHeap: number[] = [];
+  const heapLess = (a: number, b: number): boolean => {
+    const ma = sccMinBoardIdx.get(a) ?? 0;
+    const mb = sccMinBoardIdx.get(b) ?? 0;
+    return ma !== mb ? ma < mb : a < b;
   };
-  sortSccQueue();
+  const pushReady = (val: number): void => {
+    readyHeap.push(val);
+    let i = readyHeap.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (!heapLess(readyHeap[i], readyHeap[p])) break;
+      const tmp = readyHeap[i];
+      readyHeap[i] = readyHeap[p];
+      readyHeap[p] = tmp;
+      i = p;
+    }
+  };
+  const popReady = (): number => {
+    const top = readyHeap[0];
+    const last = readyHeap.pop()!;
+    if (readyHeap.length > 0) {
+      readyHeap[0] = last;
+      let i = 0;
+      const n = readyHeap.length;
+      while (true) {
+        const l = (i << 1) + 1;
+        const r = l + 1;
+        let smallest = i;
+        if (l < n && heapLess(readyHeap[l], readyHeap[smallest])) smallest = l;
+        if (r < n && heapLess(readyHeap[r], readyHeap[smallest])) smallest = r;
+        if (smallest === i) break;
+        const tmp = readyHeap[i];
+        readyHeap[i] = readyHeap[smallest];
+        readyHeap[smallest] = tmp;
+        i = smallest;
+      }
+    }
+    return top;
+  };
 
-  while (readyScc.length > 0) {
-    const u = readyScc.shift()!;
+  for (let s = 0; s < sccCount; s++) {
+    if ((sccInDeg.get(s) ?? 0) === 0) pushReady(s);
+  }
+
+  while (readyHeap.length > 0) {
+    const u = popReady();
     const base = (sccRank.get(u) ?? 0) + (sccSpan.get(u) ?? 0) + 1;
     for (const v of sccAdj.get(u) ?? []) {
       if (base > (sccRank.get(v) ?? 0)) {
@@ -405,8 +453,7 @@ export function autoLayoutFrames<
       const deg = (sccInDeg.get(v) ?? 0) - 1;
       sccInDeg.set(v, deg);
       if (deg <= 0) {
-        readyScc.push(v);
-        sortSccQueue();
+        pushReady(v);
       }
     }
   }
@@ -506,6 +553,70 @@ export function autoLayoutFrames<
 
   const placements = new Map<string, FrameRect>();
   const placedList: FrameRect[] = [];
+  const parentMaxChildBottom = new Map<string, number>();
+
+  // 2D spatial hash grid for O(1) amortized collision lookup while preserving
+  // exact minimum-index blocker parity with linear placedList.find(...).
+  const cellW = Math.max(128, defaultSize.width + hGap);
+  const cellH = Math.max(128, defaultSize.height + vGap);
+  const spatialCells = new Map<string, number[]>();
+  let placedMinX = Infinity;
+  let placedMaxBottom = -Infinity;
+
+  const pushPlacedRect = (rect: FrameRect): void => {
+    const idx = placedList.length;
+    placedList.push(rect);
+    if (rect.x < placedMinX) placedMinX = rect.x;
+    const bottom = rect.y + rect.height;
+    if (bottom > placedMaxBottom) placedMaxBottom = bottom;
+    const minCx = Math.floor(rect.x / cellW);
+    const maxCx = Math.floor((rect.x + rect.width) / cellW);
+    const minCy = Math.floor(rect.y / cellH);
+    const maxCy = Math.floor((rect.y + rect.height) / cellH);
+    for (let cx = minCx; cx <= maxCx; cx++) {
+      for (let cy = minCy; cy <= maxCy; cy++) {
+        const key = `${cx},${cy}`;
+        let bucket = spatialCells.get(key);
+        if (!bucket) {
+          bucket = [];
+          spatialCells.set(key, bucket);
+        }
+        bucket.push(idx);
+      }
+    }
+  };
+
+  const recordChildPlacement = (id: string, rect: FrameRect): void => {
+    const pid = parentMap.get(id);
+    if (!pid) return;
+    const bottom = rect.y + rect.height;
+    const prev = parentMaxChildBottom.get(pid);
+    if (prev === undefined || bottom > prev) {
+      parentMaxChildBottom.set(pid, bottom);
+    }
+  };
+
+  const findFirstBlocker = (candidate: FrameRect, padX: number, padY: number): FrameRect | undefined => {
+    const minCx = Math.floor((candidate.x - padX) / cellW);
+    const maxCx = Math.floor((candidate.x + candidate.width + padX) / cellW);
+    const minCy = Math.floor((candidate.y - padY) / cellH);
+    const maxCy = Math.floor((candidate.y + candidate.height + padY) / cellH);
+    let bestIdx = Infinity;
+    for (let cx = minCx; cx <= maxCx; cx++) {
+      for (let cy = minCy; cy <= maxCy; cy++) {
+        const bucket = spatialCells.get(`${cx},${cy}`);
+        if (!bucket) continue;
+        for (let k = 0; k < bucket.length; k++) {
+          const idx = bucket[k];
+          if (idx >= bestIdx) continue;
+          if (rectsOverlap(candidate, placedList[idx], padX, padY)) {
+            bestIdx = idx;
+          }
+        }
+      }
+    }
+    return bestIdx < placedList.length ? placedList[bestIdx] : undefined;
+  };
 
   for (const id of pinnedSet) {
     const f = frameById.get(id)!;
@@ -517,7 +628,8 @@ export function autoLayoutFrames<
       height: sz.height,
     };
     placements.set(id, rect);
-    placedList.push(rect);
+    pushPlacedRect(rect);
+    recordChildPlacement(id, rect);
   }
 
   const placeCollisionFree = (anchorX: number, anchorY: number, sz: FrameSize): FrameRect => {
@@ -531,9 +643,9 @@ export function autoLayoutFrames<
     while (guard < 500) {
       guard += 1;
       const candidate: FrameRect = { x, y, width: sz.width, height: sz.height };
-      const blocker = placedList.find(b => rectsOverlap(candidate, b, padX, padY));
+      const blocker = findFirstBlocker(candidate, padX, padY);
       if (!blocker) {
-        placedList.push(candidate);
+        pushPlacedRect(candidate);
         return candidate;
       }
       y = snap(blocker.y + blocker.height + vGap, grid);
@@ -543,7 +655,7 @@ export function autoLayoutFrames<
       }
     }
     const fallback: FrameRect = { x, y, width: sz.width, height: sz.height };
-    placedList.push(fallback);
+    pushPlacedRect(fallback);
     return fallback;
   };
 
@@ -556,20 +668,32 @@ export function autoLayoutFrames<
       if (visitedComp.has(f.id)) continue;
       const comp: string[] = [];
       const q = [f.id];
+      let head = 0;
       visitedComp.add(f.id);
-      while (q.length > 0) {
-        const cur = q.shift()!;
+      while (head < q.length) {
+        const cur = q[head++];
         comp.push(cur);
-        const neighbors = [
-          ...(adj.get(cur) ?? []).map(e => e.to),
-          ...(revAdj.get(cur) ?? []),
-          ...(parentMap.has(cur) ? [parentMap.get(cur)!] : []),
-          ...frameList.filter(ch => parentMap.get(ch.id) === cur).map(ch => ch.id),
-        ];
-        for (const n of neighbors) {
-          if (!visitedComp.has(n)) {
-            visitedComp.add(n);
-            q.push(n);
+        for (const edge of adj.get(cur) ?? []) {
+          if (!visitedComp.has(edge.to)) {
+            visitedComp.add(edge.to);
+            q.push(edge.to);
+          }
+        }
+        for (const prev of revAdj.get(cur) ?? []) {
+          if (!visitedComp.has(prev)) {
+            visitedComp.add(prev);
+            q.push(prev);
+          }
+        }
+        const parentId = parentMap.get(cur);
+        if (parentId && !visitedComp.has(parentId)) {
+          visitedComp.add(parentId);
+          q.push(parentId);
+        }
+        for (const childId of childrenByParent.get(cur) ?? []) {
+          if (!visitedComp.has(childId)) {
+            visitedComp.add(childId);
+            q.push(childId);
           }
         }
       }
@@ -577,19 +701,34 @@ export function autoLayoutFrames<
     }
 
     components.sort((ca, cb) => {
-      const minA = Math.min(...ca.map(id => boardIdx.get(id) ?? 0));
-      const minB = Math.min(...cb.map(id => boardIdx.get(id) ?? 0));
+      let minA = Infinity;
+      for (const id of ca) {
+        const idx = boardIdx.get(id) ?? 0;
+        if (idx < minA) minA = idx;
+      }
+      let minB = Infinity;
+      for (const id of cb) {
+        const idx = boardIdx.get(id) ?? 0;
+        if (idx < minB) minB = idx;
+      }
       return minA - minB;
     });
 
     let compTopY = origin.y;
 
     for (const comp of components) {
-      const compSet = new Set(comp);
       const compCols = new Map<number, string[]>();
-      for (let c = 0; c <= maxCol; c++) {
-        const inCol = columns[c].filter(id => compSet.has(id));
-        if (inCol.length > 0) compCols.set(c, inCol);
+      for (const id of comp) {
+        const c = colOf.get(id)!;
+        let bucket = compCols.get(c);
+        if (!bucket) {
+          bucket = [];
+          compCols.set(c, bucket);
+        }
+        bucket.push(id);
+      }
+      for (const bucket of compCols.values()) {
+        bucket.sort((a, b) => (rowOrder.get(a) ?? 0) - (rowOrder.get(b) ?? 0));
       }
 
       const sortedColIndices = [...compCols.keys()].sort((a, b) => a - b);
@@ -671,12 +810,12 @@ export function autoLayoutFrames<
 
     if (pid && placements.has(pid)) {
       const pRect = placements.get(pid)!;
-      let maxBottom = pRect.y + headerOffset.y - fanGap;
-      for (const [otherId, rect] of placements) {
-        if (parentMap.get(otherId) === pid && rect.y + rect.height > maxBottom) {
-          maxBottom = rect.y + rect.height;
-        }
-      }
+      const baseBottom = pRect.y + headerOffset.y - fanGap;
+      const childMaxBottom = parentMaxChildBottom.get(pid);
+      const maxBottom =
+        childMaxBottom !== undefined && childMaxBottom > baseBottom
+          ? childMaxBottom
+          : baseBottom;
       anchorX = pRect.x + headerOffset.x;
       anchorY = maxBottom + fanGap;
     } else {
@@ -703,10 +842,8 @@ export function autoLayoutFrames<
           placedSuccs.reduce((acc, s) => acc + s.rect.y + s.rect.height / 2, 0) / placedSuccs.length;
         anchorY = meanCenterY - sz.height / 2;
       } else if (placedList.length > 0) {
-        const minX = Math.min(...placedList.map(r => r.x));
-        const maxY = Math.max(...placedList.map(r => r.y + r.height));
-        anchorX = minX;
-        anchorY = maxY + compGap;
+        anchorX = placedMinX;
+        anchorY = placedMaxBottom + compGap;
       } else {
         anchorX = origin.x;
         anchorY = origin.y;
@@ -715,6 +852,7 @@ export function autoLayoutFrames<
 
     const placed = placeCollisionFree(anchorX, anchorY, sz);
     placements.set(id, placed);
+    recordChildPlacement(id, placed);
   }
 
   return { placements, feedbackConnectionIds };

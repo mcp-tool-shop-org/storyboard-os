@@ -153,7 +153,7 @@ const fallbackStyles: Record<string, React.CSSProperties> = {
   },
   pre: {
     background: '#0a0e18',
-    border: '1px solid rgba(255,255,255,0.04)',
+    border: '1px solid rgba(255,255,255,0.42)',
     borderRadius: 4,
     padding: 10,
     marginTop: 8,

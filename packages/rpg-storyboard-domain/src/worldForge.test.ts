@@ -11,6 +11,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   compileHandoffToWorldForgePack,
+  resolveAiRpgEncounterFidelity,
+  AI_RPG_NATIVE_ENCOUNTER_TYPES,
   WORLD_FORGE_PACK_FORMAT,
   WORLD_FORGE_PACK_VERSION,
 } from './worldForge';
@@ -175,18 +177,20 @@ describe('compileHandoffToWorldForgePack (F-b82a6045)', () => {
     expect(startZone.entityPlacements.some(p => p.entityKind === 'merchant')).toBe(true);
     expect(startZone.entityPlacements.some(p => p.entityKind === 'item')).toBe(true);
 
-    // Social encounter carries explicit Unreal5 / Godot4 non-drop fidelity + advisory
+    // Social encounter carries explicit AI RPG / Unreal5 / Godot4 non-drop fidelity + advisory
     const socialEnc = pack.encounters.find(e => e.sourceFrameId === 'parley-enc')!;
     expect(socialEnc.encounterType).toBe('social');
+    expect(socialEnc.engineFidelity.aiRpgEngine).toBe('omitted_non_combat');
     expect(socialEnc.engineFidelity.unreal5).toBe('dialogue_trigger_volume');
     expect(socialEnc.engineFidelity.godot4).toBe('area2d_interaction_scene');
     expect(socialEnc.defeatFallbackZoneId).toBe('zone-flooded-crypt-vault');
     expect(pack.advisories.some(a => a.code === 'ENCOUNTER_TRANSLATED_FOR_ENGINE')).toBe(true);
 
-    // Boss combat encounter stays native across all 3 engine lanes
+    // Boss combat encounter translates to duel in AI RPG Engine and stays native in Unreal5/Godot4
     const bossEnc = pack.encounters.find(e => e.sourceFrameId === 'boss-enc')!;
     expect(bossEnc.encounterType).toBe('boss');
     expect(bossEnc.difficultyTier).toBe('boss');
+    expect(bossEnc.engineFidelity.aiRpgEngine).toBe('translated_to_duel');
     expect(bossEnc.engineFidelity.unreal5).toBe('native');
 
     // Cross-zone gates & triggers traced back to source frames
@@ -195,5 +199,75 @@ describe('compileHandoffToWorldForgePack (F-b82a6045)', () => {
     expect(pack.triggers.some(t => t.triggerKind === 'npc_interact' && t.repeatable)).toBe(true);
     expect(pack.traceability['parley-enc'].encounterIds).toContain(socialEnc.encounterId);
     expect(JSON.stringify(pack)).not.toContain('parentFrameId');
+  });
+
+  it('emits AI RPG Engine-compatible encounter types and accurate engineFidelity across all encounter kinds', () => {
+    const board = makeBoard([
+      {
+        ...makeFrame('enc-default', 'encounter', { combatSpec: { hit: 'Slash' } }),
+        title: 'Guard Skirmish',
+        summary: 'Standard road fight with mercenaries.',
+      },
+      {
+        ...makeFrame('enc-ambush', 'encounter'),
+        title: 'Bridge Ambush',
+        summary: 'Surprise attack from the rafters.',
+      },
+      {
+        ...makeFrame('enc-horde', 'encounter'),
+        title: 'Tunnel Swarm',
+        summary: 'A horde of skittering drones.',
+      },
+      {
+        ...makeFrame('enc-duel', 'encounter'),
+        title: 'Honor Duel',
+        summary: 'Single combat with the rival knight.',
+      },
+      {
+        ...makeFrame('enc-puzzle', 'encounter'),
+        title: 'Vault Cipher',
+        summary: 'Solve the lock mechanism to open the door.',
+      },
+      {
+        ...makeFrame('enc-hazard', 'encounter'),
+        title: 'Poison Gas Leak',
+        summary: 'Escape the toxic flood in the shaft.',
+      },
+    ]);
+
+    const pack = compileHandoffToWorldForgePack(generateHandoff(board));
+    const byFrame = new Map(pack.encounters.map(e => [e.sourceFrameId, e]));
+
+    // Default combat encounter emits native 'patrol' (never unloadable 'combat')
+    expect(byFrame.get('enc-default')!.encounterType).toBe('patrol');
+    expect(byFrame.get('enc-default')!.engineFidelity.aiRpgEngine).toBe('native');
+    expect(AI_RPG_NATIVE_ENCOUNTER_TYPES).toContain(byFrame.get('enc-default')!.encounterType);
+
+    expect(byFrame.get('enc-ambush')!.encounterType).toBe('ambush');
+    expect(byFrame.get('enc-ambush')!.engineFidelity.aiRpgEngine).toBe('native');
+
+    expect(byFrame.get('enc-horde')!.encounterType).toBe('horde');
+    expect(byFrame.get('enc-horde')!.engineFidelity.aiRpgEngine).toBe('native');
+
+    expect(byFrame.get('enc-duel')!.encounterType).toBe('duel');
+    expect(byFrame.get('enc-duel')!.engineFidelity.aiRpgEngine).toBe('native');
+
+    // Non-combat encounters accurately report omitted_non_combat for AI RPG Engine + emit advisories
+    expect(byFrame.get('enc-puzzle')!.encounterType).toBe('puzzle');
+    expect(byFrame.get('enc-puzzle')!.engineFidelity.aiRpgEngine).toBe('omitted_non_combat');
+    expect(byFrame.get('enc-hazard')!.encounterType).toBe('hazard');
+    expect(byFrame.get('enc-hazard')!.engineFidelity.aiRpgEngine).toBe('omitted_non_combat');
+
+    const advisoryFrameIds = pack.advisories
+      .filter(a => a.code === 'ENCOUNTER_TRANSLATED_FOR_ENGINE')
+      .map(a => a.frameId);
+    expect(advisoryFrameIds).toContain('enc-puzzle');
+    expect(advisoryFrameIds).toContain('enc-hazard');
+    expect(advisoryFrameIds).not.toContain('enc-default');
+    expect(advisoryFrameIds).not.toContain('enc-ambush');
+
+    expect(resolveAiRpgEncounterFidelity('combat')).toBe('omitted_non_combat');
+    expect(resolveAiRpgEncounterFidelity('boss')).toBe('translated_to_duel');
+    expect(resolveAiRpgEncounterFidelity('patrol')).toBe('native');
   });
 });

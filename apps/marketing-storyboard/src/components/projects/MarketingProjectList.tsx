@@ -417,22 +417,22 @@ const styles: Record<string, React.CSSProperties> = {
   primaryBtn: {
     fontSize: 12, fontWeight: 700, padding: '8px 16px', borderRadius: 6,
     background: '#1e293b', color: '#f1f5f9',
-    border: '1px solid rgba(255,255,255,0.14)', cursor: 'pointer',
+    border: '1px solid rgba(255,255,255,0.42)', cursor: 'pointer',
   },
   secondaryBtn: {
     fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6,
     background: 'transparent', color: '#cbd5e1',
-    border: '1px solid rgba(255,255,255,0.14)', cursor: 'pointer',
+    border: '1px solid rgba(255,255,255,0.42)', cursor: 'pointer',
   },
   btnDisabled: {
     fontSize: 12, fontWeight: 700, padding: '8px 14px', borderRadius: 6,
     background: '#0f172a', color: '#94a3b8',
-    border: '1px solid rgba(255,255,255,0.06)', cursor: 'not-allowed', opacity: 0.7,
+    border: '1px solid rgba(255,255,255,0.42)', cursor: 'not-allowed', opacity: 0.7,
   },
   createForm: {
     display: 'flex', flexDirection: 'column', gap: 14,
     padding: 20, marginBottom: 28, borderRadius: 8,
-    background: '#0f1825', border: '1px solid rgba(255,255,255,0.1)',
+    background: '#0f1825', border: '1px solid rgba(255,255,255,0.42)',
   },
   formRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 },
   label: {
@@ -440,7 +440,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 11, fontWeight: 700, color: textColors.secondary, textTransform: 'uppercase', letterSpacing: '0.06em',
   },
   input: {
-    background: '#0b1120', border: '1px solid rgba(255,255,255,0.12)',
+    background: '#0b1120', border: '1px solid rgba(255,255,255,0.42)',
     borderRadius: 5, color: '#f1f5f9', fontSize: 13, padding: '8px 10px', fontFamily: 'inherit',
   },
   warning: {
@@ -473,7 +473,7 @@ const styles: Record<string, React.CSSProperties> = {
   list: { display: 'flex', flexDirection: 'column', gap: 8 },
   card: {
     display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px',
-    background: '#0f1825', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8,
+    background: '#0f1825', border: '1px solid rgba(255,255,255,0.42)', borderRadius: 8,
   },
   cardLink: {
     flex: 1, display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', minWidth: 0,
@@ -498,6 +498,6 @@ const styles: Record<string, React.CSSProperties> = {
     flexShrink: 0, fontSize: 11, fontWeight: 700, padding: '6px 10px', borderRadius: 4,
     background: 'transparent', color: '#f87171', border: '1px solid rgba(248,113,113,0.35)', cursor: 'pointer',
   },
-  footerLinks: { marginTop: 32, paddingTop: 20, borderTop: '1px solid rgba(255,255,255,0.06)' },
+  footerLinks: { marginTop: 32, paddingTop: 20, borderTop: '1px solid rgba(255,255,255,0.42)' },
   link: { fontSize: 12, color: '#94a3b8', textDecoration: 'none' },
 };

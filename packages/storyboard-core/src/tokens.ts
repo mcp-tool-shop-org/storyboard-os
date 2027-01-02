@@ -48,9 +48,11 @@ export const statusLabels = {
 // separates chrome from page.
 
 export const surfaces = {
-  bgPage:   '#0b1120', // deepest — page / canvas backdrop
-  bgChrome: '#0f172a', // one step up — panels, toolbars, chrome on the page
-  border:   'rgba(255,255,255,0.07)', // hairline separator
+  bgPage:             '#0b1120', // deepest — page / canvas backdrop
+  bgChrome:           '#0f172a', // one step up — panels, toolbars, chrome on the page
+  border:             'rgba(255,255,255,0.07)', // decorative hairline separator
+  controlBorder:      'rgba(255,255,255,0.42)', // WCAG 2.2 SC 1.4.11 (≥3:1 on #0b1120/#0f172a/#1e293b)
+  controlBorderHover: 'rgba(255,255,255,0.58)', // WCAG 2.2 SC 1.4.11 hover/focus border
 } as const;
 
 // ─── Text colors ──────────────────────────────────────────────────────────────

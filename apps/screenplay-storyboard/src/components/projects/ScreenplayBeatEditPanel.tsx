@@ -168,10 +168,11 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
         }}
         aria-label="Edit scene"
         style={{
-          width: 380,
+          width: 'min(380px, 100%)',
+          maxWidth: '100%',
           flexShrink: 0,
           background: '#0f1825',
-          borderLeft: '1px solid rgba(255,255,255,0.08)',
+          borderLeft: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           flexDirection: 'column',
           overflowY: 'auto',
@@ -180,7 +181,7 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
         <div
           style={{
             padding: '12px 16px',
-            borderBottom: '1px solid rgba(255,255,255,0.08)',
+            borderBottom: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -404,7 +405,7 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
                   padding: 8,
                   borderRadius: 6,
                   background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid rgba(255,255,255,0.42)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 6,
@@ -544,7 +545,7 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
               onClick={onCancel}
               style={{
                 background: 'transparent',
-                border: '1px solid rgba(255,255,255,0.14)',
+                border: '1px solid rgba(255,255,255,0.42)',
                 borderRadius: 6,
                 color: textColors.secondary,
                 fontSize: 12,
@@ -575,7 +576,7 @@ const LABEL_STYLE: React.CSSProperties = {
 const INPUT: React.CSSProperties = {
   width: '100%',
   background: '#0b1120',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#f1f5f9',
   fontSize: 12,
@@ -585,7 +586,7 @@ const INPUT: React.CSSProperties = {
 
 const MINI_BTN: React.CSSProperties = {
   background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(255,255,255,0.14)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 4,
   color: '#e2e8f0',
   fontSize: 11,
@@ -623,7 +624,7 @@ const GUARD_KEEP_BTN: React.CSSProperties = {
   borderRadius: 4,
   background: 'transparent',
   color: '#cbd5e1',
-  border: '1px solid rgba(255,255,255,0.18)',
+  border: '1px solid rgba(255,255,255,0.42)',
   cursor: 'pointer',
 };
 

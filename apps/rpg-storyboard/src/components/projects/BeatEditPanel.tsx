@@ -184,9 +184,9 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
       aria-label={`Edit beat: ${frame.title}`}
       onKeyDown={handleKeyDown}
       style={{
-        position: 'absolute', top: 48, right: 0, bottom: 0, width: 400,
+        position: 'absolute', top: 48, right: 0, bottom: 0, width: 'min(400px, 100%)', maxWidth: '100%',
         background: '#0c1220',
-        borderLeft: '1px solid rgba(255,255,255,0.07)',
+        borderLeft: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', flexDirection: 'column',
         zIndex: 20,
       }}
@@ -194,7 +194,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <div style={{
         padding: '14px 18px',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        borderBottom: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', alignItems: 'center', gap: 10,
         flexShrink: 0,
       }}>
@@ -283,7 +283,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
                 padding: '6px 10px',
                 background: 'rgba(255,255,255,0.06)',
                 color: '#cbd5e1',
-                border: '1px solid rgba(255,255,255,0.16)',
+                border: '1px solid rgba(255,255,255,0.42)',
                 borderRadius: 5,
                 fontSize: 11,
                 fontWeight: 600,
@@ -342,7 +342,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
                 padding: '6px 10px',
                 background: 'rgba(255,255,255,0.06)',
                 color: '#cbd5e1',
-                border: '1px solid rgba(255,255,255,0.16)',
+                border: '1px solid rgba(255,255,255,0.42)',
                 borderRadius: 5,
                 fontSize: 11,
                 fontWeight: 600,
@@ -586,7 +586,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
       {/* ── Save / Cancel buttons ────────────────────────────────────────────── */}
       <div style={{
         padding: '14px 18px',
-        borderTop: '1px solid rgba(255,255,255,0.07)',
+        borderTop: '1px solid rgba(255,255,255,0.42)',
         display: 'flex', gap: 10,
         flexShrink: 0,
       }}>
@@ -608,7 +608,7 @@ const BeatEditPanel = forwardRef<BeatEditPanelHandle, Props>(function BeatEditPa
           style={{
             padding: '10px 18px',
             background: 'rgba(255,255,255,0.05)',
-            color: '#94a3b8', border: '1px solid rgba(255,255,255,0.1)',
+            color: '#94a3b8', border: '1px solid rgba(255,255,255,0.42)',
             borderRadius: 6, fontWeight: 600, fontSize: 13,
             cursor: 'pointer',
           }}
@@ -642,7 +642,7 @@ function Section({ label, accent, children }: { label: string; accent: string; c
 
 const baseFieldStyle: React.CSSProperties = {
   background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(255,255,255,0.1)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 4,
   color: '#f1f5f9',
   fontSize: 12,

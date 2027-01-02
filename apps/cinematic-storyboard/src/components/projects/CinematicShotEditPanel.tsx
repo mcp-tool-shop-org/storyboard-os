@@ -188,10 +188,10 @@ const CinematicShotEditPanel = forwardRef<CinematicShotEditPanelHandle, Cinemati
           top: 48,
           right: 0,
           bottom: 0,
-          width: 400,
-          maxWidth: '44vw',
+          width: 'min(400px, 100%)',
+          maxWidth: '100%',
           background: '#0c1220',
-          borderLeft: '1px solid rgba(255,255,255,0.09)',
+          borderLeft: '1px solid rgba(255,255,255,0.42)',
           display: 'flex',
           flexDirection: 'column',
           zIndex: 25,
@@ -200,7 +200,7 @@ const CinematicShotEditPanel = forwardRef<CinematicShotEditPanelHandle, Cinemati
         <div
           style={{
             padding: '12px 18px',
-            borderBottom: '1px solid rgba(255,255,255,0.07)',
+            borderBottom: '1px solid rgba(255,255,255,0.42)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -539,7 +539,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 const INPUT: React.CSSProperties = {
   background: '#0f1825',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#f1f5f9',
   fontSize: 12,
@@ -557,7 +557,7 @@ const TEXTAREA: React.CSSProperties = {
 
 const CANCEL_BTN: React.CSSProperties = {
   fontSize: 12, fontWeight: 600, padding: '7px 14px', borderRadius: 5,
-  background: 'transparent', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.12)', cursor: 'pointer',
+  background: 'transparent', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.42)', cursor: 'pointer',
 };
 
 const SAVE_BTN: React.CSSProperties = {
@@ -577,5 +577,5 @@ const GUARD_DISCARD_BTN: React.CSSProperties = {
 
 const GUARD_KEEP_BTN: React.CSSProperties = {
   fontSize: 11, fontWeight: 600, padding: '5px 10px', borderRadius: 4,
-  background: 'transparent', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.18)', cursor: 'pointer',
+  background: 'transparent', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.42)', cursor: 'pointer',
 };

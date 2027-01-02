@@ -87,7 +87,7 @@ export interface TopologyToolbarProps<
 
 const SELECT: React.CSSProperties = {
   background: 'rgba(15, 24, 42, 0.95)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#e2e8f0',
   fontSize: 12,
@@ -102,7 +102,7 @@ const INPUT: React.CSSProperties = {
 
 const BTN: React.CSSProperties = {
   background: 'rgba(15,24,42,0.92)',
-  border: '1px solid rgba(255,255,255,0.12)',
+  border: '1px solid rgba(255,255,255,0.42)',
   borderRadius: 5,
   color: '#cbd5e1',
   cursor: 'pointer',
@@ -225,7 +225,7 @@ export function TopologyToolbar<
           backdropFilter: 'blur(6px)',
           borderRadius: 8,
           padding: '6px 8px',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.42)',
         }}
       >
         <label
@@ -313,7 +313,7 @@ export function TopologyToolbar<
               gap: 4,
               marginLeft: 2,
               paddingLeft: 6,
-              borderLeft: '1px solid rgba(255,255,255,0.08)',
+              borderLeft: '1px solid rgba(255,255,255,0.42)',
             }}
           >
             <button
@@ -357,7 +357,7 @@ export function TopologyToolbar<
               gap: 4,
               marginLeft: 2,
               paddingLeft: 6,
-              borderLeft: '1px solid rgba(255,255,255,0.08)',
+              borderLeft: '1px solid rgba(255,255,255,0.42)',
             }}
           >
             {onOpenPatchReview && (
