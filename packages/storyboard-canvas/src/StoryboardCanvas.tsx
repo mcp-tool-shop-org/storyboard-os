@@ -71,6 +71,8 @@ import {
   type PropPositionMap,
 } from './positions';
 import {
+  DENSITY_CHIP_BACKGROUND,
+  DENSITY_CHIP_COLORS,
   canvasDensityLevel,
   densityChipLabel,
 } from './densityChip';
@@ -837,8 +839,8 @@ const StoryboardCanvas = React.memo(
               fontWeight: 700,
               letterSpacing: '0.04em',
               textTransform: 'uppercase',
-              color: densityLevel === 'over' ? '#DC2626' : '#F97316',
-              background: 'rgba(15,23,42,0.92)',
+              color: DENSITY_CHIP_COLORS[densityLevel],
+              background: DENSITY_CHIP_BACKGROUND,
               border: '1px solid rgba(255,255,255,0.42)',
               borderRadius: 6,
               padding: '6px 10px',

@@ -373,4 +373,32 @@ describe('StoryboardCanvas initialViewState, setView, and boardKey swap (real Ko
     rerender(<PersistedCanvasHarness boardKey="seq-a" />);
     expect(canvasRef.current!.getScale()).toBeCloseTo(1.9, 5);
   });
+
+  it('renders the over-density status badge with WCAG AA foreground contrast on dark navy', () => {
+    const denseFrames: CanvasFrame[] = Array.from({ length: 100 }, (_, i) => ({
+      id: `dense-${i}`,
+      type: 'scene',
+      title: `Dense ${i}`,
+      summary: `Beat ${i}`,
+      position: { x: (i % 10) * 260, y: Math.floor(i / 10) * 180 },
+      size: { width: 220, height: 140 },
+    }));
+
+    const { container } = render(
+      <StoryboardCanvas
+        boardKey="dense-board"
+        frames={denseFrames}
+        connections={[]}
+        config={CONFIG}
+      />,
+    );
+
+    const badge = container.querySelector('[data-density-level="over"]') as HTMLElement | null;
+    expect(badge).not.toBeNull();
+    expect(badge?.getAttribute('role')).toBe('status');
+    expect(badge?.textContent).toContain('Density over');
+    // WCAG 2.2 SC 1.4.3: #FCA5A5 (~9.45:1 on #0f172a), never failing #DC2626 (3.70:1)
+    expect(badge?.style.color).toMatch(/#fca5a5|rgb\(252,\s*165,\s*165\)/i);
+    expect(badge?.style.color).not.toMatch(/#dc2626|rgb\(220,\s*38,\s*38\)/i);
+  });
 });
