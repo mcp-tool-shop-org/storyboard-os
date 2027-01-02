@@ -172,6 +172,16 @@ const CinematicShotEditPanel = forwardRef<CinematicShotEditPanelHandle, Cinemati
 
     return (
       <aside
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (pendingAction && onCancelPendingAction) {
+            onCancelPendingAction();
+          } else {
+            onCancel();
+          }
+        }}
         aria-label={`Edit shot: ${frame.title}`}
         style={{
           position: 'absolute',

@@ -156,6 +156,16 @@ const ScreenplayBeatEditPanel = forwardRef<ScreenplayBeatEditPanelHandle, Screen
 
     return (
       <aside
+        onKeyDown={(event) => {
+          if (event.key !== 'Escape' || event.defaultPrevented || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (pendingAction && onCancelPendingAction) {
+            onCancelPendingAction();
+          } else {
+            onCancel();
+          }
+        }}
         aria-label="Edit scene"
         style={{
           width: 380,

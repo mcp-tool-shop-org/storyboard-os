@@ -927,10 +927,32 @@ describe('Screenplay UX hooks integration (ScreenplayProjectBoard + Canvas + Bea
     act(() => {
       findButton(testDom.container, 'Edit Scene').click();
     });
+    // Escape from a field closes a clean editor without clearing the selection.
+    const cleanTitle = testDom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
+    act(() => {
+      cleanTitle.dispatchEvent(new MiniEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    });
+    expect(testDom.container.querySelector('input[aria-label="Title"]')).toBeNull();
+    act(() => {
+      findButton(testDom.container, 'Edit Scene').click();
+    });
     const titleInput = testDom.container.querySelector('input[aria-label="Title"]') as MiniInputElement;
     act(() => {
       setControlValue(titleInput, 'Unsaved Scene Title');
     });
+
+    // Board shortcuts skip editable targets. The panel owns Escape here.
+    const fieldKey = (key: string) => {
+      const event = new MiniEvent('keydown', { key, bubbles: true, cancelable: true });
+      act(() => { titleInput.dispatchEvent(event); });
+      return event;
+    };
+    expect(fieldKey('Delete').defaultPrevented).toBe(false);
+    expect(fieldKey('Escape').defaultPrevented).toBe(true);
+    expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).not.toBeNull();
+    expect(fieldKey('Escape')._stopPropagation).toBe(true);
+    expect(testDom.container.querySelector('[data-testid="unsaved-edit-guard"]')).toBeNull();
+    expect(titleInput.value).toBe('Unsaved Scene Title');
 
     // 1. Canvas background click while dirty -> blocked
     act(() => {
