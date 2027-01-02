@@ -9,9 +9,17 @@ import {
   createCampaignProject,
   setChecklistItemComplete,
   generateProjectCampaignHandoff,
+  type MarketingStoryboardProject,
 } from '@storyboard-os/marketing-domain';
-import { exportProjectPack } from '@storyboard-os/storage';
 import {
+  createProjectStore,
+  exportProjectPack,
+  isValidSingleBoardProject,
+  type ExternalChangeEvent,
+} from '@storyboard-os/storage';
+import {
+  MARKETING_DB_NAME,
+  CURRENT_SCHEMA_VERSION,
   hydrateMarketingStore,
   flushMarketingStore,
   listMarketingProjects,
@@ -19,6 +27,7 @@ import {
   saveMarketingProjectAsync,
   deleteMarketingProjectAsync,
   getLastMarketingReadWarning,
+  onMarketingExternalChange,
   downloadRawMarketingStoreBlobAsync,
   serializeMarketingProjectPack,
   downloadMarketingProjectPack,
@@ -175,6 +184,52 @@ describe('marketing projectStorage (IndexedDB + Project Packs)', () => {
       else (globalThis as Record<string, unknown>).document = origDoc;
       URL.createObjectURL = origCreate;
       URL.revokeObjectURL = origRevoke;
+    }
+  });
+
+  it('notifies onMarketingExternalChange subscribers when a sibling tab commits to marketing-sb', async () => {
+    await hydrateMarketingStore();
+
+    const peer = createProjectStore<MarketingStoryboardProject>({
+      dbName: MARKETING_DB_NAME,
+      domain: 'marketing',
+      currentSchemaVersion: CURRENT_SCHEMA_VERSION,
+      validate: (value) =>
+        isValidSingleBoardProject(value)
+          ? { valid: true, errors: [] }
+          : { valid: false, errors: [{ code: 'INVALID_MARKETING_PROJECT', message: 'invalid' }] },
+    });
+
+    const events: ExternalChangeEvent<MarketingStoryboardProject>[] = [];
+    let resolveFirst!: (event: ExternalChangeEvent<MarketingStoryboardProject>) => void;
+    const firstEvent = new Promise<ExternalChangeEvent<MarketingStoryboardProject>>((resolve) => {
+      resolveFirst = resolve;
+    });
+
+    const unsubscribe = onMarketingExternalChange((event) => {
+      events.push(event);
+      if (events.length === 1) resolveFirst(event);
+    });
+
+    try {
+      await peer.hydrate();
+      const remoteProj = createCampaignProject({ title: 'Cross-Tab Launch', templateId: 'product_launch' });
+      expect(await peer.saveProjectAsync(remoteProj)).toEqual({ ok: true });
+
+      const ev = await firstEvent;
+      expect(ev.dbName).toBe(MARKETING_DB_NAME);
+      expect(ev.ids).toContain(remoteProj.id);
+      expect(ev.projects.some((p) => p.id === remoteProj.id && p.title === 'Cross-Tab Launch')).toBe(true);
+      expect(getMarketingProject(remoteProj.id)?.title).toBe('Cross-Tab Launch');
+
+      unsubscribe();
+      const secondProj = createCampaignProject({ title: 'After Unsub', templateId: 'product_launch' });
+      expect(await peer.saveProjectAsync(secondProj)).toEqual({ ok: true });
+      await new Promise((r) => setTimeout(r, 30));
+      expect(events).toHaveLength(1);
+    } finally {
+      unsubscribe();
+      peer.dispose();
     }
   });
 });

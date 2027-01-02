@@ -6,8 +6,15 @@ import { beforeEach, describe, it, expect } from 'vitest';
 import {
   createScreenplayProject,
   generateProjectScreenplayHandoff,
+  type ScreenplayStoryboardProject,
 } from '@storyboard-os/screenplay-domain';
 import {
+  createProjectStore,
+  isValidSingleBoardProject,
+  type ExternalChangeEvent,
+} from '@storyboard-os/storage';
+import {
+  CURRENT_SCHEMA_VERSION,
   SCREENPLAY_DB_NAME,
   deleteScreenplayProjectAsync,
   downloadRawScreenplayStoreBlobAsync,
@@ -18,6 +25,7 @@ import {
   hydrateScreenplayStore,
   importScreenplayProjectPack,
   listScreenplayProjects,
+  onScreenplayExternalChange,
   resetScreenplayStoreCache,
   saveScreenplayProjectAsync,
   serializeScreenplayProjectPack,
@@ -126,6 +134,52 @@ describe('screenplay projectStorage (screenplay-sb IndexedDB + C4 Project Packs)
     if (importedNewer.ok) {
       expect(importedNewer.project.id).toBe('fresh-id-2');
       expect(importedNewer.project.progress).toEqual({ frames: {} });
+    }
+  });
+
+  it('notifies onScreenplayExternalChange subscribers when a sibling tab commits to screenplay-sb', async () => {
+    await hydrateScreenplayStore();
+
+    const peer = createProjectStore<ScreenplayStoryboardProject>({
+      dbName: SCREENPLAY_DB_NAME,
+      domain: 'screenplay',
+      currentSchemaVersion: CURRENT_SCHEMA_VERSION,
+      validate: (value) =>
+        isValidSingleBoardProject(value)
+          ? { valid: true, errors: [] }
+          : { valid: false, errors: [{ code: 'INVALID_SCREENPLAY_PROJECT', message: 'invalid' }] },
+    });
+
+    const events: ExternalChangeEvent<ScreenplayStoryboardProject>[] = [];
+    let resolveFirst!: (event: ExternalChangeEvent<ScreenplayStoryboardProject>) => void;
+    const firstEvent = new Promise<ExternalChangeEvent<ScreenplayStoryboardProject>>((resolve) => {
+      resolveFirst = resolve;
+    });
+
+    const unsubscribe = onScreenplayExternalChange((event) => {
+      events.push(event);
+      if (events.length === 1) resolveFirst(event);
+    });
+
+    try {
+      await peer.hydrate();
+      const remoteProj = createScreenplayProject({ title: 'Cross-Tab Script', templateId: 'three_act_feature' });
+      expect(await peer.saveProjectAsync(remoteProj)).toEqual({ ok: true });
+
+      const ev = await firstEvent;
+      expect(ev.dbName).toBe(SCREENPLAY_DB_NAME);
+      expect(ev.ids).toContain(remoteProj.id);
+      expect(ev.projects.some((p) => p.id === remoteProj.id && p.title === 'Cross-Tab Script')).toBe(true);
+      expect(getScreenplayProject(remoteProj.id)?.title).toBe('Cross-Tab Script');
+
+      unsubscribe();
+      const secondProj = createScreenplayProject({ title: 'After Unsub', templateId: 'three_act_feature' });
+      expect(await peer.saveProjectAsync(secondProj)).toEqual({ ok: true });
+      await new Promise((r) => setTimeout(r, 30));
+      expect(events).toHaveLength(1);
+    } finally {
+      unsubscribe();
+      peer.dispose();
     }
   });
 });

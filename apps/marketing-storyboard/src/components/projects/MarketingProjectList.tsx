@@ -29,6 +29,7 @@ import {
   saveMarketingProjectAsync,
   deleteMarketingProjectAsync,
   getLastMarketingReadWarning,
+  onMarketingExternalChange,
   downloadMarketingProjectPack,
   importMarketingProjectPack,
   downloadRawMarketingStoreBlobAsync,
@@ -95,8 +96,13 @@ function MarketingProjectListInner() {
       refresh();
       setLoaded(true);
     });
+    const unsubscribe = onMarketingExternalChange(() => {
+      if (cancelled) return;
+      refresh();
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, []);
 

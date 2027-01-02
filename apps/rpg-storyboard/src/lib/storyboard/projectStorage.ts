@@ -26,6 +26,7 @@ import {
   softSanitizeSingleBoardProject,
   parseProjectPack,
   projectPackFilename,
+  type ExternalChangeEvent,
   type WriteResult,
   type ReadWarning,
   type ProjectPack,
@@ -34,7 +35,7 @@ import {
   type ProjectValidationIssue,
 } from '@storyboard-os/storage';
 
-export type { WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
+export type { ExternalChangeEvent, WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
 
 export const RPG_DB_NAME = 'rpg-sb';
 export const RPG_LEGACY_STORAGE_KEY = 'rpg-sb:projects';
@@ -123,6 +124,12 @@ export function flushProjectStore(): Promise<void> {
 
 export function resetProjectStoreCache(): void {
   rpgProjectStore.resetCache();
+}
+
+export function onExternalChange(
+  listener: (event: ExternalChangeEvent<RpgStoryboardProject>) => void,
+): () => void {
+  return rpgProjectStore.onExternalChange(listener);
 }
 
 export function getLastReadWarning(): ReadWarning | null {

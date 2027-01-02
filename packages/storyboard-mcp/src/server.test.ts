@@ -195,7 +195,7 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
         arguments: { packPath: 'script-a.storyboard.json' },
       });
       expect(insp.isError).toBeFalsy();
-      const inspBody = insp.structuredContent as { ok: boolean; domain: string; digest: string };
+      const inspBody = insp.structuredContent as { ok: boolean; domain: string; digest: string; updatedAt: string };
       expect(inspBody.domain).toBe('screenplay');
 
       // 4. validate
@@ -261,7 +261,7 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
 
       // 9. inspect_subgraph + propose_patch (with omitted position/size auto-layout + personaId/stanceLabel; source pack untouched!)
       const packBefore = readFileSync(join(workDir, 'script-a.storyboard.json'), 'utf8');
-      const parsedPack = JSON.parse(packBefore) as { project: { storyboard: { frames: Array<{ id: string }> } } };
+      const parsedPack = JSON.parse(packBefore) as { project: { updatedAt: string; storyboard: { frames: Array<{ id: string }> } } };
       const f0 = parsedPack.project.storyboard.frames[0].id;
 
       const subInsp = await client.callTool({
@@ -274,8 +274,10 @@ describe('@storyboard-os/mcp v2 stdio server (end-to-end Client ↔ Server)', ()
         },
       });
       expect(subInsp.isError).toBeFalsy();
-      const subBody = subInsp.structuredContent as { canonicalBoardDigest: string; frames: unknown[] };
+      const subBody = subInsp.structuredContent as { canonicalBoardDigest: string; updatedAt: string; frames: unknown[] };
       expect(subBody.canonicalBoardDigest).toBe(inspBody.digest);
+      expect(subBody.updatedAt).toBe(inspBody.updatedAt);
+      expect(subBody.updatedAt).toBe(parsedPack.project.updatedAt);
       expect(subBody.frames.length).toBeGreaterThan(0);
 
       const proposed = await client.callTool({

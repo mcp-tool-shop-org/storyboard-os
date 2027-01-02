@@ -30,4 +30,9 @@ describe('ScreenplayProjectList delete safety and accessible labels', () => {
     expect(SRC).toContain('aria-label={`Export Project Pack for ${proj.title}`}');
     expect(SRC).toContain('aria-label={`Delete project ${proj.title}`}');
   });
+
+  it('subscribes to cross-tab onScreenplayExternalChange events and unsubscribes on unmount', () => {
+    expect(SRC).toContain('onScreenplayExternalChange(');
+    expect(SRC).toContain('unsubscribe();');
+  });
 });

@@ -27,6 +27,7 @@ import {
   softSanitizeMultiBoardProject,
   parseProjectPack,
   projectPackFilename,
+  type ExternalChangeEvent,
   type WriteResult,
   type ReadWarning,
   type ProjectPack,
@@ -35,7 +36,7 @@ import {
   type ProjectValidationIssue,
 } from '@storyboard-os/storage';
 
-export type { WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
+export type { ExternalChangeEvent, WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
 
 export const CINEMATIC_DB_NAME = 'cinematic-sb';
 export const CURRENT_SCHEMA_VERSION = 1;
@@ -115,6 +116,17 @@ export function flushCinematicStore(): Promise<void> {
 
 export function resetCinematicStoreCache(): void {
   cinematicProjectStore.resetCache();
+}
+
+export function onCinematicExternalChange(
+  listener: (event: ExternalChangeEvent<CinematicStoryboardProject>) => void,
+): () => void {
+  return cinematicProjectStore.onExternalChange((event) => {
+    listener({
+      ...event,
+      projects: event.projects.map(normalizeCinematicProject),
+    });
+  });
 }
 
 export function getLastCinematicReadWarning(): ReadWarning | null {

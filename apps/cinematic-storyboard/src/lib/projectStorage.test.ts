@@ -11,9 +11,18 @@ import {
   reorderReelSequences,
   setCinematicChecklistComplete,
   generateProductionBrief,
+  type CinematicStoryboardProject,
 } from '@storyboard-os/cinematic-domain';
-import { exportProjectPack, idbWriteEnvelope } from '@storyboard-os/storage';
 import {
+  createProjectStore,
+  exportProjectPack,
+  idbWriteEnvelope,
+  isValidMultiBoardProject,
+  type ExternalChangeEvent,
+} from '@storyboard-os/storage';
+import {
+  CINEMATIC_DB_NAME,
+  CURRENT_SCHEMA_VERSION,
   hydrateCinematicStore,
   flushCinematicStore,
   listCinematicProjects,
@@ -21,6 +30,7 @@ import {
   saveCinematicProjectAsync,
   deleteCinematicProjectAsync,
   getLastCinematicReadWarning,
+  onCinematicExternalChange,
   downloadRawCinematicStoreBlobAsync,
   serializeCinematicProjectPack,
   downloadCinematicProjectPack,
@@ -204,5 +214,53 @@ describe('cinematic projectStorage (multi-sequence IndexedDB + Project Packs)', 
     const refused = await importCinematicProjectPack(serializeCinematicProjectPack(proj));
     expect(refused.ok).toBe(false);
     expect(await downloadRawCinematicStoreBlobAsync()).toBe(false);
+  });
+
+  it('notifies onCinematicExternalChange subscribers with normalized projects when a sibling tab commits to cinematic-sb', async () => {
+    await hydrateCinematicStore();
+
+    const peer = createProjectStore<CinematicStoryboardProject>({
+      dbName: CINEMATIC_DB_NAME,
+      domain: 'cinematic',
+      currentSchemaVersion: CURRENT_SCHEMA_VERSION,
+      validate: (value) =>
+        isValidMultiBoardProject(value)
+          ? { valid: true, errors: [] }
+          : { valid: false, errors: [{ code: 'INVALID_CINEMATIC_PROJECT', message: 'invalid' }] },
+    });
+
+    const events: ExternalChangeEvent<CinematicStoryboardProject>[] = [];
+    let resolveFirst!: (event: ExternalChangeEvent<CinematicStoryboardProject>) => void;
+    const firstEvent = new Promise<ExternalChangeEvent<CinematicStoryboardProject>>((resolve) => {
+      resolveFirst = resolve;
+    });
+
+    const unsubscribe = onCinematicExternalChange((event) => {
+      events.push(event);
+      if (events.length === 1) resolveFirst(event);
+    });
+
+    try {
+      await peer.hydrate();
+      const remoteProj = createCinematicProject({ title: 'Cross-Tab Reel', templateId: 'trailer_flow' });
+      expect(await peer.saveProjectAsync(remoteProj)).toEqual({ ok: true });
+
+      const ev = await firstEvent;
+      expect(ev.dbName).toBe(CINEMATIC_DB_NAME);
+      expect(ev.ids).toContain(remoteProj.id);
+      const synced = ev.projects.find((p) => p.id === remoteProj.id);
+      expect(synced?.title).toBe('Cross-Tab Reel');
+      expect(synced?.reelSequenceIds).toEqual([remoteProj.storyboards[0].id]);
+      expect(getCinematicProject(remoteProj.id)?.title).toBe('Cross-Tab Reel');
+
+      unsubscribe();
+      const secondProj = createCinematicProject({ title: 'After Unsub', templateId: 'trailer_flow' });
+      expect(await peer.saveProjectAsync(secondProj)).toEqual({ ok: true });
+      await new Promise((r) => setTimeout(r, 30));
+      expect(events).toHaveLength(1);
+    } finally {
+      unsubscribe();
+      peer.dispose();
+    }
   });
 });

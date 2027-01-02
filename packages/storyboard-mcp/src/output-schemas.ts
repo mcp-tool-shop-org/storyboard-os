@@ -331,6 +331,7 @@ export const storyboardInspectSubgraphOutputSchema = z.object({
   projectId: z.string(),
   domainId: z.string(),
   canonicalBoardDigest: z.string().min(8),
+  updatedAt: z.string(),
   subgraphDigest: z.string().min(8),
   focusFrameIds: z.array(z.string()),
   missingFocusFrameIds: z.array(z.string()),

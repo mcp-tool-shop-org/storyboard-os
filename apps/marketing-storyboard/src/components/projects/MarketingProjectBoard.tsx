@@ -49,6 +49,7 @@ import {
   getMarketingProject,
   saveMarketingProjectAsync,
   getLastMarketingReadWarning,
+  onMarketingExternalChange,
   serializeMarketingProjectPack,
 } from '../../lib/projectStorage';
 import MarketingStoryboardCanvas, { type MarketingSaveStatus } from '../MarketingStoryboardCanvas';
@@ -113,8 +114,27 @@ function MarketingProjectBoardInner() {
       reset(found);
       setLoading(false);
     });
+    const unsubscribe = onMarketingExternalChange((event) => {
+      if (cancelled || !event.ids.includes(id)) return;
+      const updated = getMarketingProject(id);
+      if (!updated) {
+        if (getLastMarketingReadWarning()?.code === 'STORE_UNREADABLE') {
+          setStoreUnreadable(true);
+          setNotFound(false);
+        } else {
+          setNotFound(true);
+          setStoreUnreadable(false);
+        }
+        reset(null);
+        return;
+      }
+      setStoreUnreadable(false);
+      setNotFound(false);
+      reset(updated);
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, [reset]);
 

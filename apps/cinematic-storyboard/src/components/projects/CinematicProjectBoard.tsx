@@ -58,6 +58,7 @@ import {
   getCinematicProject,
   saveCinematicProjectAsync,
   getLastCinematicReadWarning,
+  onCinematicExternalChange,
   serializeCinematicProjectPack,
 } from '../../lib/projectStorage';
 import CinematicStoryboardCanvas, { type CinematicSaveStatus } from '../CinematicStoryboardCanvas';
@@ -77,6 +78,8 @@ function syncSequenceUrl(projectId: string, seqId: string) {
 
 function CinematicProjectBoardInner() {
   const [activeSeqId, setActiveSeqId] = useState<string>('');
+  const activeSeqIdRef = useRef<string>('');
+  activeSeqIdRef.current = activeSeqId;
   const [showReelDrawer, setShowReelDrawer] = useState(false);
   const [addTemplate, setAddTemplate] = useState<CinematicTemplateId>('cutscene_sequence');
   const [addTitle, setAddTitle] = useState('');
@@ -153,8 +156,34 @@ function CinematicProjectBoardInner() {
       setActiveSeqId(initialSeqId);
       setLoading(false);
     });
+    const unsubscribe = onCinematicExternalChange((event) => {
+      if (cancelled || !event.ids.includes(id)) return;
+      const updated = getCinematicProject(id);
+      if (!updated) {
+        if (getLastCinematicReadWarning()?.code === 'STORE_UNREADABLE') {
+          setStoreUnreadable(true);
+          setNotFound(false);
+        } else {
+          setNotFound(true);
+          setStoreUnreadable(false);
+        }
+        reset(null, INITIAL_HISTORY_SCOPE);
+        setActiveSeqId('');
+        return;
+      }
+      const seq = getProjectSequence(updated, activeSeqIdRef.current || seqParam);
+      const nextSeqId = seq?.id ?? '';
+      setStoreUnreadable(false);
+      setNotFound(false);
+      reset(updated, { activeSequenceId: nextSeqId });
+      setActiveSeqId(nextSeqId);
+      if (nextSeqId) {
+        syncSequenceUrl(updated.id, nextSeqId);
+      }
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, [reset]);
 

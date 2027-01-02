@@ -6,6 +6,7 @@ import {
   hydrateProjectStore,
   listProjects,
   getLastReadWarning,
+  onExternalChange,
   downloadRawStoreBlobAsync,
   downloadRpgProjectPack,
   importRpgProjectPack,
@@ -88,8 +89,13 @@ function ProjectListInner() {
       refresh();
       setLoaded(true);
     });
+    const unsubscribe = onExternalChange(() => {
+      if (cancelled) return;
+      refresh();
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, []);
 

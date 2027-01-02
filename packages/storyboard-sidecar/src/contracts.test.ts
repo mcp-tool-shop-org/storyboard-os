@@ -275,7 +275,7 @@ describe('@storyboard-os/sidecar option validation, cinematic pack guards, redac
 
     // Exercise status, approvalState, and non-record content extraction on marketing / cinematic / screenplay
     const mktRaw = sandbox.readJsonFile('sub-mkt.storyboard.json') as {
-      project: { storyboard: { frames: Array<{ id: string; content: unknown }> } };
+      project: { updatedAt: string; storyboard: { frames: Array<{ id: string; content: unknown }> } };
     };
     mktRaw.project.storyboard.frames[0].content = { status: 'approved' };
     if (mktRaw.project.storyboard.frames[1]) {
@@ -293,24 +293,37 @@ describe('@storyboard-os/sidecar option validation, cinematic pack guards, redac
     });
     expect(mktSub.domainId).toBe('marketing');
     expect(mktSub.frames.length).toBeGreaterThan(0);
+    expect(mktSub.updatedAt).toBe(mktRaw.project.updatedAt);
+
+    const rpgRaw = sandbox.readJsonFile('sub-rpg.storyboard.json') as {
+      project: { updatedAt: string; storyboard: { frames: Array<{ id: string }> } };
+    };
+    const rpgSub = runInspectSubgraph(sandbox, 'sub-rpg.storyboard.json', {
+      focusFrameIds: [rpgRaw.project.storyboard.frames[0].id],
+      hopRadius: 1,
+    });
+    expect(rpgSub.domainId).toBe('rpg');
+    expect(rpgSub.updatedAt).toBe(rpgRaw.project.updatedAt);
 
     const cineRaw = sandbox.readJsonFile('sub-cine.storyboard.json') as {
-      project: { storyboards: Array<{ frames: Array<{ id: string }> }> };
+      project: { updatedAt: string; storyboards: Array<{ frames: Array<{ id: string }> }> };
     };
     const cineSub = runInspectSubgraph(sandbox, 'sub-cine.storyboard.json', {
       focusFrameIds: [cineRaw.project.storyboards[0].frames[0].id],
       hopRadius: 1,
     });
     expect(cineSub.domainId).toBe('cinematic');
+    expect(cineSub.updatedAt).toBe(cineRaw.project.updatedAt);
 
     const spRaw = sandbox.readJsonFile('sub-sp.storyboard.json') as {
-      project: { storyboard: { frames: Array<{ id: string }> } };
+      project: { updatedAt: string; storyboard: { frames: Array<{ id: string }> } };
     };
     const spSub = runInspectSubgraph(sandbox, 'sub-sp.storyboard.json', {
       focusFrameIds: [spRaw.project.storyboard.frames[0].id],
       hopRadius: 1,
     });
     expect(spSub.domainId).toBe('screenplay');
+    expect(spSub.updatedAt).toBe(spRaw.project.updatedAt);
 
     // Patch propose + apply across rpg and marketing (including failed apply operation branch)
     for (const [file, domain] of [
