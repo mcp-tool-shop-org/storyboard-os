@@ -21,6 +21,7 @@ import {
   parseProjectPack,
   projectPackFilename,
   softSanitizeSingleBoardProject,
+  type ExternalChangeEvent,
   type ImportProjectOptions,
   type ProjectPack,
   type ProjectValidationIssue,
@@ -29,7 +30,7 @@ import {
   type WriteResult,
 } from '@storyboard-os/storage';
 
-export type { WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
+export type { ExternalChangeEvent, WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
 
 export const SCREENPLAY_DB_NAME = 'screenplay-sb';
 export const CURRENT_SCHEMA_VERSION = 1;
@@ -80,6 +81,12 @@ export function flushScreenplayStore(): Promise<void> {
 
 export function resetScreenplayStoreCache(): void {
   screenplayProjectStore.resetCache();
+}
+
+export function onScreenplayExternalChange(
+  listener: (event: ExternalChangeEvent<ScreenplayStoryboardProject>) => void,
+): () => void {
+  return screenplayProjectStore.onExternalChange(listener);
 }
 
 export function getLastScreenplayReadWarning(): ReadWarning | null {

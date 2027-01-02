@@ -26,6 +26,7 @@ import {
   hydrateScreenplayStore,
   importScreenplayProjectPack,
   listScreenplayProjects,
+  onScreenplayExternalChange,
   saveScreenplayProjectAsync,
 } from '../../lib/projectStorage';
 
@@ -39,20 +40,31 @@ function ScreenplayProjectListInner() {
   const [feedback, setFeedback] = useState<{ text: string; tone: 'ok' | 'error' } | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  const refresh = useCallback(async () => {
-    await hydrateScreenplayStore();
+  const syncFromStore = useCallback(() => {
     if (getLastScreenplayReadWarning()?.code === 'STORE_UNREADABLE') {
       setStoreUnreadable(true);
     } else {
       setStoreUnreadable(false);
       setProjects(listScreenplayProjects());
     }
-    setLoading(false);
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    let cancelled = false;
+    void hydrateScreenplayStore().then(() => {
+      if (cancelled) return;
+      syncFromStore();
+      setLoading(false);
+    });
+    const unsubscribe = onScreenplayExternalChange(() => {
+      if (cancelled) return;
+      syncFromStore();
+    });
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [syncFromStore]);
 
   async function handleCreate(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();

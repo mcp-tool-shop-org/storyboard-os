@@ -14,6 +14,7 @@ import {
   getProject,
   saveProjectAsync,
   getLastReadWarning,
+  onExternalChange,
   serializeRpgProjectPack,
 } from '../../lib/storyboard/projectStorage';
 import {
@@ -124,8 +125,27 @@ function ProjectBoardInner() {
       reset(p);
       setLoading(false);
     });
+    const unsubscribe = onExternalChange((event) => {
+      if (cancelled || !event.ids.includes(id)) return;
+      const updated = getProject(id);
+      if (!updated) {
+        if (getLastReadWarning()?.code === 'STORE_UNREADABLE') {
+          setStoreUnreadable(true);
+          setNotFound(false);
+        } else {
+          setNotFound(true);
+          setStoreUnreadable(false);
+        }
+        reset(null);
+        return;
+      }
+      setStoreUnreadable(false);
+      setNotFound(false);
+      reset(updated);
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, [reset]);
 

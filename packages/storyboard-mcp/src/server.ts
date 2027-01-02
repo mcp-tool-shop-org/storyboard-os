@@ -194,7 +194,7 @@ export function createStoryboardMcpServer(options: StoryboardMcpServerOptions): 
     {
       title: 'Inspect Bounded Storyboard Subgraph (Causal Cone)',
       description:
-        'Slice a bounded 1..3-hop causal cone (plus immediate branch siblings, upstream entry conditions, and downstream state consumers) around 1..20 focusFrameIds without flooding context. Emits full-board canonicalBoardDigest ready for storyboard_propose_patch.',
+        'Slice a bounded 1..3-hop causal cone (plus immediate branch siblings, upstream entry conditions, and downstream state consumers) around 1..20 focusFrameIds without flooding context. Emits full-board canonicalBoardDigest and pack updatedAt ready for storyboard_propose_patch.',
       inputSchema: z.object({
         packPath: z.string().min(1).describe('Path to a .storyboard.json Project Pack inside the workspace.'),
         focusFrameIds: z.array(z.string().min(1)).min(1).max(20).describe('1 to 20 focus frame IDs anchoring the subgraph cone.'),

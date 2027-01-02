@@ -20,6 +20,12 @@
 import { describe, it, expect, beforeEach, afterAll, vi } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
 import {
+  createProjectStore,
+  isValidSingleBoardProject,
+  type ExternalChangeEvent,
+} from '@storyboard-os/storage';
+import {
+  RPG_DB_NAME,
   listProjects,
   getProject,
   saveProject,
@@ -29,6 +35,7 @@ import {
   hydrateProjectStore,
   flushProjectStore,
   resetProjectStoreCache,
+  onExternalChange,
   getRawStoreBlob,
   getRawStoreBlobAsync,
   downloadRawStoreBlob,
@@ -803,5 +810,52 @@ describe('Phase 3A — RPG Project Pack export/import & C4 Handoff guard', () =>
     const refused = await importRpgProjectPack(serializeRpgProjectPack(proj));
     expect(refused.ok).toBe(false);
     spy.mockRestore();
+  });
+
+  it('notifies onExternalChange subscribers when a sibling tab commits to rpg-sb', async () => {
+    (globalThis as Record<string, unknown>).indexedDB = new IDBFactory();
+    await hydrateProjectStore();
+
+    const peer = createProjectStore<RpgStoryboardProject>({
+      dbName: RPG_DB_NAME,
+      domain: 'rpg',
+      currentSchemaVersion: CURRENT_SCHEMA_VERSION,
+      validate: (value) =>
+        isValidSingleBoardProject(value)
+          ? { valid: true, errors: [] }
+          : { valid: false, errors: [{ code: 'INVALID_RPG_PROJECT', message: 'invalid' }] },
+    });
+
+    const events: ExternalChangeEvent<RpgStoryboardProject>[] = [];
+    let resolveFirst!: (event: ExternalChangeEvent<RpgStoryboardProject>) => void;
+    const firstEvent = new Promise<ExternalChangeEvent<RpgStoryboardProject>>((resolve) => {
+      resolveFirst = resolve;
+    });
+
+    const unsubscribe = onExternalChange((event) => {
+      events.push(event);
+      if (events.length === 1) resolveFirst(event);
+    });
+
+    try {
+      await peer.hydrate();
+      const remoteProj = createProject({ title: 'Cross-Tab Quest', templateId: 'quest_flow' });
+      expect(await peer.saveProjectAsync(remoteProj)).toEqual({ ok: true });
+
+      const ev = await firstEvent;
+      expect(ev.dbName).toBe(RPG_DB_NAME);
+      expect(ev.ids).toContain(remoteProj.id);
+      expect(ev.projects.some((p) => p.id === remoteProj.id && p.title === 'Cross-Tab Quest')).toBe(true);
+      expect(getProject(remoteProj.id)?.title).toBe('Cross-Tab Quest');
+
+      unsubscribe();
+      const secondProj = createProject({ title: 'After Unsub', templateId: 'quest_flow' });
+      expect(await peer.saveProjectAsync(secondProj)).toEqual({ ok: true });
+      await new Promise((r) => setTimeout(r, 30));
+      expect(events).toHaveLength(1);
+    } finally {
+      unsubscribe();
+      peer.dispose();
+    }
   });
 });

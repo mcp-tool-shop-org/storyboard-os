@@ -24,6 +24,7 @@ import {
   softSanitizeSingleBoardProject,
   parseProjectPack,
   projectPackFilename,
+  type ExternalChangeEvent,
   type WriteResult,
   type ReadWarning,
   type ProjectPack,
@@ -32,7 +33,7 @@ import {
   type ProjectValidationIssue,
 } from '@storyboard-os/storage';
 
-export type { WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
+export type { ExternalChangeEvent, WriteResult, ReadWarning, ProjectPack, ImportProjectOptions, StoreImportResult };
 
 export const MARKETING_DB_NAME = 'marketing-sb';
 export const CURRENT_SCHEMA_VERSION = 1;
@@ -84,6 +85,12 @@ export function flushMarketingStore(): Promise<void> {
 
 export function resetMarketingStoreCache(): void {
   marketingProjectStore.resetCache();
+}
+
+export function onMarketingExternalChange(
+  listener: (event: ExternalChangeEvent<MarketingStoryboardProject>) => void,
+): () => void {
+  return marketingProjectStore.onExternalChange(listener);
 }
 
 export function getLastMarketingReadWarning(): ReadWarning | null {

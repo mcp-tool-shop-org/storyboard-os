@@ -51,6 +51,7 @@ export type {
   ScreenplayLoadedPackContext,
   LoadedPackContext,
   InspectResult,
+  InspectSubgraphResult,
   RunInspectSubgraphOptions,
   ValidateResult,
   SignalsResult,

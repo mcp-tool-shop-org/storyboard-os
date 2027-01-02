@@ -22,6 +22,7 @@ import {
   saveCinematicProjectAsync,
   deleteCinematicProjectAsync,
   getLastCinematicReadWarning,
+  onCinematicExternalChange,
   downloadCinematicProjectPack,
   importCinematicProjectPack,
   downloadRawCinematicStoreBlobAsync,
@@ -97,8 +98,13 @@ function CinematicProjectListInner() {
       refresh();
       setLoaded(true);
     });
+    const unsubscribe = onCinematicExternalChange(() => {
+      if (cancelled) return;
+      refresh();
+    });
     return () => {
       cancelled = true;
+      unsubscribe();
     };
   }, []);
 

@@ -438,11 +438,16 @@ export interface RunInspectSubgraphOptions {
   readonly sequenceId?: string;
 }
 
+export interface InspectSubgraphResult
+  extends InspectedSubgraph<AnyStoryboardFrame, AnyStoryboardConnection> {
+  readonly updatedAt: string;
+}
+
 export function runInspectSubgraph(
   sandbox: WorkspaceSandbox,
   packPath: string,
   options: RunInspectSubgraphOptions,
-): InspectedSubgraph<AnyStoryboardFrame, AnyStoryboardConnection> {
+): InspectSubgraphResult {
   if (!Array.isArray(options.focusFrameIds) || options.focusFrameIds.filter(id => id.trim().length > 0).length === 0) {
     throw new StoryboardCliError({
       code: 'CLI_MISSING_OPTION',
@@ -474,30 +479,40 @@ export function runInspectSubgraph(
     return undefined;
   };
 
+  let subgraph: InspectedSubgraph<AnyStoryboardFrame, AnyStoryboardConnection>;
   switch (ctx.domain) {
     case 'rpg':
-      return inspectSubgraph(ctx.storyboard, {
+      subgraph = inspectSubgraph(ctx.storyboard, {
         ...sharedOpts,
         stateExtractor: {
           extractFrameStatus: frame => getBeatStatus(frame).level,
         },
       });
+      break;
     case 'marketing':
-      return inspectSubgraph(ctx.storyboard, {
+      subgraph = inspectSubgraph(ctx.storyboard, {
         ...sharedOpts,
         stateExtractor: { extractFrameStatus: extractGenericStatus },
       });
+      break;
     case 'cinematic':
-      return inspectSubgraph(ctx.storyboard, {
+      subgraph = inspectSubgraph(ctx.storyboard, {
         ...sharedOpts,
         stateExtractor: { extractFrameStatus: extractGenericStatus },
       });
+      break;
     case 'screenplay':
-      return inspectSubgraph(ctx.storyboard, {
+      subgraph = inspectSubgraph(ctx.storyboard, {
         ...sharedOpts,
         stateExtractor: { extractFrameStatus: extractGenericStatus },
       });
+      break;
   }
+
+  return {
+    ...subgraph,
+    updatedAt: ctx.pack.project.updatedAt,
+  };
 }
 
 // ─── 2. validate ──────────────────────────────────────────────────────────────
